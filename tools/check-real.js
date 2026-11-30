@@ -32,17 +32,34 @@ questions.forEach(q => {
   ids[q.id] = true;
   if (!RK.MODULE_MAP[q.module]) fail(q.id + ' 的 module 不在 RK.MODULES：' + q.module);
   if (!q.stem) fail(q.id + ' 缺少题干');
-  if (!Array.isArray(q.options) || q.options.length !== 4) {
-    fail(q.id + ' 选项数不是 4（' + (q.options ? q.options.length : 'null') + '）');
-  } else if (q.options.some(o => !o || !String(o).trim())) {
-    fail(q.id + ' 存在空选项');
-  }
-  if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) {
-    fail(q.id + ' 答案不是 0~3 的整数：' + q.answer);
+  var FILL_KINDS = ['table-fill', 'code-fill', 'figure-short'];
+  var isFill = FILL_KINDS.indexOf(q.kind) >= 0;
+  if (!isFill) {
+    if (!Array.isArray(q.options) || q.options.length !== 4) {
+      fail(q.id + ' 选项数不是 4（' + (q.options ? q.options.length : 'null') + '）');
+    } else if (q.options.some(o => !o || (typeof o === 'string' ? !String(o).trim() : !(o.img || o.text || o.table)))) {
+      /* 选项允许纯文本或 {img, text}（看图选择题）；图片选项至少要有 img 或 text */
+      fail(q.id + ' 存在空选项');
+    }
+    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) {
+      fail(q.id + ' 答案不是 0~3 的整数：' + q.answer);
+    }
+  } else {
+    /* 填空/简答：必须有可作答的空与标准答案，否则无法判分 */
+    if (!Array.isArray(q.blanks) || !q.blanks.length) {
+      fail(q.id + ' 填空类题目缺少 blanks');
+    } else {
+      q.blanks.forEach((b, i) => {
+        if (!b || !b.id) fail(q.id + ' 第 ' + (i + 1) + ' 空缺少 id');
+        else if (!Array.isArray(b.expect) || !b.expect.length) fail(q.id + ' 第 ' + (i + 1) + ' 空缺少 expect');
+      });
+      const dup = q.blanks.map(b => b && b.id).filter((v, i, a) => a.indexOf(v) !== i);
+      if (dup.length) fail(q.id + ' 空 id 重复：' + dup.join(','));
+    }
   }
   if (!q.explanation) fail(q.id + ' 缺少解析');
   var ex = RK.real.explanationFor(q);
-  if (!ex || !ex.answer || !ex.idea || !ex.derivation) {
+  if (!ex || !ex.idea || !ex.derivation || (!isFill && !ex.answer)) {
     fail(q.id + ' 三段解析不完整（答案 / 解题思路 / 推导过程）');
   }
   if (/选项\s*[A-D]|[（(]\s*[A-D]\s*[）)]\s*(正确|为答案)/.test(ex.idea + ex.derivation)) {
@@ -54,7 +71,25 @@ questions.forEach(q => {
     if (q.year !== paper.year) fail(q.id + ' 的 year 与套卷不一致：' + q.year + ' vs ' + paper.year);
     if (q.paperType !== paper.paperType) fail(q.id + ' 的 paperType 与套卷不一致：' + q.paperType + ' vs ' + paper.paperType);
   }
-  if (q.kind !== 'choice') fail(q.id + ' 的 kind 不是 choice：' + q.kind);
+  if (['choice', 'figure-choice', 'table-choice', 'code-choice', 'table-fill', 'code-fill', 'figure-short'].indexOf(q.kind) < 0) {
+    fail(q.id + ' 的 kind 不合法：' + q.kind);
+  }
+  /* 媒体类题型必须有对应素材，避免「伪图表题」 */
+  if (q.kind === 'figure-choice') {
+    const figs = q.figures ? (Array.isArray(q.figures) ? q.figures : [q.figures]) : [];
+    const hasFig = figs.some(f => f && f.src);
+    const hasImgOpt = q.options.some(o => o && typeof o === 'object' && o.img);
+    if (!hasFig && !hasImgOpt) fail(q.id + ' 标为 figure-choice 但缺少配图或图片选项');
+  }
+  if (q.kind === 'table-choice' && (!q.table || !Array.isArray(q.table.rows) || !q.table.rows.length)) {
+    fail(q.id + ' 标为 table-choice 但缺少 table.rows');
+  }
+  if (q.kind === 'code-choice') {
+    const c = q.code || {};
+    const hasCode = Array.isArray(c.lines) ? c.lines.length > 0 : !!String(c.src || '').trim();
+    if (!hasCode) fail(q.id + ' 标为 code-choice 但缺少 code.src/lines');
+  }
+
   if (!q.source || !q.answerSource || !q.explanationSource) {
     fail(q.id + ' 缺少 source / answerSource / explanationSource');
   }

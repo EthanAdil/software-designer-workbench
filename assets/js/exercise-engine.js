@@ -31,7 +31,8 @@
         if (s.idx === s.list.length - 1) h += '<button class="btn" data-act="finish">完成练习，查看小结</button>';
         else h += '<button class="btn" data-act="next">下一题</button>';
       } else {
-        h += '<span class="dim" style="font-size:12.5px">选择一个答案后立即判题</span>';
+        h += '<span class="dim" style="font-size:12.5px">' +
+        (RK.answer && RK.answer.isFill(s.list[s.idx]) ? '填写后点「提交本题」判分' : '选择一个答案后立即判题') + '</span>';
       }
       h += '<span class="spacer"></span>';
       h += '<button class="btn btn-sm btn-ghost" data-act="reset">重新开始</button></div>';
@@ -55,7 +56,7 @@
       var wrongList = [];
       Object.keys(s.picked).forEach(function (i) {
         var q = s.list[Number(i)];
-        if (q && s.picked[i] !== q.answer) wrongList.push(q);
+        if (q && RK.answer && !RK.answer.isRight(q, s.picked[i])) wrongList.push(q);
       });
       if (!wrongList.length) return '';
       var h = '<div class="divider"></div><div class="dim" style="font-size:12.5px;margin-bottom:6px">' + label + '</div>';
@@ -81,6 +82,26 @@
           el.querySelector(cfg.qbox).innerHTML = cfg.renderBox();
           var counters = el.querySelector(cfg.counters);
           if (counters) counters.innerHTML = cfg.renderCounters();
+          return;
+        }
+
+        /* 填空类题目：点「提交本题」时收集输入并判分（选择题仍为点选即判） */
+        var submit = e.target.closest('[data-submit]');
+        if (submit && !s.done && RK.answer) {
+          var fq = s.list[s.idx];
+          var payload = RK.answer.collect(fq, el.querySelector(cfg.qbox));
+          if (!payload) {
+            var tip = el.querySelector('.q-fill-hint');
+            if (tip) { tip.textContent = '请至少填写一个空再提交。'; tip.classList.add('is-warn'); }
+            return;
+          }
+          s.picked[s.idx] = payload;
+          var fr = RK.answer.judge(fq, payload);
+          if (fr.ok) s.correct += 1; else s.wrong += 1;
+          cfg.answer(fq, fr.ok, null, null);
+          el.querySelector(cfg.qbox).innerHTML = cfg.renderBox();
+          var c2 = el.querySelector(cfg.counters);
+          if (c2) c2.innerHTML = cfg.renderCounters();
           return;
         }
 

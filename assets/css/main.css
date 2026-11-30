@@ -880,3 +880,77 @@ canvas.chart { display: block; width: 100%; max-width: 100%; }
   .real-filter-row { flex-direction: column; gap: 4px; }
   .real-filter-label { padding-top: 0; }
 }
+
+/* ==========================================================================
+   看图题：题目配图、图片选项与全屏查看器（2026-11-30）
+   ========================================================================== */
+.q-figs { margin: 2px 0 14px; display: flex; flex-wrap: wrap; gap: 12px; }
+.q-fig { margin: 0; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); max-width: 100%; }
+.q-fig img { display: block; max-width: 100%; max-height: 340px; height: auto; cursor: zoom-in; border-radius: 6px; background: #fff; }
+.q-fig figcaption { margin-top: 6px; font-size: 12.5px; color: var(--text-3); text-align: center; }
+.q-fig-zoom { margin-top: 6px; display: block; margin-left: auto; margin-right: auto; font-size: 12px; }
+
+.opt .opt-img { display: block; max-width: 100%; max-height: 120px; height: auto; margin: 4px 0; cursor: zoom-in; background: #fff; border-radius: 5px; }
+.opt .opt-text { display: block; }
+.opt:has(.opt-img) { align-items: flex-start; }
+
+.fig-modal { position: fixed; inset: 0; z-index: 90; display: none; flex-direction: column; background: rgba(12, 16, 26, .92); }
+.fig-modal.is-open { display: flex; }
+.fig-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: rgba(20, 26, 40, .9); color: #e6eaf4; }
+.fig-bar .fig-hint { font-family: var(--mono); font-size: 12px; min-width: 46px; }
+.fig-bar .spacer { flex: 1; }
+.fig-stage { flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.fig-stage img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 6px; cursor: grab; touch-action: none; transform-origin: center center; }
+.fig-stage img:active { cursor: grabbing; }
+
+@media (max-width: 720px) {
+  .q-fig img { max-height: 240px; }
+  .opt .opt-img { max-height: 88px; }
+}
+
+/* ==========================================================================
+   表格题与代码题（2026-11-30）
+   ========================================================================== */
+.q-table-wrap { margin: 2px 0 14px; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.q-table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+.q-table caption { caption-side: top; padding: 8px 10px; text-align: left; color: var(--text-3); font-size: 12.5px; }
+.q-table th, .q-table td { border: 1px solid var(--border); padding: 6px 10px; text-align: center; white-space: nowrap; }
+.q-table th { background: var(--surface-2); font-weight: 600; }
+.q-table tr:hover td { background: var(--surface-2); }
+
+.q-code { margin: 2px 0 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-2); }
+.q-code-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--text-3); }
+.q-code-lang { font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.q-code-body { margin: 0; padding: 10px 12px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.65; }
+.q-code-line { display: block; white-space: pre; }
+.q-code-line::before { content: attr(data-line); display: inline-block; width: 2.2em; margin-right: 10px; text-align: right; color: var(--text-3); user-select: none; }
+.tok-kw { color: #8a4bd1; font-weight: 600; }
+.tok-str { color: #0b7d5a; }
+.tok-num { color: #b5651d; }
+.tok-cm { color: var(--text-3); font-style: italic; }
+.tok-op { color: var(--text-2); }
+body[data-theme="dark"] .tok-kw { color: #c39bff; }
+body[data-theme="dark"] .tok-str { color: #66d3a8; }
+body[data-theme="dark"] .tok-num { color: #ffb86b; }
+
+/* ==========================================================================
+   填空类作答（2026-11-30）
+   ========================================================================== */
+.q-fill { margin: 2px 0 14px; display: flex; flex-direction: column; gap: 8px; }
+.q-fill-hint { font-size: 12.5px; color: var(--text-3); }
+.q-fill-hint.is-warn { color: var(--danger); }
+.q-fill-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.q-fill-label { min-width: 68px; font-size: 13px; color: var(--text-2); }
+.q-fill-row input { flex: 1 1 220px; min-width: 140px; padding: 7px 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 13px; }
+.q-fill-row input:focus { outline: 2px solid var(--primary-weak); border-color: var(--primary); }
+.q-fill-row.is-ok input { border-color: var(--success); background: var(--success-weak); }
+.q-fill-row.is-bad input { border-color: var(--danger); background: var(--danger-weak); }
+.q-fill-mark { font-size: 12px; }
+.q-fill-mark.ok { color: var(--success); }
+.q-fill-mark.bad { color: var(--danger); }
+.q-actions { margin: 4px 0 14px; }
+
+/* 表格型选项：紧凑显示 */
+.q-table-opt { margin: 6px 0 2px; max-width: 100%; }
+.q-table-opt .q-table { font-size: 12px; }
+.q-table-opt .q-table th, .q-table-opt .q-table td { padding: 3px 6px; white-space: nowrap; }

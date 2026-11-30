@@ -172,20 +172,30 @@
     h += '</div>';
 
     h += '<div class="q-stem">' + U.esc(q.stem) + '</div>';
-    h += '<div class="opts">';
-    q.options.forEach(function (opt, i) {
-      var cls = 'opt';
-      if (answered) {
-        if (i === q.answer) cls += ' is-correct';
-        else if (i === picked) cls += ' is-wrong';
-        else cls += ' is-dim';
-      }
-      h += '<div class="' + cls + '" data-opt="' + i + '">' +
-        '<span class="opt-key">' + LETTERS[i] + '</span><span>' + U.esc(opt) + '</span></div>';
-    });
-    h += '</div>';
+    h += RK.media.renderBlocks(q);
+    var fill = RK.answer.isFill(q);
+    if (fill) {
+      h += RK.answer.renderInputs(q, answered ? picked : null);
+      if (!answered) h += '<div class="q-actions"><button type="button" class="btn" data-submit>提交本题</button></div>';
+    } else {
+      h += '<div class="opts">';
+      q.options.forEach(function (opt, i) {
+        var cls = 'opt';
+        if (answered) {
+          if (i === q.answer) cls += ' is-correct';
+          else if (i === picked) cls += ' is-wrong';
+          else cls += ' is-dim';
+        }
+        h += '<div class="' + cls + '" data-opt="' + i + '">' +
+          '<span class="opt-key">' + LETTERS[i] + '</span>' + RK.media.optionInner(opt) + '</div>';
+      });
+      h += '</div>';
+    }
 
-    if (answered) {
+    if (answered && fill) {
+      h += RK.answer.renderFeedback(q, picked);
+      if (q.explanation) h += '<div class="explain">' + U.esc(q.explanation) + '</div>';
+    } else if (answered) {
       var ok = picked === q.answer;
       h += '<div class="explain"><div class="ex-title ' + (ok ? 'ok' : 'bad') + '">' +
         (ok ? '回答正确' : '回答错误，正确答案 ' + LETTERS[q.answer]) + '</div>' + U.esc(q.explanation) + '</div>';

@@ -4,6 +4,8 @@ const { createSandbox, load, jsFiles, report } = require('./vm-sandbox');
 const sandbox = createSandbox(true);
 const files = [
   'assets/js/core.js',
+  'assets/js/q-media.js',
+  'assets/js/q-answer.js',
   'assets/js/exercise-engine.js',
   'assets/js/data-syllabus.js',
   'assets/js/data-plan.js',

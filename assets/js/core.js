@@ -161,7 +161,9 @@ window.RK = window.RK || {};
    * - 原题对象不改动，题库顺序保持稳定
    */
   RK.variant = function (q) {
-    if (!q || q.kind !== 'choice' || !q.options || q.options.length < 2) return q;
+    if (!q || !q.options || q.options.length < 2) return q;
+    /* 选择题与看图选择题都参与选项乱序；图片选项作为整体对象移动，answer 同步映射 */
+    if (q.kind !== 'choice' && q.kind !== 'figure-choice') return q;
     var order = U.shuffle(q.options.map(function (_, i) { return i; }));
     var v = {};
     Object.keys(q).forEach(function (k) { v[k] = q[k]; });
@@ -193,7 +195,8 @@ window.RK = window.RK || {};
     if (!q || !q.options || choice === undefined || choice === null || choice < 0) return null;
     var idx = (order && order.length && order[choice] !== undefined) ? order[choice] : choice;
     var text = q.options[idx];
-    return text === undefined ? null : text;
+    if (text === undefined) return null;
+    return (RK.media && typeof text === 'object') ? RK.media.optionText(text) : text;
   };
 
   /* 自编与真题共用作答累计；真题通过 cfg 指定 id、选项文本与复习三态的额外字段 */

@@ -245,21 +245,31 @@
     h += '</div>';
 
     h += '<div class="q-stem">' + renderStem(q) + '</div>';
-    h += optionsHint(q);
-    h += '<div class="opts">';
-    q.options.forEach(function (opt, i) {
-      var cls = 'opt';
-      if (answered) {
-        if (i === q.answer) cls += ' is-correct';
-        else if (i === picked) cls += ' is-wrong';
-        else cls += ' is-dim';
-      }
-      h += '<div class="' + cls + '" data-opt="' + i + '">' +
-        '<span class="opt-key">' + LETTERS[i] + '</span><span>' + U.esc(opt) + '</span></div>';
-    });
-    h += '</div>';
+    h += RK.media.renderBlocks(q);
+    var fill = RK.answer.isFill(q);
+    if (fill) {
+      h += RK.answer.renderInputs(q, answered ? picked : null);
+      if (!answered) h += '<div class="q-actions"><button type="button" class="btn" data-submit>提交本题</button></div>';
+    } else {
+      h += optionsHint(q);
+      h += '<div class="opts">';
+      q.options.forEach(function (opt, i) {
+        var cls = 'opt';
+        if (answered) {
+          if (i === q.answer) cls += ' is-correct';
+          else if (i === picked) cls += ' is-wrong';
+          else cls += ' is-dim';
+        }
+        h += '<div class="' + cls + '" data-opt="' + i + '">' +
+          '<span class="opt-key">' + LETTERS[i] + '</span>' + RK.media.optionInner(opt) + '</div>';
+      });
+      h += '</div>';
+    }
 
-    if (answered) {
+    if (answered && fill) {
+      h += RK.answer.renderFeedback(q, picked);
+      if (q.explanation) h += '<div class="explain"><div class="ex-sec"><span class="ex-label">解析</span><span>' + U.esc(q.explanation) + '</span></div></div>';
+    } else if (answered) {
       var ok = picked === q.answer;
       var ex = RK.real.explanationFor(q);
       h += '<div class="explain"><div class="ex-title ' + (ok ? 'ok' : 'bad') + '">' +
@@ -654,7 +664,7 @@
   /* ---------------- 路由 ---------------- */
   RK.router.add('real', {
     title: '真题题库',
-    sub: '2020 下 / 2022 下 / 2023 上 / 2024 上 · 2025-2026 少量回忆题（待核对） · 按年份 / 卷型 / 模块自选',
+    sub: '2018 上 — 2024 下 · 2025-2026 少量回忆题（待核对） · 按年份 / 卷型 / 模块自选',
     render: function (params) {
       if (params.browse) return renderBrowse(params);
       if (!isSession(params)) return renderHome();

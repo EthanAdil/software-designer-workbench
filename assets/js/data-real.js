@@ -22,12 +22,20 @@
     Object.keys(map || {}).forEach(function (id) { R.explanations[id] = map[id]; });
   };
 
+  /* 选项文本：图片选项（{img,text}）只取文字部分，避免解析里出现 [object Object] */
+  function optText(q, i) {
+    if (!q.options || q.options[i] === undefined) return '';
+    var o = q.options[i];
+    if (o && typeof o === 'object') return (RK.media ? RK.media.optionText(o) : String(o.text || ''));
+    return String(o);
+  }
+  R.optText = optText;
+
   R.explanationFor = function (q) {
     if (!q) return null;
     var e = R.explanations[q.id];
     if (e && e.idea && e.derivation) {
-      var answerText = e.answer ||
-        ((q.options && q.options[q.answer] !== undefined) ? String(q.options[q.answer]) : '');
+      var answerText = e.answer || optText(q, q.answer) || '（见选项图）';
       return {
         answer: answerText,
         idea: e.idea,
@@ -39,7 +47,7 @@
     var legacy = String(q.explanation || '');
     var isUrl = /^https?:\/\//.test(legacy.trim());
     return {
-      answer: (q.options && q.options[q.answer] !== undefined) ? String(q.options[q.answer]) : '',
+      answer: optText(q, q.answer) || '（见选项图）',
       idea: isUrl ? '原卷/来源仅给出答案，未提供公开的解题思路。' : (legacy || '原卷未提供解析。'),
       derivation: isUrl ? '原解析为外部链接，请按题面与对应知识点自行推导。' : '原卷未提供可核对的推导过程。',
       source: '自编解析',
