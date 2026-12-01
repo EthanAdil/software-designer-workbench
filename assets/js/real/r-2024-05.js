@@ -1,7 +1,7 @@
 /* ==========================================================================
  * r-2024-05.js
  * 2024 年上半年 上午卷真题（可核对子集）
- * 第 1~7、9~12 题为希赛回忆版；第 13~75 题为本地 PDF 版本2 题面+答案、
+ * 第 1~7、9~12 题为希赛回忆版；其余题号为本地 PDF 版本2 题面+答案、
  * 版本1 逐题解析（按题干匹配）核对后补入，verified 保持 single-source。
  * ========================================================================== */
 (function (RK) {
@@ -13,25 +13,61 @@
   "exam": "软件设计师（中级）· 上午卷（综合知识）",
   "paperType": "morning",
   "total": 75,
-  "included": 57,
-  "absent": "第 8、59、65、66 题依赖原卷配图；第 19/22/24/28/34/37/42/44/56 题与已收录题题干重复；第 30 题原卷答案标「?」不可核对；第 67~70 题原卷为占位符。",
-  "excluded": "第 8、59、65、66 题依赖原卷配图，第 30 题答案不可核对，第 67~70 题原卷占位，均未录入。",
+  "included": 70,
+  "absent": "第 30 题原卷答案标「?」不可核对；第 67~70 题原卷为占位符（「全网没有，有了会更新」）。",
+  "excluded": "第 30 题答案不可核对，第 67~70 题原卷占位，均未录入。",
   "source": "https://www.educity.cn/rk/5315406.html",
-  "sourceLabel": "希赛网（1~12）/ 本地 PDF（13~75）",
-  "answerSource": "希赛/哔哩哔哩回忆版（1~12）/ 本地 PDF 答案页（13~75）",
+  "sourceLabel": "希赛网（1~7、9~12）/ 本地 PDF（其余题号）",
+  "answerSource": "希赛/哔哩哔哩回忆版（1~7、9~12）/ 本地 PDF 答案页（其余题号）",
   "answerSourceUrl": "https://m.bilibili.com/opus/936435091132907541",
   "explanationSource": "本地 PDF（版本1 逐题解析匹配 + 版本2 解析页 OCR 校正）",
   "verified": "single-source",
   "pending": false,
-  "sourceNote": "第 1~7、9~12 题题面来自希赛、答案为回忆版（题级 verified=recalled）；第 13~75 题按题干把本地两版本对齐：题面+答案取版本2、解析取版本1 逐题解析或版本2 解析页，逐题标注来源，verified=single-source。套卷级 verified 取新增题口径 single-source，回忆版题以题级字段为准。",
+  "sourceNote": "第 1~7、9~12 题题面来自希赛、答案为回忆版（题级 verified=recalled）；其余题号按题干把本地两版本对齐：题面+答案取版本2、解析取版本1 逐题解析或版本2 解析页，逐题标注来源，verified=single-source。第 59、65、66 题按原卷配图裁切补入 assets/img/real/2024-05/。套卷级 verified 取新增题口径 single-source，回忆版题以题级字段为准。",
   "sourceUrl": "docs/真题/2024年上半年/2024年上半年软件设计师上午真题及答案解析(版本2).pdf"
 });
-  /* 未收录：8/59/65/66 配图，30 答案不可核对，67~70 占位，19/22/24/28/34/37/42/44/56 与题干重复。 */
+  /* 未收录：30 答案不可核对，67~70 原卷占位。 */
   RK.real.register([
   {
     "id": "ZR-2024-05-001",
     "paper": "2024-05",
     "no": 1,
+    "module": "ds-algorithm",
+    "topic": "链表操作",
+    "stem": "关于链表操作，下列说法正确的是（）。",
+    "options": [
+      "新增一个头结点需要遍历链表",
+      "新增一个尾结点需要遍历链表",
+      "删除最后一个节点需要遍历链表",
+      "删除第一个节点需要遍历链表"
+    ],
+    "answer": 2,
+    "explanation": "单链表只有头指针时，删除最后一个结点需先找到其前驱，必须遍历链表。",
+    "group": 1,
+    "blank": 0
+  },
+  {
+    "id": "ZR-2024-05-002",
+    "paper": "2024-05",
+    "no": 2,
+    "module": "ds-algorithm",
+    "topic": "队列",
+    "stem": "某队列允许在其两端进行入队操作，但仅允许在一端进行出队操作。若元素 a、b、c、d 依次全部入队列，之后进行出队列操作，则不能得到的出队序列是（）。",
+    "options": [
+      "dbac",
+      "cabd",
+      "acdb",
+      "bacd"
+    ],
+    "answer": 2,
+    "explanation": "穷举两端入队、单端出队的序列，acdb 无法得到。",
+    "group": 1,
+    "blank": 0
+  },
+  {
+    "id": "ZR-2024-05-003",
+    "paper": "2024-05",
+    "no": 3,
     "module": "ds-algorithm",
     "topic": "树的性质",
     "stem": "对于一棵树，每个结点的孩子结点个数称为结点的度，结点度数的最大值称为树的度。某树T的度为4，其中有5个度为4的结点，8个度为3的结点，6个度为2的结点，10个度为1的结点，则T中的叶子结点个数为（）。",
@@ -51,119 +87,27 @@
     "verified": "recalled"
   },
   {
-    "id": "ZR-2024-05-002",
-    "paper": "2024-05",
-    "no": 2,
-    "module": "programming-language",
-    "topic": "Python 基础",
-    "stem": "执行以下Python语句之后，列表y为（）。 x=[1,2,3] y=x+[4,5,6]",
-    "options": [
-      "出错",
-      "[1,2,3,4,5,6]",
-      "[5,7,9]",
-      "[1,2,3,[4,5,6]]"
-    ],
-    "answer": 1,
-    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 B。",
-    "explanationSource": "未提供",
-    "source": "希赛网",
-    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
-    "group": 1,
-    "blank": 0,
-    "verified": "recalled"
-  },
-  {
-    "id": "ZR-2024-05-003",
-    "paper": "2024-05",
-    "no": 3,
-    "module": "software-engineering",
-    "topic": "结构化分析方法",
-    "stem": "结构化分析方法的基本思想是（）。",
-    "options": [
-      "自底向上逐步分解",
-      "自顶向下逐步分解",
-      "自底向上逐步抽象",
-      "自顶向下逐步抽象"
-    ],
-    "answer": 1,
-    "explanation": "结构化开发方法的主要特征：自顶向下、逐步分解求精、严格区分阶段、阶段产生标准化。",
-    "explanationSource": "希赛/哔哩哔哩",
-    "source": "希赛网",
-    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
-    "group": 1,
-    "blank": 0,
-    "verified": "recalled"
-  },
-  {
     "id": "ZR-2024-05-004",
     "paper": "2024-05",
     "no": 4,
-    "module": "database",
-    "topic": "Armstrong 公理",
-    "stem": "以下不属于函数依赖的Armstrong公理系统的是（）。",
+    "module": "ds-algorithm",
+    "topic": "树与森林",
+    "stem": "森林的叶子节点是（）。",
     "options": [
-      "自反规则",
-      "传递规则",
-      "合并规则",
-      "增广规律"
+      "二叉树中没有左孩子的节点",
+      "二叉树中没有右孩子的节点",
+      "森林中度为 0 的节点",
+      "二叉树中度为 1 的节点"
     ],
     "answer": 2,
-    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 C。",
-    "explanationSource": "未提供",
-    "source": "希赛网",
-    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
+    "explanation": "森林中度为 0 的结点没有孩子，即叶子节点。",
     "group": 1,
-    "blank": 0,
-    "verified": "recalled"
+    "blank": 0
   },
   {
     "id": "ZR-2024-05-005",
     "paper": "2024-05",
     "no": 5,
-    "module": "software-engineering",
-    "topic": "软件维护",
-    "stem": "软件交付之后，由于软硬件环境发生变化而对软件进行修改的行为属于（）维护。",
-    "options": [
-      "改善性",
-      "适应性",
-      "预防性",
-      "改正性"
-    ],
-    "answer": 1,
-    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 B。",
-    "explanationSource": "未提供",
-    "source": "希赛网",
-    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
-    "group": 1,
-    "blank": 0,
-    "verified": "recalled"
-  },
-  {
-    "id": "ZR-2024-05-006",
-    "paper": "2024-05",
-    "no": 6,
-    "module": "network",
-    "topic": "网络体系结构",
-    "stem": "在计算机网络协议5层体系结构中，（）工作在数据链路层。",
-    "options": [
-      "路由器",
-      "以太网交换机",
-      "防火墙",
-      "集线器"
-    ],
-    "answer": 1,
-    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 B。",
-    "explanationSource": "未提供",
-    "source": "希赛网",
-    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
-    "group": 1,
-    "blank": 0,
-    "verified": "recalled"
-  },
-  {
-    "id": "ZR-2024-05-007",
-    "paper": "2024-05",
-    "no": 7,
     "module": "computer-system",
     "topic": "数组地址计算",
     "stem": "已知二维数组A按行优先方式存储，每个元素占用2个存储单元，第一个元素A[0][0]的地址为100，元素A[3][3]的存储地址是220，则元素A[5][5]的地址是（）。",
@@ -183,92 +127,152 @@
     "verified": "recalled"
   },
   {
+    "id": "ZR-2024-05-006",
+    "paper": "2024-05",
+    "no": 6,
+    "module": "ds-algorithm",
+    "topic": "选择排序",
+    "stem": "采用简单选择排序算法对序列(49, 38, 65, 97, 76, 13, 27, 49)进行非降序排序，两趟后的序列为（）。",
+    "options": [
+      "(13, 27, 65, 97, 76, 49, 38, 49)",
+      "(38, 49, 65, 76, 13, 27, 49, 97)",
+      "(13, 38, 65, 97, 76, 49, 27, 49)",
+      "(38, 49, 65, 13, 27, 49, 76, 97)"
+    ],
+    "answer": 0,
+    "explanation": "第一趟选出 13 与首位交换，第二趟在剩余元素中选出 27 与第二位交换，得 (13,27,65,97,76,49,38,49)。",
+    "group": 1,
+    "blank": 0
+  },
+  {
+    "id": "ZR-2024-05-007",
+    "paper": "2024-05",
+    "no": 7,
+    "module": "ds-algorithm",
+    "topic": "二分查找",
+    "stem": "在 29 个元素构成的查找表中查找任意一个元素时，可保证最多与表中 5 个元素进行比较即可确定查找结果，则采用的查找表及查找方法是（）。",
+    "options": [
+      "二叉排序树上的查找",
+      "顺序表上的顺序查找",
+      "有序顺序表上的二分查找",
+      "散列表上的哈希查找"
+    ],
+    "answer": 2,
+    "explanation": "29 个元素的有序表二分查找，判定树高为 ceil(log2(29+1))=5，最多比较 5 次。",
+    "group": 1,
+    "blank": 0
+  },
+  {
+    "id": "ZR-2024-05-008",
+    "paper": "2024-05",
+    "no": 8,
+    "module": "ds-algorithm",
+    "topic": "表达式求值·后缀式",
+    "stem": "算术表达式b*(a+c)-d的后缀式是（ ）。（+、-、*表示算术的加、减、乘运算，运算符的优先级和结合性遵循惯例。）",
+    "options": [
+      "ba+cd*-",
+      "bacd+*-",
+      "ba*c+d*-",
+      "bac+*d-"
+    ],
+    "answer": 3,
+    "explanation": "参考答案 D：按括号优先、乘除先于加减的次序转换，a+c 先转成 ac+，再与 b 相乘得 bac+*，最后减 d 得 bac+*d-。",
+    "source": "本地 PDF（版本2 题面+答案）",
+    "sourceUrl": "",
+    "answerSource": "本地 PDF（版本2 答案页）",
+    "answerSourceUrl": "",
+    "explanationSource": "本地 PDF（版本2 解析页，OCR 校正转写）",
+    "explanationUrl": "",
+    "verified": "single-source",
+    "group": 1,
+    "blank": 0
+  },
+  {
     "id": "ZR-2024-05-009",
     "paper": "2024-05",
     "no": 9,
-    "module": "database",
-    "topic": "SQL 权限",
-    "stem": "用于收回SQL访问控制权限的操作是（）。",
+    "module": "programming-language",
+    "topic": "正规式",
+    "stem": "正规集 (a|b|c)(1|2|3) 可以识别的字符种类有（）个，下列（）可被匹配。",
     "options": [
-      "GRANT",
-      "DELETE",
-      "REVOKE",
-      "DROP"
+      "1",
+      "2",
+      "3",
+      "6"
     ],
-    "answer": 2,
-    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 C。",
-    "explanationSource": "未提供",
-    "source": "希赛网",
-    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
-    "group": 1,
-    "blank": 0,
-    "verified": "recalled"
+    "answer": 3,
+    "explanation": "正规集包含 a、b、c、1、2、3 共 6 种字符。",
+    "group": 2,
+    "blank": 1
   },
   {
     "id": "ZR-2024-05-010",
     "paper": "2024-05",
     "no": 10,
-    "module": "computer-system",
-    "topic": "定点运算",
-    "stem": "在采用定点二进制的运算器中，减法运算一般是通过（）来实现的。",
+    "module": "programming-language",
+    "topic": "正规式",
+    "stem": "正规集 (a|b|c)(1|2|3) 可以识别的字符种类有（）个，下列（）可被匹配。",
     "options": [
-      "补码运算的二进制加法器",
-      "原码运算的二进制加法器",
-      "补码运算的二进制减法器",
-      "原码运算的二进制减法器"
+      "ab2",
+      "abc",
+      "a2",
+      "123"
     ],
-    "answer": 0,
-    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 A。",
-    "explanationSource": "未提供",
-    "source": "希赛网",
-    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
-    "group": 1,
-    "blank": 0,
-    "verified": "recalled"
+    "answer": 2,
+    "explanation": "该正规集要求一个 a/b/c 后接一个 1/2/3，只有 a2 符合。",
+    "group": 2,
+    "blank": 2
   },
   {
     "id": "ZR-2024-05-011",
     "paper": "2024-05",
     "no": 11,
-    "module": "oo-uml",
-    "topic": "继承类型",
-    "stem": "进行面向对象设计时，以下（）不能作为继承的类型。",
+    "module": "ds-algorithm",
+    "topic": "图的遍历",
+    "kind": "table-choice",
+    "table": {
+      "caption": "表 11-1 有向图邻接矩阵",
+      "headerRows": 1,
+      "headerCols": 1,
+      "rows": [
+        ["", "V1", "V2", "V3", "V4", "V5", "V6"],
+        ["V1", "∞", "18", "3", "∞", "∞", "∞"],
+        ["V2", "∞", "∞", "5", "∞", "4", "∞"],
+        ["V3", "∞", "∞", "∞", "∞", "∞", "∞"],
+        ["V4", "∞", "15", "∞", "∞", "∞", "∞"],
+        ["V5", "∞", "∞", "∞", "12", "∞", "∞"],
+        ["V6", "∞", "∞", "∞", "∞", "∞", "∞"]
+      ]
+    },
+    "stem": "对下列有向图的邻接矩阵，进行深度遍历的次序是（）。",
     "options": [
-      "多重继承",
-      "分布式继承",
-      "单重继承",
-      "层次继承"
+      "v1-v2-v3-v4-v5-v6",
+      "v1-v4-v2-v3-v5-v6",
+      "v1-v2-v3-v5-v4-v6",
+      "v1-v2-v5-v4-v3-v6"
     ],
-    "answer": 1,
-    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 B。",
-    "explanationSource": "未提供",
-    "source": "希赛网",
-    "sourceUrl": "https://www.educity.cn/rk/5315409.html",
+    "answer": 2,
+    "explanation": "从 v1 出发先访问 v2，再访问 v2 邻接的 v3；回溯到 v2 后访问 v5，再经 v5 访问 v4；v6 无入边，最后访问。",
     "group": 1,
-    "blank": 0,
-    "verified": "recalled"
+    "blank": 0
   },
   {
     "id": "ZR-2024-05-012",
     "paper": "2024-05",
     "no": 12,
-    "module": "standard-law",
-    "topic": "知识产权",
-    "stem": "在撰写学术论文时，通常需要引用某些文献资料。以下叙述中，（）是不正确的。",
+    "module": "ds-algorithm",
+    "topic": "二叉树遍历",
+    "stem": "当一棵非空二叉树的（）时，对该二叉树进行中序遍历和后序遍历所得的序列相同。",
     "options": [
-      "既可引用发表的作品，也可引用未发表的作品",
-      "不必征得原作者的同意，不需要向他支付报酬",
-      "只能限于介绍、评论作品",
-      "只要不构成自己作品的主要部分，可适当引用资料"
+      "每个非叶子结点都只有左子树",
+      "每个非叶子结点都只有右子树",
+      "每个非叶子结点的度都为 1",
+      "每个非叶子结点的度都为 2"
     ],
     "answer": 0,
-    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 A。",
-    "explanationSource": "未提供",
-    "source": "希赛网",
-    "sourceUrl": "https://www.educity.cn/rk/5315409.html",
+    "explanation": "每个非叶子结点都只有左子树时，中序与后序都按「左子树、根」访问，序列相同。",
     "group": 1,
-    "blank": 0,
-    "verified": "recalled"
+    "blank": 0
   },
   {
     "id": "ZR-2024-05-013",
@@ -421,6 +425,28 @@
     "blank": 0
   },
   {
+    "id": "ZR-2024-05-019",
+    "paper": "2024-05",
+    "no": 19,
+    "module": "database",
+    "topic": "Armstrong 公理",
+    "stem": "以下不属于函数依赖的Armstrong公理系统的是（）。",
+    "options": [
+      "自反规则",
+      "传递规则",
+      "合并规则",
+      "增广规律"
+    ],
+    "answer": 2,
+    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 C。",
+    "explanationSource": "未提供",
+    "source": "希赛网",
+    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
+    "group": 1,
+    "blank": 0,
+    "verified": "recalled"
+  },
+  {
     "id": "ZR-2024-05-020",
     "paper": "2024-05",
     "no": 20,
@@ -471,6 +497,28 @@
     "blank": 0
   },
   {
+    "id": "ZR-2024-05-022",
+    "paper": "2024-05",
+    "no": 22,
+    "module": "database",
+    "topic": "SQL 权限",
+    "stem": "用于收回SQL访问控制权限的操作是（）。",
+    "options": [
+      "GRANT",
+      "DELETE",
+      "REVOKE",
+      "DROP"
+    ],
+    "answer": 2,
+    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 C。",
+    "explanationSource": "未提供",
+    "source": "希赛网",
+    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
+    "group": 1,
+    "blank": 0,
+    "verified": "recalled"
+  },
+  {
     "id": "ZR-2024-05-023",
     "paper": "2024-05",
     "no": 23,
@@ -494,6 +542,28 @@
     "verified": "single-source",
     "group": 1,
     "blank": 0
+  },
+  {
+    "id": "ZR-2024-05-024",
+    "paper": "2024-05",
+    "no": 24,
+    "module": "standard-law",
+    "topic": "知识产权",
+    "stem": "在撰写学术论文时，通常需要引用某些文献资料。以下叙述中，（）是不正确的。",
+    "options": [
+      "既可引用发表的作品，也可引用未发表的作品",
+      "不必征得原作者的同意，不需要向他支付报酬",
+      "只能限于介绍、评论作品",
+      "只要不构成自己作品的主要部分，可适当引用资料"
+    ],
+    "answer": 0,
+    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 A。",
+    "explanationSource": "未提供",
+    "source": "希赛网",
+    "sourceUrl": "https://www.educity.cn/rk/5315409.html",
+    "group": 1,
+    "blank": 0,
+    "verified": "recalled"
   },
   {
     "id": "ZR-2024-05-025",
@@ -569,6 +639,28 @@
     "verified": "single-source",
     "group": 1,
     "blank": 0
+  },
+  {
+    "id": "ZR-2024-05-028",
+    "paper": "2024-05",
+    "no": 28,
+    "module": "software-engineering",
+    "topic": "结构化分析方法",
+    "stem": "结构化分析方法的基本思想是（）。",
+    "options": [
+      "自底向上逐步分解",
+      "自顶向下逐步分解",
+      "自底向上逐步抽象",
+      "自顶向下逐步抽象"
+    ],
+    "answer": 1,
+    "explanation": "结构化开发方法的主要特征：自顶向下、逐步分解求精、严格区分阶段、阶段产生标准化。",
+    "explanationSource": "希赛/哔哩哔哩",
+    "source": "希赛网",
+    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
+    "group": 1,
+    "blank": 0,
+    "verified": "recalled"
   },
   {
     "id": "ZR-2024-05-029",
@@ -671,6 +763,28 @@
     "blank": 0
   },
   {
+    "id": "ZR-2024-05-034",
+    "paper": "2024-05",
+    "no": 34,
+    "module": "oo-uml",
+    "topic": "继承类型",
+    "stem": "进行面向对象设计时，以下（）不能作为继承的类型。",
+    "options": [
+      "多重继承",
+      "分布式继承",
+      "单重继承",
+      "层次继承"
+    ],
+    "answer": 1,
+    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 B。",
+    "explanationSource": "未提供",
+    "source": "希赛网",
+    "sourceUrl": "https://www.educity.cn/rk/5315409.html",
+    "group": 1,
+    "blank": 0,
+    "verified": "recalled"
+  },
+  {
     "id": "ZR-2024-05-035",
     "paper": "2024-05",
     "no": 35,
@@ -719,6 +833,28 @@
     "verified": "single-source",
     "group": 1,
     "blank": 0
+  },
+  {
+    "id": "ZR-2024-05-037",
+    "paper": "2024-05",
+    "no": 37,
+    "module": "programming-language",
+    "topic": "Python 基础",
+    "stem": "执行以下Python语句之后，列表y为（）。 x=[1,2,3] y=x+[4,5,6]",
+    "options": [
+      "出错",
+      "[1,2,3,4,5,6]",
+      "[5,7,9]",
+      "[1,2,3,[4,5,6]]"
+    ],
+    "answer": 1,
+    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 B。",
+    "explanationSource": "未提供",
+    "source": "希赛网",
+    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
+    "group": 1,
+    "blank": 0,
+    "verified": "recalled"
   },
   {
     "id": "ZR-2024-05-038",
@@ -821,6 +957,28 @@
     "blank": 0
   },
   {
+    "id": "ZR-2024-05-042",
+    "paper": "2024-05",
+    "no": 42,
+    "module": "software-engineering",
+    "topic": "软件维护",
+    "stem": "软件交付之后，由于软硬件环境发生变化而对软件进行修改的行为属于（）维护。",
+    "options": [
+      "改善性",
+      "适应性",
+      "预防性",
+      "改正性"
+    ],
+    "answer": 1,
+    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 B。",
+    "explanationSource": "未提供",
+    "source": "希赛网",
+    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
+    "group": 1,
+    "blank": 0,
+    "verified": "recalled"
+  },
+  {
     "id": "ZR-2024-05-043",
     "paper": "2024-05",
     "no": 43,
@@ -844,6 +1002,28 @@
     "verified": "single-source",
     "group": 1,
     "blank": 0
+  },
+  {
+    "id": "ZR-2024-05-044",
+    "paper": "2024-05",
+    "no": 44,
+    "module": "network",
+    "topic": "网络体系结构",
+    "stem": "在计算机网络协议5层体系结构中，（）工作在数据链路层。",
+    "options": [
+      "路由器",
+      "以太网交换机",
+      "防火墙",
+      "集线器"
+    ],
+    "answer": 1,
+    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 B。",
+    "explanationSource": "未提供",
+    "source": "希赛网",
+    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
+    "group": 1,
+    "blank": 0,
+    "verified": "recalled"
   },
   {
     "id": "ZR-2024-05-045",
@@ -1121,6 +1301,28 @@
     "blank": 0
   },
   {
+    "id": "ZR-2024-05-056",
+    "paper": "2024-05",
+    "no": 56,
+    "module": "computer-system",
+    "topic": "定点运算",
+    "stem": "在采用定点二进制的运算器中，减法运算一般是通过（）来实现的。",
+    "options": [
+      "补码运算的二进制加法器",
+      "原码运算的二进制加法器",
+      "补码运算的二进制减法器",
+      "原码运算的二进制减法器"
+    ],
+    "answer": 0,
+    "explanation": "该来源仅提供回忆版答案，未提供公开解析；参考答案为 A。",
+    "explanationSource": "未提供",
+    "source": "希赛网",
+    "sourceUrl": "https://www.educity.cn/rk/5315406.html",
+    "group": 1,
+    "blank": 0,
+    "verified": "recalled"
+  },
+  {
     "id": "ZR-2024-05-057",
     "paper": "2024-05",
     "no": 57,
@@ -1160,6 +1362,33 @@
     ],
     "answer": 2,
     "explanation": "参考答案 C：CRC 编码把 k 位校验位（余数）拼接在 n 位数据位之后，形成 n+k 位的码字。",
+    "source": "本地 PDF（版本2 题面+答案）",
+    "sourceUrl": "",
+    "answerSource": "本地 PDF（版本2 答案页）",
+    "answerSourceUrl": "",
+    "explanationSource": "本地 PDF（版本1 逐题解析，按题干匹配）",
+    "explanationUrl": "",
+    "verified": "single-source",
+    "group": 1,
+    "blank": 0
+  },
+  {
+    "id": "ZR-2024-05-059",
+    "paper": "2024-05",
+    "no": 59,
+    "module": "computer-system",
+    "topic": "系统可靠性",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2024-05/q59-reliability.webp", "alt": "可靠性框图：左侧一个部件与右侧一个部件串联，中间两个部件并联构成冗余", "caption": "图 59-1 冗余部件系统"}],
+    "stem": "某系统由下图所示的冗余部件构成。若每个部件的千小时可靠度都为 R，则该系统的千小时可靠度为（ ）。",
+    "options": [
+      "(1-(1-R)²)(1-R)",
+      "(1-R)²(1-R²)",
+      "R(1-R²)R",
+      "R(1-(1-R)²)R"
+    ],
+    "answer": 3,
+    "explanation": "参考答案 D：两端部件串联、中间两部件并联，总可靠度为 R×[1-(1-R)²]×R，即 R(1-(1-R)²)R。",
     "source": "本地 PDF（版本2 题面+答案）",
     "sourceUrl": "",
     "answerSource": "本地 PDF（版本2 答案页）",
@@ -1296,6 +1525,60 @@
     "blank": 0
   },
   {
+    "id": "ZR-2024-05-065",
+    "paper": "2024-05",
+    "no": 65,
+    "module": "software-engineering",
+    "topic": "进度管理·活动图",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2024-05/q65-66-activity.webp", "alt": "活动图：START 经 A、B、C、D、E、F、G、H、I、J 到 FINISH，边标注天数", "caption": "图 65-1 项目活动图"}],
+    "stem": "下图是一个软件项目的活动图，其中顶点表示项目里程碑，连接顶点的边表示包含的活动，则一共有（ ）条关键路径，关键路径长度为（ ）。",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "参考答案 B：逐条比较各路经长度，A-B-E-H-J-K、A-B-E-F-I-J-K、A-C-E-H-J-K、A-C-E-F-I-J-K 四条路径同为最长，关键路径共 4 条。",
+    "source": "本地 PDF（版本2 题面+答案）",
+    "sourceUrl": "",
+    "answerSource": "本地 PDF（版本2 答案页）",
+    "answerSourceUrl": "",
+    "explanationSource": "本地 PDF（版本2 解析页，OCR 校正转写）",
+    "explanationUrl": "",
+    "verified": "single-source",
+    "group": 2,
+    "blank": 1
+  },
+  {
+    "id": "ZR-2024-05-066",
+    "paper": "2024-05",
+    "no": 66,
+    "module": "software-engineering",
+    "topic": "进度管理·活动图",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2024-05/q65-66-activity.webp", "alt": "活动图：START 经 A、B、C、D、E、F、G、H、I、J 到 FINISH，边标注天数", "caption": "图 65-1 项目活动图"}],
+    "stem": "下图是一个软件项目的活动图，其中顶点表示项目里程碑，连接顶点的边表示包含的活动，则一共有（ ）条关键路径，关键路径长度为（ ）。",
+    "options": [
+      "48",
+      "55",
+      "30",
+      "46"
+    ],
+    "answer": 1,
+    "explanation": "参考答案 B：四条关键路径的边权之和均为 55，故关键路径长度为 55 天，即项目最短工期。",
+    "source": "本地 PDF（版本2 题面+答案）",
+    "sourceUrl": "",
+    "answerSource": "本地 PDF（版本2 答案页）",
+    "answerSourceUrl": "",
+    "explanationSource": "本地 PDF（版本2 解析页，OCR 校正转写）",
+    "explanationUrl": "",
+    "verified": "single-source",
+    "group": 2,
+    "blank": 2
+  },
+  {
     "id": "ZR-2024-05-071",
     "paper": "2024-05",
     "no": 71,
@@ -1421,5 +1704,5 @@
     "blank": 0
   }
 
-]);
+  ]);
 })(window.RK);

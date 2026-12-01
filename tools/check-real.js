@@ -62,8 +62,12 @@ questions.forEach(q => {
   if (!ex || !ex.idea || !ex.derivation || (!isFill && !ex.answer)) {
     fail(q.id + ' 三段解析不完整（答案 / 解题思路 / 推导过程）');
   }
-  if (/选项\s*[A-D]|[（(]\s*[A-D]\s*[）)]\s*(正确|为答案)/.test(ex.idea + ex.derivation)) {
-    fail(q.id + ' 解析出现选项字母引用（展示层会乱序错位）');
+  if (!!ex.points !== !!ex.pitfalls) {
+    fail(q.id + ' 的「关键知识点 / 易错点」需成对出现');
+  }
+  var exAll = ex.idea + ex.derivation + (ex.points || '') + (ex.pitfalls || '');
+  if (/选项\s*[A-D]|[（(]\s*[A-D]\s*[）)]\s*(正确|为答案)|故选\s*[A-D](?![A-Za-z])|第[一二三四]项/.test(exAll)) {
+    fail(q.id + ' 解析出现选项字母/序号引用（展示层会乱序错位）');
   }
   if (!RK.real.paperMap[q.paper]) fail(q.id + ' 的 paper 未注册：' + q.paper);
   const paper = RK.real.paperMap[q.paper];
@@ -156,6 +160,21 @@ RK.MODULES.forEach(m => {
 });
 questions.forEach(q => { if (dist[q.answer] !== undefined) dist[q.answer] += 1; });
 
+/* 四段解析（答案 / 思路 / 推导 / 知识点 / 易错点）覆盖统计：用于分批补齐进度 */
+const fourPart = { done: 0, total: questions.length, papers: [] };
+RK.real.papers.forEach(p => {
+  const qs = RK.real.byPaper[p.key] || [];
+  const miss = qs.filter(q => {
+    const e = RK.real.explanationFor(q);
+    return !e || !e.points || !e.pitfalls;
+  }).length;
+  fourPart.done += qs.length - miss;
+  if (miss) fourPart.papers.push(p.label + ' 缺 ' + miss);
+});
+if (fourPart.papers.length) {
+  warn('四段解析覆盖 ' + fourPart.done + ' / ' + fourPart.total + ' 题（' + fourPart.papers.join('；') + '）');
+}
+
 /* 5. 输出 */
 console.log('真题题库：');
 RK.real.papers.forEach(p => {
@@ -171,6 +190,7 @@ modRows.forEach(r => {
 });
 
 console.log('\n答案位置：' + dist.join(' / ') + '（0/1/2/3）');
+console.log('四段解析：' + fourPart.done + ' / ' + fourPart.total + ' 题');
 console.log('自编题库：' + RK.bank.morning.length + ' 题；真题题库：' + questions.length + ' 题');
 
 report(errors, warnings, '\n真题题库自检通过', {

@@ -16,8 +16,9 @@
   };
   RK.real = R;
 
-  /* 结构化解析：按题目 id 注册 { answer, idea, derivation, source }，
-     与题目数据分离，便于集中维护；缺失时由旧 explanation 兜底。 */
+  /* 结构化解析：按题目 id 注册 { answer, idea, derivation, points, pitfalls, source }，
+     points = 关键知识点，pitfalls = 易错点；与题目数据分离，便于集中维护；
+     缺失时由旧 explanation 兜底。 */
   R.registerExplanations = function (map) {
     Object.keys(map || {}).forEach(function (id) { R.explanations[id] = map[id]; });
   };
@@ -40,6 +41,8 @@
         answer: answerText,
         idea: e.idea,
         derivation: e.derivation,
+        points: e.points || '',
+        pitfalls: e.pitfalls || '',
         source: e.source || (e.selfComposed ? '自编解析' : '原卷解析整理'),
         selfComposed: !!e.selfComposed
       };
@@ -50,6 +53,8 @@
       answer: optText(q, q.answer) || '（见选项图）',
       idea: isUrl ? '原卷/来源仅给出答案，未提供公开的解题思路。' : (legacy || '原卷未提供解析。'),
       derivation: isUrl ? '原解析为外部链接，请按题面与对应知识点自行推导。' : '原卷未提供可核对的推导过程。',
+      points: '',
+      pitfalls: '',
       source: '自编解析',
       selfComposed: true
     };

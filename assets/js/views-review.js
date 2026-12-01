@@ -589,6 +589,7 @@
               '<span class="badge ' + (info.cause ? 'badge-warn' : 'badge-plain') + '" data-cause-badge>' +
               U.esc(info.cause || '未归因') + '</span></summary>' +
               '<div class="q-stem mt-8" style="font-size:13.5px">' + U.esc(q.stem) + '</div>' +
+              RK.media.renderBlocks(q) +
               '<div class="row-wrap mt-8 tag-row">' +
               '<span class="badge badge-plain">' + U.esc(RK.moduleName(q.module)) + '</span>' +
               '<span class="badge badge-plain">' + U.esc(q.year || '未知') + ' 年</span>' +
@@ -600,12 +601,14 @@
               var cls = 'opt is-dim';
               if (i === answerIdx) cls = 'opt is-correct';
               else if (i === pickedIdx) cls = 'opt is-wrong';
-              h += '<div class="' + cls + '"><span class="opt-key">' + LETTERS[i] + '</span><span>' + U.esc(opt) + '</span></div>';
+              h += '<div class="' + cls + '"><span class="opt-key">' + LETTERS[i] + '</span>' + RK.media.optionInner(opt) + '</div>';
             });
             h += '</div>';
             h += '<div class="explain"><div class="ex-title ok">正确答案 ' + U.esc(ex.answer) + '</div>' +
               '<div class="ex-sec"><span class="ex-label">解题思路</span><span>' + U.esc(ex.idea) + '</span></div>' +
               '<div class="ex-sec"><span class="ex-label">推导过程</span><span>' + U.esc(ex.derivation) + '</span></div>' +
+              (ex.points ? '<div class="ex-sec"><span class="ex-label">关键知识点</span><span>' + U.esc(ex.points) + '</span></div>' : '') +
+              (ex.pitfalls ? '<div class="ex-sec"><span class="ex-label">易错点</span><span>' + U.esc(ex.pitfalls) + '</span></div>' : '') +
               '<div class="ex-source">解析来源：' + U.esc(ex.source) + '</div></div>';
             h += realNoteRow(q.id, info);
             h += stageRow(q.id, item.stage);
@@ -678,12 +681,13 @@
             '<span class="badge ' + (info.cause ? 'badge-warn' : 'badge-plain') + '" data-cause-badge>' +
             U.esc(info.cause || '未归因') + '</span></summary>' +
             '<div class="q-stem mt-8" style="font-size:13.5px">' + U.esc(q.stem) + '</div>' +
+            RK.media.renderBlocks(q) +
             '<div class="opts">';
           opts.forEach(function (opt, i) {
             var cls = 'opt is-dim';
             if (i === answerIdx) cls = 'opt is-correct';
             else if (i === pickedIdx) cls = 'opt is-wrong';
-            h += '<div class="' + cls + '"><span class="opt-key">' + LETTERS[i] + '</span><span>' + U.esc(opt) + '</span></div>';
+            h += '<div class="' + cls + '"><span class="opt-key">' + LETTERS[i] + '</span>' + RK.media.optionInner(opt) + '</div>';
           });
           h += '</div>';
           h += '<div class="explain"><div class="ex-title ok">正确答案 ' + LETTERS[answerIdx] + '</div>' + U.esc(q.explanation) + '</div>';

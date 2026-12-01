@@ -14,4 +14,5 @@ desktop.ini
 
 # 学习进度快照（独立 Gitee 私有仓库托管，不进主仓库与公开站点）
 progress/
+# 真题 PDF 原卷；配图已移至 assets/img/real/，随仓库跟踪
 /docs/真题/

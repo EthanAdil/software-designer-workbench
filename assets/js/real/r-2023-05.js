@@ -11,19 +11,19 @@
   "exam": "软件设计师（中级）· 上午卷（综合知识）",
   "paperType": "morning",
   "total": 75,
-  "included": 61,
+  "included": 75,
   "absent": "",
-  "excluded": "第 17、18、22、26、27、28、34、35、41、42、44、45、64、65 题依赖原卷配图或代码，未录入。",
+  "excluded": "",
   "source": "https://www.ruankaoba.com/paper/paperId/64c9430d39b46da8008bb2c7b4330e5f",
   "sourceLabel": "软考吧",
   "answerSource": "CSDN 冰城的程",
   "answerSourceUrl": "https://blog.csdn.net/weixin_42114300/article/details/136014068",
-  "explanationSource": "未提供公开解析",
+  "explanationSource": "docs/真题/2009-2023真题答案解析/【富国老师】2023年上半年软件设计师上午真题及答案解析.pdf（补录 14 题）；其余题原来源未提供解析",
   "verified": "single-source",
   "pending": false,
-  "sourceNote": "题面来自软考吧 2023 年 05 月上午卷，答案来自 CSDN 逐题答案表；题面与答案不同源，未逐题双源复核，标注为「单源」。"
+  "sourceNote": "题面来自软考吧 2023 年 05 月上午卷，答案来自 CSDN 逐题答案表；第 17、18、22、26、27、28、34、35、41、42、44、45、64、65 题的题面、参考答案、解析与配图据富国老师 2023 年上半年上午卷 PDF 补录（配图裁自该 PDF）。题面与答案不同源，未逐题双源复核，标注为「单源」。"
 });
-  /* 来源与答案说明见套卷 meta；本文件只收录文字可作答、答案可对表的题目。 */
+  /* 来源与答案说明见套卷 meta；配图题与代码题的素材另存 assets/img/real/2023-05/。 */
   RK.real.register([
   {
     "id": "ZR-2023-05-001",
@@ -330,6 +330,38 @@
     "blank": 0
   },
   {
+    "id": "ZR-2023-05-017",
+    "paper": "2023-05",
+    "no": 17,
+    "module": "software-engineering",
+    "topic": "进度管理·活动图",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q17-activity.webp", "alt": "活动图：开始→A，A→B(5)、A→C(6)；B→D(3)、B→E(3)；C→E(6)、C→F(3)；D→G(3)、E→G(5)、E→H(4)、F→H(1)、F→I(4)；G→K(4)、H→J(5)、I→J(2)、J→K(2)", "caption": "图 17-1 项目活动图"}],
+    "stem": "下图是一个软件项目的活动图，其中顶点表示项目里程碑，连接顶点的边表示包含的活动，则里程碑（17）在关键路径上，关键路径长度为（18）。",
+    "options": ["B", "E", "G", "I"],
+    "answer": 1,
+    "explanation": "关键路径为 A→C→E→H→J→K，长度 6+6+4+5+2=23，里程碑 E 位于关键路径上。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
+    "group": 2,
+    "blank": 1
+  },
+  {
+    "id": "ZR-2023-05-018",
+    "paper": "2023-05",
+    "no": 18,
+    "module": "software-engineering",
+    "topic": "进度管理·活动图",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q17-activity.webp", "alt": "活动图：开始→A，A→B(5)、A→C(6)；B→D(3)、B→E(3)；C→E(6)、C→F(3)；D→G(3)、E→G(5)、E→H(4)、F→H(1)、F→I(4)；G→K(4)、H→J(5)、I→J(2)、J→K(2)", "caption": "图 17-1 项目活动图"}],
+    "stem": "下图是一个软件项目的活动图，其中顶点表示项目里程碑，连接顶点的边表示包含的活动，则里程碑（17）在关键路径上，关键路径长度为（18）。",
+    "options": ["15", "17", "19", "23"],
+    "answer": 3,
+    "explanation": "各条路径中最长的一条为 A→C→E→H→J→K，长度 23，即关键路径长度与最短工期。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
+    "group": 2,
+    "blank": 2
+  },
+  {
     "id": "ZR-2023-05-019",
     "paper": "2023-05",
     "no": 19,
@@ -383,6 +415,22 @@
     "answer": 3,
     "explanation": "该来源未提供公开解析；参考答案为 D。建议对照 docs/02 对应精讲与 `docs/04` 避坑清单复习。",
     "explanationSource": "未提供",
+    "group": 1,
+    "blank": 0
+  },
+  {
+    "id": "ZR-2023-05-022",
+    "paper": "2023-05",
+    "no": 22,
+    "module": "programming-language",
+    "topic": "参数传递",
+    "kind": "code-choice",
+    "code": {"lang": "c", "caption": "代码 22-1 foo 与 hoo 的定义（原卷为两个并排代码框，此处顺序转录）", "lines": ["foo()", "{", "  int a = 8, b = 5;", "  hoo(a, b);", "  print(a, b);", "}", "", "hoo(int &x, int m)", "{", "  m = x * m;", "  x = m - 1;", "  return;", "}"]},
+    "stem": "设函数foo和hoo的定义如下所示，在函数foo中调用函数hoo，hoo的第一个参数采用传引用方式（call by reference），第二个参数传值方式（call by value），那么函数foo中的print(a, b)将输出（22）。",
+    "options": ["8, 5", "39, 5", "8, 40", "39, 40"],
+    "answer": 1,
+    "explanation": "hoo 中 m=x×m=8×5=40，x=m-1=39；x 为引用，故实参 a 被改为 39，而 b 为传值不受影响，输出 39, 5。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
     "group": 1,
     "blank": 0
   },
@@ -442,6 +490,57 @@
     "explanationSource": "未提供",
     "group": 1,
     "blank": 0
+  },
+  {
+    "id": "ZR-2023-05-026",
+    "paper": "2023-05",
+    "no": 26,
+    "module": "os",
+    "topic": "进程同步·前趋图",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q26-precede.webp", "alt": "前趋图：P1 指向 P2、P3，P2 指向 P3、P4，P3 指向 P4，P4 指向 P5、P6，P5 指向 P6", "caption": "图 26-1 进程前趋关系"}],
+    "code": {"lang": "c", "caption": "代码 26-1 P1~P6 的 PV 程序（原卷为六列并排，此处按进程分行转录，①②③④⑤⑥ 为待填空）", "lines": ["begin", "  S1, S2, S3, S4, S5, S6, S7, S8: semaphore;   // 定义信号量，初值均为 0", "  Cobegin", "    process P1: begin P1执行; V(S1); V(S2); end;", "    process P2: begin P(S1); P2执行; （①）; end;", "    process P3: begin （②）; P3执行; （③）; end;", "    process P4: begin （④）; P4执行; V(S6); V(S7); end;", "    process P5: begin （⑤）; P5执行; （⑥）; end;", "    process P6: begin P(S7); P(S8); P6执行; end;", "  Coend", "end."]},
+    "stem": "进程P1、P2、P3、P4、P5和P6的前趋图如下所示。若用PV操作控制这6个进程并发执行，需要设置信号量S1、S2、S3、S4、S5、S6、S7和S8，且信号量S1~S8的初值都等于零。下面P1~P6的进程执行过程中，空①和空②处应分别为（26），空③和空④应分别为（27），空⑤和空⑥处应分别为（28）。",
+    "options": ["P(S1)P(S2) 和 V(S3)V(S4)", "P(S1)P(S2) 和 V(S1)V(S2)", "V(S3)V(S4) 和 P(S1)P(S2)", "V(S3)V(S4) 和 P(S2)P(S3)"],
+    "answer": 3,
+    "explanation": "P2 执行完要通知 P3、P4，故①为 V(S3)V(S4)；P3 要等待 P1、P2，故②为 P(S2)P(S3)。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
+    "group": 3,
+    "blank": 1
+  },
+  {
+    "id": "ZR-2023-05-027",
+    "paper": "2023-05",
+    "no": 27,
+    "module": "os",
+    "topic": "进程同步·前趋图",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q26-precede.webp", "alt": "前趋图：P1 指向 P2、P3，P2 指向 P3、P4，P3 指向 P4，P4 指向 P5、P6，P5 指向 P6", "caption": "图 26-1 进程前趋关系"}],
+    "code": {"lang": "c", "caption": "代码 26-1 P1~P6 的 PV 程序（原卷为六列并排，此处按进程分行转录，①②③④⑤⑥ 为待填空）", "lines": ["begin", "  S1, S2, S3, S4, S5, S6, S7, S8: semaphore;   // 定义信号量，初值均为 0", "  Cobegin", "    process P1: begin P1执行; V(S1); V(S2); end;", "    process P2: begin P(S1); P2执行; （①）; end;", "    process P3: begin （②）; P3执行; （③）; end;", "    process P4: begin （④）; P4执行; V(S6); V(S7); end;", "    process P5: begin （⑤）; P5执行; （⑥）; end;", "    process P6: begin P(S7); P(S8); P6执行; end;", "  Coend", "end."]},
+    "stem": "进程P1、P2、P3、P4、P5和P6的前趋图如下所示。若用PV操作控制这6个进程并发执行，需要设置信号量S1、S2、S3、S4、S5、S6、S7和S8，且信号量S1~S8的初值都等于零。下面P1~P6的进程执行过程中，空①和空②处应分别为（26），空③和空④应分别为（27），空⑤和空⑥处应分别为（28）。",
+    "options": ["V(S5) 和 P(S4)P(S5)", "V(S3) 和 P(S4)V(S5)", "P(S5) 和 V(S4)V(S5)", "P(S3) 和 P(S4)P(S5)"],
+    "answer": 0,
+    "explanation": "P3 执行完要通知 P4，故③为 V(S5)；P4 要等待 P2、P3，故④为 P(S4)P(S5)。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
+    "group": 3,
+    "blank": 2
+  },
+  {
+    "id": "ZR-2023-05-028",
+    "paper": "2023-05",
+    "no": 28,
+    "module": "os",
+    "topic": "进程同步·前趋图",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q26-precede.webp", "alt": "前趋图：P1 指向 P2、P3，P2 指向 P3、P4，P3 指向 P4，P4 指向 P5、P6，P5 指向 P6", "caption": "图 26-1 进程前趋关系"}],
+    "code": {"lang": "c", "caption": "代码 26-1 P1~P6 的 PV 程序（原卷为六列并排，此处按进程分行转录，①②③④⑤⑥ 为待填空）", "lines": ["begin", "  S1, S2, S3, S4, S5, S6, S7, S8: semaphore;   // 定义信号量，初值均为 0", "  Cobegin", "    process P1: begin P1执行; V(S1); V(S2); end;", "    process P2: begin P(S1); P2执行; （①）; end;", "    process P3: begin （②）; P3执行; （③）; end;", "    process P4: begin （④）; P4执行; V(S6); V(S7); end;", "    process P5: begin （⑤）; P5执行; （⑥）; end;", "    process P6: begin P(S7); P(S8); P6执行; end;", "  Coend", "end."]},
+    "stem": "进程P1、P2、P3、P4、P5和P6的前趋图如下所示。若用PV操作控制这6个进程并发执行，需要设置信号量S1、S2、S3、S4、S5、S6、S7和S8，且信号量S1~S8的初值都等于零。下面P1~P6的进程执行过程中，空①和空②处应分别为（26），空③和空④应分别为（27），空⑤和空⑥处应分别为（28）。",
+    "options": ["V(S6) 和 V(S8)", "P(S6) 和 P(S7)", "P(S6) 和 V(S8)", "P(S8) 和 P(S8)"],
+    "answer": 2,
+    "explanation": "P5 要等待 P4，故⑤为 P(S6)；P5 执行完要通知 P6，故⑥为 V(S8)。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
+    "group": 3,
+    "blank": 3
   },
   {
     "id": "ZR-2023-05-029",
@@ -539,6 +638,38 @@
     "blank": 0
   },
   {
+    "id": "ZR-2023-05-034",
+    "paper": "2023-05",
+    "no": 34,
+    "module": "software-engineering",
+    "topic": "白盒测试·McCabe",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q34-flow.webp", "alt": "程序流程图：begin→语句1→判断1；判断1 为 N 转语句6，为 Y 进入语句2、判断2；判断2 为 N 经语句3 到语句5，为 Y 进入判断3；判断3 为 Y 返回判断1，为 N 经语句4 到语句5；语句5、语句6 接 end", "caption": "图 34-1 程序流程图"}],
+    "stem": "以下流程图中，至少需要（34）个测试用例才能覆盖所有路径。采用McCabe方法计算程序复杂度为（35）。",
+    "options": ["3", "4", "5", "6"],
+    "answer": 1,
+    "explanation": "覆盖全部 6 条分支需 4 个用例：判断1 直接退出；判断2 走 N 支；判断3 走 N 支；判断3 走 Y 支回环后再退出。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
+    "group": 2,
+    "blank": 1
+  },
+  {
+    "id": "ZR-2023-05-035",
+    "paper": "2023-05",
+    "no": 35,
+    "module": "software-engineering",
+    "topic": "白盒测试·McCabe",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q34-flow.webp", "alt": "程序流程图：begin→语句1→判断1；判断1 为 N 转语句6，为 Y 进入语句2、判断2；判断2 为 N 经语句3 到语句5，为 Y 进入判断3；判断3 为 Y 返回判断1，为 N 经语句4 到语句5；语句5、语句6 接 end", "caption": "图 34-1 程序流程图"}],
+    "stem": "以下流程图中，至少需要（34）个测试用例才能覆盖所有路径。采用McCabe方法计算程序复杂度为（35）。",
+    "options": ["2", "3", "4", "5"],
+    "answer": 2,
+    "explanation": "流程图被判定分支划分为 4 个区域，环形复杂度即 4；按 V(G)=m-n+2 计算同为 4。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
+    "group": 2,
+    "blank": 2
+  },
+  {
     "id": "ZR-2023-05-036",
     "paper": "2023-05",
     "no": 36,
@@ -634,6 +765,48 @@
     "blank": 0
   },
   {
+    "id": "ZR-2023-05-041",
+    "paper": "2023-05",
+    "no": 41,
+    "module": "oo-uml",
+    "topic": "UML 序列图",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q41-seq.webp", "alt": "UML 序列图：对象 :A、:B、:C 三条生命线，组合片段 Loop(1..2)[...] 内依次为消息 a（:A 到 :B）与消息 b（:B 到 :C），片段之外为消息 c（:B 到 :C）", "caption": "图 41-1 UML 序列图"}],
+    "stem": "以下关于UML序列图的描述是（41），下图所示UML图中消息可能执行的顺序是（42）。",
+    "options": [
+      "系统在它的周边环境的语境中所提供的外部可见服务",
+      "某一时刻一组对象以及它们之间的关系",
+      "系统内从一个活动到另一个活动的流程",
+      "以时间顺序组织的对象之间的交互活动"
+    ],
+    "answer": 3,
+    "explanation": "序列图强调按时间顺序组织的对象之间的交互；外部可见服务是用例图，某一时刻的对象集合是对象图，活动流程是活动图。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
+    "group": 2,
+    "blank": 1
+  },
+  {
+    "id": "ZR-2023-05-042",
+    "paper": "2023-05",
+    "no": 42,
+    "module": "oo-uml",
+    "topic": "UML 序列图",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q41-seq.webp", "alt": "UML 序列图：对象 :A、:B、:C 三条生命线，组合片段 Loop(1..2)[...] 内依次为消息 a（:A 到 :B）与消息 b（:B 到 :C），片段之外为消息 c（:B 到 :C）", "caption": "图 41-1 UML 序列图"}],
+    "stem": "以下关于UML序列图的描述是（41），下图所示UML图中消息可能执行的顺序是（42）。",
+    "options": [
+      "a→b→c→a→b",
+      "c",
+      "a→b→a→b→c",
+      "a→b→c→a→b→c"
+    ],
+    "answer": 2,
+    "explanation": "Loop(1..2) 表示片段内消息至少执行一次、至多两次，执行完循环才执行片段外的消息 c，故为 a→b→a→b→c。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
+    "group": 2,
+    "blank": 2
+  },
+  {
     "id": "ZR-2023-05-043",
     "paper": "2023-05",
     "no": 43,
@@ -651,6 +824,43 @@
     "explanationSource": "未提供",
     "group": 1,
     "blank": 0
+  },
+  {
+    "id": "ZR-2023-05-044",
+    "paper": "2023-05",
+    "no": 44,
+    "module": "oo-uml",
+    "topic": "设计模式·原型",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q44-class.webp", "alt": "类图：cloneable 接口含 +clone()，Resume 与 WorkExperience 均实现该接口；Resume 与 WorkExperience 之间为聚合关系，Resume 端重数 1，WorkExperience 端重数 1..*", "caption": "图 44-1 简历类图"}],
+    "stem": "在某招聘系统中，要求实现求职简历自动生成功能。简历的基本内容包括求职者的姓名、性别、年龄及工作经历等。希望每份简历中的工作经历有所不同，并尽量减少程序中的重复代码。针对此需求，设计如下所示的类图。该设计采用了（44）模式，由原型实例指定创建对象的种类，声明一个复制自身的接口，并且通过复制这些Resume和WorkExperience的对象来创建新的对象。该模式属于（45）模式。",
+    "options": [
+      "单例（Singleton）",
+      "抽象工厂（Abstract Factory）",
+      "生成器（Builder）",
+      "原型（Prototype）"
+    ],
+    "answer": 3,
+    "explanation": "类图中 Resume 与 WorkExperience 实现带 clone() 的 cloneable 接口，通过复制已有对象创建新对象，属于原型模式。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
+    "group": 2,
+    "blank": 1
+  },
+  {
+    "id": "ZR-2023-05-045",
+    "paper": "2023-05",
+    "no": 45,
+    "module": "oo-uml",
+    "topic": "设计模式·原型",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q44-class.webp", "alt": "类图：cloneable 接口含 +clone()，Resume 与 WorkExperience 均实现该接口；Resume 与 WorkExperience 之间为聚合关系，Resume 端重数 1，WorkExperience 端重数 1..*", "caption": "图 44-1 简历类图"}],
+    "stem": "在某招聘系统中，要求实现求职简历自动生成功能。简历的基本内容包括求职者的姓名、性别、年龄及工作经历等。希望每份简历中的工作经历有所不同，并尽量减少程序中的重复代码。针对此需求，设计如下所示的类图。该设计采用了（44）模式，由原型实例指定创建对象的种类，声明一个复制自身的接口，并且通过复制这些Resume和WorkExperience的对象来创建新的对象。该模式属于（45）模式。",
+    "options": ["混合型", "行为型", "结构型", "创建型"],
+    "answer": 3,
+    "explanation": "原型模式通过复制现有对象来创建新对象，按用途归类属于创建型模式。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
+    "group": 2,
+    "blank": 2
   },
   {
     "id": "ZR-2023-05-046",
@@ -855,8 +1065,8 @@
       "WITH GRANT OPTION",
       "WITH CHECK OPTION"
     ],
-    "answer": 1,
-    "explanation": "该来源未提供公开解析；参考答案为 B。建议对照 docs/02 对应精讲与 `docs/04` 避坑清单复习。",
+    "answer": 2,
+    "explanation": "原卷未提供解析；本库按题面与知识点自编四段解析。",
     "explanationSource": "未提供",
     "group": 2,
     "blank": 2
@@ -889,7 +1099,7 @@
     "stem": "设有5个字符，根据其使用频率为其构造哈夫曼编码。以下编码方案中（58）是不可能的。",
     "options": [
       "{111,110,101,100,0}",
-      "{O000,0001,001,01,1}",
+      "{0000,0001,001,01,1}",
       "{11,10,01,001,000}",
       "{11,10,011,010,000}"
     ],
@@ -991,6 +1201,38 @@
     "answer": 1,
     "explanation": "该来源未提供公开解析；参考答案为 B。建议对照 docs/02 对应精讲与 `docs/04` 避坑清单复习。",
     "explanationSource": "未提供",
+    "group": 2,
+    "blank": 2
+  },
+  {
+    "id": "ZR-2023-05-064",
+    "paper": "2023-05",
+    "no": 64,
+    "module": "ds-algorithm",
+    "topic": "贪心·最小生成树",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q64-mst.webp", "alt": "无向带权图：A-B 8、A-C 1、A-D 5、B-C 5、B-E 3、C-D 5、C-E 4、C-F 4、D-F 2、E-F 9", "caption": "图 64-1 无向带权图"}],
+    "stem": "采用Kruskal算法求解下图的最小生成树，采用的算法设计策略是（64）。该最小生成树的权值是（65）。",
+    "options": ["分治法", "动态规划", "贪心法", "回溯法"],
+    "answer": 2,
+    "explanation": "Kruskal 每次选取权值最小且不成环的边，属于贪心策略；时间复杂度 O(elog2e)，适合稀疏图。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
+    "group": 2,
+    "blank": 1
+  },
+  {
+    "id": "ZR-2023-05-065",
+    "paper": "2023-05",
+    "no": 65,
+    "module": "ds-algorithm",
+    "topic": "贪心·最小生成树",
+    "kind": "figure-choice",
+    "figures": [{"src": "assets/img/real/2023-05/q64-mst.webp", "alt": "无向带权图：A-B 8、A-C 1、A-D 5、B-C 5、B-E 3、C-D 5、C-E 4、C-F 4、D-F 2、E-F 9", "caption": "图 64-1 无向带权图"}],
+    "stem": "采用Kruskal算法求解下图的最小生成树，采用的算法设计策略是（64）。该最小生成树的权值是（65）。",
+    "options": ["14", "16", "20", "32"],
+    "answer": 0,
+    "explanation": "依次选边 A-C(1)、D-F(2)、B-E(3)、C-E(4)、C-F(4)，权值合计 1+2+3+4+4=14。",
+    "explanationSource": "富国老师 2023 上半年 PDF",
     "group": 2,
     "blank": 2
   },

@@ -92,8 +92,8 @@ if (!realOne.includes('原题 1') || !realOne.includes('real-qbox')) {
 }
 const real2023 = RK.router.routes.real.render({ p: '2023-05' });
 const real2023Count = real2023.match(/第 1 \/ (\d+) 题/);
-if (!real2023Count || real2023Count[1] !== '61') {
-  problems.push('2023 整卷题量不符：期望 61 题，实际 ' + (real2023Count ? real2023Count[1] : '未渲染'));
+if (!real2023Count || real2023Count[1] !== '75') {
+  problems.push('2023 整卷题量不符：期望 75 题，实际 ' + (real2023Count ? real2023Count[1] : '未渲染'));
 }
 const realCustom = RK.router.routes.real.render({ s: '1', y: '2023,2024', t: 'morning', m: 'os,software-engineering', n: '20' });
 const realCustomCount = realCustom.match(/第 1 \/ (\d+) 题/);

@@ -278,6 +278,8 @@
         '<span class="ex-answer">' + U.esc(ex.answer ? (ex.answer + '（' + LETTERS[q.answer] + '）') : LETTERS[q.answer]) + '</span></div>' +
         '<div class="ex-sec"><span class="ex-label">解题思路</span><span>' + U.esc(ex.idea) + '</span></div>' +
         '<div class="ex-sec"><span class="ex-label">推导过程</span><span>' + U.esc(ex.derivation) + '</span></div>' +
+        (ex.points ? '<div class="ex-sec"><span class="ex-label">关键知识点</span><span>' + U.esc(ex.points) + '</span></div>' : '') +
+        (ex.pitfalls ? '<div class="ex-sec"><span class="ex-label">易错点</span><span>' + U.esc(ex.pitfalls) + '</span></div>' : '') +
         '<div class="ex-source">解析来源：' + U.esc(ex.source) +
         (ex.selfComposed ? '（依据题面与对应知识点编写，供理解答案来源参考）' : '') +
         '<br />题面：' + sourceLink(q.source, q.sourceUrl) +
