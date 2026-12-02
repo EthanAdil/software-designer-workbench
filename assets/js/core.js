@@ -131,7 +131,11 @@ window.RK = window.RK || {};
         console.warn('[题库] 题目 id 重复，已跳过：' + q.id);
         return;
       }
-      q.kind = 'choice';
+      if (!q.kind) q.kind = 'choice';
+      /* 与真题字段对齐：topicKey 为细粒度考点键，group/blank 为多空连题结构（存量自编题均为单空） */
+      if (!q.topicKey) q.topicKey = q.module + '|' + q.topic;
+      if (q.group === undefined) q.group = 1;
+      if (q.blank === undefined) q.blank = 0;
       RK.bank.morning.push(q);
       RK.qIndex[q.id] = q;
       if (!RK.byModule[q.module]) RK.byModule[q.module] = [];

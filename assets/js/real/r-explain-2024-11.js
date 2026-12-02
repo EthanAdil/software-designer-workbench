@@ -105,6 +105,110 @@
       points: 'GROUP BY 按列值分组并常与聚合函数配合；HAVING 过滤分组后的组，WHERE 在分组前过滤单行记录。',
       pitfalls: '把 HAVING 当成行级过滤；在 WHERE 中直接引用聚合函数。',
       selfComposed: true
+    },
+    'ZR-2024-11-007': {
+      idea: 'Python 字典以键索引元素，键必须是已存在的对象；删除操作既可按键删除，也可删除整个字典。',
+      derivation: '代码中字典的键是 name、age、class 三个字符串，读取字符串键和修改 age 的值都合法；删除整个字典也合法；用整数 1 作下标时字典并不存在该键，会触发键错误。选「del dict1[1]」。',
+      points: '字典通过键而非位置访问元素；del 字典名删除整个字典，del 字典名[键]删除指定键。',
+      pitfalls: '把字典当作列表使用整数下标；忽略键名大小写或拼写差异导致键错误。',
+      source: 'https://www.educity.cn/kbyy/5353329.html',
+      selfComposed: true
+    },
+    'ZR-2024-11-009': {
+      idea: 'CISC 强调指令丰富、寻址方式多，指令格式和长度通常不固定；RISC 才强调精简指令、固定长度与较少寻址方式。',
+      derivation: '寻址方式多、单条指令周期多、指令类型多都是复杂指令集的特点；固定长度指令是精简指令集的典型特征。选「指令长度固定」。',
+      points: 'CISC 指令数量多、格式多样、寻址方式丰富；RISC 指令少、格式规整、长度固定、多为单周期。',
+      pitfalls: '把固定长度指令记成 CISC 特征；看到执行周期多就误判为 RISC。',
+      source: 'https://www.educity.cn/kbyy/5353329.html',
+      selfComposed: true
+    },
+    'ZR-2024-11-010': {
+      idea: '函数依赖集的等价不是看字面是否相同，而是看在两个依赖集下能推导出的全部函数依赖是否一致。',
+      derivation: '记 F⁺、G⁺ 为两个依赖集的闭包。当且仅当 F⁺=G⁺ 时，两个依赖集等价；仅有单向蕴含或字面相等都不能作为等价的判定条件。选「F⁺=G⁺」。',
+      points: '函数依赖集等价的判定方法是比较闭包；闭包是由依赖集经自反、传递、增广等规则推出的全部依赖。',
+      pitfalls: '把依赖集字面相等当成等价；只看单向包含就下结论。',
+      source: 'https://www.educity.cn/kbyy/5353329.html',
+      selfComposed: true
+    },
+    'ZR-2024-11-011': {
+      idea: '网络连通性测试常用 ICMP 回显请求与应答，对应命令是 ping。',
+      derivation: 'ping 通过发送 ICMP 回显请求并等待应答判断目标主机是否可达；telnet 用于远程登录，netstat 查看网络状态，nslookup 查询域名解析。选「ping」。',
+      points: 'ping 基于 ICMP 回显报文测试连通性；telnet、netstat、nslookup 分别用于远程登录、连接状态查看与域名查询。',
+      pitfalls: '把 netstat 当成连通性测试命令；把 nslookup 解析成功误认为主机一定可达。',
+      source: 'https://www.educity.cn/rk/5353327.html',
+      selfComposed: true
+    },
+    'ZR-2024-11-012': {
+      idea: 'TCP/IP 应用层包含域名解析等面向应用的协议；低层协议各司其职。',
+      derivation: 'DNS 提供域名到 IP 地址的解析服务，属于应用层；HDLC 是数据链路层协议，ICMP 与 IP 属于网络层。选「DNS」。',
+      points: '应用层常见协议有 DNS、HTTP、FTP、SMTP 等；IP 和 ICMP 在网络层，HDLC 在数据链路层。',
+      pitfalls: '把 ICMP 当成应用层协议；把 DNS 误归到传输层。',
+      source: 'https://www.educity.cn/rk/5353327.html',
+      selfComposed: true
+    },
+    'ZR-2024-11-013': {
+      idea: '利用 Office 文档中的宏在打开文件时执行恶意代码，是宏病毒的典型传播方式。',
+      derivation: '题干强调邮件附件中的 Word 文档感染主机，符合宏病毒依附文档、利用宏机制传播的特征；木马强调伪装，蠕虫强调自我传播，CIH 是特定历史病毒。选「宏病毒」。',
+      points: '宏病毒寄存在支持宏的文档或模板中；邮件传播只是途径，判断病毒类型要看其感染与执行机制。',
+      pitfalls: '看到邮件群发就误判为蠕虫；看到附件就误判为木马。',
+      source: 'https://www.educity.cn/rk/5353327.html',
+      selfComposed: true
+    },
+    'ZR-2024-11-014': {
+      idea: '软件界面的具体表达与功能实现属于作品表达范畴，可受著作权保护；名称和技术方案需分别满足商标权或专利权条件。',
+      derivation: '两款应用的界面设计与功能基本一致，复制的是软件作品的具体表达，构成著作权侵权；名称不同且题干未给出商标注册事实，不能认定商标侵权，也未给出技术方案专利证据。选「乙公司侵犯了甲公司的著作权」。',
+      points: '著作权保护表达而不保护思想；商标权保护用于区分来源的标志，专利权保护符合授权条件的技术方案。',
+      pitfalls: '把界面相似一律归入商标侵权；认为思想功能相似就必然构成专利侵权。',
+      source: 'https://www.educity.cn/rk/5353327.html',
+      selfComposed: true
+    },
+    'ZR-2024-11-015': {
+      idea: '已知 IP 地址求对应 MAC 地址使用地址解析协议 ARP；反向解析才使用 RARP。',
+      derivation: '局域网内主机通过 ARP 广播询问目标 IP 对应的硬件地址，目标主机应答后写入缓存；RARP 是由 MAC 地址反求 IP 地址，ICMP 用于差错与控制报文，TCP 提供可靠传输。选「ARP」。',
+      points: 'ARP 完成 IP 到 MAC 的解析，RARP 完成 MAC 到 IP 的反向解析；ARP 缓存可减少重复广播。',
+      pitfalls: '把 ARP 与 RARP 的方向记反；把 ICMP 的差错报告功能当成地址解析。',
+      source: 'https://www.educity.cn/rk/5353327.html',
+      selfComposed: true
+    },
+    'ZR-2024-11-016': {
+      idea: '进程调度在多个就绪进程之间分配处理机时间，核心目标是让处理机资源得到合理利用。',
+      derivation: '调度决定哪个就绪进程获得处理机以及占用多久，本质是提高处理机利用率并兼顾公平与响应；提高机器运行速度不是软件调度能做到的，减少等待和提高吞吐是派生效果而非主要目的。选「合理分配 CPU 时间，提高 CPU 利用率」。',
+      points: '进程调度负责从就绪队列选择进程并分配处理机；常见目标包括公平性、响应时间、吞吐率与资源利用率。',
+      pitfalls: '把调度能提升的指标误说成提高硬件运行速度；只盯单一等待时间而忽略整体资源利用。',
+      source: 'https://www.educity.cn/rk/5353327.html',
+      selfComposed: true
+    },
+    'ZR-2024-11-017': {
+      idea: '从大量数据中选取前 k 个最大元素时，维护大小为 k 的堆比对全部元素完整排序更省时。',
+      derivation: '对一千个元素建堆并做十次堆顶调整，可以用较少比较得到前十个最大元素；冒泡需多趟交换，快速排序与基数排序面向整体排序，额外工作量更大。选「堆」。',
+      points: '堆排序可在 O(nlogk) 级别解决前 k 个最值问题；大顶堆适合取最大元素，小顶堆适合取最小元素。',
+      pitfalls: '把 Top-K 问题误当成必须完成全排序；忽略题目对速度的要求而选稳定的插入类排序。',
+      source: 'https://www.educity.cn/rk/5353327.html',
+      selfComposed: true
+    },
+    'ZR-2024-11-019': {
+      idea: '定点整数的补码最高位是符号位；负数的补码可由其原码取反加一得到。',
+      derivation: '八位补码 11111111 的最高位为一，说明是负数；将补码减一得 11111110，符号位不变取反得 10000001，即负一的原码。选「-1」。',
+      points: '正数的原码、反码、补码相同；负数补码为原码数值位取反加一，最高位保持为一。',
+      pitfalls: '把补码 11111111 直接按无符号数读成 255；负数求原码时忘记减一或再次加一。',
+      source: 'https://www.educity.cn/rk/5353327.html',
+      selfComposed: true
+    },
+    'ZR-2024-11-020': {
+      idea: '海明码需要满足校验位所能表示的状态数不少于信息位、校验位与一位状态之和。',
+      derivation: '设校验位为 r，信息位为十六位，则需满足 2 的 r 次方大于等于十六加 r 加一。r 为四时左侧为十六，小于二十一，不满足；r 为五时左侧为三十二，大于等于二十一，故至少五位。选「5」。',
+      points: '海明码校验位数满足 2 的 r 次方大于等于 m 加 r 加一；该条件保证能定位任意一位错误或指出无错。',
+      pitfalls: '只按信息位数直接取四位；忽略校验位本身也占用编码状态。',
+      source: 'https://www.educity.cn/kbyy/5353329.html',
+      selfComposed: true
+    },
+    'ZR-2024-11-023': {
+      idea: 'C/C++ 函数声明要写明返回类型与参数表；无返回值用 void，无参数可用空参数表或 void 明确表示。',
+      derivation: '题目要求函数无返回值，因此返回类型必须写 void；无参数时在函数括号内写 void 是最明确的声明方式。缺少返回类型或把省略号当作形参表都不符合题意。选「void fun(void);」。',
+      points: '函数声明含返回类型、函数名与形参表；void 表示无返回值或空参数，省略号用于可变参数函数且至少要有固定参数。',
+      pitfalls: '把省略号当成无参数标记；只写函数名和括号而漏掉返回类型。',
+      source: 'https://www.educity.cn/rk/5353330.html',
+      selfComposed: true
     }
   });
 })(window.RK);

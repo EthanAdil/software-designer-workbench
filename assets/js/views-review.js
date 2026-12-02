@@ -311,7 +311,7 @@
       desc: '题号 → { count, choice, choiceText, order, resolved, cause, conclusion, ts }；cause / conclusion 即用户笔记',
       read: function () { return RK.record.wrongAll(); } },
     { key: 'exams', label: '成绩记录', store: 'exams', type: 'array',
-      desc: '数组，每次测评/模拟考试一条：{ paperId, name, kind, score, total, passScore, ts, usedSec }',
+      desc: '数组，每次测评/模拟考试一条：{ paperId, name, kind, score, total, passScore, ts, usedSec, byModule }；byModule 为 [{ key, total, right }]，旧记录可能没有',
       read: function () { return RK.record.examsAll(); } },
     { key: 'tasks', label: '计划打卡', store: 'tasks', type: 'object',
       desc: '任务 id → true',
@@ -1121,28 +1121,24 @@
     h += '<div class="dim mt-8" style="font-size:12px">共 ' + scores.length + ' 条成绩：自选 ' + customCount +
       ' · 整卷 ' + (scores.length - customCount) + '。筛选同时作用于趋势图、分布图与记录表；模块雷达与模块柱状按全部真题作答累计，不受筛选影响。筛选不落盘，在当前页面会话内保留，刷新后重置。</div>';
 
-    var examSeries = RK.record.examsAll().map(function (e) {
-      return e.total ? Math.round(e.score / e.total * 75) : e.score;
-    });
     var legend = '<div class="rs-legend">' +
       (list.length >= 2 ? '<span><i style="background:#4c66f0"></i>真题（' + list.length + ' 次）</span>' : '') +
-      (examSeries.length >= 2 ? '<span><i style="background:#e0554b"></i>模考 / 测评（' + examSeries.length + ' 次）</span>' : '') +
       '</div>';
-    var trendReady = list.length >= 2 || examSeries.length >= 2;
+    var trendReady = list.length >= 2;
 
-    h += '<div class="grid grid-2 mt-16">';
+    h += '<div class="grid grid-2 stats-chart-grid mt-16">';
     h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
-      '<div class="card-head"><h2>真题 vs 模考趋势</h2><span class="hint">折算 75 分 · 虚线 45 分</span></div>' +
+      '<div class="card-head"><h2>真题成绩趋势</h2><span class="hint">折算 75 分 · 虚线 45 分</span></div>' +
       (trendReady ? legend + '<div class="chart-wrap"><canvas class="chart" id="rs-line"></canvas></div>' :
-        RK.ui.empty('至少完成两次真题练习或模考后显示趋势')) +
-      '<div class="dim mt-8" style="font-size:12px">两条线各按时间升序、等距铺开，横轴为「第 N 次」而非同一日期，仅用于水平对照。</div></div>';
+        RK.ui.empty('至少完成两次真题练习后显示趋势')) +
+      '<div class="dim mt-8" style="font-size:12px">横轴为「第 N 次」练习，按时间升序等距铺开，不代表同一日期。</div></div>';
     h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
       '<div class="card-head"><h2>模块掌握度雷达</h2><span class="hint">真题累计正确率 · 每圈 25%</span></div>' +
       '<div class="chart-wrap"><canvas class="chart" id="rs-radar"></canvas></div>' +
       '<div class="dim mt-8" style="font-size:12px">只读真题作答，与上方自编模块掌握度分开统计。</div></div>';
     h += '</div>';
 
-    h += '<div class="grid grid-2 mt-16">';
+    h += '<div class="grid grid-2 stats-chart-grid mt-16">';
     h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
       '<div class="card-head"><h2>模块得分率</h2><span class="hint">按正确率排序，便于精确比较</span></div>' +
       '<div class="chart-wrap"><canvas class="chart" id="rs-mod-bars"></canvas></div></div>';
@@ -1200,18 +1196,10 @@
   function mountRealStats(el) {
     var list = rsFiltered();
     var line = el.querySelector('#rs-line');
-    if (line) {
-      var examLine = RK.record.examsAll().map(function (e) {
-        return e.total ? Math.round(e.score / e.total * 75) : e.score;
+    if (line && list.length >= 2) {
+      RK.drawLine(line, [list.map(function (r) { return r.score; })], {
+        max: 75, passLine: 45, height: 220
       });
-      var series = [];
-      if (list.length >= 2) series.push(list.map(function (r) { return r.score; }));
-      if (examLine.length >= 2) series.push(examLine);
-      if (series.length) {
-        RK.drawLine(line, series, {
-          max: 75, passLine: 45, height: 220, colors: ['#4c66f0', '#e0554b']
-        });
-      }
     }
 
     var radar = el.querySelector('#rs-radar');
@@ -1278,46 +1266,393 @@
     });
   }
 
-  /* ============================ 成绩分析 ============================ */
-  RK.router.add('stats', {
-    title: '成绩分析',
-    sub: '测评 / 模考与真题成绩趋势、模块掌握度、复习建议、数据备份',
-    render: function () {
-      var exams = RK.record.examsAll();
-      var mastery = RK.mastery();
-      var h = '';
+  /* ---------------- 模拟题成绩分析：阶段测评 + 模考，不含真题与下午卷 ----------------
+   * 一条记录 = 一次完成的测评/模考；筛选只在内存，不落盘。
+   * 模块图只统计带 byModule 明细的记录，旧记录不会按整体得分率倒推。
+   */
+  var statsTab = 'real';
+  var msFilter = { kinds: [], range: 'all', result: '' };
+  var msDrill = null;
 
-      h += '<div class="card"><div class="card-head"><h2>成绩趋势</h2>' +
-        '<span class="hint">虚线为合格线 45 分（按 75 分制换算）</span></div>';
-      if (exams.length < 2) {
-        h += RK.ui.empty('至少完成两次测评或模拟考试后才能看到趋势图');
-      } else {
-        h += '<div class="chart-wrap"><canvas class="chart" id="score-chart"></canvas></div>';
-      }
-      h += '</div>';
+  function msRecords() {
+    return RK.record.examsAll().filter(function (e) {
+      return e.kind === 'stage' || e.kind === 'mock';
+    }).sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+  }
 
-      h += '<div class="card mt-16"><div class="card-head"><h2>成绩记录</h2>' +
-        '<span class="hint">共 ' + exams.length + ' 次</span></div>';
-      if (!exams.length) {
-        h += RK.ui.empty('还没有成绩记录');
+  function msRate(e) {
+    return e.total ? (e.score || 0) / e.total : null;
+  }
+
+  function msScore(e) {
+    return e.total ? Math.round((e.score || 0) / e.total * 75) : (e.score || 0);
+  }
+
+  function msPass(e) {
+    return (e.score || 0) >= (e.passScore || 45);
+  }
+
+  function msKindLabel(kind) {
+    return kind === 'stage' ? '阶段测评' : kind === 'mock' ? '模拟考试' : kind || '—';
+  }
+
+  function msFiltered() {
+    var span = msFilter.range === '7d' ? 7 * 86400000 : msFilter.range === '30d' ? 30 * 86400000 : 0;
+    var now = Date.now();
+    return msRecords().filter(function (e) {
+      if (span && !(e.ts && e.ts >= now - span)) return false;
+      if (msFilter.kinds.length && msFilter.kinds.indexOf(e.kind) < 0) return false;
+      if (msFilter.result === 'pass' && !msPass(e)) return false;
+      if (msFilter.result === 'fail' && msPass(e)) return false;
+      return true;
+    });
+  }
+
+  function msMastery(list) {
+    var out = {};
+    var detailed = 0;
+    RK.MODULES.forEach(function (m) {
+      out[m.key] = { key: m.key, total: 0, right: 0, rate: null };
+    });
+    list.forEach(function (e) {
+      var mods = e.byModule || [];
+      if (!mods.length) return;
+      detailed += 1;
+      mods.forEach(function (s) {
+        var row = out[s.key];
+        if (!row) return;
+        row.total += s.total || 0;
+        row.right += s.right || 0;
+      });
+    });
+    RK.MODULES.forEach(function (m) {
+      var row = out[m.key];
+      row.rate = row.total ? row.right / row.total : null;
+    });
+    return { byKey: out, detailed: detailed };
+  }
+
+  function msAdvice(list, info) {
+    var weak = RK.MODULES.map(function (m) {
+      var s = info.byKey[m.key];
+      return { key: m.key, name: m.name, weight: m.weight, rate: s.rate, total: s.total };
+    }).filter(function (x) {
+      return x.rate !== null && x.rate < 0.60 && x.total >= 3;
+    }).sort(function (a, b) { return a.rate - b.rate; });
+
+    var ranked = weak.slice().map(function (x) {
+      return { key: x.key, name: x.name, score: x.weight * (1 - x.rate) + 0.05 * Math.min(x.total, 10) };
+    }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+
+    var last = list.length ? list[list.length - 1] : null;
+    var lastScore = last ? msScore(last) : 0;
+    return {
+      weak: weak.slice(0, 3),
+      ranked: ranked,
+      target: last ? Math.min(lastScore + (lastScore < 45 ? 5 : 3), rsCurrentTarget()) : null,
+      modTargets: weak.slice(0, 3).map(function (x) {
+        return { name: x.name, from: x.rate, to: Math.min(x.rate + 0.10, 0.80) };
+      }),
+      hasScores: !!last
+    };
+  }
+
+  function msCumulative(list) {
+    var total = 0, passed = 0, rateSum = 0, rateCount = 0, lastTs = 0;
+    list.forEach(function (e) {
+      total += 1;
+      if (msPass(e)) passed += 1;
+      var r = msRate(e);
+      if (r !== null) { rateSum += r; rateCount += 1; }
+      if (e.ts && e.ts > lastTs) lastTs = e.ts;
+    });
+    return { total: total, passed: passed, rate: rateCount ? rateSum / rateCount : null, lastTs: lastTs };
+  }
+
+  function msModuleRows(list, key) {
+    var out = [];
+    list.forEach(function (e) {
+      var stat = null;
+      (e.byModule || []).forEach(function (s) {
+        if (s.key === key) stat = s;
+      });
+      if (!stat || !stat.total) return;
+      out.push({
+        ts: e.ts, name: e.name, kind: e.kind,
+        right: stat.right || 0, total: stat.total,
+        rate: (stat.right || 0) / stat.total
+      });
+    });
+    return out.reverse();
+  }
+
+  function msSelect(label, attr, options) {
+    var current = attr === 'range' ? msFilter.range : attr === 'result' ? msFilter.result :
+      (msFilter.kinds.length ? msFilter.kinds[0] : '');
+    var allOn = !current || current === 'all';
+    var found = allOn;
+    var h = '<label>' + label + ' <select data-ms="' + attr + '">' +
+      '<option value=""' + (allOn ? ' selected' : '') + '>全部</option>';
+    options.forEach(function (o) {
+      var on = !allOn && String(o.value) === String(current);
+      if (on) found = true;
+      h += '<option value="' + U.esc(o.value) + '"' +
+        (on ? ' selected' : '') + '>' + U.esc(o.label) + '</option>';
+    });
+    if (!found) {
+      h += '<option value="' + U.esc(current) + '" selected>' + U.esc(current) + '</option>';
+    }
+    return h + '</select></label>';
+  }
+
+  function renderMockStats() {
+    var all = msRecords();
+    var list = msFiltered();
+    var info = msMastery(list);
+    var adv = msAdvice(list, info);
+    var h = '<div class="card mt-16" id="mock-stats">';
+    h += '<div class="card-head"><h2>模拟题成绩分析</h2>' +
+      '<span class="hint">阶段测评 + 模拟考试 · 与真题成绩分开统计</span></div>';
+
+    h += '<div class="rs-advice"><div class="rs-advice-title">复习建议 · 基于测评 / 模考</div>';
+    if (!adv.hasScores) {
+      h += RK.ui.empty('完成一次阶段测评或模拟考试后生成复习建议');
+    } else if (!adv.weak.length) {
+      h += '<div class="dim" style="font-size:12.5px">当前没有正确率低于 60%（且样本 ≥ 3 题）的薄弱模块，保持节奏。</div>';
+    } else {
+      h += '<div class="rs-advice-grid">';
+      h += '<div><div class="rs-advice-sub">薄弱模块</div>';
+      adv.weak.forEach(function (x) {
+        h += '<div class="rs-advice-row"><span>' + U.esc(x.name) + '</span>' +
+          '<span class="dim mono">' + U.pct(x.rate) + ' · ' + x.total + ' 题</span>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-ms-drill="' + U.esc(x.key) + '">模块明细</button></div>';
+      });
+      h += '</div><div><div class="rs-advice-sub">复习优先级</div>';
+      adv.ranked.forEach(function (x, i) {
+        h += '<div class="rs-advice-row"><span class="badge ' +
+          (i === 0 ? 'badge-bad' : i === 1 ? 'badge-warn' : 'badge-plain') + '">' + (i + 1) + '</span>' +
+          U.esc(x.name) + '<span class="dim mono">' + x.score.toFixed(1) + '</span></div>';
+      });
+      h += '</div><div><div class="rs-advice-sub">下次提升目标</div>';
+      h += '<div class="rs-advice-row">折算分 <strong class="mono">' + adv.target + '</strong> / 75</div>';
+      adv.modTargets.forEach(function (x) {
+        h += '<div class="rs-advice-row">' + U.esc(x.name) +
+          '<span class="mono">' + U.pct(x.from) + ' → ' + U.pct(x.to) + '</span></div>';
+      });
+      h += '</div></div>';
+    }
+    h += '</div>';
+
+    var cum = msCumulative(list);
+    h += '<div class="card mt-16" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>历史累计（测评 / 模考成绩）</h2>' +
+      '<span class="hint">按成绩记录累计 · 不计入真题统计</span></div>' +
+      (cum.total ?
+        '<div class="grid grid-4">' +
+        '<div class="kpi"><span class="kpi-label">累计场次</span><span class="kpi-value">' + cum.total + ' <small>次</small></span></div>' +
+        '<div class="kpi"><span class="kpi-label">平均得分率</span><span class="kpi-value">' + U.pct(cum.rate) + '</span></div>' +
+        '<div class="kpi"><span class="kpi-label">达标场次</span><span class="kpi-value">' + cum.passed + ' <small>/ ' + cum.total + '</small></span></div>' +
+        '<div class="kpi"><span class="kpi-label">最近考试</span><span class="kpi-value" style="font-size:16px">' +
+          U.fmtDateTime(cum.lastTs) + '</span></div>' +
+        '</div>' : RK.ui.empty('暂无测评 / 模考成绩记录')) +
+      '<div class="dim mt-8" style="font-size:12px">只统计 kind 为 stage / mock 的记录；下午卷、真题练习与自编练习均不在本板块内。</div>' +
+      '</div>';
+
+    if (msDrill && RK.MODULE_MAP[msDrill]) {
+      var drillRows = msModuleRows(list, msDrill);
+      h += '<div class="rs-drill mt-8">';
+      h += '<div class="row" style="justify-content:space-between">' +
+        '<div class="rs-advice-sub">模块明细 · ' + U.esc(RK.moduleName(msDrill)) + '（按考试记录的 byModule 聚合）</div>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-ms-drill="">收起</button></div>';
+      if (!drillRows.length) {
+        h += RK.ui.empty('该模块暂无包含明细的考试记录');
       } else {
-        h += '<table class="table"><thead><tr><th>日期</th><th>试卷</th><th>类型</th><th>得分</th><th>用时</th><th>结果</th></tr></thead><tbody>';
-        exams.slice().reverse().forEach(function (e) {
-          var pass = e.score >= (e.passScore || 45);
-          h += '<tr><td class="dim nowrap">' + U.fmtDateTime(e.ts) + '</td>' +
-            '<td>' + U.esc(e.name) + '</td>' +
-            '<td class="dim">' + (e.kind === 'mock' ? '模拟考试' : e.kind === 'stage' ? '阶段测评' : '下午卷') + '</td>' +
-            '<td class="mono"><strong>' + e.score + '</strong> / ' + e.total + '</td>' +
-            '<td class="dim">' + (e.usedSec ? U.fmtDuration(e.usedSec) : '—') + '</td>' +
-            '<td>' + (pass ? RK.ui.badge('达标', 'badge-ok') : RK.ui.badge('未达标', 'badge-bad')) + '</td></tr>';
+        h += '<table class="table"><thead><tr><th>日期</th><th>试卷</th><th>类型</th><th>答对 / 作答</th><th>正确率</th><th>评价</th></tr></thead><tbody>';
+        drillRows.forEach(function (x) {
+          h += '<tr><td class="dim nowrap">' + U.fmtDateTime(x.ts) + '</td>' +
+            '<td>' + U.esc(x.name) + '</td>' +
+            '<td class="dim">' + msKindLabel(x.kind) + '</td>' +
+            '<td class="mono">' + x.right + ' / ' + x.total + '</td>' +
+            '<td>' + RK.ui.bar(x.rate) + '<span class="dim" style="font-size:12px">' + U.pct(x.rate) + '</span></td>' +
+            '<td>' + (x.rate < 0.6 ? RK.ui.badge('薄弱', 'badge-bad') :
+              x.rate < 0.8 ? RK.ui.badge('待巩固', 'badge-warn') : RK.ui.badge('扎实', 'badge-ok')) + '</td></tr>';
         });
         h += '</tbody></table>';
       }
       h += '</div>';
+    }
 
-      h += renderRealStats();
+    var avg = list.length ? list.reduce(function (n, e) {
+      var r = msRate(e);
+      return n + (r === null ? 0 : r);
+    }, 0) / list.length : null;
+    var best = list.length ? Math.max.apply(null, list.map(function (e) { return msScore(e); })) : null;
+    var latest = list.length ? list[list.length - 1] : null;
+    h += '<div class="grid grid-4 mt-16">' +
+      '<div class="kpi"><span class="kpi-label">模考场次</span><span class="kpi-value">' + list.length + ' <small>次</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">平均得分率</span><span class="kpi-value">' + (avg === null ? '—' : U.pct(avg)) + '</span></div>' +
+      '<div class="kpi"><span class="kpi-label">最近折算分</span><span class="kpi-value">' + (latest ? msScore(latest) : '—') + ' <small>/ 75</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">最高折算分</span><span class="kpi-value">' + (best === null ? '—' : best) + ' <small>/ 75</small></span></div>' +
+      '</div>';
 
-      h += '<div class="card mt-16"><div class="card-head"><h2>模块掌握度雷达</h2>' +
+    h += '<div class="rs-filter mt-16" id="ms-filter">' +
+      msSelect('类型', 'kind', [{ value: 'stage', label: '阶段测评' }, { value: 'mock', label: '模拟考试' }]) +
+      msSelect('结果', 'result', [{ value: 'pass', label: '达标' }, { value: 'fail', label: '未达标' }]) +
+      msSelect('时间', 'range', [
+        { value: '7d', label: '近 7 天' }, { value: '30d', label: '近 30 天' }
+      ]) +
+      '<button type="button" class="btn btn-sm btn-ghost" data-act="ms-clear">清空筛选</button></div>';
+    h += '<div class="dim mt-8" style="font-size:12px">共 ' + all.length + ' 条成绩：阶段测评 ' +
+      all.filter(function (e) { return e.kind === 'stage'; }).length + ' · 模拟考试 ' +
+      all.filter(function (e) { return e.kind === 'mock'; }).length +
+      '。筛选同时作用于趋势图、分布图与记录表；模块图按筛选后记录中带 byModule 明细的场次累计（当前 ' +
+      info.detailed + ' / ' + list.length + ' 条有明细）。筛选不落盘，刷新后重置。</div>';
+
+    h += '<div class="grid grid-2 stats-chart-grid mt-16">';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>模考成绩趋势</h2><span class="hint">折算 75 分 · 虚线 45 分</span></div>' +
+      (list.length >= 2 ?
+        '<div class="rs-legend"><span><i style="background:#e0554b"></i>测评 / 模考（' + list.length + ' 次）</span></div>' +
+        '<div class="chart-wrap"><canvas class="chart" id="ms-line"></canvas></div>' :
+        RK.ui.empty('至少完成两次测评或模考后显示趋势')) +
+      '<div class="dim mt-8" style="font-size:12px">横轴为「第 N 次」考试，按时间升序等距铺开，不代表同一日期。</div></div>';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>模块掌握度雷达</h2><span class="hint">考试模块明细 · 每圈 25%</span></div>' +
+      (info.detailed ? '<div class="chart-wrap"><canvas class="chart" id="ms-radar"></canvas></div>' :
+        RK.ui.empty('考试记录保存模块明细后显示')) +
+      '<div class="dim mt-8" style="font-size:12px">只统计带 byModule 的考试记录，与真题作答和全部练习分开。</div></div>';
+    h += '</div>';
+
+    h += '<div class="grid grid-2 stats-chart-grid mt-16">';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>模块得分率</h2><span class="hint">按正确率排序，便于精确比较</span></div>' +
+      (info.detailed ? '<div class="chart-wrap"><canvas class="chart" id="ms-mod-bars"></canvas></div>' :
+        RK.ui.empty('考试记录保存模块明细后显示')) + '</div>';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>得分率分布</h2><span class="hint">按筛选后的考试场次分档</span></div>' +
+      (list.length ? '<div class="chart-wrap"><canvas class="chart" id="ms-dist"></canvas></div>' :
+        RK.ui.empty('当前筛选条件下没有考试记录')) + '</div>';
+    h += '</div>';
+
+    h += '<div class="divider"></div><h3 style="font-size:14px;margin-bottom:8px">测评 / 模考成绩记录 <span class="dim mono">' +
+      list.length + ' / ' + all.length + '</span></h3>';
+    if (!list.length) {
+      h += RK.ui.empty(all.length ? '当前筛选条件下没有记录' : '还没有测评 / 模考成绩，完成一次考试后自动生成');
+    } else {
+      h += '<table class="table"><thead><tr><th>日期</th><th>类型</th><th>试卷</th><th>得分</th>' +
+        '<th>得分率</th><th>折算分</th><th>用时</th><th>结果</th></tr></thead><tbody>';
+      list.slice().reverse().forEach(function (e) {
+        var rate = msRate(e);
+        h += '<tr><td class="dim nowrap">' + U.fmtDateTime(e.ts) + '</td>' +
+          '<td class="dim">' + msKindLabel(e.kind) + '</td>' +
+          '<td>' + U.esc(e.name) + '</td>' +
+          '<td class="mono"><strong>' + e.score + '</strong> / ' + e.total + '</td>' +
+          '<td>' + RK.ui.bar(rate) + '<span class="dim" style="font-size:12px">' + U.pct(rate) + '</span></td>' +
+          '<td class="mono"><strong>' + msScore(e) + '</strong></td>' +
+          '<td class="dim">' + (e.usedSec ? U.fmtDuration(e.usedSec) : '—') + '</td>' +
+          '<td>' + (msPass(e) ? RK.ui.badge('达标', 'badge-ok') : RK.ui.badge('未达标', 'badge-bad')) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function mountMockStats(el) {
+    var list = msFiltered();
+    var info = msMastery(list);
+
+    var line = el.querySelector('#ms-line');
+    if (line && list.length >= 2) {
+      RK.drawLine(line, [list.map(function (e) { return msScore(e); })], {
+        max: 75, passLine: 45, height: 220, colors: ['#e0554b']
+      });
+    }
+
+    var radar = el.querySelector('#ms-radar');
+    if (radar && info.detailed) {
+      RK.drawRadar(radar, RK.MODULES.map(function (m) {
+        var s = info.byKey[m.key];
+        return { label: m.short, value: s.rate === null ? 0 : s.rate, color: m.color };
+      }));
+    }
+
+    var bars = el.querySelector('#ms-mod-bars');
+    if (bars && info.detailed) {
+      var items = RK.MODULES.map(function (m) {
+        var s = info.byKey[m.key];
+        return { label: m.short, value: s.rate === null ? 0 : s.rate, color: m.color };
+      }).sort(function (a, b) { return b.value - a.value; });
+      RK.drawBars(bars, items, { max: 1, height: 200 });
+    }
+
+    var dist = el.querySelector('#ms-dist');
+    if (dist) {
+      var buckets = [0, 0, 0, 0];
+      list.forEach(function (e) {
+        var r = msRate(e);
+        if (r === null) return;
+        var p = r * 100;
+        buckets[p < 45 ? 0 : p < 60 ? 1 : p < 75 ? 2 : 3] += 1;
+      });
+      RK.drawBars(dist, [
+        { label: '<45%', value: buckets[0] }, { label: '45~59%', value: buckets[1] },
+        { label: '60~74%', value: buckets[2] }, { label: '≥75%', value: buckets[3] }
+      ], { height: 200 });
+    }
+
+    var box = el.querySelector('#ms-filter');
+    if (box) {
+      Array.prototype.forEach.call(box.querySelectorAll('[data-ms]'), function (input) {
+        input.addEventListener('change', function () {
+          var key = input.getAttribute('data-ms');
+          var val = input.value;
+          if (key === 'range') msFilter.range = val || 'all';
+          else if (key === 'result') msFilter.result = val;
+          else msFilter.kinds = val ? [val] : [];
+          RK.router.render();
+        });
+      });
+      var clearBtn = box.querySelector('[data-act="ms-clear"]');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          msFilter = { kinds: [], range: 'all', result: '' };
+          msDrill = null;
+          RK.router.render();
+        });
+      }
+    }
+
+    Array.prototype.forEach.call(el.querySelectorAll('[data-ms-drill]'), function (btn) {
+      btn.addEventListener('click', function () {
+        msDrill = btn.getAttribute('data-ms-drill') || null;
+        RK.router.render();
+      });
+    });
+  }
+
+  function renderStatsTabs() {
+    var realOn = statsTab === 'real';
+    return '<div class="stats-tabs" role="tablist" aria-label="成绩分析分类">' +
+      '<button type="button" class="stats-tab' + (realOn ? ' active' : '') + '" data-stats-tab="real" role="tab" aria-selected="' + realOn + '">真题分析</button>' +
+      '<button type="button" class="stats-tab' + (realOn ? '' : ' active') + '" data-stats-tab="mock" role="tab" aria-selected="' + !realOn + '">模拟题分析</button>' +
+      '</div>';
+  }
+
+  /* ============================ 成绩分析 ============================ */
+  RK.router.add('stats', {
+    title: '成绩分析',
+    sub: '真题与测评 / 模考分栏分析、模块掌握度、复习建议、数据备份',
+    render: function () {
+      var mastery = RK.mastery();
+      var h = renderStatsTabs();
+      h += statsTab === 'real' ? renderRealStats() : renderMockStats();
+
+      h += '<section class="stats-common">' +
+        '<div class="stats-common-head"><div><h2>公共统计 · 模块掌握度</h2>' +
+        '<p>口径：全部作答记录（练习 + 考试），不随上方「真题 / 模拟题」标签切换</p></div>' +
+        '<span class="badge badge-plain">公共区</span></div>';
+      h += '<div class="card"><div class="card-head"><h2>模块掌握度雷达</h2>' +
         '<span class="hint">13 个模块累计正确率，网格每圈 25%；未练模块记 0</span></div>';
       h += '<div class="chart-wrap"><canvas class="chart" id="radar-chart"></canvas></div>';
       h += '<div class="dim mt-8" style="font-size:12px">与下方「模块掌握度」表同源：按全部作答记录（练习 + 考试）计算正确率；无作答记录的模块落在圆心。</div>';
@@ -1337,6 +1672,9 @@
               s.rate >= 0.55 ? RK.ui.badge('待巩固', 'badge-warn') : RK.ui.badge('薄弱', 'badge-bad')) + '</td></tr>';
       });
       h += '</tbody></table></div>';
+      h += '</section>';
+
+      h += '<div class="divider"></div>';
 
       var weeks = RK.weeklyHours();
       var doneHours = 0, activeWeeks = 0;
@@ -1382,15 +1720,17 @@
     },
 
     mount: function (el) {
-      mountRealStats(el);
+      Array.prototype.forEach.call(el.querySelectorAll('[data-stats-tab]'), function (btn) {
+        btn.addEventListener('click', function () {
+          var next = btn.getAttribute('data-stats-tab');
+          if (next === statsTab) return;
+          statsTab = next;
+          RK.router.render();
+        });
+      });
 
-      var exams = RK.record.examsAll();
-      var canvas = el.querySelector('#score-chart');
-      if (canvas && exams.length >= 2) {
-        RK.drawLine(canvas, exams.map(function (e) {
-          return e.total ? Math.round(e.score / e.total * 75) : e.score;
-        }), { max: 75, passLine: 45, height: 220 });
-      }
+      if (statsTab === 'real') mountRealStats(el);
+      else mountMockStats(el);
 
       var radar = el.querySelector('#radar-chart');
       if (radar) {

@@ -255,6 +255,70 @@ h1, h2, h3, h4 { margin: 0; font-weight: 650; letter-spacing: -.01em; }
 
 .divider { height: 1px; background: var(--border); margin: 16px 0; }
 
+/* ---------- 成绩分析：真题 / 模拟题分栏 ---------- */
+.stats-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+.stats-tab {
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.stats-tab:hover { color: var(--text); }
+.stats-tab.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: var(--shadow);
+}
+.stats-chart-grid { align-items: stretch; }
+.stats-chart-grid > .card + .card { margin-top: 0; }
+.stats-chart-grid > .card {
+  display: flex;
+  flex-direction: column;
+  min-height: 318px;
+}
+.stats-chart-grid > .card > .empty {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.stats-chart-grid > .card > .dim.mt-8 {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.stats-common {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.stats-common-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.stats-common-head h2 { font-size: 15.5px; }
+.stats-common-head p {
+  margin: 4px 0 0;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
 /* ---------- 表格 ---------- */
 .table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .table th {

@@ -7,16 +7,16 @@
   RK.real.registerPaper({
     key: '2023-11', year: 2023, half: '下半年', label: '2023 年下半年',
     exam: '软件设计师（中级）· 上午卷（综合知识）', paperType: 'morning',
-    total: 75, included: 32,
-    absent: '第 33 题选项与答案截断；第 34—75 题来源页不可见，公开检索未找到完整可校对题面。',
-    excluded: '',
+    total: 75, included: 33,
+    absent: '第 34—75 题：公开来源仅有题面片段或题号无法与本卷题位对应，维持缺口。',
+    excluded: '51CTO「2023年11月软件设计师（公开卷）」系列题位与本卷不符（如第 31 题为瀑布模型而非报文摘要），未入库。',
     source: 'https://m.renrendoc.com/paper/395586491.html',
     sourceLabel: '人人文库（全文版）',
     answerSource: '人人文库（全文版）',
     answerSourceUrl: 'https://m.renrendoc.com/paper/395586491.html',
     explanationSource: '人人文库解析整理（含教材页码引用）',
     verified: 'single-source', pending: false,
-    sourceNote: '题面、答案、解析同源于人人文库 DOCX 文字版，题号 1-32 连续且与 51CTO 公开卷题位交叉吻合；单源未逐题双源复核，标注「单源」。第 33 题后来源截断，不录入。'
+    sourceNote: '题号 1-32 题面、答案、解析源于人人文库 DOCX 文字版。第 33 题题干与选项由人人文库预览（截断于第二个选项）与软考达人同卷页面核对，答案取 CSDN 2023 下半年解析；单源·待核对。第 34 题起各公开来源或截断、或题号无法对应，维持缺口。'
   });
 
   var S = 'https://m.renrendoc.com/paper/395586491.html';
@@ -52,7 +52,8 @@
     { id:'ZR-2023-11-029', paper:'2023-11', no:29, module:'oo-uml', topic:'装饰模式', stem:'（29）模式可以给对象动态地添加一些额外的职责，而不改变该对象的结构。', options:['装饰（Decorator）','外观（Facade）','组合（Composite）','享元（Flyweight）'], answer:0, explanation:'参考答案 A：装饰模式动态附加职责、不改变对象结构。', group:1, blank:0 },
     { id:'ZR-2023-11-030', paper:'2023-11', no:30, module:'database', topic:'事务', stem:'在 SQL 中，结束事务通常可以使用 COMMIT 和 ROLLBACK 语句。若某事务 T 执行了（30）。', options:['ROLLBACK 语句，则可将 T 对数据库的更新撤销','ROLLBACK 语句，则可将 T 对数据库的更新写入数据库','COMMIT 语句，则 T 对数据库影响可用 ROLLBACK 语句来撤销','ROLLBACK 语句，则表示 T 已正确地执行完毕'], answer:0, explanation:'参考答案 A：ROLLBACK 撤销事务内所有更新。', group:1, blank:0 },
     { id:'ZR-2023-11-031', paper:'2023-11', no:31, module:'security', topic:'报文摘要', stem:'利用报文摘要算法生成报文摘要的目的是（31）。', options:['防止发送的报文被篡改','对传输数据进行加密，防止数据被窃听','验证通信对方的身份，防止假冒','防止发送方否认发送过的数据'], answer:0, explanation:'参考答案 A：报文摘要用于保证完整性、防止篡改。', group:1, blank:0 },
-    { id:'ZR-2023-11-032', paper:'2023-11', no:32, module:'ds-algorithm', topic:'冒泡排序', stem:'采用冒泡排序算法对序列 (49,38,65,97,76,13,27,49) 进行非降序排序，两趟后的序列为（32）。', options:['(49,38,65,13,27,49,76,97)','(38,49,65,76,13,27,49,97)','(38,49,65,13,27,49,76,97)','(49,38,65,97,76,13,27,49)'], answer:2, explanation:'参考答案 C：逐趟把最大值交换到位，两趟后为 (38,49,65,13,27,49,76,97)。', group:1, blank:0 }
+    { id:'ZR-2023-11-032', paper:'2023-11', no:32, module:'ds-algorithm', topic:'冒泡排序', stem:'采用冒泡排序算法对序列 (49,38,65,97,76,13,27,49) 进行非降序排序，两趟后的序列为（32）。', options:['(49,38,65,13,27,49,76,97)','(38,49,65,76,13,27,49,97)','(38,49,65,13,27,49,76,97)','(49,38,65,97,76,13,27,49)'], answer:2, explanation:'参考答案 C：逐趟把最大值交换到位，两趟后为 (38,49,65,13,27,49,76,97)。', group:1, blank:0 },
+    { id:'ZR-2023-11-033', paper:'2023-11', no:33, module:'software-engineering', topic:'模块耦合', stem:'在设计模块M和模块N时，（33）是最佳的设计。', options:['M和N通过通信模块传送数据','M和N通过公共数据域传送数据','M和N通过简单数据参数交换信息','M直接访问N的数据'], answer:2, explanation:'参考答案 C：通过简单数据参数交换信息时耦合度最低，模块独立性最好。', group:1, blank:0, source:'人人文库（2023年11月上午卷真题及答案）', sourceUrl:'https://m.renrendoc.com/paper/395586491.html', answerSource:'CSDN「软件设计师」2023年下半年上午真题解析（2）', answerSourceUrl:'https://blog.csdn.net/m0_46322965/article/details/148047811', explanationSource:'CSDN 解析整理', verified:'single-source' }
   ].map(function (q) {
     q.source = q.source || '人人文库（全文版）';
     q.sourceUrl = q.sourceUrl || S;

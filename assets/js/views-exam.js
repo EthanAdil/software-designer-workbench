@@ -319,7 +319,8 @@
       total: result.total,
       passScore: result.passScore,
       ts: Date.now(),
-      usedSec: result.usedSec
+      usedSec: result.usedSec,
+      byModule: result.moduleStats || []
     });
     sess.phase = 'result';
     RK.router.render();

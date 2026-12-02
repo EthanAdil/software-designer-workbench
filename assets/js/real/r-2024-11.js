@@ -13,17 +13,18 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 15,
-    "absent": "公开来源仅提供网友回忆的部分题目（第 1~8、21~30 题段），其余题号无完整公开题面。",
-    "excluded": "第 1 题缺目录结构图、第 7 题代码 OCR 残缺、第 23 题选项排版残缺，未录入。",
+    "included": 28,
+    "absent": "公开来源仅覆盖网友回忆的第 1~30 题段；第 31~75 题无完整公开题面与答案，维持缺口。",
+    "excluded": "第 1 题依赖目录结构图，本次不新增配图资源，维持缺口；第 18 题数据库恢复答案来源矛盾（希赛网为「约束」，CSDN/回忆版为「冗余」），维持缺口。与现有 15 题重复的来源题号不重复入库。",
     "source": "https://www.educity.cn/zq/5444515.html",
     "sourceLabel": "希赛网（2024 下真题汇总/真题及答案）",
     "answerSource": "希赛网回忆版答案",
     "answerSourceUrl": "https://www.educity.cn/zyys/5353330.html",
     "explanationSource": "自编解析",
     "verified": "recalled",
+    "verifyNote": "单源·待核对（回忆版；部分题目由 CSDN 回忆版交叉核对文字与答案）",
     "pending": false,
-    "sourceNote": "网友回忆版，题面与答案来自希赛网；答案可依据对应知识点验证。题号沿用来源回忆编号。"
+    "sourceNote": "题面与答案主要来自希赛网回忆版，部分选项文字由 CSDN 回忆版校正；单源·待核对。题号沿用本套卷既有编号，不同来源题号错位且题面重复者不重复入库；答案矛盾/依赖图者维持缺口。"
   });
   RK.real.register([
     {
@@ -130,6 +131,136 @@
       "stem": "对数据库查询结果进行分组，可以使用____子句实现。",
       "options": ["GROUP BY", "HAVING", "WHERE", "ORDER BY"],
       "answer": 0, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0
+    },
+    {
+      "id": "ZR-2024-11-007", "paper": "2024-11", "no": 7,
+      "module": "programming-language", "topic": "Python 字典",
+      "stem": "字典是 Python 语言中的一个复合数据类型，现定义字典 dict1 如下，则不正确的语句为____。dict1={'name':'David','age':10,'class':'first'}",
+      "options": ["print(dict1['name'])", "del dict1", "del dict1[1]", "dict1['age']=15"],
+      "answer": 2, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）/ CSDN（回忆版校正）", "sourceUrl": "https://www.educity.cn/kbyy/5353329.html",
+      "answerSource": "希赛网回忆版答案（CSDN 回忆版核对）", "answerSourceUrl": "https://blog.csdn.net/qq_33414403/article/details/161657059",
+      "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-009", "paper": "2024-11", "no": 9,
+      "module": "computer-system", "topic": "CISC 与 RISC",
+      "stem": "与 RISC 计算机相比，不属于 CISC 计算机特征的是____。",
+      "options": ["指令长度固定", "寻址方式多", "执行一条指令用的时钟周期多", "指令类型多"],
+      "answer": 0, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）", "sourceUrl": "https://www.educity.cn/kbyy/5353329.html",
+      "answerSource": "希赛网回忆版答案", "answerSourceUrl": "https://www.educity.cn/kbyy/5353329.html",
+      "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-010", "paper": "2024-11", "no": 10,
+      "module": "database", "topic": "函数依赖集等价",
+      "stem": "两个函数依赖集 F 和 G 等价是指____。",
+      "options": ["F→G", "F⁺=G⁺", "G→F", "F=G"],
+      "answer": 1, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）", "sourceUrl": "https://www.educity.cn/kbyy/5353329.html",
+      "answerSource": "希赛网回忆版答案", "answerSourceUrl": "https://www.educity.cn/kbyy/5353329.html",
+      "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-011", "paper": "2024-11", "no": 11,
+      "module": "network", "topic": "网络连通性测试",
+      "stem": "可以使用____命令测试网络的连通性。",
+      "options": ["telnet", "netstat", "ping", "nslookup"],
+      "answer": 2, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）", "sourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "answerSource": "希赛网回忆版答案", "answerSourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-012", "paper": "2024-11", "no": 12,
+      "module": "network", "topic": "TCP/IP 应用层协议",
+      "stem": "下列协议属于 TCP/IP 模型中的应用层协议的是____。",
+      "options": ["DNS", "HDLC", "ICMP", "IP"],
+      "answer": 0, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）", "sourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "answerSource": "希赛网回忆版答案", "answerSourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-013", "paper": "2024-11", "no": 13,
+      "module": "security", "topic": "宏病毒",
+      "stem": "某个病毒表现为通过电子邮件向通讯簿的联系人发送邮件，并通过邮件自带的 Word 文档附件感染主机。该病毒属于____。",
+      "options": ["木马病毒", "CIH 病毒", "蠕虫病毒", "宏病毒"],
+      "answer": 3, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）", "sourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "answerSource": "希赛网回忆版答案（CSDN 回忆版核对）", "answerSourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-014", "paper": "2024-11", "no": 14,
+      "module": "standard-law", "topic": "软件著作权",
+      "stem": "甲公司发布了一款名为“智慧助手”的智能手机应用，其竞争对手乙公司紧随其后开发并发布了一款名为“智能帮手”的应用，其界面设计和功能与“智慧助手”基本一致。以下叙述中，正确的是____。",
+      "options": ["乙公司侵犯了甲公司的商标权", "乙公司侵犯了甲公司的著作权", "乙公司没有侵犯甲公司的任何知识产权", "乙公司侵犯了甲公司的专利权"],
+      "answer": 1, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）/ CSDN（回忆版校正）", "sourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "answerSource": "希赛网回忆版答案（CSDN 回忆版核对）", "answerSourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-015", "paper": "2024-11", "no": 15,
+      "module": "network", "topic": "ARP",
+      "stem": "在 TCP/IP 体系结构中，____协议实现 IP 地址到 MAC 地址的转换。",
+      "options": ["ARP", "ICMP", "TCP", "RARP"],
+      "answer": 0, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）", "sourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "answerSource": "希赛网回忆版答案", "answerSourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-016", "paper": "2024-11", "no": 16,
+      "module": "os", "topic": "进程调度",
+      "stem": "在操作系统中，进程调度的主要目的是____。",
+      "options": ["合理分配 CPU 时间，提高 CPU 利用率", "提高计算机的运行速度", "减少进程的等待时间", "增加系统的吞吐量"],
+      "answer": 0, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）", "sourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "answerSource": "希赛网回忆版答案", "answerSourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-017", "paper": "2024-11", "no": 17,
+      "module": "ds-algorithm", "topic": "堆排序与 Top-K",
+      "stem": "希望用最快的速度挑选出 1000 个无序元素中前 10 个最大的元素，则最好选择____排序算法。",
+      "options": ["冒泡", "基数", "堆", "快速"],
+      "answer": 2, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）", "sourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "answerSource": "希赛网回忆版答案", "answerSourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-019", "paper": "2024-11", "no": 19,
+      "module": "computer-system", "topic": "补码",
+      "stem": "设码长为 8，已知 X 是整数且 [X]补=11111111，则 X 的真值为____。",
+      "options": ["1", "-1", "127", "255"],
+      "answer": 1, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）", "sourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "answerSource": "希赛网回忆版答案", "answerSourceUrl": "https://www.educity.cn/rk/5353327.html",
+      "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-020", "paper": "2024-11", "no": 20,
+      "module": "computer-system", "topic": "海明码校验位",
+      "stem": "为实现海明码纠错，对于 16 位信息位，最少应附加的校验码为____位。",
+      "options": ["5", "4", "6", "3"],
+      "answer": 0, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）", "sourceUrl": "https://www.educity.cn/kbyy/5353329.html",
+      "answerSource": "希赛网回忆版答案", "answerSourceUrl": "https://www.educity.cn/kbyy/5353329.html",
+      "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-023", "paper": "2024-11", "no": 23,
+      "module": "programming-language", "topic": "C/C++ 函数声明",
+      "stem": "在 C/C++ 程序中，函数 fun 无返回值、无参数，对该函数的正确声明是____。",
+      "options": ["fun(void);", "void fun(...);", "void fun(void,...)", "void fun(void);"],
+      "answer": 3, "explanation": "回忆版未提供解析。", "group": 1, "blank": 0,
+      "source": "希赛网（回忆版）/ CSDN（回忆版校正）", "sourceUrl": "https://www.educity.cn/rk/5353330.html",
+      "answerSource": "希赛网回忆版答案（CSDN 回忆版核对）", "answerSourceUrl": "https://blog.csdn.net/qq_33414403/article/details/161657059",
+      "explanationSource": "自编解析", "verified": "recalled"
     }
   ]);
 })(window.RK);

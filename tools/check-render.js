@@ -214,7 +214,7 @@ osRealIds.forEach((id, i) => {
 sandbox.localStorage.setItem('rk_sd_real_answers', JSON.stringify(osAnswers));
 const scoreHtml = RK.router.routes.stats.render({});
 ['真题成绩分析', '复习建议', '薄弱知识点', '复习优先级', '下次提升目标',
-  'data-backup-key="realScores"', 'id="rs-line"', '真题 vs 模考趋势',
+  'data-backup-key="realScores"', 'id="rs-line"', '真题成绩趋势',
   'rs-legend', 'data-drill=', '<th>用时</th>'].forEach(k => {
   if (!scoreHtml.includes(k)) problems.push('成绩分析页缺少真题分区内容: ' + k);
 });
