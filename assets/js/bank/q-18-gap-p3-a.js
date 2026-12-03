@@ -612,14 +612,6 @@
       tags: ['易错']
     },
     {
-      id: 'GP-168', module: 'os', topic: 'SPOOLing 技术', difficulty: 2, points: ['os|文件与设备管理'],
-      stem: 'SPOOLing 技术的主要作用是（ ）。',
-      options: ['把独占设备改造成可共享的逻辑设备', '提高 CPU 主频', '增加内存物理容量', '替代磁盘调度算法'],
-      answer: 0,
-      explanation: 'SPOOLing 利用磁盘作为缓冲，将慢速独占设备（如打印机）虚拟为多个用户可共享的逻辑设备，提高设备利用率。它不改变 CPU 频率或内存容量，也不取代磁盘调度。',
-      tags: ['理解']
-    },
-    {
       id: 'GP-169', module: 'database', topic: 'SQL HAVING 子句', difficulty: 2, points: ['database|SQL'],
       stem: 'SQL 中 HAVING 子句与 WHERE 子句的主要区别是（ ）。',
       options: ['HAVING 用于排序而 WHERE 用于分组', 'HAVING 对分组后的结果进行筛选，可使用聚合函数；WHERE 在分组前筛选行', '两者完全等价', 'HAVING 只能用于没有 GROUP BY 的查询'],

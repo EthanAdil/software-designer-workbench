@@ -12,9 +12,9 @@
   "exam": "软件设计师（中级）· 上午卷（综合知识）",
   "paperType": "morning",
   "total": 75,
-  "included": 67,
-  "absent": "答案解析 PDF 缺第 41~47 题；官方卷可见这七题题面，但本地无可核对答案。",
-  "excluded": "第 23 题维持缺口：答案解析 PDF 的参考答案与自带解析互相矛盾（答案写图①可化简、图②不可化简，解析却说明两图都可化简），不以推测消解。",
+  "included": 74,
+  "absent": "第 41~47 题原答案解析 PDF 缺题，已按官方卷题面裁图与公开解析补入；现仅余第 23 题。",
+  "excluded": "第 23 题维持缺口：本地答案解析 PDF 参考答案为图①可化简、图②不可化简，但同页解析写明两图都可化简；信管网、51CTO、豆萁程序猿、名校题库等公开来源给出前者，人人文库与本地解析倾向后者，题干配图细节亦不足以逐字消解。多来源矛盾不自行裁决，维持不录入。",
   "source": "https://github.com/xiaomabenten/software_designer/tree/main/02.%20%E7%9C%9F%E9%A2%98%E5%8F%8A%E8%A7%A3%E6%9E%90%EF%BC%882020%E5%B9%B4-2024%E5%B9%B4%EF%BC%89",
   "sourceLabel": "xiaomabenten/software_designer",
   "answerSource": "原卷答案",
@@ -22,7 +22,7 @@
   "explanationSource": "原卷解析",
   "verified": "crosschecked",
   "pending": false,
-  "sourceNote": "来源：xiaomabenten/software_designer（MIT），文件路径 `02. 真题及解析（2020年-2024年）/2020年11月软件设计师上午真题及答案解析.pdf`；chenxuhl/medium-software-designer 的 `历年真题/2020年11月软件设计师上午真题及答案解析.pdf` 与之哈希一致，为同源副本。2026-11-26 按本地答案解析 PDF 补入第 65 题。2026-12-02 按本地 `docs/真题/2009-2023真题答案解析/2020年11月软件设计师上午真题及答案解析.pdf` 与 `docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf`（第 367–383 页）双源核对，补入第 17、18、20、24、35、36、48、49、50、54、55、60、61 题；配图裁切自官方卷并存于 `assets/img/real/2020-11/`。第 23 题因答案解析的参考答案与解析互相矛盾维持缺口；第 41–47 题因答案解析 PDF 缺题（官方卷只有题面、无可核对答案）维持缺口，共余 8 题。真题原文与解析权利归原命题/出版/整理方，本库仅本地个人备考使用。"
+  "sourceNote": "来源：xiaomabenten/software_designer（MIT），文件路径 `02. 真题及解析（2020年-2024年）/2020年11月软件设计师上午真题及答案解析.pdf`；chenxuhl/medium-software-designer 的 `历年真题/2020年11月软件设计师上午真题及答案解析.pdf` 与之哈希一致，为同源副本。2026-11-26 按本地答案解析 PDF 补入第 65 题。2026-12-02 按本地 `docs/真题/2009-2023真题答案解析/2020年11月软件设计师上午真题及答案解析.pdf` 与 `docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf`（第 367–383 页）双源核对，补入第 17、18、20、24、35、36、48、49、50、54、55、60、61 题；配图裁切自官方卷并存于 `assets/img/real/2020-11/`。第 23 题因答案解析的参考答案与解析互相矛盾维持缺口；2026-12-03 按官方卷第 373~375 页（PDF 第 375~377 页）题面与配图，以及豆萁程序猿「2020 年软件设计师考试上午真题（专业解析+参考答案）」公开解析补入第 41–47 题（第 43 题选项图裁自官方卷，第 44~47 题答案经信管网与希赛公开解析交叉核对），题级 verified 均为 single-source、注明「单源·待核对」，不提升为 crosschecked；共余 1 题。真题原文与解析权利归原命题/出版/整理方，本库仅本地个人备考使用。"
 });
 
   RK.real.register([
@@ -756,6 +756,175 @@
     "explanation": "多态细分为4类:参数多态、包含多态、过载多态、强制多态，前两种为通用多态，后两种为特定多态。参数多态:采用参数化模板，通过给出不同的类型参数，使得一个结构有多种类型。包含多态:在许多语言中都存在，最常见的例子就是子类型化，即-一个类型是另外一个类型的子类型。-般需要进行运行时的类型检查，属于动态多态。过载多态:同一个名字在不同的上下文中所代表的含义不同。典型的例子是运算符重载和函数重载，属于静态多态强制多态:编译程序通过语义操作，把操作对象的类型强行加以变换，以符合函数或操作符的要求。",
     "group": 1,
     "blank": 0
+  },
+  {
+    "id": "ZR-2020-11-041",
+    "paper": "2020-11",
+    "no": 41,
+    "module": "oo-uml",
+    "topic": "UML·类图",
+    "kind": "figure-choice",
+    "figures": [
+      {"src": "assets/img/real/2020-11/q41-class.webp", "alt": "类图：B1 与抽象类 A 的多重度为星号对 2..4，A 有子类 A1、A2，A2 与 C1 之间为星号对星号", "caption": "图 41-1 第 41 题类图"}
+    ],
+    "stem": "某类图如下图所示，下列选项错误的是（ ）。",
+    "options": [
+      "一个A1的对象可能与一个A2的对象关联",
+      "一个A的非直接对象可能与一个A1的对象关联",
+      "类B1的对象可能通过A2与C1的对象关联",
+      "有可能A的直接对象与B1的对象关联"
+    ],
+    "answer": 3,
+    "explanation": "单源·待核对：公开解析认为 A 标为 abstract，不能直接实例化，故「A 的直接对象与 B1 关联」错误。",
+    "group": 1,
+    "blank": 0,
+    "source": "docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf 第375页（试卷页373）",
+    "sourceUrl": "https://ebook.qicoder.com/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88/notes/2020%E5%B9%B4%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88%E8%80%83%E8%AF%95%E4%B8%8A%E5%8D%88%E7%9C%9F%E9%A2%98%EF%BC%88%E4%B8%93%E4%B8%9A%E8%A7%A3%E6%9E%90+%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%89.html",
+    "answerSource": "豆萁程序猿 2020 年软件设计师考试上午真题（专业解析+参考答案）第 36 题；单源·待核对",
+    "explanationSource": "豆萁程序猿该题解析；单源·待核对",
+    "verified": "single-source"
+  },
+  {
+    "id": "ZR-2020-11-042",
+    "paper": "2020-11",
+    "no": 42,
+    "module": "oo-uml",
+    "topic": "UML·对象图",
+    "kind": "figure-choice",
+    "figures": [
+      {"src": "assets/img/real/2020-11/q42-43-class.webp", "alt": "类图：类 A 与类 B 关联，A 端多重度 1、B 端多重度为星号", "caption": "图 42-1 第 42、43 题类图"}
+    ],
+    "stem": "UML 图中，对象图展现了（ ），（ ）所示对象图与下图所示类图不一致。",
+    "options": ["一组对象、接口、协作和它们之间的关系", "一组用例、参与者以及它们之间的关系", "某一时刻一组对象以及它们之间的关系", "以时间顺序组织的对象之间的交互活动"],
+    "answer": 2,
+    "explanation": "单源·待核对：对象图描述某一时刻一组对象及其关系；类图、用例图、顺序图分别对应其他描述。",
+    "group": 2,
+    "blank": 1,
+    "source": "docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf 第376页（试卷页374）",
+    "sourceUrl": "https://ebook.qicoder.com/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88/notes/2020%E5%B9%B4%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88%E8%80%83%E8%AF%95%E4%B8%8A%E5%8D%88%E7%9C%9F%E9%A2%98%EF%BC%88%E4%B8%93%E4%B8%9A%E8%A7%A3%E6%9E%90+%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%89.html",
+    "answerSource": "豆萁程序猿 2020 年软件设计师考试上午真题（专业解析+参考答案）第 37 题；单源·待核对",
+    "explanationSource": "豆萁程序猿该题解析；单源·待核对",
+    "verified": "single-source"
+  },
+  {
+    "id": "ZR-2020-11-043",
+    "paper": "2020-11",
+    "no": 43,
+    "module": "oo-uml",
+    "topic": "UML·对象图",
+    "kind": "figure-choice",
+    "figures": [
+      {"src": "assets/img/real/2020-11/q42-43-class.webp", "alt": "类图：类 A 与类 B 关联，A 端多重度 1、B 端多重度为星号", "caption": "图 43-1 第 42、43 题类图"}
+    ],
+    "stem": "UML 图中，对象图展现了（ ），（ ）所示对象图与下图所示类图不一致。",
+    "options": [
+      {"img": "assets/img/real/2020-11/q43-option-a.webp"},
+      {"img": "assets/img/real/2020-11/q43-option-b.webp"},
+      {"img": "assets/img/real/2020-11/q43-option-c.webp"},
+      {"img": "assets/img/real/2020-11/q43-option-d.webp"}
+    ],
+    "answer": 3,
+    "explanation": "单源·待核对：类图表示一个 A 可对应多个 B、一个 B 只对应一个 A；两个 A 对象同连一个 B 对象的图不符合该多重度。",
+    "group": 2,
+    "blank": 2,
+    "source": "docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf 第376页（试卷页374）",
+    "sourceUrl": "https://ebook.qicoder.com/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88/notes/2020%E5%B9%B4%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88%E8%80%83%E8%AF%95%E4%B8%8A%E5%8D%88%E7%9C%9F%E9%A2%98%EF%BC%88%E4%B8%93%E4%B8%9A%E8%A7%A3%E6%9E%90+%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%89.html",
+    "answerSource": "豆萁程序猿 2020 年软件设计师考试上午真题（专业解析+参考答案）第 37 题；51CTO 同题解析；单源·待核对",
+    "explanationSource": "豆萁程序猿该题解析；单源·待核对",
+    "verified": "single-source"
+  },
+  {
+    "id": "ZR-2020-11-044",
+    "paper": "2020-11",
+    "no": 44,
+    "module": "oo-uml",
+    "topic": "设计模式·生成器",
+    "kind": "figure-choice",
+    "figures": [
+      {"src": "assets/img/real/2020-11/q44-builder-class.webp", "alt": "类图：Waiter 关联 PizzaBuilder，HawaiianPizzaBuilder 与 SpicyPizzaBuilder 继承 PizzaBuilder，并指向 Pizza 产品", "caption": "图 44-1 第 44~47 题 Builder 类图"}
+    ],
+    "stem": "某快餐厅主要制作并出售儿童套餐，一般包括主餐（各类比萨）、饮料和玩具，其餐品种类可能不同，但制作过程相同。前台服务员（Waiter）调度厨师制作套餐。欲开发一软件，实现该制作过程，设计如下所示类图。该设计采用（ ）模式将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示。其中，（ ）构造一个使用 Builder 接口的对象。该模式属于（ ）模式，该模式适用于（ ）的情况。",
+    "options": ["生成器（Builder）", "抽象工厂（Abstract Factory）", "原型（Prototype）", "工厂方法（Factory Method）"],
+    "answer": 0,
+    "explanation": "单源·待核对：公开解析按类图中的 Builder 角色判定为生成器模式。",
+    "group": 4,
+    "blank": 1,
+    "source": "docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf 第377页（试卷页375）",
+    "sourceUrl": "https://ebook.qicoder.com/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88/notes/2020%E5%B9%B4%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88%E8%80%83%E8%AF%95%E4%B8%8A%E5%8D%88%E7%9C%9F%E9%A2%98%EF%BC%88%E4%B8%93%E4%B8%9A%E8%A7%A3%E6%9E%90+%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%89.html",
+    "answerSource": "豆萁程序猿第 38 题；信管网 https://m.cnitpm.com/pm1/111856.html；单源·待核对",
+    "explanationSource": "豆萁程序猿该题解析；单源·待核对",
+    "verified": "single-source"
+  },
+  {
+    "id": "ZR-2020-11-045",
+    "paper": "2020-11",
+    "no": 45,
+    "module": "oo-uml",
+    "topic": "设计模式·生成器",
+    "kind": "figure-choice",
+    "figures": [
+      {"src": "assets/img/real/2020-11/q44-builder-class.webp", "alt": "类图：Waiter 关联 PizzaBuilder，HawaiianPizzaBuilder 与 SpicyPizzaBuilder 继承 PizzaBuilder，并指向 Pizza 产品", "caption": "图 45-1 第 44~47 题 Builder 类图"}
+    ],
+    "stem": "某快餐厅主要制作并出售儿童套餐，一般包括主餐（各类比萨）、饮料和玩具，其餐品种类可能不同，但制作过程相同。前台服务员（Waiter）调度厨师制作套餐。欲开发一软件，实现该制作过程，设计如下所示类图。该设计采用（ ）模式将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示。其中，（ ）构造一个使用 Builder 接口的对象。该模式属于（ ）模式，该模式适用于（ ）的情况。",
+    "options": ["PizzaBuilder", "SpicyPizzaBuilder", "Waiter", "Pizza"],
+    "answer": 2,
+    "explanation": "单源·待核对：生成器模式中指挥者负责构建一个使用 Builder 接口的对象，类图中对应 Waiter。",
+    "group": 4,
+    "blank": 2,
+    "source": "docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf 第377页（试卷页375）",
+    "sourceUrl": "https://ebook.qicoder.com/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88/notes/2020%E5%B9%B4%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88%E8%80%83%E8%AF%95%E4%B8%8A%E5%8D%88%E7%9C%9F%E9%A2%98%EF%BC%88%E4%B8%93%E4%B8%9A%E8%A7%A3%E6%9E%90+%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%89.html",
+    "answerSource": "豆萁程序猿第 38 题；信管网 https://m.cnitpm.com/pm1/111856.html；单源·待核对",
+    "explanationSource": "豆萁程序猿该题解析；单源·待核对",
+    "verified": "single-source"
+  },
+  {
+    "id": "ZR-2020-11-046",
+    "paper": "2020-11",
+    "no": 46,
+    "module": "oo-uml",
+    "topic": "设计模式·生成器",
+    "kind": "figure-choice",
+    "figures": [
+      {"src": "assets/img/real/2020-11/q44-builder-class.webp", "alt": "类图：Waiter 关联 PizzaBuilder，HawaiianPizzaBuilder 与 SpicyPizzaBuilder 继承 PizzaBuilder，并指向 Pizza 产品", "caption": "图 46-1 第 44~47 题 Builder 类图"}
+    ],
+    "stem": "某快餐厅主要制作并出售儿童套餐，一般包括主餐（各类比萨）、饮料和玩具，其餐品种类可能不同，但制作过程相同。前台服务员（Waiter）调度厨师制作套餐。欲开发一软件，实现该制作过程，设计如下所示类图。该设计采用（ ）模式将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示。其中，（ ）构造一个使用 Builder 接口的对象。该模式属于（ ）模式，该模式适用于（ ）的情况。",
+    "options": ["创建型对象", "结构型对象", "行为型对象", "结构型类"],
+    "answer": 0,
+    "explanation": "单源·待核对：生成器模式属于创建型对象模式。",
+    "group": 4,
+    "blank": 3,
+    "source": "docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf 第377页（试卷页375）",
+    "sourceUrl": "https://ebook.qicoder.com/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88/notes/2020%E5%B9%B4%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88%E8%80%83%E8%AF%95%E4%B8%8A%E5%8D%88%E7%9C%9F%E9%A2%98%EF%BC%88%E4%B8%93%E4%B8%9A%E8%A7%A3%E6%9E%90+%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%89.html",
+    "answerSource": "豆萁程序猿第 38 题；信管网 https://m.cnitpm.com/pm1/111856.html；单源·待核对",
+    "explanationSource": "豆萁程序猿该题解析；单源·待核对",
+    "verified": "single-source"
+  },
+  {
+    "id": "ZR-2020-11-047",
+    "paper": "2020-11",
+    "no": 47,
+    "module": "oo-uml",
+    "topic": "设计模式·生成器",
+    "kind": "figure-choice",
+    "figures": [
+      {"src": "assets/img/real/2020-11/q44-builder-class.webp", "alt": "类图：Waiter 关联 PizzaBuilder，HawaiianPizzaBuilder 与 SpicyPizzaBuilder 继承 PizzaBuilder，并指向 Pizza 产品", "caption": "图 47-1 第 44~47 题 Builder 类图"}
+    ],
+    "stem": "某快餐厅主要制作并出售儿童套餐，一般包括主餐（各类比萨）、饮料和玩具，其餐品种类可能不同，但制作过程相同。前台服务员（Waiter）调度厨师制作套餐。欲开发一软件，实现该制作过程，设计如下所示类图。该设计采用（ ）模式将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示。其中，（ ）构造一个使用 Builder 接口的对象。该模式属于（ ）模式，该模式适用于（ ）的情况。",
+    "options": [
+      "当一个系统应该独立于它的产品创建、构成和表示时",
+      "当一个类希望由它的子类来指定它所创建的对象的时候",
+      "当要强调一系列相关的产品对象的设计以便进行联合使用时",
+      "当构造过程必须允许被构造的对象有不同的表示时"
+    ],
+    "answer": 3,
+    "explanation": "单源·待核对：生成器模式适用于构造过程必须允许被构造对象有不同表示的情况。",
+    "group": 4,
+    "blank": 4,
+    "source": "docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf 第377页（试卷页375）",
+    "sourceUrl": "https://ebook.qicoder.com/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88/notes/2020%E5%B9%B4%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1%E5%B8%88%E8%80%83%E8%AF%95%E4%B8%8A%E5%8D%88%E7%9C%9F%E9%A2%98%EF%BC%88%E4%B8%93%E4%B8%9A%E8%A7%A3%E6%9E%90+%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%89.html",
+    "answerSource": "豆萁程序猿第 38 题；信管网 https://m.cnitpm.com/pm1/111856.html；单源·待核对",
+    "explanationSource": "豆萁程序猿该题解析；单源·待核对",
+    "verified": "single-source"
   },
   {
     "id": "ZR-2020-11-048",

@@ -572,14 +572,6 @@
       tags: ['理解']
     },
     {
-      id: 'GP-421', module: 'network', topic: 'HTTPS 协议', difficulty: 2, points: ['network|应用层与网络管理'],
-      stem: 'HTTPS 默认使用的 TCP 端口号是（ ）。',
-      options: ['20', '23', '80', '443'],
-      answer: 3,
-      explanation: 'HTTPS 在 TLS 保护下提供网页访问，默认使用 TCP 443 端口；普通 HTTP 使用 80 端口。20 端口用于 FTP 数据连接，23 端口用于 Telnet。',
-      tags: ['必背']
-    },
-    {
       id: 'GP-422', module: 'security', topic: 'VLAN 作用', difficulty: 2, points: ['security|安全体系与管理'],
       stem: '在交换网络中划分 VLAN 的主要作用是（ ）。',
       options: ['在逻辑上隔离广播域，限制广播传播范围', '增加物理交换机的端口数量', '把 IP 地址转换为 MAC 地址', '对所有应用层数据加密'],

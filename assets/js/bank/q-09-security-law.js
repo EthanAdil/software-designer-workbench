@@ -261,14 +261,6 @@
       tags: ['概念']
     },
     {
-      id: 'SEC-024', module: 'security', topic: '数字证书', difficulty: 2, points: ['security|认证与签名'],
-      stem: '数字证书的主要作用是（ ）。',
-      options: ['加快数据加密速度', '证明公钥持有者的身份', '压缩传输数据', '替代防火墙功能'],
-      answer: 1,
-      explanation: '数字证书由 CA 签发，把公钥与实体身份绑定，解决公钥真实性问题（防中间人）；不提供加密加速或访问阻断。',
-      tags: ['概念']
-    },
-    {
       id: 'SEC-025', module: 'security', topic: '访问控制', difficulty: 2, points: ['security|认证与签名'],
       stem: '依据安全标签实施强制授权访问的模型是（ ）。',
       options: ['DAC', 'RBAC', 'MAC', 'ABAC'],

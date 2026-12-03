@@ -106,14 +106,6 @@
       tags: ['计算']
     },
     {
-      id: 'CS-045', module: 'computer-system', topic: '可靠性', difficulty: 2, points: ['computer-system|总线、I/O 与可靠性'],
-      stem: '三个部件串联组成系统，各部件可靠度均为 0.9，系统可靠度为（ ）。',
-      options: ['0.9', '0.729', '0.999', '0.3'],
-      answer: 1,
-      explanation: '串联系统可靠度等于各部件可靠度之积：0.9³ = 0.729。并联系统可靠度为 1 - (1-0.9)³ = 0.999，两者不要混淆。',
-      tags: ['计算']
-    },
-    {
       id: 'CS-046', module: 'computer-system', topic: '性能指标', difficulty: 1, points: ['computer-system|性能指标'],
       stem: '某程序共 100 万条指令，平均 CPI 为 2，时钟频率 1GHz，执行时间约为（ ）。',
       options: ['1 ms', '0.5 ms', '2 ms', '20 ms'],
@@ -162,14 +154,6 @@
       answer: 3,
       explanation: '每个字号对应 32 个块：字号 = 130 ÷ 32 = 4，位号 = 130 mod 32 = 2。若块号从 1 开始编号，才需要先减 1 再换算，本题已说明从 0 开始。',
       tags: ['计算']
-    },
-    {
-      id: 'OS-033', module: 'os', topic: '设备管理', difficulty: 1, points: ['os|文件与设备管理'],
-      stem: 'SPOOLing 技术的主要作用是（ ）。',
-      options: ['把独占设备改造为可共享的虚拟设备', '提高 CPU 主频', '实现设备与内存之间的直接数据传送', '减少磁盘容量占用'],
-      answer: 0,
-      explanation: 'SPOOLing 利用磁盘上的输入井、输出井和缓冲区，把打印机等独占设备虚拟成多台可并发使用的共享设备，从而提高设备利用率；直接内存传送是 DMA 的作用。',
-      tags: ['理解']
     },
     {
       id: 'OS-034', module: 'os', topic: '设备管理', difficulty: 2, points: ['os|文件与设备管理'],
@@ -234,14 +218,6 @@
       answer: 0,
       explanation: '8196 ÷ 4096 = 2 余 4，页号为 2，页内偏移为 4。页号从 0 开始编号，地址正好落在第 3 个页面的起始处。',
       tags: ['计算']
-    },
-    {
-      id: 'OS-042', module: 'os', topic: '页面置换', difficulty: 3, points: ['os|存储管理'],
-      stem: '系统分配 3 个物理块，页面引用串为 1,2,3,4,1,2,5,1,2,3,4,5，采用 LRU 置换算法，缺页次数为（ ）。',
-      options: ['7', '10', '9', '12'],
-      answer: 1,
-      explanation: '逐次模拟：装入 1、2、3 缺页 3 次；4 淘汰 1，1 淘汰 2，2 淘汰 3，5 淘汰 4，累计 7 次；随后访问 1、2 均命中；3 淘汰 5、4 淘汰 1、5 淘汰 2，再缺 3 次，共 10 次。12 次引用中命中 2 次，故缺页 10 次。',
-      tags: ['计算', '难点']
     },
 
     /* ---------------- 数据结构与算法 +16（6/4/6） ---------------- */
@@ -660,14 +636,6 @@
       tags: ['理解', '必会']
     },
     {
-      id: 'OO-047', module: 'oo-uml', topic: '面向对象基础', difficulty: 2, points: ['oo-uml|面向对象基础'],
-      stem: '关于重载（overload）与重写（override），下列说法正确的是（ ）。',
-      options: ['重载发生在子类与父类之间，且为运行期绑定', '重载是同名不同参数、编译期绑定；重写是子类覆盖父类同签名方法、运行期绑定', '两者都在编译期完成绑定', '重写要求参数列表与父类不同'],
-      answer: 1,
-      explanation: '重载在同一个类中按参数列表区分，编译期确定调用哪个版本；重写要求方法签名相同，通过父类引用调用子类实现，运行期动态绑定。',
-      tags: ['理解', '高频']
-    },
-    {
       id: 'OO-048', module: 'oo-uml', topic: '用例图', difficulty: 1, points: ['oo-uml|UML 图'],
       stem: '用例图中，参与者与用例之间的关系是（ ）。',
       options: ['泛化', '包含', '关联', '扩展'],
@@ -901,14 +869,6 @@
       explanation: 'm:n 联系必须单独转换为一个关系模式，其码由参与联系的各实体码组合而成，联系的属性作为该关系的非主属性；1:n 联系可并入 n 端。',
       tags: ['理解', '高频']
     },
-    {
-      id: 'DB-049', module: 'database', topic: 'SQL', difficulty: 1, points: ['database|SQL'],
-      stem: '对分组后的结果进行筛选，应使用（ ）子句。',
-      options: ['WHERE', 'ORDER BY', 'GROUP BY', 'HAVING'],
-      answer: 3,
-      explanation: 'WHERE 在分组前过滤元组，HAVING 在 GROUP BY 之后过滤分组结果，可直接使用聚合函数；ORDER BY 只负责排序。',
-      tags: ['理解', '高频']
-    },
 
     /* ---------------- 计算机网络 +12（5/3/4） ---------------- */
     {
@@ -968,14 +928,6 @@
       tags: ['理解']
     },
     {
-      id: 'NET-038', module: 'network', topic: 'CIDR', difficulty: 2, points: ['network|IP 地址与子网'],
-      stem: '将 192.168.0.0/24 与 192.168.1.0/24 进行路由聚合，结果为（ ）。',
-      options: ['192.168.0.0/24', '192.168.1.0/23', '192.168.0.0/22', '192.168.0.0/23'],
-      answer: 3,
-      explanation: '两个 /24 的第三字节分别为 0 与 1，二进制前 7 位相同、第 8 位不同，故前缀可缩短 1 位得到 /23；192.168.0.0/23 覆盖 0.0~1.255，恰好包含两个子网。',
-      tags: ['计算', '高频']
-    },
-    {
       id: 'NET-039', module: 'network', topic: 'CIDR', difficulty: 3, points: ['network|IP 地址与子网'],
       stem: '一个 /26 的子网，可分配给主机的地址数为（ ）。',
       options: ['62', '64', '30', '126'],
@@ -1016,14 +968,6 @@
       answer: 0,
       explanation: '哈希把任意长度数据压缩为定长摘要，且单向、抗碰撞，适合完整性校验；加密保密需要对称或非对称加密算法，密钥交换需要密钥协商协议。',
       tags: ['理解', '高频']
-    },
-    {
-      id: 'SEC-017', module: 'security', topic: 'PKI', difficulty: 2, points: ['security|认证与签名'],
-      stem: '数字证书的主要作用是（ ）。',
-      options: ['加密本地磁盘数据', '绑定公钥与持有者身份，并由 CA 签名保证可信', '压缩待传输的数据', '生成会话使用的对称密钥'],
-      answer: 1,
-      explanation: '数字证书由 CA 用自己的私钥签名，把主体身份与其公钥绑定，验证方用 CA 公钥验签即可确认公钥归属，是 PKI 信任链的基础。',
-      tags: ['理解']
     },
     {
       id: 'SEC-018', module: 'security', topic: '恶意代码', difficulty: 1, points: ['security|网络攻击与防护'],
@@ -1097,14 +1041,6 @@
       options: ['10 年', '15 年', '20 年', '永久'],
       answer: 2,
       explanation: '发明专利保护期 20 年，实用新型 10 年，外观设计 15 年，均自申请日起算；专利权需按年缴纳年费维持，否则终止。',
-      tags: ['理解', '必会']
-    },
-    {
-      id: 'LAW-021', module: 'standard-law', topic: '标准化', difficulty: 1, points: ['standard-law|标准化'],
-      stem: '我国标准代号中，GB/T 表示（ ）。',
-      options: ['强制性国家标准', '行业标准', '企业标准', '推荐性国家标准'],
-      answer: 3,
-      explanation: 'GB 为强制性国家标准，GB/T 为推荐性国家标准；行业标准如 SJ、HB，地方标准为 DB，企业标准以 Q 开头。',
       tags: ['理解', '必会']
     },
 

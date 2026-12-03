@@ -70,6 +70,9 @@
       '</div>';
   }
 
+  /* ---------------- 错题本分类：真题 / 模拟题，与成绩分析同款标签 ---------------- */
+  var reviewTab = 'real';
+
   /* ---------------- 真题错题：错因整理、三态复习、统计 ---------------- */
   var realFilter = { stage: 'all', cause: 'all' };
 
@@ -119,24 +122,6 @@
     return h + '</div>';
   }
 
-  function moduleCountMap(wrong, getModule) {
-    var out = {};
-    Object.keys(wrong).forEach(function (id) {
-      var m = getModule(id);
-      out[m] = (out[m] || 0) + 1;
-    });
-    return out;
-  }
-
-  function selfCauseCounts(wrong) {
-    var out = {};
-    Object.keys(wrong).forEach(function (id) {
-      var c = wrong[id].cause || '未归因';
-      out[c] = (out[c] || 0) + 1;
-    });
-    return out;
-  }
-
   /* 错因筛选：自定义下拉，触发器与弹层同宽，复用工作台 token（原生 select 弹层无法定制） */
   function causeSelectHtml(realStats) {
     var values = ['all'].concat(RK.CAUSES);
@@ -153,33 +138,6 @@
         '" role="option" aria-selected="' + (on ? 'true' : 'false') +
         '" data-cause-value="' + U.esc(v) + '">' + U.esc(v === 'all' ? '全部错因' : v) + '</button>';
     });
-    return h + '</div></div>';
-  }
-
-  /* 错因统计：真题单独一组并置顶，自编一组对照 */
-  function attributionCard(realStats, selfWrong) {
-    var realModules = {};
-    Object.keys(realStats.modules).forEach(function (k) {
-      var name = RK.moduleName(k);
-      realModules[name] = (realModules[name] || 0) + realStats.modules[k];
-    });
-    var selfTotal = Object.keys(selfWrong).length;
-    var h = '<div class="card mt-16"><div class="card-head"><h2>错因统计</h2>' +
-      '<span class="hint">真题单独一组置顶；两组互不混算，真题作为独立类别进入 v2 备份</span></div>' +
-      '<div class="stat-grid">';
-    h += '<div class="stat-group"><h3>真题错题（' + realStats.total + '）</h3>' +
-      '<div class="dim" style="font-size:12px;margin-bottom:6px">按错因</div>' +
-      statBars(realStats.causes, realStats.total, '暂无真题错题') +
-      '<div class="dim" style="font-size:12px;margin:10px 0 6px">按模块</div>' +
-      statBars(realModules, realStats.total, '暂无真题错题') + '</div>';
-    h += '<div class="stat-group"><h3>自编错题（' + selfTotal + '）</h3>' +
-      '<div class="dim" style="font-size:12px;margin-bottom:6px">按错因</div>' +
-      statBars(selfCauseCounts(selfWrong), selfTotal, '暂无自编错题') +
-      '<div class="dim" style="font-size:12px;margin:10px 0 6px">按模块</div>' +
-      statBars(moduleCountMap(selfWrong, function (id) {
-        var q = RK.getQuestion(id);
-        return q ? RK.moduleName(q.module) : 'unknown';
-      }), selfTotal, '暂无自编错题') + '</div>';
     return h + '</div></div>';
   }
 
@@ -511,10 +469,139 @@
     });
   }
 
+  /* 错题本标签：复用成绩分析 stats-tabs 样式；两个面板常驻 DOM，切换只改可见性 */
+  function renderReviewTabs() {
+    var realOn = reviewTab === 'real';
+    return '<div class="stats-tabs" role="tablist" aria-label="错题本分类">' +
+      '<button type="button" class="stats-tab' + (realOn ? ' active' : '') +
+      '" data-review-tab="real" role="tab" aria-selected="' + realOn +
+      '" aria-controls="review-panel-real">真题错题</button>' +
+      '<button type="button" class="stats-tab' + (realOn ? '' : ' active') +
+      '" data-review-tab="mock" role="tab" aria-selected="' + !realOn +
+      '" aria-controls="review-panel-mock">模拟题错题</button>' +
+      '</div>';
+  }
+
+  /* 标签维度独立统计：真题读 rk_sd_real_wrong，模拟题读 rk_sd_wrong。
+   * 五个维度共用同一组分母（本标签错题数），切换标签只换数据源，不改口径，故两组可直接对比。
+   * 时间维度基于每题最后一次答错时间 ts，是存量结构视角，不是逐次新增趋势。
+   */
+  function reviewStatsData(kind) {
+    var isReal = kind === 'real';
+    var wrong = isReal ? RK.realRecord.wrongAll() : RK.record.wrongAll();
+    var ids = Object.keys(wrong);
+    var causes = {}, modules = {}, status = {};
+    var tiers = [0, 0, 0];
+    var times = [0, 0, 0, 0];
+    var now = Date.now();
+    var week = 7 * 86400000, month = 30 * 86400000;
+
+    ids.forEach(function (id) {
+      var w = wrong[id];
+      var c = w.cause || '未归因';
+      causes[c] = (causes[c] || 0) + 1;
+
+      var q = isReal ? RK.real.get(id) : RK.getQuestion(id);
+      var m = q ? RK.moduleName(q.module) : 'unknown';
+      modules[m] = (modules[m] || 0) + 1;
+
+      var st = isReal ? RK.real.STAGE_LABELS[RK.real.stageOf(w)] : (w.resolved ? '已掌握' : '待攻克');
+      status[st] = (status[st] || 0) + 1;
+
+      var n = Math.max(1, Number(w.count) || 1);
+      tiers[n === 1 ? 0 : n <= 3 ? 1 : 2] += 1;
+
+      var ts = Number(w.ts);
+      if (!ts || !isFinite(ts)) {
+        times[3] += 1;
+      } else {
+        var age = now - ts;
+        if (age <= week) times[0] += 1;
+        else if (age <= month) times[1] += 1;
+        else times[2] += 1;
+      }
+    });
+
+    return { total: ids.length, causes: causes, modules: modules, status: status, tiers: tiers, times: times };
+  }
+
+  function renderReviewStats(kind) {
+    var d = reviewStatsData(kind);
+    var isReal = kind === 'real';
+    var label = isReal ? '真题' : '模拟题';
+    var source = isReal ? 'rk_sd_real_wrong' : 'rk_sd_wrong';
+    var groupTitle = label + '错题（' + d.total + '）';
+
+    var h = '<div class="card mt-16" id="review-stats-' + kind + '">';
+    h += '<div class="card-head"><h2>错题统计 · ' + label + '</h2>' +
+      '<span class="hint">数据源：' + source + ' · ' + d.total + ' 题 · 随错题增删、错因与状态修改实时重算</span></div>';
+    h += '<p class="dim" style="font-size:12.5px;line-height:1.75;margin:0 0 12px">' +
+      '口径：各维度分母均为本标签错题数（' + d.total + '）；两个标签共用同一套维度定义、各自独立计算，不混算。</p>';
+    h += '<h3 style="font-size:14px;margin:4px 0 8px">错因统计</h3>';
+    h += '<div class="stat-grid">';
+    h += '<div class="stat-group"><h3>' + groupTitle + '</h3>' +
+      '<div class="dim" style="font-size:12px;margin-bottom:6px">按错因</div>' +
+      statBars(d.causes, d.total, '暂无错题') +
+      '<div class="dim" style="font-size:12px;margin:10px 0 6px">按模块</div>' +
+      statBars(d.modules, d.total, '暂无错题') + '</div>';
+    h += '<div class="stat-group"><h3>复习 / 掌握状态（' + d.total + '）</h3>' +
+      '<div class="dim" style="font-size:12px;margin-bottom:6px">' +
+      (isReal ? '真题三态：待复习 / 复习中 / 已掌握' : '待攻克 / 已掌握') + '</div>' +
+      statBars(d.status, d.total, '暂无错题') + '</div>';
+    h += '</div>';
+
+    h += '<div class="grid grid-2 stats-chart-grid mt-16">';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>错误次数分层</h2><span class="hint">按 count 累计答错次数</span></div>' +
+      '<div class="chart-wrap"><canvas class="chart" id="review-count-' + kind + '"></canvas></div>' +
+      '<div class="dim mt-8" style="font-size:12px">1 次 / 2-3 次 / 4+ 次；按每题累计答错次数分档，反映顽固错题占比。</div></div>';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>最近答错时间分布</h2><span class="hint">按 ts 存量分桶</span></div>' +
+      '<div class="chart-wrap"><canvas class="chart" id="review-time-' + kind + '"></canvas></div>' +
+      '<div class="dim mt-8" style="font-size:12px">按每题最后一次答错时间分桶；存量结构视角，不是逐次新增趋势。无时间多为旧记录或导入数据。</div></div>';
+    h += '</div>';
+
+    return h + '</div>';
+  }
+
+  /* 隐藏面板里的 canvas 宽度为 0，只画当前可见标签的两张图；切标签时再补画 */
+  function mountReviewStats(el) {
+    var d = reviewStatsData(reviewTab);
+    var count = el.querySelector('#review-count-' + reviewTab);
+    if (count) {
+      RK.drawBars(count, [
+        { label: '1 次', value: d.tiers[0] },
+        { label: '2-3 次', value: d.tiers[1] },
+        { label: '4+ 次', value: d.tiers[2] }
+      ], { height: 200 });
+    }
+    var time = el.querySelector('#review-time-' + reviewTab);
+    if (time) {
+      RK.drawBars(time, [
+        { label: '近 7 天', value: d.times[0] },
+        { label: '近 30 天', value: d.times[1] },
+        { label: '30 天前', value: d.times[2] },
+        { label: '无时间', value: d.times[3] }
+      ], { height: 200 });
+    }
+  }
+
+  /* 错因 / 结论落库后只替换当前标签的统计卡，不整页重渲染，避免收起已展开的详情 */
+  function refreshReviewStats(el) {
+    var old = el.querySelector('#review-stats-' + reviewTab);
+    if (!old || !old.parentNode) return;
+    var box = document.createElement('div');
+    box.innerHTML = renderReviewStats(reviewTab);
+    var fresh = box.firstChild;
+    if (!fresh) return;
+    old.parentNode.replaceChild(fresh, old);
+    mountReviewStats(el);
+  }
+
   /* ============================ 错题本 ============================ */
   RK.router.add('review', {
     title: '错题本',
-    sub: '真题错题置顶重点管理（错因 + 建议 + 三态复习）；自编错题沿用原流程',
+    sub: '真题 / 模拟题分类浏览：真题错题重点管理（错因 + 建议 + 三态复习），模拟题错题沿用原流程',
     render: function () {
       var wrong = RK.record.wrongAll();
       var ids = Object.keys(wrong);
@@ -523,10 +610,12 @@
       var realWrong = RK.realRecord.wrongAll();
       var realStats = RK.realRecord.stats();
 
-      var h = '';
+      var h = renderReviewTabs();
 
-      /* ---------- 真题错题：置顶、独立存储、重点管理 ---------- */
-      h += '<div class="card" id="real-wrong-top"><div class="card-head"><h2>真题错题 · 重点管理</h2>' +
+      /* ---------- 标签页一：真题错题（置顶、独立存储、重点管理） ---------- */
+      h += '<section id="review-panel-real" role="tabpanel" aria-label="真题错题"' +
+        (reviewTab === 'real' ? '' : ' hidden') + '>';
+      h += '<div class="card mt-16" id="real-wrong-top"><div class="card-head"><h2>真题错题 · 重点管理</h2>' +
         '<div class="row-wrap" style="justify-content:flex-end">' +
         '<a class="btn btn-sm btn-soft" href="#/real?w=1">重做待复习真题</a>' +
         '<a class="btn btn-sm btn-ghost" href="#/real">回真题题库</a></div></div>';
@@ -621,12 +710,13 @@
         });
       }
       h += '</div>';
+      h += renderReviewStats('real');
+      h += '</section>';
 
-      /* ---------- 错因统计：真题单独一组置顶 ---------- */
-      h += attributionCard(realStats, wrong);
-
-      /* ---------- 自编错题：原流程保留 ---------- */
-      h += '<div class="grid grid-3">' +
+      /* ---------- 标签页二：模拟题错题（原自编错题流程保留） ---------- */
+      h += '<section id="review-panel-mock" role="tabpanel" aria-label="模拟题错题"' +
+        (reviewTab === 'mock' ? '' : ' hidden') + '>';
+      h += '<div class="grid grid-3 mt-16">' +
         '<div class="card"><div class="kpi"><span class="kpi-label">自编待攻克</span>' +
         '<span class="kpi-value">' + unresolved.length + ' <small>题</small></span></div></div>' +
         '<div class="card"><div class="kpi"><span class="kpi-label">自编已掌握</span>' +
@@ -634,13 +724,17 @@
         '<div class="card"><div class="kpi"><span class="kpi-label">自编收录</span>' +
         '<span class="kpi-value">' + ids.length + ' <small>题</small></span></div></div>' +
         '</div>';
+      h += '<p class="dim" style="font-size:12.5px;line-height:1.75;margin:10px 0 0">' +
+        '口径：刷题、阶段测评与模拟考试中答错的自编题；与「真题错题」分开存储、互不混算。' +
+        '错因、结论与掌握状态沿用原流程。</p>';
 
       if (!ids.length) {
-        h += '<div class="card mt-16">' + RK.ui.empty('自编错题本还是空的。先去刷题或做一套模拟考试，答错的题会自动收录。') +
+        h += '<div class="card mt-16">' + RK.ui.empty('模拟题错题本还是空的。先去刷题或做一套模拟考试，答错的题会自动收录。') +
           '<div class="row-wrap center mt-16" style="justify-content:center"><a class="btn" href="#/practice">去刷题</a>' +
           '<button class="btn btn-ghost" type="button" data-act="template">打开速记表</button>' +
-          '<button class="btn btn-ghost" type="button" data-act="export-csv" disabled title="暂无自编错题可导出">导出 CSV</button>' +
+          '<button class="btn btn-ghost" type="button" data-act="export-csv" disabled title="暂无模拟题错题可导出">导出 CSV</button>' +
           '</div></div>';
+        h += renderReviewStats('mock') + '</section>';
         return h;
       }
 
@@ -712,10 +806,29 @@
         });
         h += '</div>';
       }
+      h += renderReviewStats('mock') + '</section>';
 
       return h;
     },
     mount: function (el) {
+      Array.prototype.forEach.call(el.querySelectorAll('[data-review-tab]'), function (btn) {
+        btn.addEventListener('click', function () {
+          var next = btn.getAttribute('data-review-tab');
+          if (next === reviewTab) return;
+          reviewTab = next;
+          Array.prototype.forEach.call(el.querySelectorAll('[data-review-tab]'), function (tab) {
+            var on = tab.getAttribute('data-review-tab') === reviewTab;
+            tab.classList.toggle('active', on);
+            tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          var realPanel = el.querySelector('#review-panel-real');
+          var mockPanel = el.querySelector('#review-panel-mock');
+          if (realPanel) realPanel.hidden = reviewTab !== 'real';
+          if (mockPanel) mockPanel.hidden = reviewTab !== 'mock';
+          mountReviewStats(el);
+        });
+      });
+
       function closeCauseMenu() {
         var wrap = el.querySelector('[data-cause-select]');
         if (!wrap) return;
@@ -836,6 +949,7 @@
           } else {
             RK.toast(value ? '真题结论已保存' : '已清除真题结论');
           }
+          refreshReviewStats(el);
           return;
         }
 
@@ -853,7 +967,10 @@
         } else {
           RK.toast(value ? '结论已保存' : '已清除结论');
         }
+        refreshReviewStats(el);
       });
+
+      mountReviewStats(el);
 
       return function () {
         document.removeEventListener('click', onDocClick);
