@@ -6,6 +6,8 @@
  * 这里生成带 <meta charset="utf-8"> 的静态 HTML，复用站点样式（assets/css/main.css）。
  *
  * 用法：node tools/build-docs.js
+ *
+ * 行内高亮：@@文本@@ → <mark class="doc-key">（加粗 + 主题色，样式见 assets/css/doc.css）
  */
 'use strict';
 
@@ -33,6 +35,8 @@ function toSup(html) {
 
 function inlineText(s) {
   return toSup(esc(s))
+    /* 关键知识点高亮：@@文本@@ → 加粗 + 主题色 + 浅底（仅正文/表格，代码块不处理） */
+    .replace(/@@([^@\n]+)@@/g, '<mark class="doc-key">$1</mark>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a class="doc-link" href="$2" target="_blank" rel="noopener">$1</a>');
 }

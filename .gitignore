@@ -16,3 +16,4 @@ desktop.ini
 progress/
 # 真题 PDF 原卷；配图已移至 assets/img/real/，随仓库跟踪
 /docs/真题/
+/.trae-html-share-packages/

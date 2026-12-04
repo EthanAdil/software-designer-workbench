@@ -85,6 +85,17 @@ body.doc-body {
 
 .doc strong { font-weight: 650; }
 
+/* 关键知识点：加粗 + 主题色 + 浅底，随浅色/深色主题自动切换 */
+.doc mark.doc-key {
+  color: var(--danger);
+  background: var(--warn-weak);
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .doc a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
 
 .doc a.doc-link { text-decoration: none; }
