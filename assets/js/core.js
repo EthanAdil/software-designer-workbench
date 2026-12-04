@@ -185,6 +185,7 @@ window.RK = window.RK || {};
     wrong: 'wrong',
     exams: 'exams',
     tasks: 'tasks',
+    practiceScores: 'practice_scores',
     realAnswers: 'real_answers',
     realWrong: 'real_wrong',
     realScores: 'real_scores',
@@ -267,6 +268,14 @@ window.RK = window.RK || {};
       var list = RK.store.get(KEYS.exams, []);
       list.push(row);
       RK.store.set(KEYS.exams, list);
+    },
+    /* 自编练习成绩：每次完成练习一条，items 为 [{ id, ok }]，供时间段/题型/考点统计 */
+    practiceScoresAll: function () { return RK.store.get(KEYS.practiceScores, []); },
+    addPracticeScore: function (row) {
+      var list = RK.store.get(KEYS.practiceScores, []);
+      list.push(row);
+      RK.store.set(KEYS.practiceScores, list);
+      return row;
     },
     /* 真题成绩：与 exams 分开存，每次真题练习完成一条 */
     realScoresAll: function () { return RK.store.get(KEYS.realScores, []); },

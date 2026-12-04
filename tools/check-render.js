@@ -221,5 +221,31 @@ const scoreHtml = RK.router.routes.stats.render({});
 if (scoreRow.usedSec !== null) problems.push('无时间戳的成绩记录 usedSec 应为 null');
 if (/undefined|NaN/.test(scoreHtml)) problems.push('真题成绩分析渲染出现 undefined/NaN');
 
+/* 练习会话记录 + 四个页签渲染（2026-12-04） */
+const psBank = RK.bank.morning.filter(q => q.module === 'os').slice(0, 5);
+const psRows = [0, 1].map(k => ({
+  id: 'PS-TEST-' + k, ts: Date.now() - k * 86400000, mode: 'm', title: '操作系统 · 专项练习',
+  total: 5, answered: 5, correct: 2, usedSec: 120,
+  items: psBank.map((q, i) => ({ id: q.id, ok: i < 2 }))
+}));
+sandbox.localStorage.setItem('rk_sd_practice_scores', JSON.stringify(psRows));
+if (RK.record.practiceScoresAll().length !== 2) problems.push('练习会话记录未落盘到 rk_sd_practice_scores');
+['real', 'practice', 'mock', 'unified'].forEach(tab => check('stats', { tab }, 800));
+const practiceHtml = RK.router.routes.stats.render({ tab: 'practice' });
+['练习成绩分析', '刷题数量', '正确率', '历史累计（自编作答）', 'data-ps="kind"', 'data-ps="module"',
+  'data-ps-drill=', 'id="ps-line"', 'id="ps-kind-bars"', 'data-backup-key="practiceScores"'
+].forEach(k => {
+  if (!practiceHtml.includes(k)) problems.push('成绩分析页缺少练习分区内容: ' + k);
+});
+const unifiedHtml = RK.router.routes.stats.render({ tab: 'unified' });
+['综合学习视图', '来源对照', '真题', '自编练习', '测评 / 模考', '近 8 周正确率趋势',
+  '薄弱考点 TOP', '模块掌握度对照', '统一记录流', 'id="un-line"'
+].forEach(k => {
+  if (!unifiedHtml.includes(k)) problems.push('成绩分析页缺少综合视图内容: ' + k);
+});
+if (/undefined|NaN/.test(practiceHtml) || /undefined|NaN/.test(unifiedHtml)) {
+  problems.push('练习 / 综合视图渲染出现 undefined/NaN');
+}
+
 console.log('');
 report(problems, [], '全部视图渲染通过', { errTitle: '' });

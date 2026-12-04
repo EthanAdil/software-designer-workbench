@@ -1,12 +1,15 @@
 /* ==========================================================================
- * r-2026-05.js —— 2026 年上半年 上午卷·专业英语（考生回忆版，单源·待核对）
+ * r-2026-05.js —— 2026 年上半年 上午卷（考生回忆版，单源·待核对）
  * 来源：希赛网公众号《速来估分！26上软考「软件设计师」真题答案已出》
  *       http://mp.weixin.qq.com/s?__biz=Mzg2NDExMzM3Ng==&mid=2247618867&idx=6&sn=553dbf6dee2b810bf0b8000df6b1fa5a
  * 原卷题号 3~7（LLM 与软件设计），5 空共用题干；英文原文仅做断词与空格规范化，
  * 不改词序与选项。2026-11-25 采集，verified=single-source，核对状态「待核对」。
+ * 2026-12-04 配图题补录：第 1~2、8~9、28、35 题原图转存 WebP 后入库；
+ * 第 48 题公开答案与本地原图位数不一致，第 74~75 题无公开答案，维持缺口。
  * ========================================================================== */
 (function (RK) {
   var SRC = 'http://mp.weixin.qq.com/s?__biz=Mzg2NDExMzM3Ng==&mid=2247618867&idx=6&sn=553dbf6dee2b810bf0b8000df6b1fa5a';
+  var E12 = 'https://m.educity.cn/rk/5523479.html';
   var E21 = 'https://m.educity.cn/rk/5523483.html';
   var E31 = 'https://m.educity.cn/rk/5523749.html';
   var E41 = 'https://m.educity.cn/rk/5523750.html';
@@ -16,6 +19,10 @@
   var A21 = 'https://programb.blog.csdn.net/article/details/161895048';
   var A34 = 'http://www.hqwc.cn/a/1382222.html';
   var A61 = 'http://mp.weixin.qq.com/s?__biz=MzYyMTI0MjM2OQ==&mid=2247484615&idx=1&sn=7fad860b70c70712d0195a5b5b4c842e';
+  var LBT = 'https://mp.weixin.qq.com/s?__biz=MzYzNzkyODcyMQ==&mid=2247483890&idx=2&sn=00a2b6fb9fe968e2779538f33ddb79d5';
+  var E7175 = 'https://m.educity.cn/rk/5523754.html';
+  var YYLF = 'https://www.yeyulingfeng.com/a/1376843.html';
+  var YYLF35 = 'https://www.yeyulingfeng.com/a/893359.html';
   var passage ='The emergence of Large Language Models (LLMs) has fundamentally shifted modern software design toward a highly ______ and interactive process. By interpreting complex, often ambiguous business requirements, these models can instantly generate ______ code for various UML diagrams, such as Mermaid or PlantUML, which allows architects to visualize system structures in seconds. Beyond simple visualization, LLMs now act as advanced "reasoning partners" that help technical leaders select the most suitable ______ patterns, such as Microservices or Event-Driven systems, based on specific project constraints like scalability and budget. While these AI tools significantly enhance the ______ between high-level design documents and actual code implementation, human oversight remains indispensable. Professional architects must meticulously verify all AI-generated outputs to prevent technical ______ - plausible but incorrect suggestions ensuring that the final system remains secure, performant and maintainable over the long term.';
 
   RK.real.registerPaper({
@@ -26,9 +33,9 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 48,
-    "absent": "第 1~2、8~9、28、35、48、71~75 等题缺图、答案矛盾或体裁不符；其余题号公开材料未见题面+答案。",
-    "excluded": "第 1~2 题缺程序流程图；第 8~9 题依赖活动图且不同公众号答案不一致；第 28、35、48 题缺图；第 71~75 题公开英语题与原文填空体裁不符；第 16、27 题答案与题面/推导矛盾，维持缺口。",
+    "included": 58,
+    "absent": "第 48 题公开答案与本地原图位数不一致；第 74~75 题无公开答案；第 27 题多源答案矛盾维持缺口；其余题号公开材料未见题面+答案。",
+    "excluded": "第 48 题希赛分段页题面与四选项齐全，但公开答案按九位段号、十一位页号、十二位页内偏移计算，与已定位原图显示的十一位段号、十一位页号、十位页内偏移不符，不自行裁决；第 74~75 题希赛分段页公开题面与选项但无公开答案，不自行补造；公开流传的孤立英语词汇题与原文填空体裁不符，未采信；第 27 题二叉排序树答案三源互斥，维持缺口。",
     "source": SRC,
     "sourceLabel": "希赛网公众号（考生回忆版·待核对）",
     "answerSource": "希赛网公众号回忆版答案（待核对）",
@@ -37,11 +44,39 @@
     "verified": "single-source",
     "pending": false,
     "verifyNote": "单源录入·待核对",
-    "sourceNote": "2026-12-02 补充：第 3~7 题维持希赛公众号原文；新增题面取自希赛网分段页，答案取自希赛公众号答案回忆、CSDN 题目总结或个人学习笔记页。题面与答案分源但逐题匹配，仍按单源·待核对管理。第 16、27、35 题存在选项/答案矛盾，未入库。",
-    "sourceScope": "希赛网分段页、希赛公众号、CSDN、夜雨聆风、个人学习笔记页；人人文库多份 2026 真题卷与已核对题号错位，未采信"
+    "sourceNote": "2026-12-02 补充：第 3~7 题维持希赛公众号原文；新增题面取自希赛网分段页，答案取自希赛公众号答案回忆、CSDN 题目总结或个人学习笔记页。2026-12-04 裁定：第 16 题子网掩码取 255.255.255.224，罗卜头公众号与希赛详细复盘均给出该值且四选项齐全，CSDN 161442842 的答案与自身推导矛盾，故按可核对值补入；第 71~73 题希赛分段页给出真实中文题面，个人学习笔记/CSDN 与夜雨聆风给出答案，按题面补入。第 1~2 题流程图原图 https://img.kuaiwenyun.com/images/article/2026-05/963/Uvk5TAMKbh.png 、第 8~9 题活动图原图 https://img.kuaiwenyun.com/images/article/2026-05/161/zyVdPjRSx5.png 、第 28 题地址变换图 https://img.kuaiwenyun.com/images/article/2026-05/382/TtT5kKBb8N.png 、第 35 题邻接矩阵图 https://img.kuaiwenyun.com/images/article/2026-05/136/GjQhNCXQu1.png 、第 48 题段页式地址结构图 https://img.kuaiwenyun.com/images/article/2026-05/203/cFqzD9ghJH.png 、第 74~75 题状态机图 https://img.kuaiwenyun.com/images/article/2026-05/65/v9tzqJAgjy.png 均已定位；按活动图逐边计算最长工期 64、关键路径 3 条，与希赛及罗卜头答案一致，另一复盘文章的 2 条为误。2026-12-04 配图题续补：六张原图均已下载并转存为 assets/img/real/2026-05/ 下的 WebP（q01-flow、q08-activity、q28-address、q35-matrix、q48-segment、q74-state）。第 1~2、8~9 题题面取自希赛分段页 5523479，答案取自希赛与罗卜头公众号答案页，按流程图复核语句覆盖 2、路径覆盖 8、McCabe 5，按活动图逐边复核最长工期 64、关键路径 3 条，故补入；第 28 题题面取自希赛 5523483，答案取 CSDN 161895048，按原图页表复核 9000 对应物理地址 21288，故补入；第 35 题题面取自希赛 5523749，答案取夜雨聆风 893359，按原图矩阵复核为有向强连通，故补入；个人学习笔记 1382222 对该矩阵给出的“不连通”结论与矩阵可达性不符，未采。第 48 题公开答案按九位段号、十一位页号、十二位页内偏移得出 512 段/2048 页/4K，与本地原图 31~21、20~10、9~0 的位数划分不符，未找到与该原图一致的公开答案，维持缺口；第 74~75 题希赛 5523754 已公开题面与选项但无公开答案，仅存档状态机图维持缺口。第 27 题二叉排序树三源答案互斥，不自行裁决。",
+    "sourceScope": "希赛网分段页、希赛公众号、罗卜头公众号、CSDN、夜雨聆风、个人学习笔记页；人人文库多份 2026 真题卷与已核对题号错位，未采信"
   });
 
   RK.real.register([
+    {
+      "id": "ZR-2026-05-001", "paper": "2026-05", "no": 1,
+      "module": "software-engineering", "topic": "白盒测试·语句覆盖与路径覆盖",
+      "kind": "figure-choice",
+      "figures": [
+        {"src": "assets/img/real/2026-05/q01-flow.webp", "alt": "程序流程图：Start 经 S1 到 J1，真分支到 S2、假分支到 S3，汇合到 J2；J2 真分支经 S4 到 J3，J3 真分支经 S6、假分支直接汇合；J2 假分支经 S5 到 J4，J4 真分支退出、假分支经 S7 回到 S5；最后经 S8 到 End", "caption": "图 1-1 白盒测试流程图"}
+      ],
+      "stem": "以下流程图中，要进行语句覆盖和路径覆盖测试，则需要的最少测试用例数分别为____。",
+      "options": ["2和6", "2和8", "4和8", "4和6"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网考生回忆版题面", "sourceUrl": E12,
+      "answerSource": "希赛公众号答案回忆（与罗卜头公众号一致，单源·待核对）", "answerSourceUrl": A14,
+      "explanationSource": "依据原图与白盒测试定义自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2026-05-002", "paper": "2026-05", "no": 2,
+      "module": "software-engineering", "topic": "白盒测试·McCabe 环路复杂度",
+      "kind": "figure-choice",
+      "figures": [
+        {"src": "assets/img/real/2026-05/q01-flow.webp", "alt": "程序流程图：Start 经 S1 到 J1，真分支到 S2、假分支到 S3，汇合到 J2；J2 真分支经 S4 到 J3，J3 真分支经 S6、假分支直接汇合；J2 假分支经 S5 到 J4，J4 真分支退出、假分支经 S7 回到 S5；最后经 S8 到 End", "caption": "图 1-1 白盒测试流程图"}
+      ],
+      "stem": "采用 McCabe 度量法计算该程序的环路复杂度为____。",
+      "options": ["4", "5", "6", "3"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网考生回忆版题面", "sourceUrl": E12,
+      "answerSource": "希赛公众号答案回忆（与罗卜头公众号一致，单源·待核对）", "answerSourceUrl": A14,
+      "explanationSource": "依据原图与 McCabe 公式自编（待核对）", "verified": "single-source"
+    },
     {
       "id": "ZR-2026-05-003", "paper": "2026-05", "no": 3,
       "module": "english", "topic": "LLM 与软件设计",
@@ -78,6 +113,34 @@
       "answer": 3, "explanation": "来源未提供解析，依据短文语境自编；单源回忆版，待核对。", "group": 5, "blank": 5
     },
     {
+      "id": "ZR-2026-05-008", "paper": "2026-05", "no": 8,
+      "module": "software-engineering", "topic": "进度管理·关键路径长度",
+      "kind": "figure-choice",
+      "figures": [
+        {"src": "assets/img/real/2026-05/q08-activity.webp", "alt": "项目活动图：A 分向 B、C、D，经 E、F、G、H、I、J、K 汇入 L；边上持续时间为 A→B21、A→C18、A→D16、B→E15、C→E14、C→F18、C→G20、D→F20、D→G24、E→H10、F→H12、F→I10、G→J8、H→L16、I→L10、J→K10、K→L6", "caption": "图 8-1 项目活动图"}
+      ],
+      "stem": "下图是一个软件项目的活动图，其中顶点表示项目里程碑，连接顶点的边表示包含的活动，边上的权重表示活动的持续时间（天），则关键路径长度为____天。",
+      "options": ["62", "64", "58", "56"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网考生回忆版题面", "sourceUrl": E12,
+      "answerSource": "希赛公众号答案回忆（与罗卜头公众号一致，单源·待核对）", "answerSourceUrl": A14,
+      "explanationSource": "依据活动图逐边推演自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2026-05-009", "paper": "2026-05", "no": 9,
+      "module": "software-engineering", "topic": "进度管理·关键路径条数",
+      "kind": "figure-choice",
+      "figures": [
+        {"src": "assets/img/real/2026-05/q08-activity.webp", "alt": "项目活动图：A 分向 B、C、D，经 E、F、G、H、I、J、K 汇入 L；边上持续时间为 A→B21、A→C18、A→D16、B→E15、C→E14、C→F18、C→G20、D→F20、D→G24、E→H10、F→H12、F→I10、G→J8、H→L16、I→L10、J→K10、K→L6", "caption": "图 8-1 项目活动图"}
+      ],
+      "stem": "该活动图中，一共有____条关键路径。",
+      "options": ["4", "3", "2", "1"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网考生回忆版题面", "sourceUrl": E12,
+      "answerSource": "希赛公众号答案回忆（与罗卜头公众号一致，单源·待核对）", "answerSourceUrl": A14,
+      "explanationSource": "依据活动图逐边推演自编（待核对）", "verified": "single-source"
+    },
+    {
       "id": "ZR-2026-05-014", "paper": "2026-05", "no": 14,
       "module": "oo-uml", "topic": "类与对象关系",
       "stem": "以下关于面向对象技术中类和对象的关系描述，正确的是____；____体现了类和对象的关系。",
@@ -96,6 +159,16 @@
       "source": "希赛网考生回忆版题面", "sourceUrl": "https://www.educity.cn/rk/5523482.html",
       "answerSource": "希赛公众号答案回忆（单源·待核对）", "answerSourceUrl": A14,
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2026-05-016", "paper": "2026-05", "no": 16,
+      "module": "network", "topic": "C 类地址子网掩码",
+      "stem": "若 C 类地址每个子网主机数是 30 台，则子网掩码是____。",
+      "options": ["255.255.255.192", "255.255.255.0", "255.255.255.224", "255.255.255.248"],
+      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "罗卜头考证公众号考生回忆版（完整题面）", "sourceUrl": LBT,
+      "answerSource": "罗卜头考证公众号回忆版答案，与希赛详细复盘一致（裁定后单源）", "answerSourceUrl": LBT,
+      "explanationSource": "依据子网划分计算与公开解析自编（待核对）", "verified": "single-source"
     },
     {
       "id": "ZR-2026-05-021", "paper": "2026-05", "no": 21,
@@ -158,6 +231,20 @@
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
     },
     {
+      "id": "ZR-2026-05-028", "paper": "2026-05", "no": 28,
+      "module": "os", "topic": "页式存储地址变换",
+      "kind": "figure-choice",
+      "figures": [
+        {"src": "assets/img/real/2026-05/q28-address.webp", "alt": "地址变换图：控制寄存器含页表长度与页表地址；逻辑地址为十进制 9000；页表中页号 0、1、2 分别对应页框号 3、2、5；输出为物理地址 a", "caption": "图 28-1 页式地址变换示意图"}
+      ],
+      "stem": "页式存储系统的逻辑地址是由页号和页内地址两部分组成。假定页面的大小为 4K，地址变换过程如下图所示，图中逻辑地址用十进制表示。图中的逻辑地址经过变换后的十进制物理地址 a 应为____。",
+      "options": ["9000", "21288", "13096", "41768"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网考生回忆版题面", "sourceUrl": E21,
+      "answerSource": "CSDN 题目总结答案（单源·待核对）", "answerSourceUrl": A21,
+      "explanationSource": "依据原图页表与分页公式自编（待核对）", "verified": "single-source"
+    },
+    {
       "id": "ZR-2026-05-034", "paper": "2026-05", "no": 34,
       "module": "oo-uml", "topic": "继承",
       "stem": "以动物分类为例，猫是一种动物，猫不需要重新定义“呼吸”和“睡觉”的方法，直接使用动物类的方法，这一面向对象技术是____。",
@@ -166,6 +253,20 @@
       "source": "希赛网考生回忆版题面", "sourceUrl": E31,
       "answerSource": "个人学习笔记答案（单源·待核对）", "answerSourceUrl": A34,
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2026-05-035", "paper": "2026-05", "no": 35,
+      "module": "ds-algorithm", "topic": "图的邻接矩阵与强连通",
+      "kind": "figure-choice",
+      "figures": [
+        {"src": "assets/img/real/2026-05/q35-matrix.webp", "alt": "七阶带权邻接矩阵，无穷表示无边；有限值边包括 1→2 为 12、1→7 为 8、2→4 为 11、3→1 为 10、3→7 为 9、4→7 为 8、5→3 为 11、6→4 为 15、6→5 为 8、7→2 为 13、7→5 为 12、7→6 为 8", "caption": "图 35-1 带权有向图邻接矩阵"}
+      ],
+      "stem": "某图的邻接矩阵如下所示，以下叙述中正确的是____。",
+      "options": ["该图是无向图且具有唯一的最小生成树", "该图是有向图且具有唯一的拓扑序列", "该图是有向图且强连通", "该图是无向图且不连通"],
+      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网考生回忆版题面", "sourceUrl": E31,
+      "answerSource": "夜雨聆风逐题解析页答案（单源·待核对）", "answerSourceUrl": YYLF35,
+      "explanationSource": "依据原图可达性复核自编（待核对）", "verified": "single-source"
     },
     {
       "id": "ZR-2026-05-036", "paper": "2026-05", "no": 36,
@@ -505,6 +606,36 @@
       "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
       "source": "希赛网考生回忆版题面", "sourceUrl": E61,
       "answerSource": "希赛公众号答案回忆（单源·待核对）", "answerSourceUrl": A61,
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2026-05-071", "paper": "2026-05", "no": 71,
+      "module": "security", "topic": "WannaCry 与 SMB 漏洞",
+      "stem": "WannaCry（永恒之蓝）是利用____协议漏洞进行攻击的恶意代码，用于获取系统最高权限。",
+      "options": ["SSH", "SMB", "HTTP", "TCP"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网考生回忆版题面", "sourceUrl": E7175,
+      "answerSource": "个人学习笔记/CSDN 解析与夜雨聆风软题库答案一致（单源·待核对）", "answerSourceUrl": A34,
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2026-05-072", "paper": "2026-05", "no": 72,
+      "module": "software-engineering", "topic": "软件文档一致性",
+      "stem": "以下关于软件文档的叙述中，正确的是____。",
+      "options": ["项目结束后再补写文档即可", "文档应与软件产品保持一致", "文档内容越详细质量越高", "敏捷开发不需要任何文档"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网考生回忆版题面", "sourceUrl": E7175,
+      "answerSource": "个人学习笔记/CSDN 回忆版答案（单源·待核对）", "answerSourceUrl": A34,
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2026-05-073", "paper": "2026-05", "no": 73,
+      "module": "standard-law", "topic": "计算机软件保护条例",
+      "stem": "根据《计算机软件保护条例》，以下说法错误的是____。",
+      "options": ["受保护的软件必须固化在有形物体上，如硬盘、光盘、软盘等", "接受他人委托而进行开发的软件，其著作权的归属应由委托人与受托人签订书面合同约定；如果没有签订合同或在合同中未规定，则其著作权由受托人享有", "如果开发者在单位或组织任职期间所开发的软件符合一定条件，则软件著作权应归单位或组织所有", "用户为了研究某软件内含的思想和原理，以安装、储存、显示等方式使用该软件的复制品，可不向软件著作权人支付报酬，但必须经其许可"],
+      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网考生回忆版题面", "sourceUrl": E7175,
+      "answerSource": "个人学习笔记/CSDN 回忆版答案（单源·待核对）", "answerSourceUrl": A34,
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
     }
   ]);

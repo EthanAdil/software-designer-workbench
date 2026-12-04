@@ -255,7 +255,7 @@
 
   /* ---------------- 导出备份：版本、分类与结构说明 ----------------
    * v1（旧备份）：仅 exportedAt + answers / wrong / exams / tasks，继续兼容导入。
-   * v2：新增 _meta（format / version / mode / categories / schema），根字段按需包含 9 类；
+   * v2：新增 _meta（format / version / mode / categories / schema），根字段按需包含 10 类；
    *     _meta.categories 决定恢复时覆盖哪些类别，未包含的类别保持本机不变。
    *     真题成绩记录（realScores）在 v2 内扩展，旧备份缺此类时导入跳过。
    */
@@ -274,6 +274,9 @@
     { key: 'tasks', label: '计划打卡', store: 'tasks', type: 'object',
       desc: '任务 id → true',
       read: function () { return RK.tasks.all(); } },
+    { key: 'practiceScores', label: '练习成绩记录', store: 'practice_scores', type: 'array',
+      desc: '数组，每次完成自编练习一条：{ id, ts, mode, title, total, answered, correct, usedSec, items }；items 为 [{ id, ok }]，题型/模块/考点按题号派生',
+      read: function () { return RK.record.practiceScoresAll(); } },
     { key: 'realAnswers', label: '真题作答', store: 'real_answers', type: 'object',
       desc: '真题 id → { right, wrong, last, ts }，与自编作答相互独立',
       read: function () { return RK.realRecord.answersAll(); } },
@@ -1748,26 +1751,719 @@
     });
   }
 
-  function renderStatsTabs() {
-    var realOn = statsTab === 'real';
-    return '<div class="stats-tabs" role="tablist" aria-label="成绩分析分类">' +
-      '<button type="button" class="stats-tab' + (realOn ? ' active' : '') + '" data-stats-tab="real" role="tab" aria-selected="' + realOn + '">真题分析</button>' +
-      '<button type="button" class="stats-tab' + (realOn ? '' : ' active') + '" data-stats-tab="mock" role="tab" aria-selected="' + !realOn + '">模拟题分析</button>' +
+  /* ---------------- 自编练习成绩分析：一次完成练习一条会话记录 ----------------
+   * 题型 / 模块 / 考点由 items[].id 在 qIndex 上派生，不在记录里冗余；
+   * 历史累计作答（无会话时间）单独展示，不伪装成会话记录。
+   */
+  var psFilter = { kinds: [], modules: [], modes: [], range: 'all' };
+  var psDrill = null;
+
+  var KIND_LABELS = {
+    choice: '选择题', 'figure-choice': '看图选择', 'table-choice': '表格选择',
+    'code-choice': '代码选择', 'table-fill': '表格填空', 'code-fill': '代码填空',
+    'figure-short': '看图简答', case: '案例题'
+  };
+  function kindLabel(kind) { return KIND_LABELS[kind] || kind || '选择题'; }
+  function psModeLabel(mode) {
+    return mode === 'm' ? '模块专项' : mode === 'c' ? '自选模块' : mode === 'w' ? '错题重做' : '随机练习';
+  }
+
+  function psItems(list) {
+    var out = [];
+    (list || []).forEach(function (r) {
+      (r.items || []).forEach(function (it) {
+        var q = RK.qIndex[it.id];
+        if (!q) return;
+        out.push({ id: it.id, q: q, ok: !!it.ok, ts: r.ts, rec: r });
+      });
+    });
+    return out;
+  }
+
+  function psInRange(ts) {
+    var span = psFilter.range === '7d' ? 7 * 86400000 : psFilter.range === '30d' ? 30 * 86400000 : 0;
+    return !span || !!(ts && ts >= Date.now() - span);
+  }
+
+  function psFiltered() {
+    return RK.record.practiceScoresAll().filter(function (r) {
+      if (!psInRange(r.ts)) return false;
+      if (psFilter.modes.length && psFilter.modes.indexOf(r.mode) < 0) return false;
+      if (psFilter.kinds.length || psFilter.modules.length) {
+        var hit = (r.items || []).some(function (it) {
+          var q = RK.qIndex[it.id];
+          if (!q) return false;
+          if (psFilter.kinds.length && psFilter.kinds.indexOf(q.kind || 'choice') < 0) return false;
+          if (psFilter.modules.length && psFilter.modules.indexOf(q.module) < 0) return false;
+          return true;
+        });
+        if (!hit) return false;
+      }
+      return true;
+    }).sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+  }
+
+  function psFilteredItems(list) {
+    return psItems(list).filter(function (it) {
+      if (psFilter.kinds.length && psFilter.kinds.indexOf(it.q.kind || 'choice') < 0) return false;
+      if (psFilter.modules.length && psFilter.modules.indexOf(it.q.module) < 0) return false;
+      return true;
+    });
+  }
+
+  function psMastery(items) {
+    var out = {};
+    RK.MODULES.forEach(function (m) { out[m.key] = { key: m.key, total: 0, right: 0, rate: null }; });
+    items.forEach(function (it) {
+      var row = out[it.q.module];
+      if (!row) return;
+      row.total += 1;
+      if (it.ok) row.right += 1;
+    });
+    RK.MODULES.forEach(function (m) {
+      var row = out[m.key];
+      row.rate = row.total ? row.right / row.total : null;
+    });
+    return out;
+  }
+
+  function psTopicDrill(items, moduleKey) {
+    var byTopic = {};
+    items.forEach(function (it) {
+      if (it.q.module !== moduleKey) return;
+      var t = it.q.topic || '未标注考点';
+      var row = byTopic[t] || (byTopic[t] = { topic: t, total: 0, right: 0 });
+      row.total += 1;
+      if (it.ok) row.right += 1;
+    });
+    return Object.keys(byTopic).map(function (k) {
+      var r = byTopic[k];
+      r.rate = r.right / r.total;
+      return r;
+    }).sort(function (a, b) { return a.rate - b.rate; });
+  }
+
+  function psAdvice(items, info) {
+    var weak = RK.MODULES.map(function (m) {
+      var s = info[m.key];
+      return { key: m.key, name: m.name, weight: m.weight, rate: s.rate, total: s.total };
+    }).filter(function (x) { return x.rate !== null && x.rate < 0.60 && x.total >= 3; })
+      .sort(function (a, b) { return a.rate - b.rate; });
+    var topics = {};
+    items.forEach(function (it) {
+      var k = it.q.module + '|' + (it.q.topic || '未标注考点');
+      var row = topics[k] || (topics[k] = { key: k, module: it.q.module, topic: it.q.topic || '未标注考点', total: 0, right: 0 });
+      row.total += 1;
+      if (it.ok) row.right += 1;
+    });
+    var weakTopics = Object.keys(topics).map(function (k) {
+      var r = topics[k];
+      r.rate = r.right / r.total;
+      return r;
+    }).filter(function (x) { return x.rate < 0.60 && x.total >= 3; })
+      .sort(function (a, b) { return a.rate - b.rate; }).slice(0, 3);
+    var ranked = weak.slice().map(function (x) {
+      return { key: x.key, name: x.name, score: x.weight * (1 - x.rate) + 0.05 * Math.min(x.total, 10) };
+    }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+    return { weak: weak.slice(0, 3), weakTopics: weakTopics, ranked: ranked, hasScores: items.length > 0 };
+  }
+
+  function psSelect(attr, label, options) {
+    var field = attr === 'kind' ? 'kinds' : attr === 'module' ? 'modules' : 'modes';
+    var current = attr === 'range' ? psFilter.range : (psFilter[field].length ? psFilter[field][0] : '');
+    var allOn = !current || current === 'all';
+    var found = allOn;
+    var h = '<label>' + label + ' <select data-ps="' + attr + '"><option value=""' +
+      (allOn ? ' selected' : '') + '>全部</option>';
+    options.forEach(function (o) {
+      var on = !allOn && String(o.value) === String(current);
+      if (on) found = true;
+      h += '<option value="' + U.esc(o.value) + '"' + (on ? ' selected' : '') + '>' + U.esc(o.label) + '</option>';
+    });
+    if (!found) h += '<option value="' + U.esc(current) + '" selected>' + U.esc(current) + '</option>';
+    return h + '</select></label>';
+  }
+
+  function renderPracticeStats() {
+    var all = RK.record.practiceScoresAll();
+    var list = psFiltered();
+    var items = psFilteredItems(list);
+    var info = psMastery(items);
+    var adv = psAdvice(items, info);
+
+    var h = '<div class="card mt-16" id="practice-stats">';
+    h += '<div class="card-head"><h2>练习成绩分析</h2>' +
+      '<span class="hint">自编刷题 · 完成一次练习记一条 · 与真题 / 测评模考分开统计</span></div>';
+
+    h += '<div class="rs-advice"><div class="rs-advice-title">复习建议 · 基于自编练习</div>';
+    if (!adv.hasScores) {
+      h += RK.ui.empty('完成一次自编练习后生成复习建议');
+    } else if (!adv.weak.length && !adv.weakTopics.length) {
+      h += '<div class="dim" style="font-size:12.5px">当前没有正确率低于 60%（且样本 ≥ 3 题）的薄弱模块或考点，保持节奏。</div>';
+    } else {
+      h += '<div class="rs-advice-grid">';
+      h += '<div><div class="rs-advice-sub">薄弱模块</div>';
+      adv.weak.forEach(function (x) {
+        h += '<div class="rs-advice-row"><a href="#/practice?m=' + encodeURIComponent(x.key) + '">' + U.esc(x.name) + '</a>' +
+          '<span class="dim mono">' + U.pct(x.rate) + ' · ' + x.total + ' 题</span>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-ps-drill="' + U.esc(x.key) + '">考点下钻</button></div>';
+      });
+      if (!adv.weak.length) h += '<div class="dim" style="font-size:12px">暂无薄弱模块</div>';
+      h += '</div><div><div class="rs-advice-sub">薄弱考点</div>';
+      adv.weakTopics.forEach(function (x) {
+        h += '<div class="rs-advice-row"><span>' + U.esc(RK.moduleName(x.module)) + ' · ' + U.esc(x.topic) + '</span>' +
+          '<span class="dim mono">' + U.pct(x.rate) + ' · ' + x.total + ' 题</span></div>';
+      });
+      if (!adv.weakTopics.length) h += '<div class="dim" style="font-size:12px">暂无薄弱考点（样本 ≥ 3 题）</div>';
+      h += '</div><div><div class="rs-advice-sub">复习优先级</div>';
+      adv.ranked.forEach(function (x, i) {
+        h += '<div class="rs-advice-row"><span class="badge ' +
+          (i === 0 ? 'badge-bad' : i === 1 ? 'badge-warn' : 'badge-plain') + '">' + (i + 1) + '</span>' +
+          U.esc(x.name) + '<span class="dim mono">' + x.score.toFixed(1) + '</span></div>';
+      });
+      if (!adv.ranked.length) h += '<div class="dim" style="font-size:12px">暂无需要优先回炉的模块</div>';
+      h += '</div></div>';
+    }
+    h += '</div>';
+
+    var legacy = RK.record.answersAll();
+    var legacyTotal = 0, legacyRight = 0;
+    Object.keys(legacy).forEach(function (id) {
+      var a = legacy[id] || {};
+      legacyTotal += (a.right || 0) + (a.wrong || 0);
+      legacyRight += (a.right || 0);
+    });
+    h += '<div class="card mt-16" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>历史累计（自编作答）</h2><span class="hint">逐题累计 · 无会话时间，不计入 KPI / 趋势</span></div>' +
+      (legacyTotal ? '<div class="grid grid-3">' +
+        '<div class="kpi"><span class="kpi-label">累计作答</span><span class="kpi-value">' + legacyTotal + ' <small>题次</small></span></div>' +
+        '<div class="kpi"><span class="kpi-label">累计答对</span><span class="kpi-value">' + legacyRight + ' <small>题次</small></span></div>' +
+        '<div class="kpi"><span class="kpi-label">累计正确率</span><span class="kpi-value">' + U.pct(legacyRight / legacyTotal) + '</span></div>' +
+        '</div>' : RK.ui.empty('暂无自编作答记录')) +
+      '<div class="dim mt-8" style="font-size:12px">练习会话记录功能上线前的逐题作答仍在这里可见；它只有累计值与最近作答时间，无法还原到某次练习，因此不参与下方按时间段的统计。</div>' +
       '</div>';
+
+    var right = items.filter(function (it) { return it.ok; }).length;
+    var rate = items.length ? right / items.length : null;
+    var lastItems = list.length ? psFilteredItems([list[list.length - 1]]) : [];
+    var lastRight = lastItems.filter(function (it) { return it.ok; }).length;
+    h += '<div class="grid grid-4 mt-16">' +
+      '<div class="kpi"><span class="kpi-label">练习场次</span><span class="kpi-value">' + list.length + ' <small>次</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">刷题数量</span><span class="kpi-value">' + items.length + ' <small>题次</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">正确率</span><span class="kpi-value">' + U.pct(rate) + '</span></div>' +
+      '<div class="kpi"><span class="kpi-label">最近正确率</span><span class="kpi-value">' +
+        U.pct(lastItems.length ? lastRight / lastItems.length : null) + '</span></div>' +
+      '</div>';
+
+    var kinds = [];
+    items.forEach(function (it) {
+      var k = it.q.kind || 'choice';
+      if (kinds.indexOf(k) < 0) kinds.push(k);
+    });
+    h += '<div class="rs-filter mt-16" id="ps-filter">' +
+      psSelect('range', '时间', [{ value: '7d', label: '近 7 天' }, { value: '30d', label: '近 30 天' }]) +
+      psSelect('kind', '题型', kinds.map(function (k) { return { value: k, label: kindLabel(k) }; })) +
+      psSelect('module', '模块', RK.MODULES.map(function (m) { return { value: m.key, label: m.short }; })) +
+      psSelect('mode', '模式', [{ value: 'r', label: '随机练习' }, { value: 'm', label: '模块专项' },
+        { value: 'c', label: '自选模块' }, { value: 'w', label: '错题重做' }]) +
+      '<button type="button" class="btn btn-sm btn-ghost" data-act="ps-clear">清空筛选</button></div>';
+    h += '<div class="dim mt-8" style="font-size:12px">共 ' + all.length + ' 条会话记录，当前 ' + list.length +
+      ' 条 / ' + items.length + ' 题次。时间按完成时刻筛选；题型取题目 kind、模块 / 考点取题目元数据；筛选同时作用于 KPI、图表、记录表与考点下钻，不落盘。</div>';
+
+    if (psDrill && RK.MODULE_MAP[psDrill]) {
+      var drillRows = psTopicDrill(items, psDrill);
+      h += '<div class="rs-drill mt-8">';
+      h += '<div class="row" style="justify-content:space-between">' +
+        '<div class="rs-advice-sub">考点下钻 · ' + U.esc(RK.moduleName(psDrill)) + '（按练习题目 topic 聚合）</div>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-ps-drill="">收起</button></div>';
+      if (!drillRows.length) h += RK.ui.empty('该模块在当前筛选下暂无练习作答');
+      else {
+        h += '<table class="table"><thead><tr><th>考点（topic）</th><th>作答</th><th>正确率</th><th>评价</th></tr></thead><tbody>';
+        drillRows.forEach(function (x) {
+          h += '<tr><td>' + U.esc(x.topic) + '</td><td class="mono">' + x.right + ' / ' + x.total + '</td>' +
+            '<td>' + RK.ui.bar(x.rate) + '<span class="dim" style="font-size:12px">' + U.pct(x.rate) + '</span></td>' +
+            '<td>' + (x.rate < 0.6 ? RK.ui.badge('薄弱', 'badge-bad') :
+              x.rate < 0.8 ? RK.ui.badge('待巩固', 'badge-warn') : RK.ui.badge('扎实', 'badge-ok')) + '</td></tr>';
+        });
+        h += '</tbody></table>';
+      }
+      h += '</div>';
+    }
+
+    h += '<div class="grid grid-2 stats-chart-grid mt-16">';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>练习正确率趋势</h2><span class="hint">最近 12 次 · 虚线 60%</span></div>' +
+      (list.length >= 2 ? '<div class="chart-wrap"><canvas class="chart" id="ps-line"></canvas></div>' :
+        RK.ui.empty('至少完成两次练习后显示趋势')) +
+      '<div class="dim mt-8" style="font-size:12px">横轴为「第 N 次」练习，按完成时间升序等距铺开。</div></div>';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>模块掌握度雷达</h2><span class="hint">练习逐题正确率 · 每圈 25%</span></div>' +
+      '<div class="chart-wrap"><canvas class="chart" id="ps-radar"></canvas></div>' +
+      '<div class="dim mt-8" style="font-size:12px">按当前筛选后的练习作答计算；未练模块落在圆心。</div></div>';
+    h += '</div>';
+
+    h += '<div class="grid grid-2 stats-chart-grid mt-16">';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>题型正确率</h2><span class="hint">按题目 kind 聚合</span></div>' +
+      (items.length ? '<div class="chart-wrap"><canvas class="chart" id="ps-kind-bars"></canvas></div>' :
+        RK.ui.empty('当前筛选条件下没有练习作答')) + '</div>';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>场次正确率分布</h2><span class="hint">按筛选后的练习场次分档</span></div>' +
+      (list.length ? '<div class="chart-wrap"><canvas class="chart" id="ps-dist"></canvas></div>' :
+        RK.ui.empty('当前筛选条件下没有练习记录')) + '</div>';
+    h += '</div>';
+
+    h += '<div class="divider"></div><h3 style="font-size:14px;margin-bottom:8px">练习记录 <span class="dim mono">' +
+      list.length + ' / ' + all.length + '</span></h3>';
+    if (!list.length) {
+      h += RK.ui.empty(all.length ? '当前筛选条件下没有记录' : '还没有练习记录，完成一次刷题后自动生成');
+    } else {
+      h += '<table class="table"><thead><tr><th>日期</th><th>模式</th><th>题量</th><th>答对</th>' +
+        '<th>正确率</th><th>用时</th><th>覆盖模块</th></tr></thead><tbody>';
+      list.slice().reverse().forEach(function (r) {
+        var rItems = psFilteredItems([r]);
+        var mods = [];
+        rItems.forEach(function (it) {
+          if (mods.indexOf(it.q.module) < 0) mods.push(it.q.module);
+        });
+        var modText = mods.length > 3 ? mods.slice(0, 3).map(RK.moduleName).join('/') + ' 等 ' + mods.length + ' 个' :
+          mods.map(RK.moduleName).join('/');
+        var rRight = rItems.filter(function (it) { return it.ok; }).length;
+        var rRate = rItems.length ? rRight / rItems.length : null;
+        h += '<tr><td class="dim nowrap">' + U.fmtDateTime(r.ts) + '</td>' +
+          '<td class="dim">' + psModeLabel(r.mode) + '</td>' +
+          '<td class="mono">' + rRight + ' / ' + rItems.length + ' <span class="dim">(' + r.total + ')</span></td>' +
+          '<td class="mono">' + rRight + '</td>' +
+          '<td>' + RK.ui.bar(rRate) + '<span class="dim" style="font-size:12px">' + U.pct(rRate) + '</span></td>' +
+          '<td class="dim">' + (r.usedSec === undefined || r.usedSec === null ? '—' : U.fmtDuration(r.usedSec)) + '</td>' +
+          '<td>' + U.esc(modText || '—') + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function mountPracticeStats(el) {
+    var list = psFiltered();
+    var items = psFilteredItems(list);
+
+    var line = el.querySelector('#ps-line');
+    if (line && list.length >= 2) {
+      RK.drawLine(line, [list.slice(-12).map(function (r) {
+        var rows = psFilteredItems([r]);
+        var ok = rows.filter(function (it) { return it.ok; }).length;
+        return Math.round((rows.length ? ok / rows.length : 0) * 100);
+      })], { max: 100, passLine: 60, height: 220, colors: ['#0ea5a4'] });
+    }
+
+    var radar = el.querySelector('#ps-radar');
+    if (radar) {
+      var info = psMastery(items);
+      RK.drawRadar(radar, RK.MODULES.map(function (m) {
+        var s = info[m.key];
+        return { label: m.short, value: s.rate === null ? 0 : s.rate, color: m.color };
+      }));
+    }
+
+    var kindBars = el.querySelector('#ps-kind-bars');
+    if (kindBars) {
+      var byKind = {};
+      items.forEach(function (it) {
+        var k = it.q.kind || 'choice';
+        var row = byKind[k] || (byKind[k] = { total: 0, right: 0 });
+        row.total += 1;
+        if (it.ok) row.right += 1;
+      });
+      RK.drawBars(kindBars, Object.keys(byKind).map(function (k) {
+        var row = byKind[k];
+        return { label: kindLabel(k) + ' · ' + row.total + ' 题', value: row.right / row.total };
+      }), { max: 1, height: 200 });
+    }
+
+    var dist = el.querySelector('#ps-dist');
+    if (dist) {
+      var buckets = [0, 0, 0, 0];
+      list.forEach(function (r) {
+        var rows = psFilteredItems([r]);
+        var ok = rows.filter(function (it) { return it.ok; }).length;
+        var p = (rows.length ? ok / rows.length : 0) * 100;
+        buckets[p < 60 ? 0 : p < 75 ? 1 : p < 90 ? 2 : 3] += 1;
+      });
+      RK.drawBars(dist, [
+        { label: '<60%', value: buckets[0] }, { label: '60~74%', value: buckets[1] },
+        { label: '75~89%', value: buckets[2] }, { label: '≥90%', value: buckets[3] }
+      ], { height: 200 });
+    }
+
+    var box = el.querySelector('#ps-filter');
+    if (box) {
+      Array.prototype.forEach.call(box.querySelectorAll('[data-ps]'), function (input) {
+        input.addEventListener('change', function () {
+          var key = input.getAttribute('data-ps');
+          var val = input.value;
+          if (key === 'range') psFilter.range = val || 'all';
+          else {
+            var field = key === 'kind' ? 'kinds' : key === 'module' ? 'modules' : 'modes';
+            psFilter[field] = val ? [val] : [];
+          }
+          psDrill = null;
+          RK.router.render();
+        });
+      });
+      var clearBtn = box.querySelector('[data-act="ps-clear"]');
+      if (clearBtn) clearBtn.addEventListener('click', function () {
+        psFilter = { kinds: [], modules: [], modes: [], range: 'all' };
+        psDrill = null;
+        RK.router.render();
+      });
+    }
+
+    Array.prototype.forEach.call(el.querySelectorAll('[data-ps-drill]'), function (btn) {
+      btn.addEventListener('click', function () {
+        psDrill = btn.getAttribute('data-ps-drill') || null;
+        RK.router.render();
+      });
+    });
+  }
+
+  /* ---------------- 综合视图：真题 + 练习 + 测评/模考同屏对照 ----------------
+   * 所有来源归一为 { source, ts, answered, correct, rate, score, byModule, detail }。
+   * 只有练习记录带逐题明细，因此题型筛选只对练习生效（界面明示）。
+   */
+  var unFilter = { sources: ['real', 'practice', 'exam'], kinds: [], modules: [], range: 'all' };
+  var UN_SOURCES = [
+    { key: 'real', label: '真题', color: '#4c66f0' },
+    { key: 'practice', label: '自编练习', color: '#0ea5a4' },
+    { key: 'exam', label: '测评 / 模考', color: '#e0554b' }
+  ];
+
+  function unRecords() {
+    var out = [];
+    RK.realRecord.scoresAll().forEach(function (r) {
+      out.push({ source: 'real', ts: r.ts, label: r.paperKey ? paperLabelOf(r.paperKey) : '真题自选',
+        total: r.total, answered: r.answered, correct: r.correct, rate: r.rate, score: r.score,
+        usedSec: r.usedSec, byModule: r.byModule || [], detail: false });
+    });
+    RK.record.practiceScoresAll().forEach(function (r) {
+      var rate = r.answered ? r.correct / r.answered : null;
+      var byMod = {};
+      (r.items || []).forEach(function (it) {
+        var q = RK.qIndex[it.id];
+        if (!q) return;
+        var row = byMod[q.module] || (byMod[q.module] = { key: q.module, total: 0, right: 0 });
+        row.total += 1;
+        if (it.ok) row.right += 1;
+      });
+      out.push({ source: 'practice', ts: r.ts, label: psModeLabel(r.mode),
+        total: r.total, answered: r.answered, correct: r.correct, rate: rate,
+        score: rate === null ? null : Math.round(rate * 75), usedSec: r.usedSec,
+        byModule: Object.keys(byMod).map(function (k) { return byMod[k]; }), detail: true, raw: r });
+    });
+    RK.record.examsAll().forEach(function (e) {
+      if (e.kind !== 'stage' && e.kind !== 'mock') return;
+      out.push({ source: 'exam', ts: e.ts, label: e.name,
+        total: e.total, answered: e.total, correct: e.score, rate: msRate(e), score: msScore(e),
+        usedSec: e.usedSec, byModule: e.byModule || [], detail: false });
+    });
+    return out.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+  }
+
+  function unFiltered() {
+    var span = unFilter.range === '7d' ? 7 * 86400000 : unFilter.range === '30d' ? 30 * 86400000 : 0;
+    var now = Date.now();
+    return unRecords().filter(function (r) {
+      if (span && !(r.ts && r.ts >= now - span)) return false;
+      if (unFilter.sources.indexOf(r.source) < 0) return false;
+      if (unFilter.modules.length && !(r.byModule || []).some(function (m) {
+        return unFilter.modules.indexOf(m.key) >= 0;
+      })) return false;
+      if (unFilter.kinds.length) {
+        if (!r.detail) return false;
+        var hit = (r.raw.items || []).some(function (it) {
+          var q = RK.qIndex[it.id];
+          return q && unFilter.kinds.indexOf(q.kind || 'choice') >= 0;
+        });
+        if (!hit) return false;
+      }
+      return true;
+    });
+  }
+
+  function unModuleStats(list) {
+    var out = {};
+    UN_SOURCES.forEach(function (s) { out[s.key] = {}; });
+    RK.MODULES.forEach(function (m) {
+      UN_SOURCES.forEach(function (s) { out[s.key][m.key] = { total: 0, right: 0 }; });
+    });
+    list.forEach(function (r) {
+      UN_SOURCES.forEach(function (s) {
+        if (r.source !== s.key) return;
+        (r.byModule || []).forEach(function (m) {
+          var row = out[s.key][m.key];
+          if (!row) return;
+          row.total += m.total || 0;
+          row.right += m.right !== undefined ? m.right : (m.correct || 0);
+        });
+      });
+    });
+    return out;
+  }
+
+  function unTopicWeak(list) {
+    var byTopic = {};
+    list.forEach(function (r) {
+      if (!r.detail) return;
+      (r.raw.items || []).forEach(function (it) {
+        var q = RK.qIndex[it.id];
+        if (!q) return;
+        var k = q.module + '|' + (q.topic || '未标注考点');
+        var row = byTopic[k] || (byTopic[k] = { key: k, module: q.module, topic: q.topic || '未标注考点', total: 0, right: 0 });
+        row.total += 1;
+        if (it.ok) row.right += 1;
+      });
+    });
+    var realAnswers = RK.realRecord.answersAll();
+    Object.keys(realAnswers).forEach(function (id) {
+      var q = RK.real.qIndex[id];
+      if (!q || !q.module) return;
+      var a = realAnswers[id] || {};
+      var n = (a.right || 0) + (a.wrong || 0);
+      if (!n) return;
+      var k = q.module + '|' + (q.topic || '未标注考点');
+      var row = byTopic[k] || (byTopic[k] = { key: k, module: q.module, topic: q.topic || '未标注考点', total: 0, right: 0 });
+      row.total += n;
+      row.right += (a.right || 0);
+    });
+    return Object.keys(byTopic).map(function (k) {
+      var r = byTopic[k];
+      r.rate = r.right / r.total;
+      return r;
+    }).filter(function (x) { return x.total >= 3 && x.rate < 0.60; })
+      .sort(function (a, b) { return a.rate - b.rate; }).slice(0, 8);
+  }
+
+  function unWeekBuckets(list) {
+    var now = Date.now();
+    var buckets = [];
+    for (var i = 7; i >= 0; i--) {
+      var end = now - i * 7 * 86400000;
+      buckets.push({ start: end - 7 * 86400000, end: end, label: U.fmtDate(end - 7 * 86400000) });
+    }
+    var out = {};
+    UN_SOURCES.forEach(function (s) { out[s.key] = []; });
+    buckets.forEach(function (b) {
+      UN_SOURCES.forEach(function (s) {
+        var rows = list.filter(function (r) {
+          return r.source === s.key && r.ts >= b.start && r.ts < b.end && r.rate !== null && r.rate !== undefined;
+        });
+        var sum = rows.reduce(function (n, r) { return n + r.rate; }, 0);
+        out[s.key].push(rows.length ? Math.round(sum / rows.length * 75) : 0);
+      });
+    });
+    return { labels: buckets.map(function (b) { return b.label; }), series: out };
+  }
+
+  function renderUnifiedStats() {
+    var all = unRecords();
+    var list = unFiltered();
+    var stats = unModuleStats(list);
+    var weak = unTopicWeak(list);
+    var weeks = unWeekBuckets(list);
+    var answered = list.reduce(function (n, r) { return n + (r.answered || 0); }, 0);
+    var correct = list.reduce(function (n, r) { return n + (r.correct || 0); }, 0);
+    var recent = list.filter(function (r) { return r.ts && r.ts >= Date.now() - 30 * 86400000; });
+
+    var h = '<div class="card mt-16" id="unified-stats">';
+    h += '<div class="card-head"><h2>综合学习视图</h2>' +
+      '<span class="hint">真题 · 自编练习 · 测评模考同屏对照 · 按来源观察练习效果</span></div>';
+
+    h += '<div class="grid grid-4">' +
+      '<div class="kpi"><span class="kpi-label">总场次</span><span class="kpi-value">' + list.length + ' <small>次</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">总题次</span><span class="kpi-value">' + answered + ' <small>题次</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">综合正确率</span><span class="kpi-value">' + U.pct(answered ? correct / answered : null) + '</span></div>' +
+      '<div class="kpi"><span class="kpi-label">近 30 天题次</span><span class="kpi-value">' +
+        recent.reduce(function (n, r) { return n + (r.answered || 0); }, 0) + ' <small>题次</small></span></div>' +
+      '</div>';
+
+    h += '<div class="rs-filter mt-16" id="un-filter">' +
+      '<label>来源 <select data-un="source"><option value="">全部</option>' +
+      UN_SOURCES.map(function (s) {
+        return '<option value="' + s.key + '"' + (unFilter.sources.length === 1 && unFilter.sources[0] === s.key ? ' selected' : '') +
+          '>' + s.label + '</option>';
+      }).join('') + '</select></label>' +
+      '<label>时间 <select data-un="range"><option value=""' + (unFilter.range === 'all' ? ' selected' : '') + '>全部</option>' +
+      '<option value="7d"' + (unFilter.range === '7d' ? ' selected' : '') + '>近 7 天</option>' +
+      '<option value="30d"' + (unFilter.range === '30d' ? ' selected' : '') + '>近 30 天</option></select></label>' +
+      '<label>题型 <select data-un="kind"><option value=""' + (!unFilter.kinds.length ? ' selected' : '') + '>全部</option>' +
+      Object.keys(KIND_LABELS).map(function (k) {
+        return '<option value="' + k + '"' + (unFilter.kinds.length === 1 && unFilter.kinds[0] === k ? ' selected' : '') +
+          '>' + KIND_LABELS[k] + '</option>';
+      }).join('') + '</select></label>' +
+      '<label>模块 <select data-un="module"><option value=""' + (!unFilter.modules.length ? ' selected' : '') + '>全部</option>' +
+      RK.MODULES.map(function (m) {
+        return '<option value="' + m.key + '"' + (unFilter.modules.length === 1 && unFilter.modules[0] === m.key ? ' selected' : '') +
+          '>' + m.short + '</option>';
+      }).join('') + '</select></label>' +
+      '<button type="button" class="btn btn-sm btn-ghost" data-act="un-clear">清空筛选</button></div>';
+    h += '<div class="dim mt-8" style="font-size:12px">共 ' + all.length + ' 条记录，当前 ' + list.length +
+      ' 条。时间按完成时刻筛选；模块按试卷 / 练习的 byModule 明细筛选；题型只对含逐题明细的自编练习生效，真题与测评模考记录只有模块明细，选中题型时不参与统计。筛选不落盘。</div>';
+
+    h += '<div class="divider"></div><h3 style="font-size:14px;margin-bottom:8px">来源对照</h3>';
+    h += '<table class="table"><thead><tr><th>来源</th><th>场次</th><th>题次</th><th>答对</th>' +
+      '<th>正确率</th><th>平均折算分</th><th>最近记录</th></tr></thead><tbody>';
+    UN_SOURCES.forEach(function (s) {
+      var rows = list.filter(function (r) { return r.source === s.key; });
+      var n = rows.reduce(function (a, r) { return a + (r.answered || 0); }, 0);
+      var ok = rows.reduce(function (a, r) { return a + (r.correct || 0); }, 0);
+      var scored = rows.filter(function (r) { return r.score !== null && r.score !== undefined; });
+      var avgScore = scored.length ? Math.round(scored.reduce(function (a, r) { return a + r.score; }, 0) / scored.length) : null;
+      var lastTs = rows.length ? rows[rows.length - 1].ts : null;
+      h += '<tr><td><i class="dot" style="background:' + s.color + '"></i> ' + s.label + '</td>' +
+        '<td class="mono">' + rows.length + '</td><td class="mono">' + n + '</td><td class="mono">' + ok + '</td>' +
+        '<td>' + RK.ui.bar(n ? ok / n : null) + '<span class="dim" style="font-size:12px">' + U.pct(n ? ok / n : null) + '</span></td>' +
+        '<td class="mono">' + (avgScore === null ? '—' : avgScore + ' / 75') + '</td>' +
+        '<td class="dim">' + (lastTs ? U.fmtDateTime(lastTs) : '—') + '</td></tr>';
+    });
+    h += '</tbody></table>';
+
+    h += '<div class="grid grid-2 stats-chart-grid mt-16">';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>近 8 周正确率趋势</h2><span class="hint">折算 75 分 · 每 7 天一档</span></div>' +
+      '<div class="rs-legend">' + UN_SOURCES.map(function (s) {
+        return '<span><i style="background:' + s.color + '"></i>' + s.label + '</span>';
+      }).join('') + '</div>' +
+      '<div class="chart-wrap"><canvas class="chart" id="un-line"></canvas></div>' +
+      '<div class="dim mt-8" style="font-size:12px">0 表示该周该来源没有记录；横轴为按周对齐的日期，不是「第 N 次」。</div></div>';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>薄弱考点 TOP</h2><span class="hint">真题累计 + 练习逐题 · 正确率升序</span></div>';
+    if (!weak.length) h += RK.ui.empty('当前筛选下没有正确率低于 60%（样本 ≥ 3 题）的考点');
+    else {
+      h += '<table class="table"><thead><tr><th>考点</th><th>作答</th><th>正确率</th></tr></thead><tbody>';
+      weak.forEach(function (x) {
+        h += '<tr><td>' + U.esc(RK.moduleName(x.module)) + ' · ' + U.esc(x.topic) + '</td>' +
+          '<td class="mono">' + x.right + ' / ' + x.total + '</td>' +
+          '<td>' + RK.ui.bar(x.rate) + '<span class="dim" style="font-size:12px">' + U.pct(x.rate) + '</span></td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    h += '<div class="dim mt-8" style="font-size:12px">测评 / 模考记录只有模块明细，不参与考点聚合。</div></div>';
+    h += '</div>';
+
+    h += '<div class="divider"></div><h3 style="font-size:14px;margin-bottom:8px">模块掌握度对照 <span class="dim mono">按当前筛选</span></h3>';
+    h += '<table class="table"><thead><tr><th>模块</th>' +
+      UN_SOURCES.map(function (s) { return '<th style="width:130px">' + s.label + '</th>'; }).join('') +
+      '<th style="width:130px">合计</th></tr></thead><tbody>';
+    RK.MODULES.forEach(function (m) {
+      var cells = UN_SOURCES.map(function (s) {
+        var row = stats[s.key][m.key];
+        return '<td>' + (row.total ? RK.ui.bar(row.right / row.total) +
+          '<span class="dim" style="font-size:12px">' + U.pct(row.right / row.total) + ' · ' + row.total + ' 题</span>' : '<span class="dim">—</span>') + '</td>';
+      }).join('');
+      var mt = 0, mr = 0;
+      UN_SOURCES.forEach(function (s) {
+        var row = stats[s.key][m.key];
+        mt += row.total; mr += row.right;
+      });
+      h += '<tr><td><i class="dot" style="background:' + m.color + '"></i> ' + U.esc(m.name) + '</td>' + cells +
+        '<td>' + (mt ? RK.ui.bar(mr / mt) + '<span class="dim" style="font-size:12px">' + U.pct(mr / mt) + ' · ' + mt + ' 题</span>' : '<span class="dim">—</span>') + '</td></tr>';
+    });
+    h += '</tbody></table>';
+
+    h += '<div class="divider"></div><h3 style="font-size:14px;margin-bottom:8px">统一记录流 <span class="dim mono">' +
+      list.length + ' / ' + all.length + '</span></h3>';
+    if (!list.length) h += RK.ui.empty('当前筛选条件下没有记录');
+    else {
+      h += '<table class="table"><thead><tr><th>日期</th><th>来源</th><th>内容</th><th>题量</th>' +
+        '<th>答对</th><th>正确率</th><th>折算分</th><th>用时</th></tr></thead><tbody>';
+      list.slice().reverse().slice(0, 30).forEach(function (r) {
+        var src = UN_SOURCES.filter(function (s) { return s.key === r.source; })[0];
+        h += '<tr><td class="dim nowrap">' + U.fmtDateTime(r.ts) + '</td>' +
+          '<td>' + (src ? '<i class="dot" style="background:' + src.color + '"></i> ' + src.label : r.source) + '</td>' +
+          '<td>' + U.esc(r.label) + '</td>' +
+          '<td class="mono">' + r.correct + ' / ' + r.answered + '</td>' +
+          '<td class="mono">' + r.correct + '</td>' +
+          '<td>' + RK.ui.bar(r.rate) + '<span class="dim" style="font-size:12px">' + U.pct(r.rate) + '</span></td>' +
+          '<td class="mono">' + (r.score === null || r.score === undefined ? '—' : r.score) + '</td>' +
+          '<td class="dim">' + (r.usedSec ? U.fmtDuration(r.usedSec) : '—') + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      if (list.length > 30) h += '<div class="dim mt-8" style="font-size:12px">仅显示最近 30 条，共 ' + list.length + ' 条。</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function mountUnifiedStats(el) {
+    var list = unFiltered();
+    var weeks = unWeekBuckets(list);
+    var line = el.querySelector('#un-line');
+    if (line) {
+      var series = UN_SOURCES.map(function (s) { return weeks.series[s.key]; });
+      RK.drawLine(line, series, {
+        max: 75, passLine: 45, height: 220,
+        colors: UN_SOURCES.map(function (s) { return s.color; })
+      });
+    }
+    var box = el.querySelector('#un-filter');
+    if (box) {
+      Array.prototype.forEach.call(box.querySelectorAll('[data-un]'), function (input) {
+        input.addEventListener('change', function () {
+          var key = input.getAttribute('data-un');
+          var val = input.value;
+          if (key === 'range') unFilter.range = val || 'all';
+          else if (key === 'source') unFilter.sources = val ? [val] : UN_SOURCES.map(function (s) { return s.key; });
+          else {
+            var field = key === 'kind' ? 'kinds' : 'modules';
+            unFilter[field] = val ? [val] : [];
+          }
+          RK.router.render();
+        });
+      });
+      var clearBtn = box.querySelector('[data-act="un-clear"]');
+      if (clearBtn) clearBtn.addEventListener('click', function () {
+        unFilter = { sources: UN_SOURCES.map(function (s) { return s.key; }), kinds: [], modules: [], range: 'all' };
+        RK.router.render();
+      });
+    }
+  }
+
+  /* URL 参数 tab 可指定页签，便于从其他页面直达；无参数时沿用页内状态 */
+  function resolveTab(params) {
+    var tab = params && params.tab;
+    return (tab === 'real' || tab === 'practice' || tab === 'mock' || tab === 'unified') ? tab : statsTab;
+  }
+
+  function renderStatsTabs(tab) {
+    var tabs = [
+      { key: 'real', label: '真题分析' },
+      { key: 'practice', label: '练习分析' },
+      { key: 'mock', label: '模拟题分析' },
+      { key: 'unified', label: '综合视图' }
+    ];
+    return '<div class="stats-tabs" role="tablist" aria-label="成绩分析分类">' +
+      tabs.map(function (t) {
+        var on = tab === t.key;
+        return '<button type="button" class="stats-tab' + (on ? ' active' : '') +
+          '" data-stats-tab="' + t.key + '" role="tab" aria-selected="' + on + '">' + t.label + '</button>';
+      }).join('') + '</div>';
   }
 
   /* ============================ 成绩分析 ============================ */
   RK.router.add('stats', {
     title: '成绩分析',
-    sub: '真题与测评 / 模考分栏分析、模块掌握度、复习建议、数据备份',
-    render: function () {
+    sub: '真题 / 练习 / 测评模考与综合视图、模块掌握度、复习建议、数据备份',
+    render: function (params) {
       var mastery = RK.mastery();
-      var h = renderStatsTabs();
-      h += statsTab === 'real' ? renderRealStats() : renderMockStats();
+      var tab = resolveTab(params);
+      var h = renderStatsTabs(tab);
+      h += tab === 'real' ? renderRealStats() :
+        tab === 'practice' ? renderPracticeStats() :
+          tab === 'mock' ? renderMockStats() : renderUnifiedStats();
 
       h += '<section class="stats-common">' +
         '<div class="stats-common-head"><div><h2>公共统计 · 模块掌握度</h2>' +
-        '<p>口径：全部作答记录（练习 + 考试），不随上方「真题 / 模拟题」标签切换</p></div>' +
+        '<p>口径：全部作答记录（练习 + 考试），不随上方真题 / 练习 / 模考 / 综合页签切换</p></div>' +
         '<span class="badge badge-plain">公共区</span></div>';
       h += '<div class="card"><div class="card-head"><h2>模块掌握度雷达</h2>' +
         '<span class="hint">13 个模块累计正确率，网格每圈 25%；未练模块记 0</span></div>';
@@ -1836,18 +2532,26 @@
       return h;
     },
 
-    mount: function (el) {
+    mount: function (el, params) {
+      var tab = resolveTab(params);
       Array.prototype.forEach.call(el.querySelectorAll('[data-stats-tab]'), function (btn) {
         btn.addEventListener('click', function () {
           var next = btn.getAttribute('data-stats-tab');
-          if (next === statsTab) return;
+          if (next === resolveTab(RK.router.parse().params)) return;
           statsTab = next;
-          RK.router.render();
+          /* 带 ?tab= 直达时同步 URL，否则点击会被 URL 参数覆盖回旧页签 */
+          if (RK.router.parse().params.tab) {
+            var path = '#/stats?tab=' + next;
+            if (window.location.hash === path) RK.router.render();
+            else window.location.hash = path;
+          } else RK.router.render();
         });
       });
 
-      if (statsTab === 'real') mountRealStats(el);
-      else mountMockStats(el);
+      if (tab === 'real') mountRealStats(el);
+      else if (tab === 'practice') mountPracticeStats(el);
+      else if (tab === 'mock') mountMockStats(el);
+      else mountUnifiedStats(el);
 
       var radar = el.querySelector('#radar-chart');
       if (radar) {

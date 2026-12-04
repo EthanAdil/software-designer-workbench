@@ -110,6 +110,27 @@
     RK.store.set(SEL_KEY, { c: keys || [], n: Number(scale) || 30 });
   }
 
+  /* 完成练习落一条会话记录；逐题 id + 对错，题型/模块/考点在统计时按 qIndex 派生 */
+  function recordScore(s) {
+    var items = [];
+    s.list.forEach(function (q, i) {
+      if (s.picked[i] === undefined || !q || !q.id) return;
+      items.push({ id: q.id, ok: RK.answer ? RK.answer.isRight(q, s.picked[i]) : (s.picked[i] === q.answer) });
+    });
+    var ts = s.finishedAt || Date.now();
+    RK.record.addPracticeScore({
+      id: 'PS-' + ts + '-' + Math.random().toString(36).slice(2, 7),
+      ts: ts,
+      mode: s.mode,
+      title: s.title,
+      total: s.list.length,
+      answered: items.length,
+      correct: items.filter(function (it) { return it.ok; }).length,
+      usedSec: s.startedAt ? Math.max(0, Math.round((ts - s.startedAt) / 1000)) : null,
+      items: items
+    });
+  }
+
   function buildList(params) {
     if (params.w) {
       var wrong = RK.record.wrongAll();
@@ -407,6 +428,7 @@
         getSession: function () { return session; },
         setSession: function (s) { session = s; },
         answer: function (q, ok, i, order) { RK.record.answer(q.id, ok, i, order); },
+        onFinish: recordScore,
         renderBox: renderBox,
         renderCounters: renderCounters,
         qbox: '#qbox',

@@ -51,6 +51,11 @@ function inline(s) {
   return out;
 }
 
+/* 表格单元格内的 ‖ 作为软换行，拆成一行一句 */
+function tableCell(s) {
+  return s.split('‖').map(inline).join('<br />');
+}
+
 function plain(s) {
   return s.replace(/`/g, '').replace(/\*\*/g, '');
 }
@@ -144,14 +149,14 @@ function convert(md) {
 
       let t = '<div class="doc-table"><table><thead><tr>';
       head.forEach(function (c, idx) {
-        t += '<th' + (align[idx] ? ' style="text-align:' + align[idx] + '"' : '') + '>' + inline(c) + '</th>';
+        t += '<th' + (align[idx] ? ' style="text-align:' + align[idx] + '"' : '') + '>' + tableCell(c) + '</th>';
       });
       t += '</tr></thead><tbody>';
       body.forEach(function (row) {
         t += '<tr>';
         row.forEach(function (c, idx) {
           const span = idx < head.length ? '' : ' class="doc-extra-cell"';
-          t += '<td' + span + (align[idx] ? ' style="text-align:' + align[idx] + '"' : '') + '>' + inline(c) + '</td>';
+          t += '<td' + span + (align[idx] ? ' style="text-align:' + align[idx] + '"' : '') + '>' + tableCell(c) + '</td>';
         });
         t += '</tr>';
       });

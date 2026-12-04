@@ -14,9 +14,9 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 21,
+    "included": 30,
     "absent": "公开来源未见其余题号的完整题面与答案；多份“完整卷”与希赛网前十题题号错位，未采信。",
-    "excluded": "第 3 题依赖未公开的哈夫曼编码表；第 16 题等图片题、选项残缺或答案矛盾题维持缺口。",
+    "excluded": "第 3 题依赖未公开的哈夫曼编码表；第 6、10、37、47、67 等题多源答案矛盾或题面依赖缺失图片，维持缺口。",
     "source": "https://www.educity.cn/rk/5430028.html",
     "sourceLabel": "希赛网（考生回忆版·待核对）",
     "answerSource": "希赛网考生回忆版答案（待核对）",
@@ -25,8 +25,8 @@
     "verified": "single-source",
     "pending": false,
     "verifyNote": "单源录入·待核对",
-    "sourceNote": "2026-12-02 补充：希赛网前十题维持原状；新增题取自 CSDN《2025年上半年软件设计师答案回忆》表，按题面+答案同页可见录入。CSDN表题号与希赛网前十题存在错位，已按题面去重，单源·待核对。",
-    "sourceScope": "希赛网、CSDN、哔哩哔哩；人人文库/原创力文档多份“完整卷”与希赛网前十题错位，未采信"
+    "sourceNote": "2026-12-02 补充：希赛网前十题维持原状；新增题取自 CSDN《2025年上半年软件设计师答案回忆》表，按题面+答案同页可见录入。CSDN表题号与希赛网前十题存在错位，已按题面去重，单源·待核对。2026-12-04 再补：新增 9 题取自希赛网真题（二）(三)分页的考生回忆题面与四选项，答案按题面语义对齐 CSDN 另一作者回忆表序号；两源题号体系不同，按题面内容对齐后以回忆表序号入库，单源·待核对。",
+    "sourceScope": "希赛网（一）(二）(三）分页、CSDN 两位作者回忆表、哔哩哔哩；人人文库/原创力文档多份“完整卷”与希赛网前十题错位，未采信；软考在线逐题页题面与当年真题不符，未采"
   });
 
   RK.real.register([
@@ -211,6 +211,96 @@
       "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
       "source": "CSDN 考生答案回忆（单源·待核对）", "sourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
       "answerSource": "CSDN 考生答案回忆（单源·待核对）", "answerSourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2025-05-042", "paper": "2025-05", "no": 42,
+      "module": "programming-language", "topic": "编译优化·寄存器分配",
+      "stem": "编译器将频繁使用的临时变量（如循环计数器）优化到____中，可以提升访问速度。",
+      "options": ["栈", "堆", "静态存储区", "寄存器"],
+      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网真题（二）考生回忆题面与选项（单源·待核对）", "sourceUrl": "https://www.educity.cn/rk/5392770.html",
+      "answerSource": "CSDN《2025软件设计师上半年试题回忆版》序号42（单源·待核对）", "answerSourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2025-05-045", "paper": "2025-05", "no": 45,
+      "module": "database", "topic": "SQL 分组后筛选",
+      "stem": "在数据库查询语句中，对分组后的结果进行筛选的条件应写在____子句中。",
+      "options": ["GROUP BY", "HAVING", "SELECT", "WITH"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN《2025软件设计师上半年试题回忆版》序号45（单源·待核对）", "sourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
+      "answerSource": "CSDN《2025软件设计师上半年试题回忆版》序号45（单源·待核对）", "answerSourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2025-05-051", "paper": "2025-05", "no": 51,
+      "module": "software-engineering", "topic": "项目进度纠偏·任务重分配",
+      "stem": "由于团队成员的技能和协作能力差距较大，影响了开发进度，作为项目经理确保项目准时上线，首先会怎么做？",
+      "options": ["重新给组员分配任务", "建立奖励机制", "请外部专家", "技术共享和培训"],
+      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN《2025软件设计师上半年试题回忆版》序号51（单源·待核对）", "sourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
+      "answerSource": "CSDN《2025软件设计师上半年试题回忆版》序号51（单源·待核对）", "answerSourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2025-05-052", "paper": "2025-05", "no": 52,
+      "module": "ds-algorithm", "topic": "循环队列·时间复杂度",
+      "stem": "单向循环队列带有头结点且仅设尾指针，入队和出队运算的时间复杂度分别是____。",
+      "options": ["O(1)、O(1)", "O(n)、O(n)", "O(n)、O(1)", "O(1)、O(n)"],
+      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN《2025软件设计师上半年试题回忆版》序号52（单源·待核对）", "sourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
+      "answerSource": "CSDN《2025软件设计师上半年试题回忆版》序号52（单源·待核对）", "answerSourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2025-05-053", "paper": "2025-05", "no": 53,
+      "module": "software-engineering", "topic": "微服务架构",
+      "stem": "某电商平台将订单处理、支付网关集成、物流跟踪等功能拆分为独立服务，每个服务通过 API 通信，这是采用了____。",
+      "options": ["分层架构", "事件驱动架构", "面向对象架构", "微服务架构"],
+      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网真题（三）考生回忆题面与选项（单源·待核对）", "sourceUrl": "https://www.educity.cn/tx/5392771.html",
+      "answerSource": "CSDN《2025软件设计师上半年试题回忆版》序号53（单源·待核对）", "answerSourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2025-05-061", "paper": "2025-05", "no": 61,
+      "module": "oo-uml", "topic": "观察者模式",
+      "stem": "在一个气象监测系统中，天气变化会影响多种显示设备（如 PC 应用和手机应用），这些设备需要及时更新。这一需求适合采用____设计模式进行设计。",
+      "options": ["观察者（Observer）", "备忘录（Memento）", "策略（Strategy）", "状态（State）"],
+      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网真题（二）考生回忆题面与选项（单源·待核对）", "sourceUrl": "https://www.educity.cn/rk/5392770.html",
+      "answerSource": "CSDN《2025软件设计师上半年试题回忆版》序号61（单源·待核对）", "answerSourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2025-05-062", "paper": "2025-05", "no": 62,
+      "module": "oo-uml", "topic": "单一职责原则",
+      "stem": "采用面向对象设计方法开发电商平台，设计负责处理用户订单的类 OrderService，它不仅处理订单创建，还负责记录订单日志和发送确认邮件。OrderService 类违反了面向对象设计的____原则。",
+      "options": ["里氏替换", "单一职责", "接口隔离", "开放-封闭"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网真题（三）考生回忆题面与选项（单源·待核对）", "sourceUrl": "https://www.educity.cn/tx/5392771.html",
+      "answerSource": "CSDN《2025软件设计师上半年试题回忆版》序号62（单源·待核对）", "answerSourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2025-05-063", "paper": "2025-05", "no": 63,
+      "module": "os", "topic": "分页地址结构",
+      "stem": "分页式存储管理系统中，系统字长 32 位，31～12 位为页号，11～0 位为页内地址，则该系统的页面大小与页面数分别是____。",
+      "options": ["页大小 4K，页数 1M", "页面大小 1K，页数 16M", "页大小 2K，页数 8M", "页大小 8K，页数 2M"],
+      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN《2025软件设计师上半年试题回忆版》序号63（单源·待核对）", "sourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
+      "answerSource": "CSDN《2025软件设计师上半年试题回忆版》序号63（单源·待核对）", "answerSourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2025-05-066", "paper": "2025-05", "no": 66,
+      "module": "software-engineering", "topic": "瀑布模型适用条件",
+      "stem": "某银行开发核心交易系统，需严格遵循监管审计且需求变更极少，最适合的开发模型是____。",
+      "options": ["敏捷开发（Scrum）", "快速应用开发（RAD）", "增量模型", "瀑布模型"],
+      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网真题（三）考生回忆题面与选项（单源·待核对）", "sourceUrl": "https://www.educity.cn/tx/5392771.html",
+      "answerSource": "CSDN《2025软件设计师上半年试题回忆版》序号66（单源·待核对）", "answerSourceUrl": "https://blog.csdn.net/weixin_52749896/article/details/148222976",
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
     }
   ]);

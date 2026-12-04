@@ -16,9 +16,9 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 10,
-    "absent": "公开可核对来源仅提供 10 道考生回忆题，其余题号无完整题面与答案。",
-    "excluded": "希赛网页面仅显示第 1~8 题；第 9~10 题取自公众号同源回忆题，其余题号不猜题。",
+    "included": 13,
+    "absent": "公开可核对来源仅提供 13 道考生回忆题，其余题号无完整题面与答案。",
+    "excluded": "希赛网页面仅显示第 1~8 题；第 9~10 题取自公众号同源回忆题；答案表题号错位，仅按题面语义可对齐者补入，其余题号不猜题。",
     "source": "https://www.educity.cn/ccbp/5437189.html",
     "sourceLabel": "希赛网 / 希赛架构师公众号（考生回忆版·待核对）",
     "answerSource": "希赛网考生回忆版答案（待核对）",
@@ -27,8 +27,8 @@
     "verified": "single-source",
     "pending": false,
     "verifyNote": "单源录入·待核对",
-    "sourceNote": "2026-11-25 采集。第 1~8 题题面与答案同源希赛网；第 9~10 题来自希赛架构师公众号（原文标题为 2025 上，按答案表归到 2025 下，标题归属待核对）。",
-    "sourceScope": "希赛网、希赛架构师公众号；信管网 2025 下答案表用于题位交叉参考"
+    "sourceNote": "2026-11-25 采集。第 1~8 题题面与答案同源希赛网；第 9~10 题来自希赛架构师公众号（原文标题为 2025 上，按答案表归到 2025 下，标题归属待核对）。2026-12-04 再补：第 17、24 题题面与四选项取自 51CTO 软考标注为 2025 年 11 月回忆版的文章，答案按题面语义与希赛网答案表同序号答案文本交叉核对；第 58 题取自 51CTO 标注 2025 下上午卷第 58 题的学员回忆，单源·待核对。",
+    "sourceScope": "希赛网、希赛架构师公众号、51CTO 软考回忆版专题；希赛网答案表仅用于按题面语义对齐题号，不单独作为题面来源"
   });
 
   RK.real.register([
@@ -107,6 +107,36 @@
       "source": "希赛架构师公众号（考生回忆版·待核对）", "sourceUrl": WECHAT,
       "answerSource": "希赛架构师公众号回忆版答案（待核对）", "answerSourceUrl": WECHAT,
       "explanation": "来源未提供解析，依据题面与知识点自编；单源回忆版，待核对。", "group": 1, "blank": 0
+    },
+    {
+      "id": "ZR-2025-11-017", "paper": "2025-11", "no": 17,
+      "module": "computer-system", "topic": "计算机性能指标·MFLOPS",
+      "stem": "每秒百万次浮点运算的英文缩写是____。",
+      "options": ["CPI", "MFLOPS", "MIPS", "GFLOPS"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "51CTO 软考标注 2025 年 11 月软件设计师回忆版的真题展示（单源·待核对）", "sourceUrl": "https://rk.51cto.com/article/625570.html",
+      "answerSource": "51CTO 回忆版答案；希赛网答案表第 17 项为同一答案文本（待核对）", "answerSourceUrl": "https://www.educity.cn/rk/5433288.html",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2025-11-024", "paper": "2025-11", "no": 24,
+      "module": "os", "topic": "进程状态转换",
+      "stem": "在操作系统中，当一个进程从运行状态转变为就绪态时，最可能的原因是____。",
+      "options": ["进程等待某一事件（如 I/O 操作）完成", "进程运行时间片用完", "进程执行结束，准备退出", "进程被高优先级进程抢占"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "51CTO 软考标注 2025 年 11 月软件设计师回忆版的真题展示（单源·待核对）", "sourceUrl": "https://rk.51cto.com/article/625621.html",
+      "answerSource": "51CTO 回忆版答案；希赛网答案表第 24 项为同一答案文本（待核对）", "answerSourceUrl": "https://www.educity.cn/rk/5433288.html",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2025-11-058", "paper": "2025-11", "no": 58,
+      "module": "ds-algorithm", "topic": "哈夫曼编码合法性",
+      "stem": "设有 5 个字符，根据其使用频率为其构造哈夫曼编码。以下编码方案中，____是不可能的。",
+      "options": ["{111,110,101,100,0}", "{0000,0001,001,01,1}", "{11,10,01,001,000}", "{11,10,011,010,000}"],
+      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "51CTO 软考 2025 年下半年软件设计师上午卷第 58 题学员回忆版（单源·待核对）", "sourceUrl": "https://rk.51cto.com/article/567400.html",
+      "answerSource": "51CTO 学堂学员回忆版答案（单源·待核对）", "answerSourceUrl": "https://rk.51cto.com/article/567400.html",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
     }
   ]);
 })(window.RK);
