@@ -6,7 +6,7 @@
   RK.registerAfternoon([
     /* ------------------------------ DFD ------------------------------ */
     {
-      id: 'AF-DFD-04', module: 'software-engineering', type: 'dfd', topic: '数据流图',
+      id: 'AF-DFD-04', module: 'software-engineering', type: 'dfd', topic: '数据流图', difficulty: 3,
       title: '网上书店订单系统数据流图', points: 15,
       background:
         '某网上书店系统中：读者注册登录后浏览"图书库"，提交订单时系统先查"库存库"确认可发货数量，' +
@@ -23,7 +23,7 @@
 
     /* ------------------------------ UML ------------------------------ */
     {
-      id: 'AF-UML-04', module: 'oo-uml', type: 'uml', topic: 'UML 建模',
+      id: 'AF-UML-04', module: 'oo-uml', type: 'uml', topic: 'UML 建模', difficulty: 3,
       title: '在线支付系统的用例图与类图', points: 15,
       background:
         '某在线支付系统中，参与者"用户"执行用例"下单支付"；"下单支付"必须包含"身份认证"，' +
@@ -40,7 +40,7 @@
 
     /* ------------------------------ 数据库设计 ------------------------------ */
     {
-      id: 'AF-DB-04', module: 'database', type: 'db', topic: '数据库设计',
+      id: 'AF-DB-04', module: 'database', type: 'db', topic: '数据库设计', difficulty: 3,
       title: '电商订单数据库设计', points: 15,
       background:
         '某电商系统有：客户(客户号, 姓名, 手机号)、商品(商品号, 名称, 单价, 库存量)、' +
@@ -57,7 +57,7 @@
 
     /* ------------------------------ 算法设计（分治） ------------------------------ */
     {
-      id: 'AF-ALG-04', module: 'ds-algorithm', type: 'algo', topic: '分治',
+      id: 'AF-ALG-04', module: 'ds-algorithm', type: 'algo', topic: '分治', difficulty: 2,
       title: '分治法统计数组逆序对', points: 15,
       background:
         '数组 a[0..n-1] 中的逆序对是指满足 i < j 且 a[i] > a[j] 的二元组 (i, j)。' +
@@ -86,7 +86,7 @@
 
     /* ------------------------------ Java ------------------------------ */
     {
-      id: 'AF-JAVA-03', module: 'oo-uml', type: 'java', topic: '设计模式代码',
+      id: 'AF-JAVA-03', module: 'oo-uml', type: 'java', topic: '设计模式代码', difficulty: 1,
       title: '工厂方法模式：日志器创建', points: 15,
       background:
         '某系统需要把日志写到文件或控制台，且未来可能新增"远程日志"。' +
@@ -113,7 +113,7 @@
       tips: ['填空 (1) 的返回类型写 Logger 接口，写具体类会丢掉多态意义。', '开闭原则题要写清"新增什么、不需要改什么"。', '工厂方法 = 一个产品对应一个工厂；抽象工厂 = 一个工厂生产一族产品，别混。']
     },
     {
-      id: 'AF-JAVA-04', module: 'oo-uml', type: 'java', topic: '设计模式代码',
+      id: 'AF-JAVA-04', module: 'oo-uml', type: 'java', topic: '设计模式代码', difficulty: 3,
       title: '装饰器模式：数据流增强', points: 15,
       background:
         '某系统写数据时，需要在不改变原有文件写入类的前提下，按需叠加"加密"与"压缩"功能，' +
@@ -142,7 +142,7 @@
 
     /* ------------------------------ C++ ------------------------------ */
     {
-      id: 'AF-CPP-02', module: 'oo-uml', type: 'cpp', topic: '设计模式代码',
+      id: 'AF-CPP-02', module: 'oo-uml', type: 'cpp', topic: '设计模式代码', difficulty: 1,
       title: '单例模式：全局配置对象', points: 15,
       background:
         '系统需要一个全局唯一的配置对象。采用单例模式实现（C++）：\n\n' +
@@ -166,7 +166,7 @@
       tips: ['(3) 是静态成员的"类外定义"，写成 static Config* ... 或漏写 Config:: 都不得分。', '多线程题要点出"判空与创建非原子"，改进写 C++11 局部静态最简。', '别忘拷贝构造与赋值也要禁用，这是单例真题的高频追问。']
     },
     {
-      id: 'AF-CPP-03', module: 'oo-uml', type: 'cpp', topic: '设计模式代码',
+      id: 'AF-CPP-03', module: 'oo-uml', type: 'cpp', topic: '设计模式代码', difficulty: 2,
       title: '适配器模式：复用旧打印接口', points: 15,
       background:
         '新系统统一通过抽象接口 NewPrinter 打印，但已有旧类 OldPrinter 只提供 printText 方法，' +
@@ -197,7 +197,7 @@
       tips: ['(1) 必须写 public 继承，C++ 缺省是 private 继承，会导致无法向上转型。', '对象适配器 = 组合，类适配器 = 多继承，答题先定性再给理由。', '三者结构像，区别只在"换接口 / 加职责 / 控访问"。']
     },
     {
-      id: 'AF-CPP-04', module: 'oo-uml', type: 'cpp', topic: '设计模式代码',
+      id: 'AF-CPP-04', module: 'oo-uml', type: 'cpp', topic: '设计模式代码', difficulty: 3,
       title: '虚函数与运行时多态：排序策略', points: 15,
       background:
         '某系统运行时切换快速排序与归并排序，把排序算法抽象为策略（C++）：\n\n' +

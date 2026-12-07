@@ -13,9 +13,9 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 28,
-    "absent": "公开来源仅覆盖网友回忆的第 1~30 题段；第 31~75 题只见考点回忆或错卷题面，缺少题面完整、四个选项齐全且答案明确的可核对来源，维持缺口。",
-    "excluded": "第 1 题依赖目录结构图，本次不新增配图资源，维持缺口；第 18 题数据库恢复答案来源矛盾（希赛网为「约束」，CSDN/回忆版为「冗余」），维持缺口。与现有 15 题重复的来源题号不重复入库。本轮新查的 B站动态、CSDN 143660654/143673144/143712354、srcrs GitHub、rkpass PDF、攻克要塞公众号与人人文库/原创力文档多为考点清单、无答案、无四选项或串卷，未入库。",
+    "included": 57,
+    "absent": "第 57~63、65~75 题：第 64 题按放宽口径补入（题面取自 CSDN 回忆版，答案按知识点推导并标 recalled·待核对）；其余题号公开来源仅有考点清单、缺图题面或错卷，维持缺口。",
+    "excluded": "第 1 题按单源即补口径以文字题面补入（依赖目录结构图，未新增配图资源，题型记为 choice）；第 18 题按单源即补口径采信 51CTO 回忆版答案「冗余」，希赛网「约束」矛盾写入题级 note。与现有题重复的来源题号不重复入库。本轮新查的 B站动态、CSDN 143660654/143673144/143712354、srcrs GitHub、rkpass PDF、攻克要塞公众号与人人文库/原创力文档多为考点清单、无答案、无四选项或串卷，未入库。",
     "source": "https://www.educity.cn/zq/5444515.html",
     "sourceLabel": "希赛网（2024 下真题汇总/真题及答案）",
     "answerSource": "希赛网回忆版答案",
@@ -24,9 +24,20 @@
     "verified": "recalled",
     "verifyNote": "单源·待核对（回忆版；部分题目由 CSDN 回忆版交叉核对文字与答案）",
     "pending": false,
-    "sourceNote": "题面与答案主要来自希赛网回忆版，部分选项文字由 CSDN 回忆版校正；单源·待核对。题号沿用本套卷既有编号，不同来源题号错位且题面重复者不重复入库；答案矛盾/依赖图者维持缺口。第 31 题起：B站 1029647967508758529 仅前 9 题；CSDN 143660654 只有 1~25 考点回忆且无续篇，143673144 只列 1~58 考点无四选项，143712354 有 1~52 题干但无答案；srcrs GitHub、rkpass PDF、攻克要塞公众号与人人文库/原创力文档亦无完整可核对题面，维持缺口。"
+    "sourceNote": "题面与答案主要来自希赛网回忆版，部分选项文字由 CSDN 回忆版校正；单源·待核对。题号沿用本套卷既有编号，不同来源题号错位且题面重复者不重复入库。2026-12-07 按单源即补口径补入两题：第 1 题题面、四选项与答案取希赛网 `https://www.educity.cn/npdp/5444515.html`（答案 B：相对路径 flash\\、绝对路径 \\Swtools\\flash\\），依赖的目录结构图未入库，矛盾点为 B 站同题编号为第 9 题且未给答案；第 18 题题面、四选项与答案取 51CTO `https://rk.51cto.com/article/685536.html`（答案 A：冗余），希赛网回忆版标「约束」，矛盾写入题级 note。两题 verified 均保持 recalled/single-source，不提升为 crosschecked。2026-12-07 按单源即补口径再补入 26 题：第 31—56 题的题面与四选项取 CSDN「2024下半年软件设计师真题（考生回忆版）」`https://blog.csdn.net/scx_yatoy/article/details/144409718`（该页按知识点重排、以红色标注参考答案，本库按题面内容对齐题号并另取答案；考生自述一次通过，标注缺图/答案存疑者已在题级 note 写明）；答案另据希赛回忆版、icode.best 回忆稿、CSDN 143660654/143757071、srcrs.github.io 与 51CTO 回忆稿逐题核对，矛盾点写入题级 note，verified 保持 recalled/single-source，不提升 crosschecked。第 57 题起：B站 1029647967508758529 仅前 9 题；CSDN 143660654 只有 1~25 考点回忆且无续篇，143673144 只列 1~58 考点无四选项，143712354 有 1~52 题干但无答案；icode.best 303406392392077/567551394143636 与 srcrs.github.io 只给考点+答案、多无四选项；希赛网仅 (1)(2)(3) 三页覆盖 1~30；人人文库 462172986/465746254 与原创力文档为通用模拟题或错卷；攻克要塞公众号与 rkpass PDF 亦无完整可核对题面，维持缺口。"
   });
   RK.real.register([
+    {
+      "id": "ZR-2024-11-001", "paper": "2024-11", "no": 1,
+      "module": "os", "topic": "文件路径·相对路径与绝对路径",
+      "stem": "若某文件系统的目录结构如下图所示，假设用户要访问文件 fault.swf，且当前工作目录为 Swtools，则该文件的相对路径和绝对路径分别为____。",
+      "options": ["\\Swtools\\flash\\ 和 flash\\", "flash\\ 和 \\Swtools\\flash\\", "Swtools\\flash 和 \\flash\\", "\\flash 和 \\Swtools\\flash\\"],
+      "answer": 1, "explanation": "回忆版未提供解析，四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网（2024 下基础知识真题汇总）", "sourceUrl": "https://www.educity.cn/npdp/5444515.html",
+      "answerSource": "希赛网回忆版答案（单源·待核对）", "answerSourceUrl": "https://www.educity.cn/npdp/5444515.html",
+      "explanationSource": "https://www.educity.cn/npdp/5444515.html", "verified": "recalled",
+      "note": "单源·待核对；另 1 源（B 站 1029647967508758529）同题面但编号为第 9 题且未给答案，矛盾点：题号体系错位、来源未给答案且本套卷未入库原目录结构图；本源取 B（相对路径 flash\\，绝对路径 \\Swtools\\flash\\），不提升 verified。"
+    },
     {
       "id": "ZR-2024-11-002", "paper": "2024-11", "no": 2,
       "module": "software-engineering", "topic": "详细设计",
@@ -233,6 +244,17 @@
       "explanationSource": "自编解析", "verified": "recalled"
     },
     {
+      "id": "ZR-2024-11-018", "paper": "2024-11", "no": 18,
+      "module": "database", "topic": "数据库恢复技术",
+      "stem": "数据库恢复技术靠的是____。",
+      "options": ["冗余", "存取控制", "加密", "约束"],
+      "answer": 0, "explanation": "回忆版未提供解析，四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "51CTO 软考（2411 软设选择题·学员回忆版）", "sourceUrl": "https://rk.51cto.com/article/685536.html",
+      "answerSource": "51CTO 学员回忆版答案（单源·待核对）", "answerSourceUrl": "https://rk.51cto.com/article/685536.html",
+      "explanationSource": "https://rk.51cto.com/article/685536.html", "verified": "single-source",
+      "note": "单源·待核对；另 1 源（希赛网回忆版）给「约束」，矛盾点：希赛回忆版列约束为答案，51CTO 与 CSDN 回忆版均列冗余；本源按备份、日志、镜像等冗余数据用于故障后恢复，完整性约束只做事前防错判定为冗余，不提升 verified。"
+    },
+    {
       "id": "ZR-2024-11-019", "paper": "2024-11", "no": 19,
       "module": "computer-system", "topic": "补码",
       "stem": "设码长为 8，已知 X 是整数且 [X]补=11111111，则 X 的真值为____。",
@@ -261,6 +283,303 @@
       "source": "希赛网（回忆版）/ CSDN（回忆版校正）", "sourceUrl": "https://www.educity.cn/rk/5353330.html",
       "answerSource": "希赛网回忆版答案（CSDN 回忆版核对）", "answerSourceUrl": "https://blog.csdn.net/qq_33414403/article/details/161657059",
       "explanationSource": "自编解析", "verified": "recalled"
+    },
+    {
+      "id": "ZR-2024-11-031", "paper": "2024-11", "no": 31,
+      "module": "programming-language", "topic": "Python 列表推导式",
+      "stem": "Python 列表推导式 [a*a for a in range(5) if a%2] 的运行结果是____。",
+      "options": ["[0,1,2,4,9]", "[0,4,16]", "[1,9]", "[1,9,25]"],
+      "answer": 2, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best 与 srcrs 回忆稿核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718（红色标注参考答案，抓取时颜色丢失，取值为 [1,9]）；另据 https://icode.best/i/303406392392077 与 https://srcrs.github.io/posts/2024/11/10/ruankao-sd-by-2024 同为 [1,9]；该页按知识点重排，题号为本库按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-032", "paper": "2024-11", "no": 32,
+      "module": "programming-language", "topic": "Python 语法",
+      "stem": "下列 Python 定义调用语句中，语法错误的是____。",
+      "options": ["def fun(x,y)", "return x,y,x+y", "print(\"x+y\",x+y)", "a,b,c = fun(1,2)"],
+      "answer": 0, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（CSDN 143660654 核对）", "answerSourceUrl": "https://blog.csdn.net/qq_31066637/article/details/143660654",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；答案据 https://blog.csdn.net/qq_31066637/article/details/143660654「def fun 后要有冒号」判定为缺少冒号的定义语句；该页按知识点重排，题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-033", "paper": "2024-11", "no": 33,
+      "module": "programming-language", "topic": "C/C++ 数组形参",
+      "stem": "在 C/C++ 程序中，形参传入一个数组时，实际传入的是____。",
+      "options": ["数组首元素地址", "数组的全部元素的值拷贝", "数组的全部元素的地址拷贝", "数组首元素值"],
+      "answer": 0, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best 回忆稿核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；另据 https://icode.best/i/303406392392077「c++数组实参传入 首地址」与 https://srcrs.github.io/posts/2024/11/10/ruankao-sd-by-2024 同为数组首元素地址；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-034", "paper": "2024-11", "no": 34,
+      "module": "software-engineering", "topic": "项目进度·松弛时间",
+      "stem": "某项目活动图给出各活动的持续时间，某任务的松弛时间为____。",
+      "options": ["11", "9", "16", "7"],
+      "answer": 3, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best 回忆稿核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；残缺点：原题活动图缺失，该页以历年真题图代替；答案另据 https://icode.best/i/303406392392077「松弛时间 45-38=7」与 https://blog.csdn.net/Jason_Yansir/article/details/143757071 核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-035", "paper": "2024-11", "no": 35,
+      "module": "oo-uml", "topic": "UML 活动图",
+      "stem": "UML 图中最适合描述业务处理流程的是____图。",
+      "options": ["活动", "用例", "对象", "类"],
+      "answer": 0, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（CSDN 估分帖核对）", "answerSourceUrl": "https://blog.csdn.net/Jason_Yansir/article/details/143757071",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；另据 https://blog.csdn.net/Jason_Yansir/article/details/143757071「UML 活动图使用」与 https://icode.best/i/303406392392077 核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-036", "paper": "2024-11", "no": 36,
+      "module": "oo-uml", "topic": "UML 序列图泳道",
+      "stem": "UML 序列图中，外围分栏框标识的是____。",
+      "options": ["活动", "泳道", "动作", "判定"],
+      "answer": 1, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best 回忆稿核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；残缺点：原题图示缺失，答案另据 https://icode.best/i/303406392392077「时序图外围的图形代表什么？泳道」核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-037", "paper": "2024-11", "no": 37,
+      "module": "oo-uml", "topic": "UML 序列图概念",
+      "stem": "关于序列图的描述，正确的是____。",
+      "options": ["以时间顺序组织的对象之间的交互活动", "一组对象、接口、协作和它们之间的关系", "某一时刻一组对象以及它们之间的关系", "在系统内从一个活动到另一个活动的流程"],
+      "answer": 0, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（CSDN 估分帖核对）", "answerSourceUrl": "https://blog.csdn.net/Jason_Yansir/article/details/143757071",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；另据 https://blog.csdn.net/Jason_Yansir/article/details/143757071「序列图根据时间序列展示对象如何进行协作」核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-038", "paper": "2024-11", "no": 38,
+      "module": "ds-algorithm", "topic": "非连通图顶点数",
+      "stem": "一个非连通无向图共有 28 条边，则该图至少有____个顶点。",
+      "options": ["8", "9", "7", "10"],
+      "answer": 1, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（CSDN 143660654 核对）", "answerSourceUrl": "https://blog.csdn.net/qq_31066637/article/details/143660654",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；矛盾点：https://icode.best/i/303406392392077 把同题答案记为 12，而 https://blog.csdn.net/qq_31066637/article/details/143660654 与 https://blog.csdn.net/Jason_Yansir/article/details/143757071 记为 9；本源取 9（28 条边恰为 8 个顶点的完全图，非连通至少 9 点），不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-039", "paper": "2024-11", "no": 39,
+      "module": "oo-uml", "topic": "UML 泛化关系",
+      "stem": "用例与用例之间、参与者与参与者之间都可以存在的关系是____。",
+      "options": ["关联", "泛化", "包含", "扩展"],
+      "answer": 1, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（CSDN 估分帖核对）", "answerSourceUrl": "https://blog.csdn.net/Jason_Yansir/article/details/143757071",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；另据 https://blog.csdn.net/Jason_Yansir/article/details/143757071 与 https://icode.best/i/303406392392077 均记为泛化；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-040", "paper": "2024-11", "no": 40,
+      "module": "software-engineering", "topic": "白盒测试·路径覆盖",
+      "stem": "对某含三个判定的程序流程图进行路径覆盖测试，至少需要____个测试用例。",
+      "options": ["3", "4", "5", "6"],
+      "answer": 1, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best/srcrs 核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；残缺点：原题流程图缺失，该页以历年真题图代替；答案另据 https://icode.best/i/303406392392077「路径覆盖 4」与 https://srcrs.github.io/posts/2024/11/10/ruankao-sd-by-2024「4、4」核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-041", "paper": "2024-11", "no": 41,
+      "module": "software-engineering", "topic": "McCabe 环路复杂度",
+      "stem": "采用 McCabe 方法计算上述程序图的环路复杂度为____。",
+      "options": ["3", "4", "5", "6"],
+      "answer": 1, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best/srcrs 核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；残缺点：原题流程图缺失；答案另据 https://icode.best/i/303406392392077「环路复杂度 4」与 https://srcrs.github.io/posts/2024/11/10/ruankao-sd-by-2024 核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-042", "paper": "2024-11", "no": 42,
+      "module": "ds-algorithm", "topic": "表达式求值栈容量",
+      "stem": "算术表达式 (4+(8-2*3))/3 用栈求值时，操作数栈的最小容量为____。",
+      "options": ["6", "5", "4", "3"],
+      "answer": 2, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（CSDN 143660654 核对）", "answerSourceUrl": "https://blog.csdn.net/qq_31066637/article/details/143660654",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；答案另据 https://blog.csdn.net/qq_31066637/article/details/143660654「栈元素 4 个」核对；不同来源表达式的具体数字略有出入，按本源题面计算；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-043", "paper": "2024-11", "no": 43,
+      "module": "oo-uml", "topic": "访问者模式识别",
+      "stem": "某类图中含有 accept 方法，该设计属于____设计模式。",
+      "options": ["中介者", "观察者", "访问者", "命令"],
+      "answer": 2, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best 回忆稿核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；残缺点：原题类图缺失；答案另据 https://icode.best/i/303406392392077「有关键字 accept 是访问者模式」核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-044", "paper": "2024-11", "no": 44,
+      "module": "oo-uml", "topic": "访问者模式意图",
+      "stem": "访问者模式适用于____。",
+      "options": ["许多相关的类仅仅是行为有异", "一个对象结构包含很多类对象，它们有不同的接口，而用户想对这些对象实施一些依赖于其具体类的操作", "一组对象以定义良好但复杂的方式进行通信，产生的相互依赖关系结构混乱且难以理解", "在不同的时刻指定、排列和执行请求"],
+      "answer": 1, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（访问者模式标准意图核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；该页以红色标注参考答案，按访问者模式标准意图（对对象结构中各元素施加依赖其具体类型的操作）核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-045", "paper": "2024-11", "no": 45,
+      "module": "oo-uml", "topic": "访问者模式类型",
+      "stem": "上述设计模式属于____模式。",
+      "options": ["类结构型", "对象结构型", "类行为型", "对象行为型"],
+      "answer": 3, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best 回忆稿核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；另据 https://icode.best/i/303406392392077「对象行为型模式」与 https://blog.csdn.net/Jason_Yansir/article/details/143757071「行为型对象」核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-046", "paper": "2024-11", "no": 46,
+      "module": "database", "topic": "函数依赖推理",
+      "stem": "下列关于函数依赖推理的规则中，错误的是____。",
+      "options": ["A→B，A→C，则 A→AB，A→AC", "A→BC，则 B→C", "A→B，WB→C，则 AW→C", "A→B，则 AC→BC"],
+      "answer": 1, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best 回忆稿核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；答案另据 https://icode.best/i/303406392392077「A→BC 推 B→C 不符合合并/分解律」核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-047", "paper": "2024-11", "no": 47,
+      "module": "security", "topic": "被动攻击",
+      "stem": "网络通信四种基本攻击形式中，属于被动攻击的是____。",
+      "options": ["截获", "中断", "篡改", "伪造"],
+      "answer": 0, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（希赛回忆版核对）", "answerSourceUrl": "https://www.educity.cn/rk/5353329.html",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；另据 https://www.educity.cn/rk/5353329.html 与 https://icode.best/i/303406392392077 均为截获；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-048", "paper": "2024-11", "no": 48,
+      "module": "ds-algorithm", "topic": "哈夫曼树",
+      "stem": "根据权值序列 [0.08,0.25,0.25,0.3,0.12] 构造哈夫曼树，正确的是____。",
+      "options": ["结点 0.08 和结点 0.12 在同一层", "根结点到结点 0.08 和结点 0.12 的路径最短", "根结点到结点 0.3 的路径最长", "根结点到所有叶子结点的路径长度相同"],
+      "answer": 0, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best/CSDN 143660654 核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；另据 https://icode.best/i/303406392392077 与 https://blog.csdn.net/qq_31066637/article/details/143660654「0.08 与 0.12 在同一层」核对；不同来源权值写法略有出入（0.8 或 0.3），按本源题面；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-049", "paper": "2024-11", "no": 49,
+      "module": "ds-algorithm", "topic": "平衡二叉树",
+      "stem": "构造一棵高度为 5 的平衡二叉树，至少需要____个结点。",
+      "options": ["11", "12", "15", "16"],
+      "answer": 1, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best/CSDN 估分帖核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；另据 https://icode.best/i/303406392392077「平衡二叉树最少 12」与 https://blog.csdn.net/Jason_Yansir/article/details/143757071 核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-050", "paper": "2024-11", "no": 50,
+      "module": "computer-system", "topic": "指令周期",
+      "stem": "一个指令周期是指____。",
+      "options": ["执行一条指令的时间", "一个时钟周期", "一条指令的访存时间", "取指令以及执行指令的时间"],
+      "answer": 3, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best/CSDN 估分帖核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；另据 https://icode.best/i/303406392392077「指令周期指取指+执行」与 https://blog.csdn.net/Jason_Yansir/article/details/143757071 核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-051", "paper": "2024-11", "no": 51,
+      "module": "computer-system", "topic": "中断特征",
+      "stem": "下列叙述中，不属于中断特征的是____。",
+      "options": ["保存现场的目的是中断处理结束后可以返回执行原程序", "CPU 与外设并行工作", "CPU 主动查询外设", "使用堆栈保护断点和现场"],
+      "answer": 2, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best 回忆稿核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；答案另据 https://icode.best/i/303406392392077「中断不包括哪个？cpu 主动查询」核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-052", "paper": "2024-11", "no": 52,
+      "module": "oo-uml", "topic": "对象状态",
+      "stem": "对象的基本信息和属性值表示对象的____。",
+      "options": ["行为", "状态", "消息", "标识"],
+      "answer": 1, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best 回忆稿核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；矛盾点：https://icode.best/i/303406392392077 同题选项顺序不同（其状态为第一项），本源取「状态」；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-053", "paper": "2024-11", "no": 53,
+      "module": "oo-uml", "topic": "面向对象测试层次",
+      "stem": "测试一组协同工作的类之间的相互作用属于____层。",
+      "options": ["模板", "系统", "类", "算法"],
+      "answer": 0, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best/CSDN 估分帖核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；另据 https://icode.best/i/303406392392077「测试一组协同工作的类 模板层」与 https://blog.csdn.net/Jason_Yansir/article/details/143757071 核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-054", "paper": "2024-11", "no": 54,
+      "module": "software-engineering", "topic": "开放封闭原则",
+      "stem": "开放封闭原则是指____。",
+      "options": ["对扩展关闭，对修改开放", "对扩展开放，对修改开放", "对扩展开放，对修改关闭", "对扩展关闭，对修改关闭"],
+      "answer": 2, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best/CSDN 估分帖核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；另据 https://icode.best/i/303406392392077「开放封闭原则 对扩展开放，对修改封闭」与 https://blog.csdn.net/Jason_Yansir/article/details/143757071 核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-055", "paper": "2024-11", "no": 55,
+      "module": "ds-algorithm", "topic": "二叉树算术表达式",
+      "stem": "某二叉树表示算术表达式，该表达式为____。",
+      "options": ["a/((b-c)*d)", "a/b-c*d", "a/(b-c)*d", "a/(b-c*d)"],
+      "answer": 0, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（icode.best/srcrs 核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；残缺点：原题二叉树图缺失；矛盾点：https://icode.best/i/303406392392077 与 https://srcrs.github.io/posts/2024/11/10/ruankao-sd-by-2024 记作 a/((b+c)*d)，本源为 b-c，按本源题面取，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-056", "paper": "2024-11", "no": 56,
+      "module": "os", "topic": "页式存储地址转换",
+      "stem": "某页式存储系统中，进程逻辑地址十进制为 5844，其对应的物理地址为____。",
+      "options": ["5328", "9340", "14036", "3456"],
+      "answer": 2, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "CSDN 考生回忆版标红答案（CSDN 143660654 核对）", "answerSourceUrl": "https://blog.csdn.net/qq_31066637/article/details/143660654",
+      "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；残缺点：原题页表图示缺失；答案另据 https://blog.csdn.net/qq_31066637/article/details/143660654「页式存储 14036」核对；题号按题面内容对齐，不提升 verified。"
+    },
+    {
+      "id": "ZR-2024-11-064", "paper": "2024-11", "no": 64,
+      "module": "software-engineering", "topic": "内聚类型·逻辑内聚",
+      "stem": "财务系统把每天的流水、每周的流水、每月的流水功能抽取出来放在一个模块中，该模块的内聚类型是____。",
+      "options": ["通信内聚", "巧合内聚", "功能内聚", "逻辑内聚"],
+      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "answerSource": "按题面与知识点推导（来源标注「答案存疑」）", "answerSourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "recalled",
+      "note": "放宽口径补入：题面与四选项取自 https://blog.csdn.net/scx_yatoy/article/details/144409718 第 64 题，该源标注「答案存疑」且标红答案在文本转换后丢失；答案按题面与内聚定义推导——每天/每周/每月流水是逻辑上相关但彼此独立的功能，归为逻辑内聚。题号按本库空号 64 登记，标 recalled·待核对，不提升 verified。"
     }
   ]);
 })(window.RK);

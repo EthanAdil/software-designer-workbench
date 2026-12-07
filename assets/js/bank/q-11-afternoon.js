@@ -6,7 +6,7 @@
   RK.registerAfternoon([
     /* ------------------------------ DFD ------------------------------ */
     {
-      id: 'AF-DFD-01', module: 'software-engineering', type: 'dfd', topic: '数据流图',
+      id: 'AF-DFD-01', module: 'software-engineering', type: 'dfd', topic: '数据流图', difficulty: 1,
       title: '学生选课系统数据流图', points: 15,
       background:
         '某高校开发学生选课系统。学生通过终端提交选课申请；系统先查询"学籍库"验证学生是否具备选课资格，' +
@@ -20,7 +20,7 @@
       tips: ['外部实体答成"学生信息""课程信息"不得分，必须是系统外部角色。', '数据存储要写"库"的粒度，不要写成某个字段。', '父子图平衡是本类题必考，务必写"输入流集合一致、输出流集合一致"两句。']
     },
     {
-      id: 'AF-DFD-02', module: 'software-engineering', type: 'dfd', topic: '数据流图',
+      id: 'AF-DFD-02', module: 'software-engineering', type: 'dfd', topic: '数据流图', difficulty: 2,
       title: '快递物流系统数据流图', points: 15,
       background:
         '某快递公司建设物流系统。客户下单寄件，系统根据客户填写的寄件信息生成运单并返回运单号；' +
@@ -36,7 +36,7 @@
       tips: ['漏答"费率表/路由表"是常见失分点，凡是系统要查询的静态数据都应视为数据存储。', '黑洞/奇迹是 DFD 检查的高频术语。']
     },
     {
-      id: 'AF-DFD-03', module: 'software-engineering', type: 'dfd', topic: '数据流图',
+      id: 'AF-DFD-03', module: 'software-engineering', type: 'dfd', topic: '数据流图', difficulty: 2,
       title: '医院门诊系统数据流图', points: 15,
       background:
         '患者到院后先在挂号窗口挂号，系统查询"号源表"分配就诊序号并生成挂号单；' +
@@ -54,7 +54,7 @@
 
     /* ------------------------------ UML ------------------------------ */
     {
-      id: 'AF-UML-01', module: 'oo-uml', type: 'uml', topic: 'UML 类图',
+      id: 'AF-UML-01', module: 'oo-uml', type: 'uml', topic: 'UML 类图', difficulty: 2,
       title: '图书馆管理系统的类图与设计模式', points: 15,
       background:
         '某图书馆管理系统包含以下概念：读者（读者号、姓名、类型）、图书（ISBN、书名、作者、馆藏数量）、' +
@@ -70,7 +70,7 @@
       tips: ['关系模式必须标出 PK/FK，否则按点扣分。', 'm:n 联系独立成表；本题借阅记录本身就是联系实体，可携带属性。', '设计模式题一定要答"模式名 + 理由（对应哪个原则）"。']
     },
     {
-      id: 'AF-UML-02', module: 'oo-uml', type: 'uml', topic: 'UML 状态图',
+      id: 'AF-UML-02', module: 'oo-uml', type: 'uml', topic: 'UML 状态图', difficulty: 1,
       title: '订单生命周期状态图', points: 15,
       background:
         '某电商订单有以下状态：待支付、已支付、已发货、已收货、已完成、已取消。' +
@@ -86,7 +86,7 @@
       tips: ['状态图答题三要素：状态名、事件、监护条件，缺一扣分。', '终态用"带圈实心圆"，答"终止状态"即可。']
     },
     {
-      id: 'AF-UML-03', module: 'oo-uml', type: 'uml', topic: 'UML 建模',
+      id: 'AF-UML-03', module: 'oo-uml', type: 'uml', topic: 'UML 建模', difficulty: 2,
       title: '酒店预订系统的类图与顺序图', points: 15,
       background:
         '某酒店预订系统支持：客人查询房型与空房、提交预订、支付定金、入住登记、退房结算。' +
@@ -103,7 +103,7 @@
 
     /* ------------------------------ 数据库设计 ------------------------------ */
     {
-      id: 'AF-DB-01', module: 'database', type: 'db', topic: '数据库设计',
+      id: 'AF-DB-01', module: 'database', type: 'db', topic: '数据库设计', difficulty: 1,
       title: '学生成绩管理系统', points: 15,
       background:
         '某校学生成绩管理系统涉及：学生（学号、姓名、性别、班级）、课程（课程号、课程名、学分）、教师（工号、姓名、职称）。' +
@@ -117,7 +117,7 @@
       tips: ['选课表主键必须是 (学号, 课程号) 的组合，写单主键失分。', 'HAVING 不能换成 WHERE，聚合条件必须用 HAVING。', 'NOT IN / NOT EXISTS / LEFT JOIN … IS NULL 三种写法都对，写一种即可。']
     },
     {
-      id: 'AF-DB-02', module: 'database', type: 'db', topic: '数据库设计',
+      id: 'AF-DB-02', module: 'database', type: 'db', topic: '数据库设计', difficulty: 2,
       title: '图书借阅系统', points: 15,
       background:
         '某图书馆借阅系统的关系模式为：读者(读者号, 姓名, 类型, 联系电话)；' +
@@ -132,7 +132,7 @@
       tips: ['"尚未归还"必须用 IS NULL，不能写 = NULL。', 'COUNT(*) 与 COUNT(列) 的区别：前者统计行数，后者忽略 NULL。']
     },
     {
-      id: 'AF-DB-03', module: 'database', type: 'db', topic: '数据库设计',
+      id: 'AF-DB-03', module: 'database', type: 'db', topic: '数据库设计', difficulty: 2,
       title: '企业项目管理数据库', points: 15,
       background:
         '某企业有部门与员工：一个部门有多名员工，一名员工只属于一个部门。' +
@@ -148,7 +148,7 @@
 
     /* ------------------------------ 算法设计 ------------------------------ */
     {
-      id: 'AF-ALG-01', module: 'ds-algorithm', type: 'algo', topic: '算法设计',
+      id: 'AF-ALG-01', module: 'ds-algorithm', type: 'algo', topic: '算法设计', difficulty: 1,
       title: '求数组中的最大值与次大值', points: 15,
       background:
         '函数 findMax2 在长度为 n（n ≥ 2）的整型数组 a 中同时找出最大值和次大值，' +
@@ -173,7 +173,7 @@
       tips: ['先更新 max2 再更新 max1 是关键，顺序颠倒即错。', '复杂度题只写 O(n) 即可，不必写常数项。', '边界情况（相等、n=2）是评分点，答出来可加分。']
     },
     {
-      id: 'AF-ALG-02', module: 'ds-algorithm', type: 'algo', topic: '动态规划',
+      id: 'AF-ALG-02', module: 'ds-algorithm', type: 'algo', topic: '动态规划', difficulty: 3,
       title: '0-1 背包问题', points: 15,
       background:
         '有 n 件物品，第 i 件重量为 w[i]、价值为 v[i]，背包容量为 C。每件物品只能选或不选（0-1 背包）。' +
@@ -196,7 +196,7 @@
       tips: ['逆序原因必须点出"重复选取/完全背包"，这是区分度最高的一问。', '若题目给出二维写法，要会写 dp[i][j] = max(dp[i-1][j], dp[i-1][j-w[i]]+v[i])。']
     },
     {
-      id: 'AF-ALG-03', module: 'ds-algorithm', type: 'algo', topic: '图算法',
+      id: 'AF-ALG-03', module: 'ds-algorithm', type: 'algo', topic: '图算法', difficulty: 3,
       title: '拓扑排序与关键路径', points: 15,
       background:
         '某软件项目的活动依赖关系（AOV 网）为：A 完成后 B、C 才能开始；B 完成后 D 才能开始；' +
@@ -214,7 +214,7 @@
 
     /* ------------------------------ Java ------------------------------ */
     {
-      id: 'AF-JAVA-01', module: 'oo-uml', type: 'java', topic: '设计模式代码',
+      id: 'AF-JAVA-01', module: 'oo-uml', type: 'java', topic: '设计模式代码', difficulty: 2,
       title: '策略模式：会员折扣计算', points: 15,
       background:
         '某商场会员分为普通、银卡、金卡三档，折扣分别为 1.0、0.95、0.9。' +
@@ -239,7 +239,7 @@
       tips: ['空 (2) 必须写出方法调用 strategy.discount()，光写 discount 不得分。', '设计原则题要"原则名 + 一句对应说明"。']
     },
     {
-      id: 'AF-JAVA-02', module: 'oo-uml', type: 'java', topic: '设计模式代码',
+      id: 'AF-JAVA-02', module: 'oo-uml', type: 'java', topic: '设计模式代码', difficulty: 2,
       title: '观察者模式：库存到货通知', points: 15,
       background:
         '电商系统中，商品到货后需通知所有订阅该商品的用户。采用观察者模式实现（Java）：\n\n' +
@@ -268,7 +268,7 @@
 
     /* ------------------------------ C++ ------------------------------ */
     {
-      id: 'AF-CPP-01', module: 'oo-uml', type: 'cpp', topic: '设计模式代码',
+      id: 'AF-CPP-01', module: 'oo-uml', type: 'cpp', topic: '设计模式代码', difficulty: 2,
       title: '模板方法模式：数据导出流程', points: 15,
       background:
         '某系统需要把数据导出为 CSV 与 XML 两种格式。两种格式的流程相同：' +

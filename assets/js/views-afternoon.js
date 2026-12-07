@@ -1,0 +1,1158 @@
+/* ==========================================================================
+ * views-afternoon.js —— 下午题学习：学习路径 / 题型讲解 / 专项练习 / 学习进度
+ * 练习复用 RK.bank.afternoon 的 24 道案例，作答后对照参考答案逐问自评；
+ * 自评得分低于 60% 记入本模块错题，不混入上午卷错题本
+ * ========================================================================== */
+(function (RK) {
+  'use strict';
+  var U = RK.U;
+  var AF = window.RK_AFTERNOON;
+
+  var KEYS = {
+    learned: 'afternoon_learned',
+    scores: 'afternoon_scores',
+    wrong: 'afternoon_wrong',
+    answers: 'afternoon_answers'
+  };
+  var DIFF = { 1: '基础', 2: '进阶', 3: '冲刺' };
+  var sess = null;
+
+  /* ---------------- 基础查询 ---------------- */
+  function typeByKey(key) {
+    for (var i = 0; i < AF.types.length; i++) {
+      if (AF.types[i].key === key) return AF.types[i];
+    }
+    return null;
+  }
+
+  function groupOf(q) {
+    if (!q) return null;
+    for (var i = 0; i < AF.types.length; i++) {
+      if (AF.types[i].bankTypes.indexOf(q.type) >= 0) return AF.types[i];
+    }
+    return null;
+  }
+
+  function questionsOf(type) {
+    return RK.bank.afternoon.filter(function (q) {
+      return type.bankTypes.indexOf(q.type) >= 0;
+    });
+  }
+
+  function allQuestions() {
+    var out = [];
+    AF.types.forEach(function (t) {
+      out = out.concat(questionsOf(t));
+    });
+    return out;
+  }
+
+  function diffOf(q) { return Number(q.difficulty) || 2; }
+
+  function learnedAll() { return RK.store.get(KEYS.learned, {}); }
+  function isLearned(key) { return !!learnedAll()[key]; }
+  function toggleLearned(key) {
+    var all = learnedAll();
+    if (all[key]) delete all[key]; else all[key] = true;
+    RK.store.set(KEYS.learned, all);
+    return !!all[key];
+  }
+
+  function scoresAll() { return RK.store.get(KEYS.scores, []); }
+  function wrongAll() { return RK.store.get(KEYS.wrong, {}); }
+  function answersAll() { return RK.store.get(KEYS.answers, {}); }
+
+  /* 作答按题号保留最近一次：同题重做后导出不会出现重复题 */
+  function saveAnswer(q, st, score, max, rate) {
+    var all = answersAll();
+    var type = groupOf(q);
+    var answers = {};
+    Object.keys(st.answers).forEach(function (i) {
+      if (String(st.answers[i] || '').trim()) answers[i] = st.answers[i];
+    });
+    all[q.id] = {
+      id: 'AFA-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      ts: Date.now(),
+      qid: q.id,
+      title: q.title,
+      type: q.type,
+      typeKey: type ? type.key : '',
+      difficulty: diffOf(q),
+      score: score,
+      max: max,
+      rate: rate,
+      answers: answers
+    };
+    RK.store.set(KEYS.answers, all);
+  }
+
+  function addScore(q, rate, score, max) {
+    var type = groupOf(q);
+    var all = scoresAll();
+    all.push({
+      id: 'AFS-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      ts: Date.now(),
+      qid: q.id,
+      title: q.title,
+      type: q.type,
+      typeKey: type ? type.key : '',
+      difficulty: diffOf(q),
+      score: score,
+      max: max,
+      rate: rate
+    });
+    RK.store.set(KEYS.scores, all);
+  }
+
+  function markWrong(q, rate) {
+    var all = wrongAll();
+    var item = all[q.id];
+    if (rate < 0.6) {
+      item = item || { count: 0 };
+      item.count += 1;
+      item.lastRate = rate;
+      item.lastTs = Date.now();
+      item.resolved = false;
+      all[q.id] = item;
+      RK.store.set(KEYS.wrong, all);
+    } else if (item) {
+      item.lastRate = rate;
+      item.lastTs = Date.now();
+      item.resolved = true;
+      RK.store.set(KEYS.wrong, all);
+    }
+  }
+
+  function unresolvedWrong() {
+    var wrong = wrongAll();
+    return Object.keys(wrong).filter(function (id) {
+      return !wrong[id].resolved && RK.getQuestion(id);
+    }).map(function (id) {
+      return RK.getQuestion(id);
+    });
+  }
+
+  /* ---------------- 进度计算 ---------------- */
+  /* 单题型进度 = 已学标记 40% + 已练覆盖 30% + 平均自评得分率 30% */
+  function statsOf(type) {
+    var pool = questionsOf(type);
+    var scores = scoresAll().filter(function (s) { return s.typeKey === type.key; });
+    var seen = {};
+    var sumRate = 0;
+    scores.forEach(function (s) {
+      seen[s.qid] = true;
+      sumRate += Number(s.rate) || 0;
+    });
+    var attempted = Object.keys(seen).length;
+    var coverage = pool.length ? Math.min(1, attempted / pool.length) : 0;
+    var avgRate = scores.length ? sumRate / scores.length : null;
+    var learned = isLearned(type.key);
+    var progress = (learned ? 0.4 : 0) + coverage * 0.3 + (avgRate || 0) * 0.3;
+    var wrong = unresolvedWrong().filter(function (q) {
+      var g = groupOf(q);
+      return g && g.key === type.key;
+    }).length;
+    return {
+      total: pool.length,
+      attempted: attempted,
+      attempts: scores.length,
+      avgRate: avgRate,
+      coverage: coverage,
+      learned: learned,
+      progress: progress,
+      wrong: wrong
+    };
+  }
+
+  function overallStats() {
+    var rows = AF.types.map(statsOf);
+    var progress = 0, learned = 0, attempted = 0, attempts = 0, rateSum = 0;
+    rows.forEach(function (r) {
+      progress += r.progress;
+      if (r.learned) learned += 1;
+      attempted += r.attempted;
+      attempts += r.attempts;
+      rateSum += (r.avgRate || 0) * r.attempts;
+    });
+    return {
+      progress: rows.length ? progress / rows.length : 0,
+      learned: learned,
+      attempted: attempted,
+      attempts: attempts,
+      avgRate: attempts ? rateSum / attempts : null
+    };
+  }
+
+  /* ---------------- 通用片段 ---------------- */
+  function tabs(active) {
+    var list = [
+      { key: 'overview', label: '学习路径', href: '#/afternoon' },
+      { key: 'docs', label: '题型讲解', href: '#/afternoon?tab=docs' },
+      { key: 'practice', label: '专项练习', href: '#/afternoon?tab=practice' },
+      { key: 'progress', label: '学习进度', href: '#/afternoon?tab=progress' }
+    ];
+    var h = '<div class="stats-tabs af-tabs" role="tablist" aria-label="下午题学习">';
+    list.forEach(function (t) {
+      h += '<a class="stats-tab' + (t.key === active ? ' active' : '') + '" href="' + t.href + '"' +
+        ' aria-selected="' + (t.key === active ? 'true' : 'false') + '">' + t.label + '</a>';
+    });
+    return h + '</div>';
+  }
+
+  function diffBadge(d) {
+    return '<span class="badge badge-plain">难度 ' + d + '/3 · ' + DIFF[d] + '</span>';
+  }
+
+  function typePills(active, base) {
+    var h = '<div class="row-wrap">';
+    h += '<a class="badge ' + (active === 'all' ? '' : 'badge-plain') + '" href="' + base + '"' +
+      (active === 'all' ? ' style="background:var(--primary);color:#fff"' : '') + '>全部题型</a>';
+    AF.types.forEach(function (t) {
+      var on = active === t.key;
+      h += '<a class="badge ' + (on ? '' : 'badge-plain') + '" href="' + base + '&k=' + t.key + '"' +
+        (on ? ' style="background:' + t.color + ';color:#fff"' : '') + '>' + U.esc(t.short) + '</a>';
+    });
+    return h + '</div>';
+  }
+
+  function progressBar(rate) {
+    return RK.ui.bar(rate, 'af-progress');
+  }
+
+  function scoreBar(rate) {
+    return RK.ui.bar(rate, U.rateClass(rate));
+  }
+
+  function typeActionLinks(t) {
+    return '<div class="row-wrap">' +
+      '<a class="btn btn-sm btn-soft" href="#/afternoon?tab=docs&k=' + t.key + '">看讲解</a>' +
+      '<a class="btn btn-sm btn-ghost" href="#/afternoon?tab=practice&k=' + t.key + '">去练习</a>' +
+      '</div>';
+  }
+
+  /* ---------------- 学习路径 ---------------- */
+  function renderStage(st, index) {
+    var h = '<div class="card af-stage" style="box-shadow:none;background:var(--surface-2)">';
+    h += '<div class="row" style="align-items:flex-start">';
+    h += '<span class="step-no" style="flex:0 0 auto">' + (index + 1) + '</span><div>';
+    h += '<h3 style="font-size:14.5px">' + U.esc(st.name) + '</h3>';
+    h += '<div class="dim" style="font-size:12px;margin-top:2px">' + U.esc(st.weeks) + ' · ' + U.esc(st.goal) + '</div>';
+    h += '</div></div>';
+    h += '<div class="row-wrap mt-8">';
+    st.focus.forEach(function (k) {
+      var t = typeByKey(k);
+      if (t) h += '<a class="badge badge-plain" href="#/afternoon?tab=docs&k=' + t.key + '">' + U.esc(t.short) + '</a>';
+    });
+    h += '</div>';
+    h += '<ul class="af-stage-tasks">';
+    st.tasks.forEach(function (task) { h += '<li>' + U.esc(task) + '</li>'; });
+    h += '</ul>';
+    h += '<div class="dim" style="font-size:12px;line-height:1.7">' + U.esc(st.advice) + '</div>';
+    return h + '</div>';
+  }
+
+  function renderOverview() {
+    var o = overallStats();
+    var h = tabs('overview');
+
+    h += '<div class="card mt-16">';
+    h += '<div class="row" style="align-items:flex-start"><div>';
+    h += '<h2 style="font-size:18px">应用技术（案例分析）</h2>';
+    h += '<p class="muted mt-8" style="font-size:13.5px;line-height:1.8;margin:0">' + U.esc(AF.exam.desc) + '</p>';
+    h += '</div><span class="spacer"></span><a class="btn" href="#/afternoon?tab=practice">开始专项练习</a></div>';
+    h += '<div class="grid grid-4 mt-16">' +
+      '<div class="kpi"><span class="kpi-label">卷面满分</span><span class="kpi-value">' + AF.exam.total + ' <small>分</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">合格线</span><span class="kpi-value">' + AF.exam.pass + ' <small>分</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">考试时长</span><span class="kpi-value">' + AF.exam.minutes + ' <small>分钟</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">完成题量</span><span class="kpi-value">5 <small>/ 6 选 5</small></span></div>' +
+      '</div>';
+    h += '<div class="divider"></div>';
+    h += '<div class="row" style="justify-content:space-between"><span class="dim" style="font-size:12.5px">本模块总进度（已学 40% + 覆盖 30% + 得分率 30%）</span>' +
+      '<strong style="font-size:13px">' + U.pct(o.progress) + '</strong></div>' + progressBar(o.progress);
+    h += '<div class="row-wrap mt-8" style="font-size:12px;color:var(--text-3)">' +
+      '<span>已学 ' + o.learned + '/' + AF.types.length + ' 类</span><span>·</span>' +
+      '<span>已练 ' + o.attempted + ' 道</span><span>·</span>' +
+      '<span>平均自评 ' + (o.avgRate === null ? '—' : U.pct(o.avgRate)) + '</span>' +
+      '</div></div>';
+
+    h += '<div class="card"><div class="card-head"><h2>分阶段学习路线</h2>' +
+      '<span class="hint">按“模板题 → 硬核题 → 代码题 → 套卷”推进，约 6 周</span></div>';
+    h += '<div class="grid grid-2 af-stage-grid">' + AF.stages.map(renderStage).join('') + '</div></div>';
+
+    h += '<div class="card"><div class="card-head"><h2>建议学习顺序</h2><span class="hint">先拿稳模板分，再攻计算与 SQL，最后固定一门代码语言</span></div>';
+    h += '<div class="path-list">';
+    AF.order.forEach(function (key, i) {
+      var t = typeByKey(key);
+      if (!t) return;
+      var st = statsOf(t);
+      h += '<div class="path-step af-order-step">' +
+        '<span class="step-no">' + (i + 1) + '</span>' +
+        '<div class="af-order-body"><div class="row-wrap" style="gap:6px">' +
+        '<strong>' + U.esc(t.name) + '</strong>' +
+        '<span class="badge badge-plain">' + U.esc(t.slot) + '</span>' +
+        (st.learned ? '<span class="badge badge-ok">已学</span>' : '') +
+        '</div><div class="dim" style="font-size:12.5px;line-height:1.7;margin-top:3px">' + U.esc(t.summary) + '</div>' +
+        '<div class="row-wrap mt-8">' + typeActionLinks(t) + '</div></div></div>';
+    });
+    h += '</div></div>';
+
+    h += '<div class="card"><div class="card-head"><h2>五类题型速览</h2><span class="hint">点“看讲解”查看解题思路与示例分析</span></div>';
+    h += '<div class="grid grid-2">';
+    AF.types.forEach(function (t) {
+      var st = statsOf(t);
+      h += '<div class="card af-type-card" style="box-shadow:none;background:var(--surface-2)">';
+      h += '<div class="mod-top"><span class="mod-name"><i class="dot" style="background:' + t.color + '"></i> ' + U.esc(t.name) + '</span>' +
+        '<span class="mod-weight">' + U.esc(t.slot) + '</span></div>';
+      h += '<p class="dim" style="font-size:12.5px;line-height:1.7;margin:6px 0">' + U.esc(t.summary) + '</p>';
+      h += '<div class="row" style="justify-content:space-between;font-size:12px;color:var(--text-3)">' +
+        '<span>题库 ' + st.total + ' 道</span><span>' + (st.learned ? '已学' : '未学') + ' · ' + U.pct(st.progress) + '</span></div>';
+      h += progressBar(st.progress);
+      h += '<div class="mt-8">' + typeActionLinks(t) + '</div>';
+      h += '</div>';
+    });
+    h += '</div></div>';
+
+    return h;
+  }
+
+  /* ---------------- 题型讲解 ---------------- */
+  function renderDocs(params) {
+    var t = typeByKey(params.k) || AF.types[0];
+    var st = statsOf(t);
+    var h = tabs('docs');
+    h += '<div class="mt-16">' + typePills(t.key, '#/afternoon?tab=docs') + '</div>';
+
+    h += '<div class="grid mt-16 af-doc-grid" style="grid-template-columns:minmax(0,1fr) 320px">';
+    h += '<div class="card">';
+
+    h += '<div class="row" style="align-items:flex-start"><div>';
+    h += '<h2 style="font-size:19px"><i class="dot" style="background:' + t.color + ';width:10px;height:10px"></i> ' + U.esc(t.name) + '</h2>';
+    h += '<div class="dim mt-8" style="font-size:12.5px">' + U.esc(t.slot) + ' · 题库 ' + st.total + ' 道 · 已练 ' + st.attempted + ' 道</div>';
+    h += '</div><span class="spacer"></span><div style="width:120px;flex:0 0 auto">' + progressBar(st.progress) + '</div><strong style="font-size:13px;margin-left:8px">' + U.pct(st.progress) + '</strong></div>';
+    h += '<p class="muted mt-16" style="font-size:14px;line-height:1.8;margin-bottom:0">' + U.esc(t.summary) + '</p>';
+    h += '<div class="explain mt-16" style="border-left-color:' + t.color + '"><div class="ex-title">题型特征</div>' + U.esc(t.guide.form) + '</div>';
+    h += '<div class="explain mt-8" style="border-left-color:var(--primary)"><div class="ex-title">考情提示</div>' + U.esc(t.examHint) + '</div>';
+
+    h += '<div class="divider"></div>';
+    h += '<h3 style="font-size:14.5px;margin-bottom:8px">解题思路</h3>';
+    h += '<div class="path-list">';
+    t.guide.steps.forEach(function (step, i) {
+      h += '<div class="path-step"><span class="step-no">' + (i + 1) + '</span>' +
+        '<div><strong style="font-size:13.5px">' + U.esc(step.title) + '</strong>' +
+        '<div class="dim" style="font-size:12.8px;line-height:1.75;margin-top:2px">' + U.esc(step.desc) + '</div></div></div>';
+    });
+    h += '</div>';
+
+    h += '<div class="divider"></div>';
+    h += '<h3 style="font-size:14.5px;margin-bottom:8px">示例分析</h3>';
+    h += '<div class="af-example"><div class="af-example-title">' + U.esc(t.guide.example.title) + '</div>';
+    h += '<p class="dim" style="font-size:13px;line-height:1.8">' + U.esc(t.guide.example.background) + '</p>';
+    t.guide.example.asks.forEach(function (ask, i) {
+      h += '<div class="af-ask"><div class="af-ask-q">（' + (i + 1) + '）' + U.esc(ask.q) + '</div>';
+      h += '<div class="explain" style="margin:8px 0 0"><div class="ex-title ok">参考答案</div>' +
+        '<div class="af-ref">' + U.esc(ask.answer) + '</div></div>';
+      if (ask.note) h += '<div class="dim" style="font-size:12px;line-height:1.7;margin-top:5px">踩分提示：' + U.esc(ask.note) + '</div>';
+      h += '</div>';
+    });
+    h += '<div class="af-takeaway">一句话记住：' + U.esc(t.guide.example.takeaway) + '</div></div>';
+
+    h += '<div class="divider"></div>';
+    h += '<h3 style="font-size:14.5px;margin-bottom:8px">交卷前检查清单</h3>';
+    h += '<ul class="af-checklist">';
+    t.guide.checklist.forEach(function (item) { h += '<li>' + U.esc(item) + '</li>'; });
+    h += '</ul>';
+
+    h += '</div>';
+
+    /* 侧栏 */
+    h += '<div class="stack">';
+    h += '<div class="card"><div class="card-head"><h2>要点速览</h2></div>';
+    t.points.forEach(function (blk) {
+      h += '<div class="point-block" style="margin-top:10px"><h4>' + U.esc(blk.title) + '</h4><ul>';
+      blk.items.forEach(function (it) { h += '<li>' + U.esc(it) + '</li>'; });
+      h += '</ul></div>';
+    });
+    h += '</div>';
+
+    h += '<div class="card"><div class="card-head"><h2>学习路径</h2></div><div class="path-list">';
+    t.path.forEach(function (p, i) {
+      h += '<div class="path-step" style="padding:9px 11px"><span class="step-no">' + (i + 1) + '</span><span style="font-size:12.8px">' + U.esc(p) + '</span></div>';
+    });
+    h += '</div></div>';
+
+    h += '<div class="card"><div class="card-head"><h2>高频失分点</h2></div><div class="explain" style="border-left-color:var(--danger)">';
+    t.pitfalls.forEach(function (p) { h += '<div style="margin:3px 0;font-size:12.8px">× ' + U.esc(p) + '</div>'; });
+    h += '</div></div>';
+
+    h += '<div class="card"><div class="card-head"><h2>下一步</h2></div>' +
+      '<p class="dim" style="font-size:12.5px;line-height:1.7">看完整篇讲解后，先自己复述解题步骤，再做 1 道本类案例。</p>' +
+      '<div class="stack">' +
+      '<button type="button" class="btn btn-sm' + (st.learned ? ' btn-ghost' : '') + '" data-af-act="learn" data-key="' + t.key + '">' +
+      (st.learned ? '取消“已学完”标记' : '标记本类已学完') + '</button>' +
+      '<a class="btn btn-sm btn-soft" href="#/afternoon?tab=practice&k=' + t.key + '">练本类案例</a>' +
+      '<a class="btn btn-sm btn-ghost" href="' + encodeURI(t.doc) + '" target="_blank" rel="noopener">打开 ' + U.esc(t.docSection) + '</a>' +
+      '</div></div>';
+
+    h += '</div></div>';
+    return h;
+  }
+
+  /* ---------------- 练习：筛选 ---------------- */
+  function filteredPool(key, diff) {
+    var pool = key === 'all' ? allQuestions() : (typeByKey(key) ? questionsOf(typeByKey(key)) : allQuestions());
+    if (diff && diff !== 'all') pool = pool.filter(function (q) { return diffOf(q) === Number(diff); });
+    return pool;
+  }
+
+  function practiceHomeLink(key, diff) {
+    return '#/afternoon?tab=practice&k=' + (key || 'all') + '&d=' + (diff || 'all');
+  }
+
+  function renderPracticeHome(params) {
+    var key = params.k || 'all';
+    var diff = params.d || 'all';
+    var pool = filteredPool(key, diff);
+    var h = tabs('practice');
+
+    h += '<div class="card mt-16"><div class="card-head"><h2>选择练习范围</h2>' +
+      '<span class="hint">按题型与难度筛选，作答后对照参考答案逐问自评</span></div>';
+    h += typePills(key, practiceHomeLink('all', diff).replace('&k=all', ''));
+
+    h += '<div class="row-wrap mt-16">';
+    h += '<span class="dim" style="font-size:12.5px;min-width:56px">难度</span>';
+    h += '<a class="badge ' + (diff === 'all' ? '' : 'badge-plain') + '" href="' + practiceHomeLink(key, 'all') + '">全部</a>';
+    [1, 2, 3].forEach(function (d) {
+      h += '<a class="badge ' + (Number(diff) === d ? '' : 'badge-plain') + '" href="' + practiceHomeLink(key, d) + '"' +
+        (Number(diff) === d ? ' style="background:var(--primary);color:#fff"' : '') + '>' + DIFF[d] + ' · ' + d + '/3</a>';
+    });
+    h += '<span class="spacer"></span>';
+    h += '<span class="dim" style="font-size:12.5px">可练 <strong>' + pool.length + '</strong> 道</span>';
+    h += '</div>';
+
+    h += '<div class="divider"></div>';
+    h += '<div class="row-wrap">';
+    if (pool.length) {
+      h += '<a class="btn" href="' + practiceHomeLink(key, diff) + '&start=1">开始自评练习（' + Math.min(pool.length, key === 'all' ? 5 : 6) + ' 道）</a>';
+    } else {
+      h += '<span class="dim" style="font-size:12.5px">当前筛选下没有案例，换一个题型或难度。</span>';
+    }
+    var wrong = unresolvedWrong();
+    h += '<a class="btn btn-ghost' + (wrong.length ? '' : ' is-disabled') + '" href="#/afternoon?tab=practice&w=1&start=1"' +
+      (wrong.length ? '' : ' aria-disabled="true" style="opacity:.5;pointer-events:none"') + '>重做下午错题（' + wrong.length + '）</a>';
+    h += '</div></div>';
+
+    h += '<div class="card"><div class="card-head"><h2>题库分级</h2><span class="hint">24 道自编案例，6 类题型各 4 道</span></div>';
+    h += '<div class="grid grid-3">';
+    AF.types.forEach(function (t) {
+      var list = questionsOf(t);
+      var counts = { 1: 0, 2: 0, 3: 0 };
+      list.forEach(function (q) { counts[diffOf(q)] += 1; });
+      var st = statsOf(t);
+      h += '<div class="card af-type-card" style="box-shadow:none;background:var(--surface-2)">';
+      h += '<div class="mod-top"><span class="mod-name"><i class="dot" style="background:' + t.color + '"></i> ' + U.esc(t.short) + '</span>' +
+        '<span class="mod-weight">' + list.length + ' 道</span></div>';
+      h += '<div class="row-wrap mt-8" style="font-size:12px;color:var(--text-3)">' +
+        '<span>基础 ' + counts[1] + '</span><span>进阶 ' + counts[2] + '</span><span>冲刺 ' + counts[3] + '</span></div>';
+      h += '<div class="row mt-8" style="justify-content:space-between;font-size:12px;color:var(--text-3)">' +
+        '<span>已练 ' + st.attempted + ' / ' + st.total + '</span><span>平均 ' + (st.avgRate === null ? '—' : U.pct(st.avgRate)) + '</span></div>';
+      h += scoreBar(st.attempted ? st.avgRate : null);
+      h += '<div class="row-wrap mt-8"><a class="btn btn-sm btn-soft" href="' + practiceHomeLink(t.key, 'all') + '">筛选本类</a>' +
+        '<a class="btn btn-sm btn-ghost" href="#/afternoon?tab=docs&k=' + t.key + '">看讲解</a></div>';
+      h += '</div>';
+    });
+    h += '</div></div>';
+
+    if (wrong.length) {
+      h += '<div class="card"><div class="card-head"><h2>待攻克下午错题</h2><span class="hint">自评得分低于 60% 自动记入，达标后自动销号</span></div>';
+      wrong.slice(0, 6).forEach(function (q) {
+        var t = groupOf(q);
+        var w = wrongAll()[q.id] || {};
+        h += '<div class="task"><span class="task-text">' +
+          '<span class="badge badge-plain">' + U.esc(t ? t.short : q.type) + '</span> ' +
+          U.esc(q.title) + ' <span class="dim">（' + q.id + ' · 错 ' + (w.count || 0) + ' 次）</span></span>' +
+          '<a class="btn btn-sm btn-ghost" href="#/afternoon?tab=practice&k=' + (t ? t.key : 'all') + '&d=' + diffOf(q) + '&start=1">重做</a></div>';
+      });
+      h += '</div>';
+    }
+
+    return h;
+  }
+
+  /* ---------------- 练习：会话 ---------------- */
+  function sessionSig(params) {
+    return [params.w ? 'w' : '', params.k || 'all', params.d || 'all', params.start || ''].join('|');
+  }
+
+  function buildSession(params) {
+    var list;
+    if (params.w) {
+      list = unresolvedWrong();
+    } else {
+      var key = params.k || 'all';
+      list = filteredPool(key, params.d || 'all');
+      var cap = key === 'all' ? 5 : 6;
+      list = U.shuffle(list).slice(0, cap);
+    }
+    return { sig: sessionSig(params), list: list, idx: 0, states: {}, done: false };
+  }
+
+  function ensureSession(params) {
+    var sig = sessionSig(params);
+    if (sess && sess.sig === sig) return sess;
+    sess = buildSession(params);
+    return sess;
+  }
+
+  function stateOf(q) {
+    if (!sess.states[q.id]) {
+      sess.states[q.id] = { answers: {}, revealed: false, scores: {}, saved: false, total: null, rate: null };
+    }
+    return sess.states[q.id];
+  }
+
+  function renderSessionSummary() {
+    var rows = [];
+    var saved = 0, total = 0, max = 0;
+    sess.list.forEach(function (q) {
+      var st = sess.states[q.id];
+      if (st && st.saved) {
+        saved += 1;
+        total += st.total;
+        max += q.points || 15;
+      }
+    });
+    var rate = max ? total / max : 0;
+    var h = '<div class="card-head"><h2>练习小结</h2><span class="hint">' + (sess.list.length ? '本组 ' + sess.list.length + ' 道案例' : '没有可练的案例') + '</span></div>';
+    h += '<div class="grid grid-3">' +
+      '<div class="kpi"><span class="kpi-label">已自评</span><span class="kpi-value">' + saved + ' <small>/ ' + sess.list.length + '</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">得分</span><span class="kpi-value">' + total + ' <small>/ ' + max + '</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">得分率</span><span class="kpi-value">' + U.pct(rate) + '</span></div>' +
+      '</div>';
+    h += '<div class="mt-16">' + scoreBar(rate) + '</div>';
+    h += '<div class="dim mt-8" style="font-size:12px">得分率低于 60% 的案例已记入下午错题；达标后会自动销号。</div>';
+
+    if (sess.list.length) {
+      h += '<div class="divider"></div><table class="table"><thead><tr><th>案例</th><th>题型</th><th>难度</th><th>得分</th><th>结果</th></tr></thead><tbody>';
+      sess.list.forEach(function (q) {
+        var st = sess.states[q.id];
+        var t = groupOf(q);
+        var r = st && st.saved ? st.rate : null;
+        h += '<tr><td>' + U.esc(q.title) + '<div class="dim mono" style="font-size:11.5px">' + q.id + '</div></td>' +
+          '<td>' + U.esc(t ? t.short : q.type) + '</td>' +
+          '<td>' + DIFF[diffOf(q)] + '</td>' +
+          '<td class="mono">' + (st && st.saved ? st.total + ' / ' + (q.points || 15) : '—') + '</td>' +
+          '<td>' + (st && st.saved ? (r >= 0.6 ? '<span class="badge badge-ok">达标</span>' : '<span class="badge badge-bad">需回炉</span>') : '<span class="badge badge-plain">未自评</span>') + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+
+    h += '<div class="row mt-16"><button type="button" class="btn" data-af-act="reset">再练一组</button>' +
+      '<a class="btn btn-ghost" href="#/afternoon?tab=practice">返回练习首页</a>' +
+      '<a class="btn btn-ghost" href="#/afternoon?tab=progress">查看学习进度</a></div>';
+    return h;
+  }
+
+  function renderSessionBox() {
+    if (!sess.list.length) {
+      return '<div class="empty">当前没有可练的案例。' +
+        (sess.sig.indexOf('w|') === 0 ? '下午错题已全部达标。' : '换一个题型或难度试试。') +
+        '</div><div class="row mt-16"><a class="btn btn-ghost" href="#/afternoon?tab=practice">返回练习首页</a></div>';
+    }
+    if (sess.done) return renderSessionSummary();
+
+    var q = sess.list[sess.idx];
+    var st = stateOf(q);
+    var t = groupOf(q);
+    var maxScore = q.points || 15;
+    var h = '';
+
+    h += '<div class="q-head">';
+    h += '<span class="badge" style="background:' + (t ? t.color : '#666') + ';color:#fff">' + U.esc(t ? t.short : q.type) + '</span>';
+    h += '<span class="badge badge-plain">' + U.esc(q.topic || '') + '</span>';
+    h += diffBadge(diffOf(q));
+    h += '<span class="spacer"></span><span class="q-index">' + q.id + '</span></div>';
+
+    h += '<h2 style="font-size:17px;margin-bottom:10px">' + U.esc(q.title) + '</h2>';
+    h += '<div class="q-stem" style="font-size:14px">' + U.esc(q.background).replace(/\n/g, '<br>') + '</div>';
+
+    q.questions.forEach(function (sub, i) {
+      var val = st.answers[i] || '';
+      h += '<div class="af-sub">';
+      h += '<div class="af-sub-head"><span class="af-sub-q">' + U.esc(sub.q) + '</span>' +
+        '<span class="badge badge-plain">' + sub.score + ' 分</span></div>';
+      h += '<textarea class="af-ans" data-af-ans="' + i + '" placeholder="先独立写出答案，再对照参考答案自评"' +
+        (st.revealed ? ' disabled' : '') + '>' + U.esc(val) + '</textarea>';
+      if (st.revealed) {
+        h += '<div class="explain" style="margin:10px 0 0"><div class="ex-title ok">参考答案</div>' +
+          '<div class="af-ref">' + U.esc(sub.answer) + '</div></div>';
+        if (!st.saved) {
+          var sv = st.scores[i] === undefined ? 0 : st.scores[i];
+          h += '<div class="af-score-row"><span>本题自评</span>' +
+            '<input type="number" data-af-score="' + i + '" min="0" max="' + sub.score + '" step="1" value="' + sv + '">' +
+            '<span>/ ' + sub.score + ' 分</span></div>';
+        } else {
+          h += '<div class="af-score-row"><span class="badge ' + (Number(st.scores[i]) >= sub.score * 0.6 ? 'badge-ok' : 'badge-bad') + '">自评 ' + Number(st.scores[i] || 0) + ' / ' + sub.score + ' 分</span></div>';
+        }
+      }
+      h += '</div>';
+    });
+
+    if (st.revealed) {
+      var curTotal = 0;
+      q.questions.forEach(function (sub, i) {
+        var v = st.saved ? Number(st.scores[i] || 0) : (st.scores[i] === undefined ? 0 : Number(st.scores[i]));
+        curTotal += v;
+      });
+      h += '<div class="af-total-row">合计自评：<strong id="af-total">' + curTotal + '</strong> / ' + maxScore + ' 分' +
+        (st.saved ? ' · 得分率 ' + U.pct(st.rate) : '') + '</div>';
+    }
+
+    if (st.saved) {
+      var ok = st.rate >= 0.6;
+      h += '<div class="explain" style="border-left-color:' + (ok ? 'var(--success)' : 'var(--danger)') + '">' +
+        '<div class="ex-title ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '已达标' : '需回炉') + '</div>' +
+        '本题自评 ' + st.total + ' / ' + maxScore + ' 分（' + U.pct(st.rate) + '）。' +
+        (ok ? '得分率达到 60%，错题状态已更新。' : '低于 60%，已记入下午错题，建议对照参考答案重做一遍。') + '</div>';
+      h += '<div class="explain" style="margin-top:10px;border-left-color:var(--warn)"><div class="ex-title">本题易错点</div>';
+      (q.tips || []).forEach(function (tip) { h += '<div style="margin:2px 0;font-size:12.8px">· ' + U.esc(tip) + '</div>'; });
+      h += '</div>';
+    }
+
+    h += '<div class="q-toolbar">';
+    h += '<button type="button" class="btn btn-ghost" data-af-act="prev"' + (sess.idx === 0 ? ' disabled' : '') + '>上一题</button>';
+    if (!st.revealed) {
+      h += '<button type="button" class="btn" data-af-act="reveal">提交并查看参考答案</button>';
+    } else if (!st.saved) {
+      h += '<button type="button" class="btn" data-af-act="save">保存本题自评</button>';
+    } else if (sess.idx === sess.list.length - 1) {
+      h += '<button type="button" class="btn" data-af-act="finish">完成练习，查看小结</button>';
+    } else {
+      h += '<button type="button" class="btn" data-af-act="next">下一题</button>';
+    }
+    h += '<span class="spacer"></span>';
+    h += '<button type="button" class="btn btn-sm btn-ghost" data-af-act="reset">重新开始</button>';
+    h += '</div>';
+
+    return h;
+  }
+
+  function renderCounters() {
+    var saved = 0, total = 0, max = 0;
+    sess.list.forEach(function (q) {
+      var st = sess.states[q.id];
+      if (st && st.saved) { saved += 1; total += st.total; max += q.points || 15; }
+    });
+    return '<span class="mono">第 ' + Math.min(sess.idx + 1, sess.list.length) + ' / ' + sess.list.length + ' 道</span>' +
+      '<span class="spacer"></span>' +
+      '<span class="badge badge-ok">已自评 ' + saved + '</span>' +
+      '<span class="badge badge-plain">得分 ' + total + (max ? ' / ' + max : '') + '</span>';
+  }
+
+  function renderPracticeSession(params) {
+    ensureSession(params);
+    return '<div class="card">' +
+      '<div class="row" id="af-counters" style="margin-bottom:14px">' + renderCounters() + '</div>' +
+      '<div id="af-qbox">' + renderSessionBox() + '</div>' +
+      '</div>';
+  }
+
+  /* ---------------- 学习进度 ---------------- */
+  function renderProgress() {
+    var o = overallStats();
+    var h = tabs('progress');
+
+    h += '<div class="card mt-16"><div class="card-head"><h2>整体进度</h2>' +
+      '<span class="hint">已学标记 40% + 已练覆盖 30% + 平均自评得分率 30%</span></div>';
+    h += '<div class="grid grid-3">' +
+      '<div class="kpi"><span class="kpi-label">总进度</span><span class="kpi-value">' + U.pct(o.progress) + '</span></div>' +
+      '<div class="kpi"><span class="kpi-label">已学题型</span><span class="kpi-value">' + o.learned + ' <small>/ ' + AF.types.length + '</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">已练案例</span><span class="kpi-value">' + o.attempted + ' <small>道</small></span></div>' +
+      '</div>';
+    h += '<div class="mt-16">' + progressBar(o.progress) + '</div>';
+    h += '<div class="dim mt-8" style="font-size:12px">总进度为五个题型进度的平均值；平均自评得分率 ' +
+      (o.avgRate === null ? '暂无' : U.pct(o.avgRate)) + '，累计自评 ' + o.attempts + ' 次。</div></div>';
+
+    h += '<div class="card"><div class="card-head"><h2>分题型进度</h2><span class="hint">“已学”可手动标记，练习数据自动累计</span></div>';
+    h += '<div class="grid grid-2">';
+    AF.types.forEach(function (t) {
+      var st = statsOf(t);
+      h += '<div class="card af-type-card" style="box-shadow:none;background:var(--surface-2)">';
+      h += '<div class="mod-top"><span class="mod-name"><i class="dot" style="background:' + t.color + '"></i> ' + U.esc(t.name) + '</span>' +
+        '<span class="mod-weight">' + U.pct(st.progress) + '</span></div>';
+      h += '<div class="row mt-8" style="justify-content:space-between;font-size:12px;color:var(--text-3)">' +
+        '<span>' + (st.learned ? '已学完' : '未标记已学') + '</span><span>已练 ' + st.attempted + ' / ' + st.total + ' 道</span></div>';
+      h += progressBar(st.progress);
+      h += '<div class="row-wrap mt-8" style="font-size:12px;color:var(--text-3)">' +
+        '<span>覆盖 ' + U.pct(st.coverage) + '</span><span>·</span>' +
+        '<span>平均 ' + (st.avgRate === null ? '—' : U.pct(st.avgRate)) + '</span><span>·</span>' +
+        '<span>错题 ' + st.wrong + '</span></div>';
+      h += '<div class="row-wrap mt-8">' +
+        '<button type="button" class="btn btn-sm' + (st.learned ? ' btn-ghost' : '') + '" data-af-act="learn" data-key="' + t.key + '">' +
+        (st.learned ? '取消已学' : '标记已学') + '</button>' +
+        '<a class="btn btn-sm btn-ghost" href="#/afternoon?tab=docs&k=' + t.key + '">看讲解</a>' +
+        '<a class="btn btn-sm btn-ghost" href="#/afternoon?tab=practice&k=' + t.key + '">去练习</a></div>';
+      h += '</div>';
+    });
+    h += '</div></div>';
+
+    var wrong = unresolvedWrong();
+    h += '<div class="card"><div class="card-head"><h2>下午错题</h2>' +
+      '<span class="hint">' + wrong.length + ' 道待攻克；自评 ≥ 60% 自动销号</span></div>';
+    if (!wrong.length) {
+      h += '<div class="empty">暂无待攻克的下午错题。练习中自评低于 60% 的案例会出现在这里。</div>';
+    } else {
+      h += '<table class="table"><thead><tr><th>案例</th><th>题型</th><th>难度</th><th>最近自评</th><th>错误次数</th><th>操作</th></tr></thead><tbody>';
+      wrong.forEach(function (q) {
+        var t = groupOf(q);
+        var w = wrongAll()[q.id] || {};
+        h += '<tr><td>' + U.esc(q.title) + '<div class="dim mono" style="font-size:11.5px">' + q.id + '</div></td>' +
+          '<td>' + U.esc(t ? t.short : q.type) + '</td><td>' + DIFF[diffOf(q)] + '</td>' +
+          '<td class="mono">' + (w.lastRate === undefined ? '—' : U.pct(w.lastRate)) + '</td>' +
+          '<td class="mono">' + (w.count || 0) + '</td>' +
+          '<td><a class="btn btn-sm btn-ghost" href="#/afternoon?tab=practice&k=' + (t ? t.key : 'all') + '&d=' + diffOf(q) + '&start=1">重做</a></td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    h += '</div>';
+
+    var scores = scoresAll().slice().sort(function (a, b) { return b.ts - a.ts; }).slice(0, 10);
+    h += '<div class="card"><div class="card-head"><h2>最近自评记录</h2><span class="hint">保留全部记录，此处显示最近 10 次</span></div>';
+    if (!scores.length) {
+      h += '<div class="empty">还没有自评记录，先去练一道案例。</div>';
+    } else {
+      h += '<table class="table"><thead><tr><th>时间</th><th>案例</th><th>题型</th><th>难度</th><th>自评</th><th>结果</th></tr></thead><tbody>';
+      scores.forEach(function (s) {
+        var t = typeByKey(s.typeKey);
+        h += '<tr><td class="dim">' + U.fmtDateTime(s.ts) + '</td>' +
+          '<td>' + U.esc(s.title || s.qid) + '</td>' +
+          '<td>' + U.esc(t ? t.short : s.type) + '</td>' +
+          '<td>' + (DIFF[s.difficulty] || '—') + '</td>' +
+          '<td class="mono">' + s.score + ' / ' + s.max + '（' + U.pct(s.rate) + '）</td>' +
+          '<td>' + (s.rate >= 0.6 ? '<span class="badge badge-ok">达标</span>' : '<span class="badge badge-bad">需回炉</span>') + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    h += '</div>';
+
+    /* 作答导出：从已保存的逐问作答生成，供阅读、归档或提交给 AI 评判 */
+    var exportList = exportRows();
+    h += '<div class="card" id="af-export-card"><div class="card-head"><h2>导出作答结果及对应题目</h2>' +
+      '<span class="hint">题目原文 + 我的作答 + 题号，按各问分值便于 AI 估分</span></div>';
+    if (!exportList.length) {
+      h += '<div class="empty">暂无已保存的作答。完成一道下午题并保存自评后，逐问作答会自动落盘，可在此导出。</div>';
+    } else {
+      h += '<p class="dim" style="font-size:12.5px;line-height:1.75;margin:0 0 10px">' +
+        '范围：默认全选题目，可勾选部分题；同一题多次作答只保留最近一次。导出不含本题库参考答案，便于 AI 独立判断。' +
+        '</p>';
+      h += '<div class="row-wrap" style="margin-bottom:8px">' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-af-export-bulk="all">全选</button>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-af-export-bulk="none">全不选</button>' +
+        '<span class="dim" style="font-size:12px">已保存 ' + exportList.length + ' 道题的作答</span></div>';
+      h += '<table class="table"><thead><tr><th style="width:42px">选择</th><th>题号</th><th>题目</th><th>题型</th><th>难度</th><th>自评</th><th>作答时间</th></tr></thead><tbody>';
+      exportList.forEach(function (row) {
+        var rec = row.rec;
+        var t = groupOf(row.q);
+        h += '<tr><td><input type="checkbox" data-af-export-id="' + U.esc(rec.qid) + '" checked /></td>' +
+          '<td class="mono">' + U.esc(rec.qid) + '</td>' +
+          '<td>' + U.esc(rec.title || row.q.title) + '</td>' +
+          '<td>' + U.esc(t ? t.short : rec.type) + '</td>' +
+          '<td>' + (DIFF[rec.difficulty] || '—') + '</td>' +
+          '<td class="mono">' + rec.score + ' / ' + rec.max + '</td>' +
+          '<td class="dim">' + U.fmtDateTime(rec.ts) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      h += '<div class="row-wrap mt-16">' +
+        '<button type="button" class="btn" data-af-export="md">导出 Markdown</button>' +
+        '<button type="button" class="btn btn-ghost" data-af-export="txt">导出 TXT</button>' +
+        '<button type="button" class="btn btn-ghost" data-af-export="json">导出 JSON</button>' +
+        '<button type="button" class="btn btn-soft" data-af-export="copy">复制 Markdown</button>' +
+        '</div>';
+      h += '<div class="dim mt-8" style="font-size:12px;line-height:1.7">Markdown / TXT 为 UTF-8 文本，JSON 含结构化字段与字段说明；复制按钮用于直接粘贴到 AI 对话。</div>';
+    }
+    h += '</div>';
+
+    return h;
+  }
+
+  /* ---------------- 作答导出 ---------------- */
+  function exportRows() {
+    var all = answersAll();
+    return Object.keys(all).map(function (id) {
+      var rec = all[id];
+      var q = RK.getQuestion(id);
+      if (!rec || !q) return null;
+      return { rec: rec, q: q };
+    }).filter(function (r) { return !!r; }).sort(function (a, b) {
+      return (Number(b.rec.ts) || 0) - (Number(a.rec.ts) || 0);
+    });
+  }
+
+  function answerOf(rec, i) {
+    var v = rec.answers && rec.answers[String(i)];
+    return v && String(v).trim() ? String(v) : '（未作答）';
+  }
+
+  /* 题库题干自带“（1）…（N 分）”，导出时先归一化，避免重复编号和分值 */
+  function promptOf(sub, i) {
+    var s = String(sub.q || '').trim()
+      .replace(/^（\s*\d+\s*）\s*/, '')
+      .replace(/（\s*\d+\s*分\s*）\s*$/, '');
+    return '（' + (i + 1) + '）' + s + '（' + sub.score + ' 分）';
+  }
+
+  function scopeText(n, total) {
+    return n >= total ? '全部作答（' + n + ' 道，同题取最近一次）'
+      : '勾选部分（' + n + ' / ' + total + ' 道）';
+  }
+
+  function buildMarkdown(rows, scope) {
+    var lines = [
+      '# 下午题作答导出',
+      '',
+      '- 导出时间：' + U.fmtDateTime(Date.now()),
+      '- 范围：' + scope,
+      '- 说明：题目原文取自工作台题库，我的作答为浏览器本地保存的逐问文本；自评得分仅供参考。',
+      '',
+      '> 请逐问判断正误，按各问分值预估得分，并给出具体改进建议。'
+    ];
+    rows.forEach(function (row, idx) {
+      var q = row.q;
+      var rec = row.rec;
+      var t = groupOf(q);
+      lines.push('', '---', '', '## ' + (idx + 1) + '. ' + q.id + ' · ' + q.title);
+      lines.push('- 题型：' + (t ? t.name : q.type) + '（' + q.type + '）' +
+        ' · 考点：' + (q.topic || '—') +
+        ' · 难度：' + rec.difficulty + '/3 ' + (DIFF[rec.difficulty] || '') +
+        ' · 自评：' + rec.score + '/' + rec.max + '（' + U.pct(rec.rate) + '）' +
+        ' · 作答时间：' + U.fmtDateTime(rec.ts));
+      lines.push('', '### 题目原文', '', q.background, '');
+      q.questions.forEach(function (sub, i) {
+        lines.push(promptOf(sub, i));
+      });
+      lines.push('', '### 我的作答', '');
+      q.questions.forEach(function (sub, i) {
+        lines.push('（' + (i + 1) + '）' + answerOf(rec, i), '');
+      });
+    });
+    return lines.join('\n');
+  }
+
+  function buildText(rows, scope) {
+    var lines = [
+      '下午题作答导出',
+      '导出时间：' + U.fmtDateTime(Date.now()),
+      '范围：' + scope,
+      '说明：题目原文取自工作台题库，我的作答为浏览器本地保存的逐问文本；自评得分仅供参考。',
+      '请逐问判断正误，按各问分值预估得分，并给出具体改进建议。'
+    ];
+    rows.forEach(function (row, idx) {
+      var q = row.q;
+      var rec = row.rec;
+      var t = groupOf(q);
+      lines.push('', '========================================', '',
+        '【' + (idx + 1) + '】' + q.id + ' · ' + q.title,
+        '题型：' + (t ? t.name : q.type) + '（' + q.type + '）｜考点：' + (q.topic || '—') +
+        '｜难度：' + rec.difficulty + '/3 ' + (DIFF[rec.difficulty] || '') +
+        '｜自评：' + rec.score + '/' + rec.max + '（' + U.pct(rec.rate) + '）',
+        '作答时间：' + U.fmtDateTime(rec.ts), '', '题目原文：', q.background, '', '各问分值：');
+      q.questions.forEach(function (sub, i) {
+        lines.push(promptOf(sub, i));
+      });
+      lines.push('', '我的作答：');
+      q.questions.forEach(function (sub, i) {
+        lines.push('（' + (i + 1) + '）' + answerOf(rec, i), '');
+      });
+    });
+    return lines.join('\n');
+  }
+
+  function buildJson(rows, scope) {
+    var payload = {
+      _meta: {
+        format: 'ruankao-sd-afternoon-answers',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        scope: scope,
+        instruction: '请逐问判断正误，按各问分值预估得分，并给出具体改进建议。题目原文取自工作台题库，myAnswer 为浏览器本地保存的作答文本，selfScore 仅供参考。'
+      },
+      items: rows.map(function (row) {
+        var q = row.q;
+        var rec = row.rec;
+        var t = groupOf(q);
+        return {
+          qid: q.id,
+          title: q.title,
+          type: q.type,
+          typeName: t ? t.name : q.type,
+          topic: q.topic || '',
+          difficulty: rec.difficulty,
+          difficultyLabel: DIFF[rec.difficulty] || '',
+          selfScore: rec.score,
+          maxScore: rec.max,
+          selfRate: rec.rate,
+          answeredAt: U.fmtDateTime(rec.ts),
+          background: q.background,
+          questions: q.questions.map(function (sub, i) {
+            return {
+              no: i + 1,
+              prompt: promptOf(sub, i),
+              score: sub.score,
+              myAnswer: (rec.answers && rec.answers[String(i)]) || ''
+            };
+          })
+        };
+      })
+    };
+    return JSON.stringify(payload, null, 2);
+  }
+
+  function build(format, rows, scope) {
+    if (format === 'txt') return buildText(rows, scope);
+    if (format === 'json') return buildJson(rows, scope);
+    return buildMarkdown(rows, scope);
+  }
+
+  function downloadBlob(text, mime, filename) {
+    var blob = new Blob([text], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function showCopyModal(text) {
+    RK.modal({
+      title: '手动复制 Markdown',
+      html: '<p class="dim" style="font-size:12.5px;margin-bottom:8px">浏览器未授权剪贴板，请全选下方文本后按 Ctrl+C（Mac 为 Command+C）。</p>' +
+        '<textarea id="af-copy-text" readonly style="width:100%;min-height:320px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text);font-family:var(--mono);font-size:12px;resize:vertical">' +
+        U.esc(text) + '</textarea>',
+      cancelText: '关闭',
+      okText: null,
+      onMount: function (mask) {
+        var ta = mask.querySelector('#af-copy-text');
+        if (ta) { ta.focus(); ta.select(); }
+      }
+    });
+  }
+
+  function copyText(text, done) {
+    function finish(ok) {
+      if (ok) done('ok');
+      else { showCopyModal(text); done('manual'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(fallbackCopy(text)); });
+    } else {
+      finish(fallbackCopy(text));
+    }
+  }
+
+  RK.afternoonExport = {
+    rows: exportRows,
+    build: build,
+    scopeText: scopeText,
+    filename: function (ext) { return '下午题作答-' + U.today() + '.' + ext; }
+  };
+
+  /* ---------------- 交互 ---------------- */
+  function mount(el, params) {
+    el.addEventListener('click', function (e) {
+      var learnBtn = e.target.closest('[data-af-act="learn"]');
+      if (learnBtn) {
+        var key = learnBtn.getAttribute('data-key');
+        var on = toggleLearned(key);
+        RK.toast(on ? '已标记为学完' : '已取消“学完”标记');
+        RK.router.render();
+        return;
+      }
+
+      var bulk = e.target.closest ? e.target.closest('[data-af-export-bulk]') : null;
+      if (bulk) {
+        var check = bulk.getAttribute('data-af-export-bulk') === 'all';
+        var allBoxes = el.querySelectorAll('[data-af-export-id]');
+        for (var bi = 0; bi < allBoxes.length; bi++) allBoxes[bi].checked = check;
+        return;
+      }
+
+      var exportBtn = e.target.closest ? e.target.closest('[data-af-export]') : null;
+      if (exportBtn) {
+        var fmt = exportBtn.getAttribute('data-af-export');
+        var allRows = exportRows();
+        var boxes = el.querySelectorAll('[data-af-export-id]');
+        var ids = [];
+        for (var xi = 0; xi < boxes.length; xi++) {
+          if (boxes[xi].checked) ids.push(boxes[xi].getAttribute('data-af-export-id'));
+        }
+        var rows = allRows.filter(function (r) { return ids.indexOf(r.rec.qid) >= 0; });
+        if (!rows.length) { RK.toast('请至少勾选一道题'); return; }
+        var scope = scopeText(rows.length, allRows.length);
+        var text = build(fmt, rows, scope);
+        if (fmt === 'copy') {
+          copyText(text, function (state) {
+            if (state === 'ok') RK.toast('Markdown 已复制到剪贴板');
+          });
+          return;
+        }
+        var ext = fmt === 'txt' ? 'txt' : (fmt === 'json' ? 'json' : 'md');
+        var mime = 'text/markdown;charset=utf-8';
+        if (ext === 'txt') mime = 'text/plain;charset=utf-8';
+        if (ext === 'json') mime = 'application/json;charset=utf-8';
+        downloadBlob(text, mime, RK.afternoonExport.filename(ext));
+        RK.toast('已导出 ' + rows.length + ' 道题（' + ext.toUpperCase() + '）');
+        return;
+      }
+
+      if (!params.start) return;
+      var btn = e.target.closest('[data-af-act]');
+      if (!btn || !sess) return;
+      var act = btn.getAttribute('data-af-act');
+      var qbox = el.querySelector('#af-qbox');
+      var counters = el.querySelector('#af-counters');
+      if (!qbox) return;
+
+      if (act === 'reset') {
+        sess = null;
+        RK.router.render();
+        return;
+      }
+
+      if (!sess.list.length || sess.done) return;
+      var q = sess.list[sess.idx];
+      var st = stateOf(q);
+
+      if (act === 'reveal') {
+        var areas = qbox.querySelectorAll('[data-af-ans]');
+        var any = false;
+        for (var i = 0; i < areas.length; i++) {
+          st.answers[i] = String(areas[i].value || '');
+          if (st.answers[i].trim()) any = true;
+        }
+        st.revealed = true;
+        if (!any) RK.toast('建议先写下答案，再对照解析；本次仍可直接自评');
+        qbox.innerHTML = renderSessionBox();
+        if (counters) counters.innerHTML = renderCounters();
+        return;
+      }
+
+      if (act === 'save') {
+        var inputs = qbox.querySelectorAll('[data-af-score]');
+        var total = 0;
+        for (var j = 0; j < q.questions.length; j++) {
+          var sub = q.questions[j];
+          var input = null;
+          for (var k = 0; k < inputs.length; k++) {
+            if (inputs[k].getAttribute('data-af-score') === String(j)) { input = inputs[k]; break; }
+          }
+          var v = input ? Number(input.value) : 0;
+          if (isNaN(v)) v = 0;
+          v = Math.max(0, Math.min(sub.score, Math.round(v)));
+          st.scores[j] = v;
+          total += v;
+        }
+        var max = q.points || 15;
+        var rate = max ? total / max : 0;
+        st.total = total;
+        st.rate = rate;
+        st.saved = true;
+        addScore(q, rate, total, max);
+        saveAnswer(q, st, total, max, rate);
+        markWrong(q, rate);
+        RK.toast(rate >= 0.6 ? '自评已保存：达标' : '自评已保存：已记入下午错题');
+        qbox.innerHTML = renderSessionBox();
+        if (counters) counters.innerHTML = renderCounters();
+        return;
+      }
+
+      if (act === 'next' && sess.idx < sess.list.length - 1) {
+        sess.idx += 1;
+        qbox.innerHTML = renderSessionBox();
+        if (counters) counters.innerHTML = renderCounters();
+        return;
+      }
+
+      if (act === 'prev' && sess.idx > 0) {
+        sess.idx -= 1;
+        qbox.innerHTML = renderSessionBox();
+        if (counters) counters.innerHTML = renderCounters();
+        return;
+      }
+
+      if (act === 'finish') {
+        sess.done = true;
+        qbox.innerHTML = renderSessionBox();
+        if (counters) counters.innerHTML = renderCounters();
+      }
+    });
+
+    /* 自评分实时合计 */
+    el.addEventListener('input', function (e) {
+      var input = e.target.closest ? e.target.closest('[data-af-score]') : null;
+      if (!input || !sess || sess.done) return;
+      var q = sess.list[sess.idx];
+      if (!q) return;
+      var st = stateOf(q);
+      var total = 0;
+      q.questions.forEach(function (sub, i) {
+        var box = el.querySelector('[data-af-score="' + i + '"]');
+        var v = box ? Number(box.value) : (st.scores[i] || 0);
+        if (isNaN(v)) v = 0;
+        total += Math.max(0, Math.min(sub.score, Math.round(v)));
+      });
+      var label = el.querySelector('#af-total');
+      if (label) label.textContent = String(total);
+    });
+  }
+
+  /* ---------------- 路由 ---------------- */
+  function currentTab(params) {
+    var t = params.tab || 'overview';
+    return ['overview', 'docs', 'practice', 'progress'].indexOf(t) >= 0 ? t : 'overview';
+  }
+
+  RK.router.add('afternoon', {
+    title: function (params) {
+      var tab = currentTab(params);
+      if (params.start) return '下午题专项练习';
+      if (tab === 'docs') return '下午题题型讲解';
+      if (tab === 'practice') return '下午题专项练习';
+      if (tab === 'progress') return '下午题学习进度';
+      return '下午题学习';
+    },
+    sub: function (params) {
+      var tab = currentTab(params);
+      if (params.start) return '先独立作答，再对照参考答案逐问自评；低于 60% 自动记入下午错题';
+      if (tab === 'docs') return '题型特征、解题思路、示例分析与交卷前检查清单';
+      if (tab === 'practice') return '按题型与难度筛选案例，自评结果计入学习进度';
+      if (tab === 'progress') return '已学标记 + 练习覆盖 + 平均得分率，汇总五类题型进度';
+      return '要点速览 + 分阶段学习路线 + 五类题型结构化讲解与自评练习';
+    },
+    render: function (params) {
+      var tab = currentTab(params);
+      if (tab === 'practice') {
+        if (params.start) return renderPracticeSession(params);
+        return renderPracticeHome(params);
+      }
+      if (tab === 'docs') return renderDocs(params);
+      if (tab === 'progress') return renderProgress();
+      return renderOverview();
+    },
+    mount: mount
+  });
+})(window.RK);

@@ -255,7 +255,7 @@
 
   /* ---------------- 导出备份：版本、分类与结构说明 ----------------
    * v1（旧备份）：仅 exportedAt + answers / wrong / exams / tasks，继续兼容导入。
-   * v2：新增 _meta（format / version / mode / categories / schema），根字段按需包含 10 类；
+   * v2：新增 _meta（format / version / mode / categories / schema），根字段按需包含 11 类；
    *     _meta.categories 决定恢复时覆盖哪些类别，未包含的类别保持本机不变。
    *     真题成绩记录（realScores）在 v2 内扩展，旧备份缺此类时导入跳过。
    */
@@ -291,7 +291,10 @@
       read: function () { return RK.store.get('real_sel', {}); } },
     { key: 'practiceSel', label: '练习筛选记忆', store: 'practice_sel', type: 'object',
       desc: '{ c, n }：已选模块 key 数组与题量档位',
-      read: function () { return RK.store.get('practice_sel', {}); } }
+      read: function () { return RK.store.get('practice_sel', {}); } },
+    { key: 'afternoonAnswers', label: '下午题作答', store: 'afternoon_answers', type: 'object',
+      desc: '题号 → { id, ts, qid, title, type, typeKey, difficulty, score, max, rate, answers }；answers 为逐问作答文本，同题保留最近一次',
+      read: function () { return RK.store.get('afternoon_answers', {}); } }
   ];
 
   function isPlainObject(v) {

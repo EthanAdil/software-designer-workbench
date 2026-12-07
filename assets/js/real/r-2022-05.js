@@ -8,16 +8,16 @@
   RK.real.registerPaper({
     key: '2022-05', year: 2022, half: '上半年', label: '2022 年上半年',
     exam: '软件设计师（中级）· 上午卷（综合知识）', paperType: 'morning',
-    total: 75, included: 61,
-    absent: '第 11 题答案 B/C 矛盾；第 17—18、24—25、26—29、42—43、65 题依赖配图；第 54—55 题表格数据乱码。共 14 题维持缺口，其余 61 题已按题面归位或补入。',
-    excluded: '第 11 题本地 PDF 与信管网标 B，CSDN、51CTO、icode.best 标 C，答案矛盾；第 42—43、65 题依赖配图且来源选项冲突；第 54—55 题表格数据在来源中乱码；第 62—63、67、71—75 题题干/选项在不同来源不一致。共 35 题未录入。',
+    total: 75, included: 62,
+    absent: '第 17—18、24—25、26—29、42—43、65 题依赖配图；第 54—55 题表格数据乱码。共 13 题维持缺口，其余 62 题已按题面归位或补入。',
+    excluded: '第 11 题按 2026-12-04 单源即补口径补入：采信 51CTO 公开解析（答案 C：部署入侵检测系统阻断攻击），本地 PDF 与信管网标 B，矛盾已写入题级 note；第 42—43、65 题依赖配图且来源选项冲突；第 54—55 题表格数据在来源中乱码；第 62—63、67、71—75 题题干/选项在不同来源不一致。共 34 题未录入。',
     source: 'https://m.renrendoc.com/paper/395586433.html',
     sourceLabel: '人人文库（全文版）+ 富国老师本地 PDF + CSDN 75 题版',
     answerSource: '人人文库（全文版）、富国老师本地 PDF、CSDN',
     answerSourceUrl: 'https://m.renrendoc.com/paper/395586433.html',
     explanationSource: '人人文库解析 + CSDN/希赛交叉校订（自编推导）',
     verified: 'single-source', pending: false,
-    sourceNote: '题号/题面映射：本地精简版第 1—13 题=完整版第 1—13 题；精简版第 14—34 题依次=完整版第 35—40、48—53、57—61、66、68—70 题。前一轮已按此映射把精简版题号归位，并按 CSDN 单源补入完整版第 41、44—47、56、64 题。本轮按 CSDN 题面页 `https://blog.csdn.net/weixin_42114300/article/details/135840519` 与答案页 `https://blog.csdn.net/weixin_42114300/article/details/136030095` 逐题核对，补入完整版第 14—16、19—23、30—34、62—63、67、71—75 题；第 14—16、19—23、30—34 题另与 51CTO 模考大赛机考专属历年试题之五至之十九交叉核对，第 71—75 题另与 51CTO 之二十四、软考在线英文原题交叉核对。所有新补题均标 verified=single-source、note=单源·待核对，不提升为 crosschecked。第 11 题本地 PDF/信管网标 B，CSDN/51CTO/微信解析标 C，仍维持缺口；缺图、乱码题同样维持缺口。'
+    sourceNote: '题号/题面映射：本地精简版第 1—13 题=完整版第 1—13 题；精简版第 14—34 题依次=完整版第 35—40、48—53、57—61、66、68—70 题。前一轮已按此映射把精简版题号归位，并按 CSDN 单源补入完整版第 41、44—47、56、64 题。本轮按 CSDN 题面页 `https://blog.csdn.net/weixin_42114300/article/details/135840519` 与答案页 `https://blog.csdn.net/weixin_42114300/article/details/136030095` 逐题核对，补入完整版第 14—16、19—23、30—34、62—63、67、71—75 题；第 14—16、19—23、30—34 题另与 51CTO 模考大赛机考专属历年试题之五至之十九交叉核对，第 71—75 题另与 51CTO 之二十四、软考在线英文原题交叉核对。所有新补题均标 verified=single-source、note=单源·待核对，不提升为 crosschecked。2026-12-07 按单源即补口径补入第 11 题：题面、四选项与答案取自 51CTO `https://rk.51cto.com/article/680659.html`（答案 C：IDS 只检测告警、非应用层阻断，不能有效防御结构化查询语言注入）；本地 PDF/信管网标 B，矛盾写入题级 note，verified 保持 single-source；缺图、乱码题仍维持缺口。'
   });
 
   var S = 'https://m.renrendoc.com/paper/395586433.html';
@@ -35,6 +35,7 @@
     { id:'ZR-2022-05-008', paper:'2022-05', no:8, module:'security', topic:'计算机病毒', stem:'下列不属于计算机病毒的是（8）。', options:['永恒之蓝','蠕虫','特洛伊木马','DDOS'], answer:3, explanation:'参考答案 D：DDoS 是拒绝服务攻击，不是计算机病毒；其余均为恶意程序。', group:1, blank:0 },
     { id:'ZR-2022-05-009', paper:'2022-05', no:9, module:'security', topic:'杀毒软件', stem:'以下关于杀毒软件的描述中，错误的是（9）。', options:['应当为计算机安装杀毒软件并及时更新病毒库','安装杀毒软件可以有效防止蠕虫病毒','安装杀毒软件可以有效防止网站信息被篡改','服务器操作系统也需要安装杀毒软件'], answer:2, explanation:'参考答案 C：网站信息被篡改需靠 Web 防护/完整性保护，非杀毒软件能力。', group:1, blank:0 },
     { id:'ZR-2022-05-010', paper:'2022-05', no:10, module:'security', topic:'访问控制列表', stem:'通过在出口防火墙上配置（10）功能可以阻止外部未授权用户访问内部网络。', options:['ACL','SNAT','入侵检测','防病毒'], answer:0, explanation:'参考答案 A：ACL 基于包过滤规则允许或丢弃报文，实现访问控制。', group:1, blank:0 },
+    { id:'ZR-2022-05-011', paper:'2022-05', no:11, module:'security', topic:'SQL 注入防御', stem:'SQL注入是常见的web攻击，以下不能够有效防御SQL注入的手段是（11）。', options:['对用户输入做关键字过滤','部署Web应用防火墙进行防护','部署入侵检测系统阻断攻击','定期扫描系统漏洞并及时修复'], answer:2, explanation:'四段解析见解析文件。', source:'51CTO 软考（SQL 注入防御真题拆解）', sourceUrl:'https://rk.51cto.com/article/680659.html', answerSource:'51CTO 软考（单源·待核对）', answerSourceUrl:'https://rk.51cto.com/article/680659.html', explanationSource:'https://rk.51cto.com/article/680659.html', explanationUrl:'https://rk.51cto.com/article/680659.html', verified:'single-source', note:'单源·待核对；另 1 源（本地 PDF、信管网）给 B（部署 Web 应用防火墙进行防护），矛盾点：本地 PDF 与信管网标 B，CSDN、51CTO、icode.best 标 C；本源按 IDS 偏检测告警、不承担应用层阻断判定 C，不提升 verified。', group:1, blank:0 },
     { id:'ZR-2022-05-012', paper:'2022-05', no:12, module:'standard-law', topic:'专利申请权', stem:'甲乙丙三者分别就相同内容的发明创造，先后向专利管理部门提出申请，（12）可以获得专利申请权。', options:['甲乙丙均','先申请者','先使用者','先发明者'], answer:1, explanation:'参考答案 B：我国专利采用先申请原则，专利权授予最先申请人。', group:1, blank:0 },
     { id:'ZR-2022-05-013', paper:'2022-05', no:13, module:'standard-law', topic:'知识产权保护期', stem:'（13）的保护期是可以延长的。', options:['著作权','专利权','商标权','商业秘密权'], answer:2, explanation:'参考答案 C：商标权可通过续展注册延长保护期。', group:1, blank:0 },
     { id:'ZR-2022-05-035', paper:'2022-05', no:35, module:'software-engineering', topic:'边界值分析', stem:'针对月收入小于等于 3500 元免征个人所得税的需求，分别输入 3499、3500 和 3501 进行测试，则采用的测试方法是（35）。', options:['判定覆盖','边界值分析','路径覆盖','因果图'], answer:1, explanation:'参考答案 B：取边界点及其两侧邻近值测试，属边界值分析。', group:1, blank:0 },

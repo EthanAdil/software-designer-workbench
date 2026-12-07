@@ -33,9 +33,9 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 58,
-    "absent": "第 48 题公开答案与本地原图位数不一致；第 74~75 题无公开答案；第 27 题多源答案矛盾维持缺口；其余题号公开材料未见题面+答案。",
-    "excluded": "第 48 题希赛分段页题面与四选项齐全，但公开答案按九位段号、十一位页号、十二位页内偏移计算，与已定位原图显示的十一位段号、十一位页号、十位页内偏移不符，不自行裁决；第 74~75 题希赛分段页公开题面与选项但无公开答案，不自行补造；公开流传的孤立英语词汇题与原文填空体裁不符，未采信；第 27 题二叉排序树答案三源互斥，维持缺口。",
+    "included": 62,
+    "absent": "第 10~13、17~20、29~33 题公开材料未见题面+四选项+答案；第 74~75 题已按公开原图推导补入，仍标 recalled·待核对。",
+    "excluded": "第 48 题按单源即补口径采信个人学习笔记页的答案（512 个段、2048 页、4K），该答案按九位段号、十一位页号、十二位页内偏移计算，与已定位原图十一位段号、十一位页号、十位页内偏移不符，矛盾写入题级 note；第 74~75 题希赛分段页公开题面与选项但无公开答案，按公开原图与 UML 语义推导后以 recalled 补入，待核对；公开流传的孤立英语词汇题与原文填空体裁不符，未采信；第 27 题按单源即补口径采信 51CTO 答案。",
     "source": SRC,
     "sourceLabel": "希赛网公众号（考生回忆版·待核对）",
     "answerSource": "希赛网公众号回忆版答案（待核对）",
@@ -44,7 +44,7 @@
     "verified": "single-source",
     "pending": false,
     "verifyNote": "单源录入·待核对",
-    "sourceNote": "2026-12-02 补充：第 3~7 题维持希赛公众号原文；新增题面取自希赛网分段页，答案取自希赛公众号答案回忆、CSDN 题目总结或个人学习笔记页。2026-12-04 裁定：第 16 题子网掩码取 255.255.255.224，罗卜头公众号与希赛详细复盘均给出该值且四选项齐全，CSDN 161442842 的答案与自身推导矛盾，故按可核对值补入；第 71~73 题希赛分段页给出真实中文题面，个人学习笔记/CSDN 与夜雨聆风给出答案，按题面补入。第 1~2 题流程图原图 https://img.kuaiwenyun.com/images/article/2026-05/963/Uvk5TAMKbh.png 、第 8~9 题活动图原图 https://img.kuaiwenyun.com/images/article/2026-05/161/zyVdPjRSx5.png 、第 28 题地址变换图 https://img.kuaiwenyun.com/images/article/2026-05/382/TtT5kKBb8N.png 、第 35 题邻接矩阵图 https://img.kuaiwenyun.com/images/article/2026-05/136/GjQhNCXQu1.png 、第 48 题段页式地址结构图 https://img.kuaiwenyun.com/images/article/2026-05/203/cFqzD9ghJH.png 、第 74~75 题状态机图 https://img.kuaiwenyun.com/images/article/2026-05/65/v9tzqJAgjy.png 均已定位；按活动图逐边计算最长工期 64、关键路径 3 条，与希赛及罗卜头答案一致，另一复盘文章的 2 条为误。2026-12-04 配图题续补：六张原图均已下载并转存为 assets/img/real/2026-05/ 下的 WebP（q01-flow、q08-activity、q28-address、q35-matrix、q48-segment、q74-state）。第 1~2、8~9 题题面取自希赛分段页 5523479，答案取自希赛与罗卜头公众号答案页，按流程图复核语句覆盖 2、路径覆盖 8、McCabe 5，按活动图逐边复核最长工期 64、关键路径 3 条，故补入；第 28 题题面取自希赛 5523483，答案取 CSDN 161895048，按原图页表复核 9000 对应物理地址 21288，故补入；第 35 题题面取自希赛 5523749，答案取夜雨聆风 893359，按原图矩阵复核为有向强连通，故补入；个人学习笔记 1382222 对该矩阵给出的“不连通”结论与矩阵可达性不符，未采。第 48 题公开答案按九位段号、十一位页号、十二位页内偏移得出 512 段/2048 页/4K，与本地原图 31~21、20~10、9~0 的位数划分不符，未找到与该原图一致的公开答案，维持缺口；第 74~75 题希赛 5523754 已公开题面与选项但无公开答案，仅存档状态机图维持缺口。第 27 题二叉排序树三源答案互斥，不自行裁决。",
+    "sourceNote": "2026-12-07 按单源即补口径补入第 74~75 题：题面、四选项与状态机原图取自希赛网分段页 5523754，原页无答案，按公开原图与 UML 状态机动作执行顺序推导得 x=3、最终状态 B，标 recalled·待核对，不提升 verified；其余 13 个缺口题号公开材料仍未见题面+四选项+答案。2026-12-02 补充：第 3~7 题维持希赛公众号原文；新增题面取自希赛网分段页，答案取自希赛公众号答案回忆、CSDN 题目总结或个人学习笔记页。2026-12-04 裁定：第 16 题子网掩码取 255.255.255.224，罗卜头公众号与希赛详细复盘均给出该值且四选项齐全，CSDN 161442842 的答案与自身推导矛盾，故按可核对值补入；第 71~73 题希赛分段页给出真实中文题面，个人学习笔记/CSDN 与夜雨聆风给出答案，按题面补入。第 1~2 题流程图原图 https://img.kuaiwenyun.com/images/article/2026-05/963/Uvk5TAMKbh.png 、第 8~9 题活动图原图 https://img.kuaiwenyun.com/images/article/2026-05/161/zyVdPjRSx5.png 、第 28 题地址变换图 https://img.kuaiwenyun.com/images/article/2026-05/382/TtT5kKBb8N.png 、第 35 题邻接矩阵图 https://img.kuaiwenyun.com/images/article/2026-05/136/GjQhNCXQu1.png 、第 48 题段页式地址结构图 https://img.kuaiwenyun.com/images/article/2026-05/203/cFqzD9ghJH.png 、第 74~75 题状态机图 https://img.kuaiwenyun.com/images/article/2026-05/65/v9tzqJAgjy.png 均已定位；按活动图逐边计算最长工期 64、关键路径 3 条，与希赛及罗卜头答案一致，另一复盘文章的 2 条为误。2026-12-04 配图题续补：六张原图均已下载并转存为 assets/img/real/2026-05/ 下的 WebP（q01-flow、q08-activity、q28-address、q35-matrix、q48-segment、q74-state）。第 1~2、8~9 题题面取自希赛分段页 5523479，答案取自希赛与罗卜头公众号答案页，按流程图复核语句覆盖 2、路径覆盖 8、McCabe 5，按活动图逐边复核最长工期 64、关键路径 3 条，故补入；第 28 题题面取自希赛 5523483，答案取 CSDN 161895048，按原图页表复核 9000 对应物理地址 21288，故补入；第 35 题题面取自希赛 5523749，答案取夜雨聆风 893359，按原图矩阵复核为有向强连通，故补入；个人学习笔记 1382222 对该矩阵给出的“不连通”结论与矩阵可达性不符，未采。第 48 题公开答案按九位段号、十一位页号、十二位页内偏移得出 512 段/2048 页/4K，与本地原图 31~21、20~10、9~0 的位数划分不符，未找到与该原图一致的公开答案，维持缺口；第 74~75 题希赛 5523754 已公开题面与选项但无公开答案，仅存档状态机图维持缺口。2026-12-07 按单源即补口径补入两题：第 27 题题面、四选项与答案取自 51CTO `https://rk.51cto.com/article/633466.html`（答案 A：按插入顺序模拟，A 序列左子树为 65→85→90 链状，B/C/D 均以 85 为左子树根）；另两源 CSDN 161895048 给 D、CSDN 161442842 给 B，矛盾写入题级 note。第 48 题题面、四选项与答案取自个人学习笔记页 `http://www.hqwc.cn/a/1382222.html`（答案 A：段号 9 位得 512 段、页号 11 位得 2048 页、页内 12 位得 4K）；希赛分段页 5523750 题面四选项相同但未给答案，本地原图位数与该公开答案口径不符，矛盾写入题级 note。两题 verified 均保持 single-source。",
     "sourceScope": "希赛网分段页、希赛公众号、罗卜头公众号、CSDN、夜雨聆风、个人学习笔记页；人人文库多份 2026 真题卷与已核对题号错位，未采信"
   });
 
@@ -231,6 +231,17 @@
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
     },
     {
+      "id": "ZR-2026-05-027", "paper": "2026-05", "no": 27,
+      "module": "ds-algorithm", "topic": "二叉排序树构造",
+      "stem": "根据以下序列构造的二叉排序树中，____与其他 3 个序列所构造的结果不同。",
+      "options": ["(95, 65, 85, 90, 115, 100, 125)", "(95, 85, 65, 90, 115, 125, 100)", "(95, 115, 100, 125, 85, 65, 90)", "(95, 85, 90, 65, 115, 100, 125)"],
+      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "51CTO 软考（二叉排序树插入顺序差异解析）", "sourceUrl": "https://rk.51cto.com/article/633466.html",
+      "answerSource": "51CTO 公开答案（单源·待核对）", "answerSourceUrl": "https://rk.51cto.com/article/633466.html",
+      "explanationSource": "https://rk.51cto.com/article/633466.html", "verified": "single-source",
+      "note": "单源·待核对；另 2 源给不同答案（CSDN 161895048 给 D、CSDN 161442842 给 B），矛盾点：三源答案互斥；本源按插入顺序逐层模拟，A 序列让 65 先成为 95 左子树根并挂出 65→85→90 链，B/C/D 均以 85 为左子树根形成分叉，据此判 A 不同，不提升 verified。"
+    },
+    {
       "id": "ZR-2026-05-028", "paper": "2026-05", "no": 28,
       "module": "os", "topic": "页式存储地址变换",
       "kind": "figure-choice",
@@ -387,6 +398,17 @@
       "source": "希赛网考生回忆版题面", "sourceUrl": E41,
       "answerSource": "个人学习笔记答案（单源·待核对）", "answerSourceUrl": A34,
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2026-05-048", "paper": "2026-05", "no": 48,
+      "module": "os", "topic": "段页式存储地址结构",
+      "stem": "假设某段页式存储管理系统中的地址结构如下图所示，则系统____。",
+      "options": ["最多可有512个段，每个段最大允许有2048个页，页的大小为4K", "最多可有2048个段，每个段的大小均为512个页，页的大小为4K", "最多可有1024个段，每个段的大小均为1024个页，页的大小为2K", "最多可有2048个段，每个段最大允许有2048个页，页的大小为1K"],
+      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "个人学习笔记（2026 年 5 月软件设计师综合知识真题回忆版）", "sourceUrl": A34,
+      "answerSource": "个人学习笔记答案（单源·待核对）", "answerSourceUrl": A34,
+      "explanationSource": "http://www.hqwc.cn/a/1382222.html", "verified": "single-source",
+      "note": "单源·待核对；另 1 源（希赛分段页 5523750）给出相同题面与四选项但无公开答案，矛盾点：本源按九位段号、十一位页号、十二位页内偏移算得 512 段/2048 页/4K，本地已定位原图 q48-segment.webp 显示十一位段号、十一位页号、十位页内偏移，位数口径与原图不符；本源取 A，不提升 verified，未挂原图以免图文矛盾。"
     },
     {
       "id": "ZR-2026-05-049", "paper": "2026-05", "no": 49,
@@ -637,6 +659,32 @@
       "source": "希赛网考生回忆版题面", "sourceUrl": E7175,
       "answerSource": "个人学习笔记/CSDN 回忆版答案（单源·待核对）", "answerSourceUrl": A34,
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2026-05-074", "paper": "2026-05", "no": 74,
+      "module": "programming-language", "topic": "UML 状态机·动作执行顺序",
+      "kind": "figure-choice",
+      "figures": [{"src":"assets/img/real/2026-05/q74-state.webp","alt":"UML 状态机图：初始态进入 A，A 的入口动作 x=2、内部事件 e1 动作 x=x^2、出口动作 x--；A 经 e2[x<4]/x++ 到 B，经 e2[x>=4] 到 C；B 的入口动作 x++、内部事件 e1 动作 x=x/2、e3 动作 x++；B 经 e2[x>=5] 到 C；C 的入口动作 x=x+3，C 经 e2 到 B","caption":"2026 上半年第 74~75 题 UML 状态机图"}],
+      "stem": "以下 UML 状态机图中，执行事件序列 e2、e3、e1、e2、e3 后，x 的值为____；此时所处的状态是____。",
+      "options": ["4","3","2","9"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 2, "blank": 1,
+      "source": "希赛网分段页题面与状态机原图（单源·待核对）", "sourceUrl": "https://www.educity.cn/rk/5523754.html",
+      "answerSource": "按公开状态机原图与 UML 语义推导（recalled·待核对）", "answerSourceUrl": "https://www.educity.cn/rk/5523754.html",
+      "explanationSource": "依据状态机语义自编（待核对）", "verified": "recalled",
+      "note": "单源·待核对；来源 URL https://www.educity.cn/rk/5523754.html；题面、四选项与状态机原图取自希赛网分段页，该页未给出答案；按公开原图与 UML 状态机执行顺序（先执行源状态出口动作、再执行迁移动作、最后执行目标状态入口动作）推导：初始进入 A 时 x=2，首个 e2 满足 x<4，离开 A 执行 x-- 得 1、迁移 x++ 得 2、进入 B 执行 x++ 得 3；B 中 e3 使 x=4，e1 使 x=2，后续 e2 不满足 x>=5 故停留在 B，末次 e3 使 x=3；故取 3。答案系按图推导而非来源直接给出，标 recalled·待核对，不提升 verified。"
+    },
+    {
+      "id": "ZR-2026-05-075", "paper": "2026-05", "no": 75,
+      "module": "programming-language", "topic": "UML 状态机·状态判定",
+      "kind": "figure-choice",
+      "figures": [{"src":"assets/img/real/2026-05/q74-state.webp","alt":"UML 状态机图：初始态进入 A，A 的入口动作 x=2、内部事件 e1 动作 x=x^2、出口动作 x--；A 经 e2[x<4]/x++ 到 B，经 e2[x>=4] 到 C；B 的入口动作 x++、内部事件 e1 动作 x=x/2、e3 动作 x++；B 经 e2[x>=5] 到 C；C 的入口动作 x=x+3，C 经 e2 到 B","caption":"2026 上半年第 74~75 题 UML 状态机图"}],
+      "stem": "以下 UML 状态机图中，执行事件序列 e2、e3、e1、e2、e3 后，x 的值为____；此时所处的状态是____。",
+      "options": ["A","已结束","B","C"],
+      "answer": 2, "explanation": "四段解析见解析文件。", "group": 2, "blank": 2,
+      "source": "希赛网分段页题面与状态机原图（单源·待核对）", "sourceUrl": "https://www.educity.cn/rk/5523754.html",
+      "answerSource": "按公开状态机原图与 UML 语义推导（recalled·待核对）", "answerSourceUrl": "https://www.educity.cn/rk/5523754.html",
+      "explanationSource": "依据状态机语义自编（待核对）", "verified": "recalled",
+      "note": "单源·待核对；来源 URL https://www.educity.cn/rk/5523754.html；题面、四选项与状态机原图取自希赛网分段页，该页未给出答案；按公开原图推导最终停留在状态 B，故取 B；与第 74 题共用题干与 state 图，答案系按图推导，标 recalled·待核对，不提升 verified。"
     }
   ]);
 })(window.RK);

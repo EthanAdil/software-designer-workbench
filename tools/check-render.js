@@ -8,11 +8,12 @@ const files = [
   'assets/js/q-answer.js',
   'assets/js/exercise-engine.js',
   'assets/js/data-syllabus.js',
+  'assets/js/data-afternoon.js',
   'assets/js/data-plan.js',
   'assets/js/data-exams.js',
   'assets/js/data-real.js'
 ].concat(jsFiles('assets/js/bank'), jsFiles('assets/js/real'),
-  ['views-plan.js', 'views-dashboard.js', 'views-knowledge.js', 'views-docs.js',
+  ['views-plan.js', 'views-dashboard.js', 'views-knowledge.js', 'views-afternoon.js', 'views-docs.js',
     'views-practice.js', 'views-real.js', 'views-exam.js', 'views-review.js']
     .map(f => 'assets/js/' + f));
 load(sandbox, files);
@@ -51,6 +52,84 @@ const knowledgeHtml = RK.router.routes.knowledge.render({ m: 'computer-system' }
   if (!knowledgeHtml.includes(k)) problems.push('知识模块页缺少区块: ' + k);
 });
 check('docs', {}, 600);
+
+/* 下午题学习：学习路径 / 题型讲解 / 专项练习 / 学习进度 */
+check('afternoon', {}, 800);
+check('afternoon', { tab: 'docs' }, 800);
+check('afternoon', { tab: 'docs', k: 'code' }, 800);
+check('afternoon', { tab: 'practice' }, 800);
+check('afternoon', { tab: 'practice', k: 'db', d: '2' }, 400);
+check('afternoon', { tab: 'practice', k: 'dfd', d: 'all', start: '1' }, 600);
+check('afternoon', { tab: 'practice', w: '1', start: '1' }, 100);
+check('afternoon', { tab: 'progress' }, 800);
+const afHome = RK.router.routes.afternoon.render({});
+['分阶段学习路线', '建议学习顺序', '五类题型速览'].forEach(k => {
+  if (!afHome.includes(k)) problems.push('下午题学习页缺少区块: ' + k);
+});
+const afDoc = RK.router.routes.afternoon.render({ tab: 'docs', k: 'dfd' });
+['解题思路', '示例分析', '参考答案', '交卷前检查清单'].forEach(k => {
+  if (!afDoc.includes(k)) problems.push('下午题讲解页缺少区块: ' + k);
+});
+const afPractice = RK.router.routes.afternoon.render({ tab: 'practice' });
+['选择练习范围', '基础', '进阶', '冲刺', '重做下午错题'].forEach(k => {
+  if (!afPractice.includes(k)) problems.push('下午题练习页缺少内容: ' + k);
+});
+const afSession = RK.router.routes.afternoon.render({ tab: 'practice', k: 'dfd', d: 'all', start: '1' });
+if (!afSession.includes('提交并查看参考答案') || !afSession.includes('data-af-ans')) {
+  problems.push('下午题练习会话缺少作答 / 自评入口');
+}
+
+/* 下午题作答导出：题号 + 题目原文 + 我的作答 + 各问分值，三种格式结构一致 */
+RK.store.set('afternoon_answers', {
+  'AF-DFD-01': {
+    id: 'AFA-check', ts: Date.now(), qid: 'AF-DFD-01',
+    title: '学生选课系统数据流图', type: 'dfd', typeKey: 'dfd', difficulty: 1,
+    score: 9, max: 15, rate: 0.6,
+    answers: { 0: '学生、教务管理员', 1: '学籍库、课程库、选课库', 2: '输入流集合一致、输出流集合一致' }
+  }
+});
+if (!RK.afternoonExport) {
+  problems.push('下午题作答导出接口缺失');
+} else {
+  const afRows = RK.afternoonExport.rows();
+  if (afRows.length !== 1) {
+    problems.push('作答导出记录读取失败');
+  } else {
+    const afScope = RK.afternoonExport.scopeText(afRows.length, afRows.length);
+    const afMd = RK.afternoonExport.build('md', afRows, afScope);
+    const afTxt = RK.afternoonExport.build('txt', afRows, afScope);
+    ['AF-DFD-01', '学生选课系统数据流图', '学籍库、课程库、选课库', '题目原文', '我的作答', '请逐问判断正误'].forEach(k => {
+      if (!afMd.includes(k)) problems.push('Markdown 导出缺少内容: ' + k);
+      if (!afTxt.includes(k)) problems.push('TXT 导出缺少内容: ' + k);
+    });
+    if (afMd.includes('参考答案')) problems.push('导出内容不应包含题库参考答案');
+    if (!afMd.includes('（6 分）')) problems.push('Markdown 导出缺少各问分值');
+    if (/（\d+）（\d+）/.test(afMd) || /（\d+ 分）（\d+ 分）/.test(afMd)) {
+      problems.push('导出题干出现重复编号或分值');
+    }
+    let afJson;
+    try { afJson = JSON.parse(RK.afternoonExport.build('json', afRows, afScope)); }
+    catch (e) { problems.push('JSON 导出不可解析: ' + e.message); }
+    if (afJson) {
+      const item = afJson.items && afJson.items[0];
+      if (!item || item.qid !== 'AF-DFD-01') problems.push('JSON 导出的题号不正确');
+      if (!item || !item.background || !item.background.includes('学生通过终端提交选课申请')) {
+        problems.push('JSON 导出缺少题目原文');
+      }
+      if (!item || !item.questions || item.questions[1].myAnswer !== '学籍库、课程库、选课库') {
+        problems.push('JSON 导出缺少我的作答');
+      }
+    }
+  }
+}
+const afExportPage = RK.router.routes.afternoon.render({ tab: 'progress' });
+['导出作答结果及对应题目', 'data-af-export="md"', 'data-af-export="txt"',
+  'data-af-export="json"', 'data-af-export="copy"', 'data-af-export-id="AF-DFD-01"'
+].forEach(k => {
+  if (!afExportPage.includes(k)) problems.push('下午题进度页缺少导出区块: ' + k);
+});
+RK.store.del('afternoon_answers');
+
 check('practice', {}, 600);
 check('practice', { m: 'os' }, 400);
 check('practice', { r: '30' }, 400);
@@ -233,7 +312,8 @@ if (RK.record.practiceScoresAll().length !== 2) problems.push('练习会话记�
 ['real', 'practice', 'mock', 'unified'].forEach(tab => check('stats', { tab }, 800));
 const practiceHtml = RK.router.routes.stats.render({ tab: 'practice' });
 ['练习成绩分析', '刷题数量', '正确率', '历史累计（自编作答）', 'data-ps="kind"', 'data-ps="module"',
-  'data-ps-drill=', 'id="ps-line"', 'id="ps-kind-bars"', 'data-backup-key="practiceScores"'
+  'data-ps-drill=', 'id="ps-line"', 'id="ps-kind-bars"', 'data-backup-key="practiceScores"',
+  'data-backup-key="afternoonAnswers"', '全部 11 类数据'
 ].forEach(k => {
   if (!practiceHtml.includes(k)) problems.push('成绩分析页缺少练习分区内容: ' + k);
 });
