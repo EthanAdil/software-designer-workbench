@@ -34,7 +34,16 @@ questions.forEach(q => {
   if (!q.stem) fail(q.id + ' 缺少题干');
   var FILL_KINDS = ['table-fill', 'code-fill', 'figure-short'];
   var isFill = FILL_KINDS.indexOf(q.kind) >= 0;
-  if (!isFill) {
+  /* 下午案例题只读展示：不判分，不要求选项与 0~3 答案，改用 blanks 展示空位与参考答案 */
+  var isCase = q.paperType === 'afternoon' && q.kind === 'case';
+  if (isCase) {
+    if (!Array.isArray(q.blanks) || !q.blanks.length) fail(q.id + ' 案例题缺少 blanks');
+    else q.blanks.forEach((b, i) => {
+      if (!b || !b.id) fail(q.id + ' 案例题第 ' + (i + 1) + ' 空缺少 id');
+      if (!b.answerText) fail(q.id + ' 案例题第 ' + (i + 1) + ' 空缺少 answerText');
+    });
+    if (!q.answerText) fail(q.id + ' 案例题缺少 answerText');
+  } else if (!isFill) {
     if (!Array.isArray(q.options) || q.options.length !== 4) {
       fail(q.id + ' 选项数不是 4（' + (q.options ? q.options.length : 'null') + '）');
     } else if (q.options.some(o => !o || (typeof o === 'string' ? !String(o).trim() : !(o.img || o.text || o.table)))) {
@@ -59,7 +68,7 @@ questions.forEach(q => {
   }
   if (!q.explanation) fail(q.id + ' 缺少解析');
   var ex = RK.real.explanationFor(q);
-  if (!ex || !ex.idea || !ex.derivation || (!isFill && !ex.answer)) {
+  if (!ex || !ex.idea || !ex.derivation || (!isFill && !isCase && !ex.answer)) {
     fail(q.id + ' 三段解析不完整（答案 / 解题思路 / 推导过程）');
   }
   if (!!ex.points !== !!ex.pitfalls) {
@@ -75,7 +84,7 @@ questions.forEach(q => {
     if (q.year !== paper.year) fail(q.id + ' 的 year 与套卷不一致：' + q.year + ' vs ' + paper.year);
     if (q.paperType !== paper.paperType) fail(q.id + ' 的 paperType 与套卷不一致：' + q.paperType + ' vs ' + paper.paperType);
   }
-  if (['choice', 'figure-choice', 'table-choice', 'code-choice', 'table-fill', 'code-fill', 'figure-short'].indexOf(q.kind) < 0) {
+  if (['choice', 'figure-choice', 'table-choice', 'code-choice', 'table-fill', 'code-fill', 'figure-short', 'case'].indexOf(q.kind) < 0) {
     fail(q.id + ' 的 kind 不合法：' + q.kind);
   }
   /* 媒体类题型必须有对应素材，避免「伪图表题」 */
@@ -140,11 +149,11 @@ RK.real.papers.forEach(p => {
 });
 
 /* 3. 与自编题库隔离 */
-if (RK.bank.morning.length !== 1028) {
-  fail('自编上午题库题量应为 1028，实际 ' + RK.bank.morning.length);
+if (RK.bank.morning.length !== 1490) {
+  fail('自编上午题库题量应为 1490，实际 ' + RK.bank.morning.length);
 }
-if (Object.keys(RK.qIndex).length !== 1052) {
-  fail('RK.qIndex 应只含 1028 道上午题 + 24 道下午案例，实际 ' + Object.keys(RK.qIndex).length);
+if (Object.keys(RK.qIndex).length !== 1579) {
+  fail('RK.qIndex 应只含 1490 道上午题 + 89 道下午题（24 案例 + 65 填空），实际 ' + Object.keys(RK.qIndex).length);
 }
 questions.forEach(q => {
   if (RK.qIndex[q.id]) fail('真题 id 混入自编题库索引：' + q.id);

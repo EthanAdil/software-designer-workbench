@@ -21,16 +21,40 @@ const ids = new Set();
 RK.bank.morning.forEach(q => {
   if (ids.has(q.id)) errors.push('题目 id 重复: ' + q.id);
   ids.add(q.id);
-  if (!Array.isArray(q.options) || q.options.length < 2) errors.push(q.id + ' 选项数量异常');
-  if (typeof q.answer !== 'number' || q.answer < 0 || q.answer >= q.options.length) errors.push(q.id + ' answer 越界');
+  /* 填空类以 blanks/expect 判分，不要求四选项与 answer 下标 */
+  var isFill = q.kind === 'table-fill' || q.kind === 'code-fill' || q.kind === 'figure-short';
+  if (isFill) {
+    if (!Array.isArray(q.blanks) || !q.blanks.length) errors.push(q.id + ' 填空类缺少 blanks');
+    else q.blanks.forEach(function (b, i) {
+      if (!b || !b.id) errors.push(q.id + ' 第 ' + (i + 1) + ' 空缺少 id');
+      else if (!Array.isArray(b.expect) || !b.expect.length) errors.push(q.id + ' 第 ' + (i + 1) + ' 空缺少 expect');
+    });
+  } else {
+    if (!Array.isArray(q.options) || q.options.length < 2) errors.push(q.id + ' 选项数量异常');
+    if (typeof q.answer !== 'number' || q.answer < 0 || q.answer >= q.options.length) errors.push(q.id + ' answer 越界');
+  }
+  if (q.kind === 'table-choice' && (!q.table || !Array.isArray(q.table.rows) || !q.table.rows.length)) errors.push(q.id + ' 表格题缺少 table.rows');
+  if (q.kind === 'code-choice' && (!q.code || !(Array.isArray(q.code.lines) ? q.code.lines.length : String(q.code.src || '').trim()))) errors.push(q.id + ' 代码题缺少 code.lines/src');
   if (!q.explanation) errors.push(q.id + ' 缺少解析');
   if (!RK.MODULE_MAP[q.module]) errors.push(q.id + ' module 未知: ' + q.module);
 });
 RK.bank.afternoon.forEach(q => {
   if (ids.has(q.id)) errors.push('题目 id 重复: ' + q.id);
   ids.add(q.id);
-  const sum = q.questions.reduce((a, b) => a + b.score, 0);
-  if (sum !== q.points) warnings.push(q.id + ' 小问分数合计 ' + sum + ' ≠ 总分 ' + q.points);
+  if (q.type === 'fill' || /fill/.test(q.kind || '')) {
+    if (!Array.isArray(q.blanks) || !q.blanks.length) errors.push(q.id + ' 填空型下午题缺少 blanks');
+    else q.blanks.forEach((b, i) => {
+      if (!b || !b.id) errors.push(q.id + ' 第 ' + (i + 1) + ' 空缺少 id');
+      else if (!Array.isArray(b.expect) || !b.expect.length) errors.push(q.id + ' 第 ' + (i + 1) + ' 空缺少 expect');
+    });
+    /* 填空题的 points 是要点键数组，不是分值；满分按空数计 */
+  } else {
+    if (!Array.isArray(q.questions) || !q.questions.length) errors.push(q.id + ' 案例题缺少 questions');
+    else {
+      const sum = q.questions.reduce((a, b) => a + b.score, 0);
+      if (sum !== q.points) warnings.push(q.id + ' 小问分数合计 ' + sum + ' ≠ 总分 ' + q.points);
+    }
+  }
 });
 
 /* 2. 模块覆盖 */

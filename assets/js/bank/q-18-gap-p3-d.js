@@ -527,7 +527,7 @@
       id: 'GP-415', module: 'network', topic: 'POP3 端口', difficulty: 1, points: ['network|应用层与网络管理'],
       stem: 'POP3 协议默认使用的 TCP 端口号是（ ）。',
       options: ['110', '25', '143', '80'],
-      answer: 1,
+      answer: 0,
       explanation: 'POP3 默认使用 TCP 110 端口供客户端下载邮件。25 端口用于 SMTP 发送邮件，143 端口用于 IMAP，80 端口用于 HTTP。',
       tags: ['必背']
     },

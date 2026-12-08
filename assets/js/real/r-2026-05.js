@@ -21,8 +21,19 @@
   var A61 = 'http://mp.weixin.qq.com/s?__biz=MzYyMTI0MjM2OQ==&mid=2247484615&idx=1&sn=7fad860b70c70712d0195a5b5b4c842e';
   var LBT = 'https://mp.weixin.qq.com/s?__biz=MzYzNzkyODcyMQ==&mid=2247483890&idx=2&sn=00a2b6fb9fe968e2779538f33ddb79d5';
   var E7175 = 'https://m.educity.cn/rk/5523754.html';
+  /* 2026-12-08 单源即补：题面取希赛分段页，答案取公开解析页（均标注 2026 上半年） */
+  var E1113 = 'https://www.educity.cn/rk/5523482.html';
+  var E2930 = 'https://m.educity.cn/rk/5523483.html';
+  var E3133 = 'https://www.educity.cn/rk/5523749.html';
+  var A2605SUM = 'https://programb.blog.csdn.net/article/details/161895023';
+  var A2605FULL = 'https://blog.csdn.net/qq_21318849/article/details/164121905';
+  var A2605INHERIT = 'https://rk.51cto.com/article/691955.html';
+  var A2605RECUR = 'https://rk.51cto.com/article/633469.html';
+  var A2605RISK = 'https://rk.51cto.com/article/691957.html';
   var YYLF = 'https://www.yeyulingfeng.com/a/1376843.html';
   var YYLF35 = 'https://www.yeyulingfeng.com/a/893359.html';
+  /* 2026-12-08：希赛分段页 5523482 的智能家居设计模式题组（第 10~13 题共用题干） */
+  var patternStem = '欲设计一套智能家居系统，针对特定需求采用适合的设计模式：系统中只需要一个“中央控制器”实例，该需求适合采用____进行设计；控制器需要支持接入不同品牌的灯具（飞利浦、小米等），控制接口要统一，接入新的接口不兼容灯具时不修改原有系统代码，该需求适合采用____进行设计；当传感器检测到温度变化时，空调、加湿器和窗帘等多个设备需要自动做出响应，该需求适合采用____进行设计；系统需要实现“一键场景”功能，开发者将“调光”“开机”“放幕布”等动作封装为实现了统一接口的类，使得“按钮”对象无需了解具体设备细节，只需持有这些动作对象并在点击时触发即可，这一需求适合采用____进行设计。';
   var passage ='The emergence of Large Language Models (LLMs) has fundamentally shifted modern software design toward a highly ______ and interactive process. By interpreting complex, often ambiguous business requirements, these models can instantly generate ______ code for various UML diagrams, such as Mermaid or PlantUML, which allows architects to visualize system structures in seconds. Beyond simple visualization, LLMs now act as advanced "reasoning partners" that help technical leaders select the most suitable ______ patterns, such as Microservices or Event-Driven systems, based on specific project constraints like scalability and budget. While these AI tools significantly enhance the ______ between high-level design documents and actual code implementation, human oversight remains indispensable. Professional architects must meticulously verify all AI-generated outputs to prevent technical ______ - plausible but incorrect suggestions ensuring that the final system remains secure, performant and maintainable over the long term.';
 
   RK.real.registerPaper({
@@ -33,9 +44,9 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 62,
-    "absent": "第 10~13、17~20、29~33 题公开材料未见题面+四选项+答案；第 74~75 题已按公开原图推导补入，仍标 recalled·待核对。",
-    "excluded": "第 48 题按单源即补口径采信个人学习笔记页的答案（512 个段、2048 页、4K），该答案按九位段号、十一位页号、十二位页内偏移计算，与已定位原图十一位段号、十一位页号、十位页内偏移不符，矛盾写入题级 note；第 74~75 题希赛分段页公开题面与选项但无公开答案，按公开原图与 UML 语义推导后以 recalled 补入，待核对；公开流传的孤立英语词汇题与原文填空体裁不符，未采信；第 27 题按单源即补口径采信 51CTO 答案。",
+    "included": 75,
+    "absent": "无；75 题已齐。2026-12-08 按单源即补口径以希赛分段页题面+公开解析答案补入第 10~13、17~20、29~33 题共 13 题，全部标 single-source·待核对。",
+    "excluded": "rkpass（软考在线）2026 上卷为旧题拼装（第 33 题＝2021 上第 4 题、第 17 题＝2018 下第 53 题、第 13 题＝2022 上第 34 题、第 20 题＝2022 上第 17/18 题），已移除由其补入的 13 题；本轮改由希赛分段页题面与 CSDN/51CTO 公开解析补齐，不再采用 rkpass。曾据 rkpass 逐页 product_id 解析接口取答案，与公众号/CSDN/罗卜头回忆版的题号或表述差异见原题级 note。",
     "source": SRC,
     "sourceLabel": "希赛网公众号（考生回忆版·待核对）",
     "answerSource": "希赛网公众号回忆版答案（待核对）",
@@ -44,7 +55,7 @@
     "verified": "single-source",
     "pending": false,
     "verifyNote": "单源录入·待核对",
-    "sourceNote": "2026-12-07 按单源即补口径补入第 74~75 题：题面、四选项与状态机原图取自希赛网分段页 5523754，原页无答案，按公开原图与 UML 状态机动作执行顺序推导得 x=3、最终状态 B，标 recalled·待核对，不提升 verified；其余 13 个缺口题号公开材料仍未见题面+四选项+答案。2026-12-02 补充：第 3~7 题维持希赛公众号原文；新增题面取自希赛网分段页，答案取自希赛公众号答案回忆、CSDN 题目总结或个人学习笔记页。2026-12-04 裁定：第 16 题子网掩码取 255.255.255.224，罗卜头公众号与希赛详细复盘均给出该值且四选项齐全，CSDN 161442842 的答案与自身推导矛盾，故按可核对值补入；第 71~73 题希赛分段页给出真实中文题面，个人学习笔记/CSDN 与夜雨聆风给出答案，按题面补入。第 1~2 题流程图原图 https://img.kuaiwenyun.com/images/article/2026-05/963/Uvk5TAMKbh.png 、第 8~9 题活动图原图 https://img.kuaiwenyun.com/images/article/2026-05/161/zyVdPjRSx5.png 、第 28 题地址变换图 https://img.kuaiwenyun.com/images/article/2026-05/382/TtT5kKBb8N.png 、第 35 题邻接矩阵图 https://img.kuaiwenyun.com/images/article/2026-05/136/GjQhNCXQu1.png 、第 48 题段页式地址结构图 https://img.kuaiwenyun.com/images/article/2026-05/203/cFqzD9ghJH.png 、第 74~75 题状态机图 https://img.kuaiwenyun.com/images/article/2026-05/65/v9tzqJAgjy.png 均已定位；按活动图逐边计算最长工期 64、关键路径 3 条，与希赛及罗卜头答案一致，另一复盘文章的 2 条为误。2026-12-04 配图题续补：六张原图均已下载并转存为 assets/img/real/2026-05/ 下的 WebP（q01-flow、q08-activity、q28-address、q35-matrix、q48-segment、q74-state）。第 1~2、8~9 题题面取自希赛分段页 5523479，答案取自希赛与罗卜头公众号答案页，按流程图复核语句覆盖 2、路径覆盖 8、McCabe 5，按活动图逐边复核最长工期 64、关键路径 3 条，故补入；第 28 题题面取自希赛 5523483，答案取 CSDN 161895048，按原图页表复核 9000 对应物理地址 21288，故补入；第 35 题题面取自希赛 5523749，答案取夜雨聆风 893359，按原图矩阵复核为有向强连通，故补入；个人学习笔记 1382222 对该矩阵给出的“不连通”结论与矩阵可达性不符，未采。第 48 题公开答案按九位段号、十一位页号、十二位页内偏移得出 512 段/2048 页/4K，与本地原图 31~21、20~10、9~0 的位数划分不符，未找到与该原图一致的公开答案，维持缺口；第 74~75 题希赛 5523754 已公开题面与选项但无公开答案，仅存档状态机图维持缺口。2026-12-07 按单源即补口径补入两题：第 27 题题面、四选项与答案取自 51CTO `https://rk.51cto.com/article/633466.html`（答案 A：按插入顺序模拟，A 序列左子树为 65→85→90 链状，B/C/D 均以 85 为左子树根）；另两源 CSDN 161895048 给 D、CSDN 161442842 给 B，矛盾写入题级 note。第 48 题题面、四选项与答案取自个人学习笔记页 `http://www.hqwc.cn/a/1382222.html`（答案 A：段号 9 位得 512 段、页号 11 位得 2048 页、页内 12 位得 4K）；希赛分段页 5523750 题面四选项相同但未给答案，本地原图位数与该公开答案口径不符，矛盾写入题级 note。两题 verified 均保持 single-source。",
+    "sourceNote": "2026-12-07 按单源即补口径补入第 74~75 题：题面、四选项与状态机原图取自希赛网分段页 5523754，原页无答案，按公开原图与 UML 状态机动作执行顺序推导得 x=3、最终状态 B，标 recalled·待核对，不提升 verified；其余 13 个缺口题号公开材料仍未见题面+四选项+答案。2026-12-02 补充：第 3~7 题维持希赛公众号原文；新增题面取自希赛网分段页，答案取自希赛公众号答案回忆、CSDN 题目总结或个人学习笔记页。2026-12-04 裁定：第 16 题子网掩码取 255.255.255.224，罗卜头公众号与希赛详细复盘均给出该值且四选项齐全，CSDN 161442842 的答案与自身推导矛盾，故按可核对值补入；第 71~73 题希赛分段页给出真实中文题面，个人学习笔记/CSDN 与夜雨聆风给出答案，按题面补入。第 1~2 题流程图原图 https://img.kuaiwenyun.com/images/article/2026-05/963/Uvk5TAMKbh.png 、第 8~9 题活动图原图 https://img.kuaiwenyun.com/images/article/2026-05/161/zyVdPjRSx5.png 、第 28 题地址变换图 https://img.kuaiwenyun.com/images/article/2026-05/382/TtT5kKBb8N.png 、第 35 题邻接矩阵图 https://img.kuaiwenyun.com/images/article/2026-05/136/GjQhNCXQu1.png 、第 48 题段页式地址结构图 https://img.kuaiwenyun.com/images/article/2026-05/203/cFqzD9ghJH.png 、第 74~75 题状态机图 https://img.kuaiwenyun.com/images/article/2026-05/65/v9tzqJAgjy.png 均已定位；按活动图逐边计算最长工期 64、关键路径 3 条，与希赛及罗卜头答案一致，另一复盘文章的 2 条为误。2026-12-04 配图题续补：六张原图均已下载并转存为 assets/img/real/2026-05/ 下的 WebP（q01-flow、q08-activity、q28-address、q35-matrix、q48-segment、q74-state）。第 1~2、8~9 题题面取自希赛分段页 5523479，答案取自希赛与罗卜头公众号答案页，按流程图复核语句覆盖 2、路径覆盖 8、McCabe 5，按活动图逐边复核最长工期 64、关键路径 3 条，故补入；第 28 题题面取自希赛 5523483，答案取 CSDN 161895048，按原图页表复核 9000 对应物理地址 21288，故补入；第 35 题题面取自希赛 5523749，答案取夜雨聆风 893359，按原图矩阵复核为有向强连通，故补入；个人学习笔记 1382222 对该矩阵给出的“不连通”结论与矩阵可达性不符，未采。第 48 题公开答案按九位段号、十一位页号、十二位页内偏移得出 512 段/2048 页/4K，与本地原图 31~21、20~10、9~0 的位数划分不符，未找到与该原图一致的公开答案，维持缺口；第 74~75 题希赛 5523754 已公开题面与选项但无公开答案，仅存档状态机图维持缺口。2026-12-07 按单源即补口径补入两题：第 27 题题面、四选项与答案取自 51CTO `https://rk.51cto.com/article/633466.html`（答案 A：按插入顺序模拟，A 序列左子树为 65→85→90 链状，B/C/D 均以 85 为左子树根）；另两源 CSDN 161895048 给 D、CSDN 161442842 给 B，矛盾写入题级 note。第 48 题题面、四选项与答案取自个人学习笔记页 `http://www.hqwc.cn/a/1382222.html`（答案 A：段号 9 位得 512 段、页号 11 位得 2048 页、页内 12 位得 4K）；希赛分段页 5523750 题面四选项相同但未给答案，本地原图位数与该公开答案口径不符，矛盾写入题级 note。两题 verified 均保持 single-source。；2026-12-08 rkpass 深挖：paper_id=1072，逐页 product_id 调 tk_jiexi.jsp 补入第 10~13、17~20、29~33 题共 13 题，75 题已满。2026-12-08 复核裁定：rkpass（软考在线）2026 上卷为旧题拼装（第 33 题＝2021 上第 4 题、第 17 题＝2018 下第 53/54 题、第 13 题＝2022 上第 34 题、第 20 题＝2022 上第 17/18 题），已移除由其补入的第 10~13、17~20、29~33 题共 13 题，本套剩余 62 题均取自希赛公众号/希赛网公开原图、罗卜头公众号、51CTO 与个人学习笔记等可核对来源；恢复缺口待可核对原卷。2026-12-08 全新来源补缺：第 10~13 题（智能家居设计模式题组）题面与四选项取自希赛网分段页 https://www.educity.cn/rk/5523482.html （标题“2026年5月23日软考软件设计师考试《基础知识》真题及答案(11-20)”），答案取 CSDN https://programb.blog.csdn.net/article/details/161895023 （2026上半年真题完整解析）；第 17~20 题（字符串+浮点数静态语义错误、缓冲技术目的、运算器组成、系统调用内核态）题面四选项同取 5523482，答案取 CSDN 161895023；第 29~30 题（软件可维护性影响因素、语义分析语法制导翻译）题面四选项取自希赛分段页 https://m.educity.cn/rk/5523483.html （标题“2026年5月23日…(21-30)”），答案取 CSDN 161895023；第 31~33 题（继承、递归式复杂度、风险转移）题面四选项取自希赛分段页 https://www.educity.cn/rk/5523749.html （标题“2026年5月23日…(31-40)”），答案取 51CTO 单题解析 691955/633469/691957（所属试卷标注 2026 年 5 月/6 月软件设计师选择题回忆版）。年份核对：上述题干关键词 WebSearch 均命中标注 2026 上半年软件设计师的页面，未发现标为其他年份/科目的同题；十三题均标 single-source·待核对，不提升 verified。",
     "sourceScope": "希赛网分段页、希赛公众号、罗卜头公众号、CSDN、夜雨聆风、个人学习笔记页；人人文库多份 2026 真题卷与已核对题号错位，未采信"
   });
 
@@ -141,6 +152,50 @@
       "explanationSource": "依据活动图逐边推演自编（待核对）", "verified": "single-source"
     },
     {
+      "id": "ZR-2026-05-010", "paper": "2026-05", "no": 10,
+      "module": "oo-uml", "topic": "单例模式·中央控制器",
+      "stem": patternStem,
+      "options": ["工厂方法模式（Factory Method）", "单例模式（Singleton）", "抽象工厂模式（Abstract Factory）", "生成器模式（Builder）"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 4, "blank": 1,
+      "source": "希赛网 2026 上半年考生回忆版题面（智能家居设计模式题组）", "sourceUrl": E1113,
+      "answerSource": "CSDN 2026 上半年真题解析（programb 题目总结，标注单例）", "answerSourceUrl": A2605SUM,
+      "explanationSource": "依据题面与设计模式定义自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师《基础知识》真题(11-20)分段页（年份核对：页面标题含“2026年5月23日软考软件设计师考试《基础知识》真题”，与题干关键词“智能家居 中央控制器”跨页比对一致）；答案来自 CSDN 同场回忆版解析（题干关键词命中“系统只需要一个中央控制器实例→B 单例”），四选项与希赛页逐字一致。年份核对证据：题干关键词 WebSearch 命中均标注 2026 上半年软件设计师，无其他年份/科目标注。"
+    },
+    {
+      "id": "ZR-2026-05-011", "paper": "2026-05", "no": 11,
+      "module": "oo-uml", "topic": "适配器模式·接口统一",
+      "stem": patternStem,
+      "options": ["适配器模式（Adapter）", "代理模式（Proxy）", "外观模式（Facade）", "装饰器模式（Decorator）"],
+      "answer": 0, "explanation": "四段解析见解析文件。", "group": 4, "blank": 2,
+      "source": "希赛网 2026 上半年考生回忆版题面（智能家居设计模式题组）", "sourceUrl": E1113,
+      "answerSource": "CSDN 2026 上半年真题解析（programb 题目总结，标注适配器）", "answerSourceUrl": A2605SUM,
+      "explanationSource": "依据题面与设计模式定义自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师基础知识真题(11-20)；答案为 CSDN 同场回忆版“接入不同品牌灯具、接口统一、不修改原有代码→A 适配器模式”。年份核对：题干关键词“不同品牌灯具 飞利浦 小米 控制接口统一”WebSearch 命中均标注 2026 上半年软件设计师。"
+    },
+    {
+      "id": "ZR-2026-05-012", "paper": "2026-05", "no": 12,
+      "module": "oo-uml", "topic": "观察者模式·状态通知",
+      "stem": patternStem,
+      "options": ["观察者模式（Observer）", "迭代器模式（Iterator）", "备忘录模式（Memento）", "策略模式（Strategy）"],
+      "answer": 0, "explanation": "四段解析见解析文件。", "group": 4, "blank": 3,
+      "source": "希赛网 2026 上半年考生回忆版题面（智能家居设计模式题组）", "sourceUrl": E1113,
+      "answerSource": "CSDN 2026 上半年真题解析（programb 题目总结，标注观察者）", "answerSourceUrl": A2605SUM,
+      "explanationSource": "依据题面与设计模式定义自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师基础知识真题(11-20)；答案为 CSDN 同场回忆版“传感器温度变化，空调、加湿器、窗帘多设备自动响应→A 观察者模式”。年份核对：题干关键词“传感器 温度变化 空调 加湿器 窗帘 观察者”WebSearch 命中均标注 2026 上半年软件设计师。"
+    },
+    {
+      "id": "ZR-2026-05-013", "paper": "2026-05", "no": 13,
+      "module": "oo-uml", "topic": "命令模式·请求封装",
+      "stem": patternStem,
+      "options": ["备忘录模式（Memento）", "命令模式（Command）", "状态模式（Stare）", "策略模式（Strategy）"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 4, "blank": 4,
+      "source": "希赛网 2026 上半年考生回忆版题面（智能家居设计模式题组）", "sourceUrl": E1113,
+      "answerSource": "CSDN 2026 上半年真题解析（programb 题目总结，标注命令模式）", "answerSourceUrl": A2605SUM,
+      "explanationSource": "依据题面与设计模式定义自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师基础知识真题(11-20)；答案为 CSDN 同场回忆版“调光、开机、放幕布封装为统一接口类，按钮持有动作对象→B 命令模式”（希赛页 C 选项原文拼写为 Stare，按原文保留）。年份核对：题干关键词“一键场景 调光 开机 放幕布 按钮”WebSearch 命中均标注 2026 上半年软件设计师。"
+    },
+    {
       "id": "ZR-2026-05-014", "paper": "2026-05", "no": 14,
       "module": "oo-uml", "topic": "类与对象关系",
       "stem": "以下关于面向对象技术中类和对象的关系描述，正确的是____；____体现了类和对象的关系。",
@@ -169,6 +224,50 @@
       "source": "罗卜头考证公众号考生回忆版（完整题面）", "sourceUrl": LBT,
       "answerSource": "罗卜头考证公众号回忆版答案，与希赛详细复盘一致（裁定后单源）", "answerSourceUrl": LBT,
       "explanationSource": "依据子网划分计算与公开解析自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2026-05-017", "paper": "2026-05", "no": 17,
+      "module": "programming-language", "topic": "字符串与浮点数的静态语义错误",
+      "stem": "若某 C/C++ 程序中有表达式 \"start\"+2.71828，则____。",
+      "options": ["编译通过，运行时报错", "编译时报错，属于静态语义错误", "编译时报错，属于语法错误", "编译或运行时都不报告错误或警告"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网 2026 上半年考生回忆版题面", "sourceUrl": E1113,
+      "answerSource": "CSDN 2026 上半年真题解析（programb 题目总结，标注静态语义错误）", "answerSourceUrl": A2605SUM,
+      "explanationSource": "依据类型检查规则自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师基础知识真题(11-20)分段页；答案为 CSDN 同场回忆版“start+2.71828→编译时报错，属于静态语义错误”。年份核对：题干关键词“start 2.71828 静态语义错误”WebSearch 命中均标注 2026 上半年软件设计师，无其他年份/科目标注。"
+    },
+    {
+      "id": "ZR-2026-05-018", "paper": "2026-05", "no": 18,
+      "module": "os", "topic": "缓冲技术目的",
+      "stem": "设备管理中，引入缓冲技术的主要目的是____。",
+      "options": ["减少内存占用", "简化设备驱动程序", "提高设备利用率", "缓和 CPU 与 I/O 设备速度不匹配的矛盾"],
+      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网 2026 上半年考生回忆版题面", "sourceUrl": E1113,
+      "answerSource": "CSDN 2026 上半年真题解析（programb 题目总结，标注缓和速度不匹配）", "answerSourceUrl": A2605SUM,
+      "explanationSource": "依据缓冲技术原理自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师基础知识真题(11-20)；答案为 CSDN 同场回忆版“缓冲技术主要目的→缓和 CPU 与 I/O 设备速度不匹配的矛盾”。年份核对：题干关键词“引入缓冲技术的主要目的”WebSearch 命中均标注 2026 上半年软件设计师。"
+    },
+    {
+      "id": "ZR-2026-05-019", "paper": "2026-05", "no": 19,
+      "module": "computer-system", "topic": "运算器组成",
+      "stem": "计算机系统中，CPU 的运算器承担执行各种算术运算和逻辑运算的工作，运算器主要由算术逻辑单元、____、状态寄存器和通用寄存器等组成。",
+      "options": ["累加器", "指令寄存器", "程序计数器", "时序电路"],
+      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网 2026 上半年考生回忆版题面", "sourceUrl": E1113,
+      "answerSource": "CSDN 2026 上半年真题解析（programb 题目总结，标注累加器）", "answerSourceUrl": A2605SUM,
+      "explanationSource": "依据运算器与控制器组成自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师基础知识真题(11-20)；答案为 CSDN 同场回忆版“运算器组成→累加器”。年份核对：题干关键词“运算器 算术逻辑单元 状态寄存器 通用寄存器”WebSearch 命中均标注 2026 上半年软件设计师。"
+    },
+    {
+      "id": "ZR-2026-05-020", "paper": "2026-05", "no": 20,
+      "module": "os", "topic": "系统调用与态切换",
+      "stem": "用户程序在用户态下执行系统调用时，CPU 会从用户态切换到____。",
+      "options": ["阻塞态", "内核态", "等待态", "就绪态"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网 2026 上半年考生回忆版题面", "sourceUrl": E1113,
+      "answerSource": "CSDN 2026 上半年真题解析（programb 题目总结，标注内核态）", "answerSourceUrl": A2605SUM,
+      "explanationSource": "依据 CPU 执行状态切换自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师基础知识真题(11-20)；答案为 CSDN 同场回忆版“系统调用时 CPU 从用户态切换到内核态”。年份核对：题干关键词“系统调用 用户态 内核态”WebSearch 命中均标注 2026 上半年软件设计师。"
     },
     {
       "id": "ZR-2026-05-021", "paper": "2026-05", "no": 21,
@@ -254,6 +353,61 @@
       "source": "希赛网考生回忆版题面", "sourceUrl": E21,
       "answerSource": "CSDN 题目总结答案（单源·待核对）", "answerSourceUrl": A21,
       "explanationSource": "依据原图页表与分页公式自编（待核对）", "verified": "single-source"
+    },
+    {
+      "id": "ZR-2026-05-029", "paper": "2026-05", "no": 29,
+      "module": "software-engineering", "topic": "软件可维护性影响因素",
+      "stem": "软件可维护性的主要影响因素不包括____。",
+      "options": ["文档完整性", "代码行数", "可理解性", "可测试性"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网 2026 上半年考生回忆版题面", "sourceUrl": E2930,
+      "answerSource": "CSDN 2026 上半年真题解析（programb 题目总结，标注代码行数）", "answerSourceUrl": A2605SUM,
+      "explanationSource": "依据可维护性属性自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师基础知识真题(21-30)分段页；答案为 CSDN 同场回忆版“软件可维护性不包括→代码行数”。年份核对：题干关键词“软件可维护性 影响因素 可理解性 可测试性”WebSearch 命中均标注 2026 上半年软件设计师。"
+    },
+    {
+      "id": "ZR-2026-05-030", "paper": "2026-05", "no": 30,
+      "module": "programming-language", "topic": "语义分析与语法制导翻译",
+      "stem": "编译器的语义分析常采用语法制导翻译的方法，处理包含变量的表达式的主要目标是____。",
+      "options": ["计算表达式的值", "构造表达式的分析树", "生成中间代码", "填写符号表"],
+      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网 2026 上半年考生回忆版题面", "sourceUrl": E2930,
+      "answerSource": "CSDN 2026 上半年真题解析（programb 题目总结，标注生成中间代码）", "answerSourceUrl": A2605SUM,
+      "explanationSource": "依据编译各阶段职责自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师基础知识真题(21-30)；答案为 CSDN 同场回忆版“语义分析的主要目标→生成中间代码”。年份核对：题干关键词“语义分析 语法制导翻译 变量 表达式”WebSearch 命中均标注 2026 上半年软件设计师。"
+    },
+    {
+      "id": "ZR-2026-05-031", "paper": "2026-05", "no": 31,
+      "module": "oo-uml", "topic": "继承·复用父类方法",
+      "stem": "以动物分类为例，猫是一种动物，猫不需要重新定义“呼吸”和“睡觉”的方法，直接使用动物类的“呼吸”和“睡觉”方法，这一面向对象技术是____。",
+      "options": ["实例化", "继承", "封装", "依赖"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网 2026 上半年考生回忆版题面", "sourceUrl": E3133,
+      "answerSource": "51CTO 软考单题解析（明确标注 2026 年 5 月软件设计师回忆版，答案 B）", "answerSourceUrl": A2605INHERIT,
+      "explanationSource": "依据 is-a 关系与继承定义自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师基础知识真题(31-40)；答案来自 51CTO 软考逐题解析页，其“所属试卷”明确标注“2026年5月软件设计师选择题(回忆版)”“题目所属科目：软件设计师”。年份核对：题干关键词“以动物分类为例 猫是一种动物 呼吸 睡觉”WebSearch 命中 51CTO 691955（2026 年 5 月）与 633467（标为 2025 年 06 月，属同题不同年份标注的冲突，本源取明确标注 2026 年 5 月的 691955，不提升 verified）。"
+    },
+    {
+      "id": "ZR-2026-05-032", "paper": "2026-05", "no": 32,
+      "module": "ds-algorithm", "topic": "递归式时间复杂度",
+      "stem": "某算法的时间复杂度由递归式 T(n)=2T(n/2)+nlogn 定义，其渐近紧致界为____。",
+      "options": ["Θ(n²)", "Θ(n log n)", "Θ(n log²n)", "Θ(n² logn)"],
+      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网 2026 上半年考生回忆版题面", "sourceUrl": E3133,
+      "answerSource": "51CTO 软考单题解析（递归树法，答案 Θ(n log²n)）", "answerSourceUrl": A2605RECUR,
+      "explanationSource": "依据递归树逐层累加自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师基础知识真题(31-40)，希赛页选项顺序为 A Θ(n2)、B Θ(n log n)、C Θ(n log2n)、D Θ(n2 logn)，正确项为 C（Θ(n log²n)），本库选项按此逐字录入；51CTO 633469 同题选项顺序不同（D 为 Θ(n log²n)）但结论一致。年份核对：题干关键词“T(n)=2T(n/2)+nlogn”WebSearch 命中 51CTO 633469/643166 均标注“2026 年 06 月软件设计师选择题(回忆版)”，与希赛 2026 年 5 月 23 日同场，题目内容逐字一致。"
+    },
+    {
+      "id": "ZR-2026-05-033", "paper": "2026-05", "no": 33,
+      "module": "software-engineering", "topic": "风险转移",
+      "stem": "针对已识别的风险，采取“购买商业保险”或“签订固定价格合同”的措施属于风险控制中的____。",
+      "options": ["风险缓解", "风险转移", "风险接受", "风险规避"],
+      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "希赛网 2026 上半年考生回忆版题面", "sourceUrl": E3133,
+      "answerSource": "51CTO 软考单题解析（明确标注 2026 年 5 月软件设计师回忆版，答案 B）", "answerSourceUrl": A2605RISK,
+      "explanationSource": "依据风险应对策略定义自编（待核对）", "verified": "single-source",
+      "note": "单源·待核对。题面与四选项来自希赛网 2026年5月23日软件设计师基础知识真题(31-40)；答案来自 51CTO 软考逐题解析页 691957，其“所属试卷”明确标注“2026年5月软件设计师选择题(回忆版)”。年份核对：题干关键词“购买商业保险 签订固定价格合同 风险控制”WebSearch 命中 51CTO 691957/642889 均标注 2026 年软件设计师回忆版，无其他年份/科目标注。"
     },
     {
       "id": "ZR-2026-05-034", "paper": "2026-05", "no": 34,
@@ -659,7 +813,7 @@
       "source": "希赛网考生回忆版题面", "sourceUrl": E7175,
       "answerSource": "个人学习笔记/CSDN 回忆版答案（单源·待核对）", "answerSourceUrl": A34,
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
-    },
+    },
     {
       "id": "ZR-2026-05-074", "paper": "2026-05", "no": 74,
       "module": "programming-language", "topic": "UML 状态机·动作执行顺序",

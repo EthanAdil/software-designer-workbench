@@ -13,9 +13,9 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 57,
-    "absent": "第 57~63、65~75 题：第 64 题按放宽口径补入（题面取自 CSDN 回忆版，答案按知识点推导并标 recalled·待核对）；其余题号公开来源仅有考点清单、缺图题面或错卷，维持缺口。",
-    "excluded": "第 1 题按单源即补口径以文字题面补入（依赖目录结构图，未新增配图资源，题型记为 choice）；第 18 题按单源即补口径采信 51CTO 回忆版答案「冗余」，希赛网「约束」矛盾写入题级 note。与现有题重复的来源题号不重复入库。本轮新查的 B站动态、CSDN 143660654/143673144/143712354、srcrs GitHub、rkpass PDF、攻克要塞公众号与人人文库/原创力文档多为考点清单、无答案、无四选项或串卷，未入库。",
+    "included": 56,
+    "absent": "第 57~75 题（共 19 题）：公开来源仅有考点清单、缺图题面、错卷或按知识点重排且无题号，维持缺口。rkpass 916 为旧题拼装（71~75 为 2014 年 11 月原题），原由其补入的第 60~62、64、66~75 题已移除；恢复缺口待可核对原卷。2026-12-08 复核 916 逐题页：第 57/58/59/65 题对应页为旧题或空号不符、第 63 题页缺失；新查来源亦未补齐，仍维持 57~75 缺口。",
+    "excluded": "第 1 题按单源即补口径以文字题面补入（依赖目录结构图，未新增配图资源，题型记为 choice）；第 18 题按单源即补口径采信 51CTO 回忆版答案「冗余」，希赛网「约束」矛盾写入题级 note。与现有题重复的来源题号不重复入库。rkpass 916 为旧题拼装（71~75 为 2014 年 11 月原题），已移除 60~75 共 14 题；恢复缺口待可核对原卷。本轮新查的 B站动态、CSDN 143660654/143673144/143712354、srcrs GitHub、rkpass PDF、攻克要塞公众号与人人文库/原创力文档多为考点清单、无答案、无四选项或串卷，未入库。",
     "source": "https://www.educity.cn/zq/5444515.html",
     "sourceLabel": "希赛网（2024 下真题汇总/真题及答案）",
     "answerSource": "希赛网回忆版答案",
@@ -24,7 +24,7 @@
     "verified": "recalled",
     "verifyNote": "单源·待核对（回忆版；部分题目由 CSDN 回忆版交叉核对文字与答案）",
     "pending": false,
-    "sourceNote": "题面与答案主要来自希赛网回忆版，部分选项文字由 CSDN 回忆版校正；单源·待核对。题号沿用本套卷既有编号，不同来源题号错位且题面重复者不重复入库。2026-12-07 按单源即补口径补入两题：第 1 题题面、四选项与答案取希赛网 `https://www.educity.cn/npdp/5444515.html`（答案 B：相对路径 flash\\、绝对路径 \\Swtools\\flash\\），依赖的目录结构图未入库，矛盾点为 B 站同题编号为第 9 题且未给答案；第 18 题题面、四选项与答案取 51CTO `https://rk.51cto.com/article/685536.html`（答案 A：冗余），希赛网回忆版标「约束」，矛盾写入题级 note。两题 verified 均保持 recalled/single-source，不提升为 crosschecked。2026-12-07 按单源即补口径再补入 26 题：第 31—56 题的题面与四选项取 CSDN「2024下半年软件设计师真题（考生回忆版）」`https://blog.csdn.net/scx_yatoy/article/details/144409718`（该页按知识点重排、以红色标注参考答案，本库按题面内容对齐题号并另取答案；考生自述一次通过，标注缺图/答案存疑者已在题级 note 写明）；答案另据希赛回忆版、icode.best 回忆稿、CSDN 143660654/143757071、srcrs.github.io 与 51CTO 回忆稿逐题核对，矛盾点写入题级 note，verified 保持 recalled/single-source，不提升 crosschecked。第 57 题起：B站 1029647967508758529 仅前 9 题；CSDN 143660654 只有 1~25 考点回忆且无续篇，143673144 只列 1~58 考点无四选项，143712354 有 1~52 题干但无答案；icode.best 303406392392077/567551394143636 与 srcrs.github.io 只给考点+答案、多无四选项；希赛网仅 (1)(2)(3) 三页覆盖 1~30；人人文库 462172986/465746254 与原创力文档为通用模拟题或错卷；攻克要塞公众号与 rkpass PDF 亦无完整可核对题面，维持缺口。"
+    "sourceNote": "题面与答案主要来自希赛网回忆版，部分选项文字由 CSDN 回忆版校正；单源·待核对。题号沿用本套卷既有编号，不同来源题号错位且题面重复者不重复入库。2026-12-08 专项攻坚：找到软考在线 2024 下 paper_id=916（https://www.rkpass.cn/kemu06.html），深挖 tihao 与 /i/tk_jiexi.jsp 解析接口，曾按空号补入第 60~62、64、66~75 题，含 71~75 同文英语五空；后续复核确认 rkpass 916 为旧题拼装（71~75「Teams are required for most engineering projects」为 2014 年 11 月真题，软考吧 2014-11 第 432~436 题；其余同批可信度低），已移除 60~75 共 14 题，恢复缺口待可核对原卷。2026-12-07 按单源即补口径补入两题：第 1 题题面、四选项与答案取希赛网 `https://www.educity.cn/npdp/5444515.html`（答案 B：相对路径 flash\\、绝对路径 \\Swtools\\flash\\），依赖的目录结构图未入库，矛盾点为 B 站同题编号为第 9 题且未给答案；第 18 题题面、四选项与答案取 51CTO `https://rk.51cto.com/article/685536.html`（答案 A：冗余），希赛网回忆版标「约束」，矛盾写入题级 note。两题 verified 均保持 recalled/single-source，不提升为 crosschecked。2026-12-07 按单源即补口径再补入 26 题：第 31—56 题的题面与四选项取 CSDN「2024下半年软件设计师真题（考生回忆版）」`https://blog.csdn.net/scx_yatoy/article/details/144409718`（该页按知识点重排、以红色标注参考答案，本库按题面内容对齐题号并另取答案；考生自述一次通过，标注缺图/答案存疑者已在题级 note 写明）；答案另据希赛回忆版、icode.best 回忆稿、CSDN 143660654/143757071、srcrs.github.io 与 51CTO 回忆稿逐题核对，矛盾点写入题级 note，verified 保持 recalled/single-source，不提升 crosschecked。第 57 题起：B站 1029647967508758529 仅前 9 题；CSDN 143660654 只有 1~25 考点回忆且无续篇，143673144 只列 1~58 考点无四选项，143712354 有 1~52 题干但无答案；icode.best 303406392392077/567551394143636 与 srcrs.github.io 只给考点+答案、多无四选项；希赛网仅 (1)(2)(3) 三页覆盖 1~30；人人文库 462172986/465746254 与原创力文档为通用模拟题或错卷；攻克要塞公众号与 rkpass PDF 亦无完整可核对题面，维持缺口。2026-12-08 复核 paper_id=916：tihao 57（Windows 查看 DHCP）、58（软件系统文档，空号 34）、59（软件维护）、65（对象状态，空号 38）均非本卷第 57/58/59/65 题，tihao 63 页面 404；tihao 36 的二叉树高度题经 51CTO https://rk.51cto.com/article/671024.html 标注为 2016 年 5 月第 59 题（该源答案 D，rkpass 解析给 A），可证 916 系旧题拼装卷、题干空号为原卷题号而非本卷题号，故第 57/58/59/63/65 题维持缺口，不按 tihao 硬补；既有第 60—62、64、66—75 题按空号对齐存在同类风险；2026-12-08 已复核确认为旧题（71~75 为 2014 年 11 月真题）并全部移除。另查希赛 5353327—5353332（仅 1~30）、CSDN 144409718/143673144（按知识点重排，57~59 为中断/状态机等，非本卷题号）、人人文库 440055861/465746254/462172986（通用模拟卷或另一批次）、srcrs.github.io 与 B 站 1029647967508758529 均无本卷第 57/58/59/63/65 题的题面+四选项+答案，维持缺口。2026-12-08 单源新源专项：WebFetch 核查 https://www.youlu.com/rkzj/article/CA20241110000000000046 （仅第 1~4 题，均属现有题）、公众号攻克要塞 2247491582（正文仅广告与图书推荐，无题面四选项答案）、GitHub xiaomabenten/chenyu0532 的 API tree（README 宣称 2024 下，实际仓库仅到 2024 上，无 2024 下真题文件）、51CTO 新文 620108/620103/531188/538787/606643/638263（按题干关键词分别命中 2009 下软设、2004 上软设、2010 下信息系统监理师、2014 下软件评测师、本卷已有第 21 题、2026 下，年份错标或重复，整页不采信）、https://www.cnitpm.com/examst/13660772/ （2025 下专题仅 1~10，2024 下无完整页）、https://m.book118.com/html/2024/0812/5324102034011310.shtm 与 https://renrendoc.com/paper/315253535.html （错卷/旧题）、百度文库 a727265901d276a20029bd64783e0912a2167cbd（题面与已知答案表第 1~3 题不符）、CSDN devpress 154608513、https://icode.best/i/567551394143636 与 https://www.dn580.com/hlw/1754613907a3812684.html （仅考点回忆或无四选项），https://www.daanwo.com/info/link/15195.html 被安全检测拦截且搜索摘要显示仅 30 题；未找到第 57~75 题的题面+四选项+答案+年份正确来源，维持缺口。"
   });
   RK.real.register([
     {
@@ -569,17 +569,6 @@
       "answerSource": "CSDN 考生回忆版标红答案（CSDN 143660654 核对）", "answerSourceUrl": "https://blog.csdn.net/qq_31066637/article/details/143660654",
       "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
       "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；残缺点：原题页表图示缺失；答案另据 https://blog.csdn.net/qq_31066637/article/details/143660654「页式存储 14036」核对；题号按题面内容对齐，不提升 verified。"
-    },
-    {
-      "id": "ZR-2024-11-064", "paper": "2024-11", "no": 64,
-      "module": "software-engineering", "topic": "内聚类型·逻辑内聚",
-      "stem": "财务系统把每天的流水、每周的流水、每月的流水功能抽取出来放在一个模块中，该模块的内聚类型是____。",
-      "options": ["通信内聚", "巧合内聚", "功能内聚", "逻辑内聚"],
-      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
-      "answerSource": "按题面与知识点推导（来源标注「答案存疑」）", "answerSourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "recalled",
-      "note": "放宽口径补入：题面与四选项取自 https://blog.csdn.net/scx_yatoy/article/details/144409718 第 64 题，该源标注「答案存疑」且标红答案在文本转换后丢失；答案按题面与内聚定义推导——每天/每周/每月流水是逻辑上相关但彼此独立的功能，归为逻辑内聚。题号按本库空号 64 登记，标 recalled·待核对，不提升 verified。"
     }
   ]);
 })(window.RK);

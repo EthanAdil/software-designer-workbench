@@ -121,6 +121,7 @@ window.RK = window.RK || {};
    * 4. 题库注册
    * ------------------------------------------------------------------ */
   RK.bank = { morning: [], afternoon: [] };
+  RK.fillByModule = {};
   RK.byModule = {};
   RK.qIndex = {};
 
@@ -140,6 +141,25 @@ window.RK = window.RK || {};
       RK.qIndex[q.id] = q;
       if (!RK.byModule[q.module]) RK.byModule[q.module] = [];
       RK.byModule[q.module].push(q);
+    });
+  };
+
+  /* 填空题归属下午题库的「填空专项」：保留 kind 与 blanks，逐空自动判分；不进上午模块池 */
+  RK.registerFill = function (list) {
+    (list || []).forEach(function (q) {
+      if (!q || !q.id) return;
+      if (RK.qIndex[q.id]) {
+        console.warn('[题库] 题目 id 重复，已跳过：' + q.id);
+        return;
+      }
+      q.type = 'fill';
+      q.group = 1;
+      if (q.blank === undefined) q.blank = 0;
+      if (!q.topicKey) q.topicKey = q.module + '|' + q.topic;
+      RK.bank.afternoon.push(q);
+      RK.qIndex[q.id] = q;
+      if (!RK.fillByModule[q.module]) RK.fillByModule[q.module] = [];
+      RK.fillByModule[q.module].push(q);
     });
   };
 
@@ -446,11 +466,14 @@ window.RK = window.RK || {};
    * rules: [{ module: 'software-engineering', count: 13 }, ...]
    * 返回按规则抽出的题目数组；某模块题量不足时取全部。
    */
-  RK.buildPaper = function (rules) {
+  /* accept 为可选题型过滤函数；模考卷固定单选，练习页不过滤 */
+  RK.buildPaper = function (rules, accept) {
     var picked = [];
     var used = {};
     (rules || []).forEach(function (rule) {
-      var pool = (RK.byModule[rule.module] || []).filter(function (q) { return !used[q.id]; });
+      var pool = (RK.byModule[rule.module] || []).filter(function (q) {
+        return !used[q.id] && (!accept || accept(q));
+      });
       var take = U.sample(pool, Math.min(rule.count, pool.length));
       take.forEach(function (q) { used[q.id] = true; picked.push(q); });
     });

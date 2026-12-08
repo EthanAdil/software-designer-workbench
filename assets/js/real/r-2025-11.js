@@ -16,9 +16,9 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 50,
-    "absent": "其余题号公开来源未见题面+四选项+答案；已补题号多来自培训练习卷，题号按题面语义对齐，仍待核对。",
-    "excluded": "希赛网页面仅显示第 1~8 题；第 9~10 题取自公众号同源回忆题；答案表题号错位，仅按题面语义可对齐者补入，其余题号不猜题。",
+    "included": 31,
+    "absent": "第 11~14、28~30、33~37、38~55、59~60、62~64、67~75 题（共 44 题）：其中第 11、33~37、39、41~45、48~52、54、59~60、62~64、67、69~75 题（31 题）原由 rkpass 逐题页补入，经核对该卷为旧题拼装，已整批移除；其余第 12~14、28~30、38、40、46~47、53、55、68 题公开来源仍仅有答案关键词、缺图题面或错卷，维持缺口。恢复缺口待可核对原卷。",
+    "excluded": "rkpass（软考在线）2025 下卷为旧题拼装（第 43 题＝2018 下第 3 题、第 41 题＝2019 上第 66 题、第 44 题＝2019 上第 59 题、第 33 题＝2011 下第 33 题），已移除由其补入的 31 题；恢复缺口待可核对原卷。希赛网页面仅显示第 1~8 题；第 9~10 题取自公众号同源回忆题；答案表题号错位，仅按题面语义可对齐者补入，其余题号不猜题。",
     "source": "https://www.educity.cn/ccbp/5437189.html",
     "sourceLabel": "希赛网 / 希赛架构师公众号（考生回忆版·待核对）",
     "answerSource": "希赛网考生回忆版答案（待核对）",
@@ -27,7 +27,7 @@
     "verified": "single-source",
     "pending": false,
     "verifyNote": "单源录入·待核对",
-    "sourceNote": "2026-12-07 按单源即补口径补入 18 题：题面、四选项与答案取自软考在线、人人文库练习卷、51CTO 回忆题解析文章，题号按题面语义对齐；练习卷与回忆版题号错位、答案与官方口径可能不符的点已写入各题 note，verified 保持 single-source。2026-11-25 采集。第 1~8 题题面与答案同源希赛网；第 9~10 题来自希赛架构师公众号（原文标题为 2025 上，按答案表归到 2025 下，标题归属待核对）。2026-12-07 专项攻坚：新查四季读书网 yeyulingfeng/sjds、信管网、豆丁网、课课家、GitHub awesome-ruankao 等，多只显示第 1~10 题或非本套卷；新增希赛题库逐题页 60492635（第 27 题），并深挖软考在线 paper_id=1051 逐题页与解析接口，按题干空号补入第 33、34、36、37、39、43、45、48、51、59、60、67、70、71~75 题，均标 single-source·待核对，页面批次归属矛盾写入各题 note。2026-12-04 再补：第 17、24 题题面与四选项取自 51CTO 软考标注为 2025 年 11 月回忆版的文章，答案按题面语义与希赛网答案表同序号答案文本交叉核对；第 58 题取自 51CTO 标注 2025 下上午卷第 58 题的学员回忆，单源·待核对。",
+    "sourceNote": "2026-12-07 按单源即补口径补入 18 题：题面、四选项与答案取自软考在线、人人文库练习卷、51CTO 回忆题解析文章，题号按题面语义对齐；练习卷与回忆版题号错位、答案与官方口径可能不符的点已写入各题 note，verified 保持 single-source。2026-11-25 采集。第 1~8 题题面与答案同源希赛网；第 9~10 题来自希赛架构师公众号（原文标题为 2025 上，按答案表归到 2025 下，标题归属待核对）。2026-12-08 专项攻坚：继续深挖软考在线 paper_id=1051 的 tihao 与 /i/tk_jiexi.jsp 解析接口，按题干空号/知识点分布索引补入第 35、41、42、44、49、50、52、54、62~64、69 题；页面 tihao、空号与考点索引三者不一致处写入题级 note，verified 保持 single-source。2026-12-07 专项攻坚：新查四季读书网 yeyulingfeng/sjds、信管网、豆丁网、课课家、GitHub awesome-ruankao 等，多只显示第 1~10 题或非本套卷；新增希赛题库逐题页 60492635（第 27 题），并深挖软考在线 paper_id=1051 逐题页与解析接口，按题干空号补入第 33、34、36、37、39、43、45、48、51、59、60、67、70、71~75 题，均标 single-source·待核对，页面批次归属矛盾写入各题 note。2026-12-04 再补：第 17、24 题题面与四选项取自 51CTO 软考标注为 2025 年 11 月回忆版的文章，答案按题面语义与希赛网答案表同序号答案文本交叉核对；第 58 题取自 51CTO 标注 2025 下上午卷第 58 题的学员回忆，单源·待核对。2026-12-08 复核裁定：rkpass（软考在线）2025 下卷为旧题拼装（第 43 题与 2018 下第 3 题逐字相同、第 41 题＝2019 上第 66 题、第 44 题＝2019 上第 59 题、第 33 题＝2011 下第 33 题），已移除由其补入的第 11、33~37、39、41~45、48~52、54、59~60、62~64、67、69~75 题共 31 题，本套剩余 31 题为希赛 1~10、51CTO 17/24/58 及人人文库/51CTO 练习卷来源题；恢复缺口待可核对原卷。2026-12-08 单源新源专项：广搜并 WebFetch 核查信管网 2025 下专题 https://www.cnitpm.com/examst/13660772/ （页面仅第 1~10 题，在线考试需登录）、51CTO 新文 531188/538787/594979/620108/606643/638263（按题干关键词分别命中 2010 下信息系统监理师、2014 下软件评测师、2026 下、2009 下软设、本卷已有第 21 题、2026 下；年份错标或重复，整页不采信）、百度文库 a727265901d276a20029bd64783e0912a2167cbd（第 1 题为 CPU 组成，与已知 2025 下第 1 题署名权答案表不符，模拟卷）、公众号中教文化/中教文化考研 2247505596/2247490381（仅答案关键词无题面四选项）、GitHub xiaomabenten/chenyu0532 资源树（无 2025 下真题文件）、devpress 154608513 与 360/docin/book118/蚂蚁文库新页（仅考点回忆、错卷或生成式练习卷）；未找到题面+四选项+答案齐全且年份可核对的第 11 题以后新来源，维持缺口。",
     "sourceScope": "希赛网题库逐题页、软考在线逐题页与解析接口、希赛网、希赛架构师公众号、51CTO 软考回忆版专题；希赛网答案表仅用于按题面语义对齐题号，不单独作为题面来源"
   });
 
@@ -137,18 +137,6 @@
       "source": "51CTO 软考 2025 年下半年软件设计师上午卷第 58 题学员回忆版（单源·待核对）", "sourceUrl": "https://rk.51cto.com/article/567400.html",
       "answerSource": "51CTO 学堂学员回忆版答案（单源·待核对）", "answerSourceUrl": "https://rk.51cto.com/article/567400.html",
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source"
-    }
-,
-    {
-      "id": "ZR-2025-11-011", "paper": "2025-11", "no": 11,
-      "module": "standard-law", "topic": "职务作品著作权",
-      "stem": "王某是一名程序员，软件开发完成后按公司规定完成软件文档并上交存档，自己未留存。因撰写论文需要，王某要求借出软件文档原本复印遭拒，公司称该文档属职务作品、著作权归公司。下列叙述中，正确的是____。",
-      "options": ["该软件文档属于职务作品，但程序员享有复制权","该软件文档属于职务作品，著作权归公司","该软件文档不属于职务作品，著作权由公司和程序员共同享有","该软件文档不属于职务作品，程序员享有著作权"],
-      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开回忆版/文档站）", "sourceUrl": "https://www.rkpass.cn/i/tk_timu/fenlei_tk_timu.jsp?paper_id=1051&tihao=45",
-      "answerSource": "同源答案（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/i/tk_timu/fenlei_tk_timu.jsp?paper_id=1051&tihao=45",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/i/tk_timu/fenlei_tk_timu.jsp?paper_id=1051&tihao=45；题面与四选项取自软考在线逐题页，答案取同源解析；希赛答案表第 11 项为“员工和项目”，与该题题面不一致，按题面内容对齐题号，矛盾写入 note；不提升 verified。"
     },
     {
       "id": "ZR-2025-11-015", "paper": "2025-11", "no": 15,
@@ -347,204 +335,6 @@
       "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://m.educity.cn/tiku/60492635.html",
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
       "note": "单源·待核对；来源 URL https://m.educity.cn/tiku/60492635.html；题面与四选项取自希赛网题库考生回忆版逐题页，答案取自同站 2025 下半年基础知识真题答案表第 27 项“从H的根结点到权值0.08和0.10对应的叶结点路径长度相同”；逐题页本身隐藏答案，属于同站跨页对齐，答案表题号与逐题页未直接对应，待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-033", "paper": "2025-11", "no": 33,
-      "module": "software-engineering", "topic": "软件维护类型",
-      "stem": "针对应用在运行期的数据特点，修改其排序算法使其更高效，属于（33)维护。",
-      "options": ["正确性", "完善性", "适应性", "预防性"],
-      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_28_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_28_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_28_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=28 与题干空号（33）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-034", "paper": "2025-11", "no": 34,
-      "module": "software-engineering", "topic": "软件维护类型",
-      "stem": "某搜索引擎在使用过程中，若要增加接受语音输入的功能，使得用户可以通过语音输入来进行搜索，此时应对系统进行 (34) 维护。",
-      "options": ["适应性", "正确性", "完善性", "预防性"],
-      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_65_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_65_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_65_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=65 与题干空号（34）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-036", "paper": "2025-11", "no": 36,
-      "module": "software-engineering", "topic": "单元测试内容",
-      "stem": "(36)不是单元测试主要检查的内容。",
-      "options": ["全局数据结构", "局部数据结构", "重要的执行路径", "模块接口"],
-      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_35_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_35_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_35_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=35 与题干空号（36）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-037", "paper": "2025-11", "no": 37,
-      "module": "oo-uml", "topic": "面向对象分析与设计",
-      "stem": "下面关于面向对象分析与面向对象设计的说法中，不正确的是（37)。",
-      "options": ["面向对象分析描述软件要做什么", "面向对象设计一般不关注技术和实现层面的细节", "面向对象设计侧重于理解解决方案", "面向对象分析侧重于理解问题"],
-      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_60_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_60_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_60_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=60 与题干空号（37）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-039", "paper": "2025-11", "no": 39,
-      "module": "programming-language", "topic": "方法重载",
-      "stem": "一个类可以具有多个同名而参数类型列表不同的方法，被称为方法（39）。",
-      "options": ["重载", "标记", "重置", "调用"],
-      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_53_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_53_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_53_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=53 与题干空号（39）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-043", "paper": "2025-11", "no": 43,
-      "module": "computer-system", "topic": "补码表示范围",
-      "stem": "采用n位补码（包含一个符号位）表示数据，可以直接表示数值（  ）。",
-      "options": ["2^n", "2^(n-1)", "-2^(n-1)", "-2^n"],
-      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_43_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_43_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_43_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=43 与题干空号（43）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。选项中的上标由页面 HTML 还原为幂表达式；"
-    },
-    {
-      "id": "ZR-2025-11-045", "paper": "2025-11", "no": 45,
-      "module": "oo-uml", "topic": "UML 部署图",
-      "stem": "采用UML进行面向对象开发时，部署图通常在(45)阶段使用。",
-      "options": ["实现", "架构设计", "需求分析", "实施"],
-      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_5_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_5_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_5_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=5 与题干空号（45）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-048", "paper": "2025-11", "no": 48,
-      "module": "programming-language", "topic": "Python 包管理命令",
-      "stem": "用pip安装numpy模块的命令为_(48)",
-      "options": ["import numpy", "install numpy", "pip install numpy", "pip numpy"],
-      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_50_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_50_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_50_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=50 与题干空号（48）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-051", "paper": "2025-11", "no": 51,
-      "module": "database", "topic": "数据库三级模式与两级映像",
-      "stem": "以下关于数据库两级映像的叙述中，正确的是（51）。",
-      "options": ["模式/内模式映像实现了外模式到内模式之间的相互转换", "模式/内模式映像实现了概念模式到内模式之间的相互转换", "外模式/内模式的映像实现了外模式到内模式之间的相互转换", "外模式/模式的映像实现了概念模式到内模式之间的相互转换"],
-      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_68_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_68_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_68_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=68 与题干空号（51）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-059", "paper": "2025-11", "no": 59,
-      "module": "ds-algorithm", "topic": "平衡二叉树",
-      "stem": "在(59)中,任意一个结点的左、右子树的高度之差的绝对值不超过1。",
-      "options": ["线索二叉树", "最优二叉树", "二叉排序树", "完全二叉树"],
-      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_9_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_9_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_9_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=9 与题干空号（59）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-060", "paper": "2025-11", "no": 60,
-      "module": "ds-algorithm", "topic": "栈的典型应用",
-      "stem": "栈是一种按“后进先出”原则进行插入和删除操作的数据结构，因此，(60)必须用栈。",
-      "options": ["将一个元素序列进行逆置", "可执行程序的装入和卸载", "链表结点的申请和释放", "实现函数或过程的递归调用及返回处理时"],
-      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_58_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_58_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_58_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=58 与题干空号（60）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-067", "paper": "2025-11", "no": 67,
-      "module": "security", "topic": "公钥体系用途",
-      "stem": "公钥体系中，私钥用于（66),公钥用于（67) 。",
-      "options": ["解密和签名", "解密和认证", "加密和认证", "加密和签名"],
-      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_17_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_17_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_17_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=17 与题干空号（67）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-070", "paper": "2025-11", "no": 70,
-      "module": "multimedia", "topic": "XML 语法规范",
-      "stem": "以下不符合XML文档语法规范的是（70) 。",
-      "options": ["标记之间可以交叉嵌套", "文档的第一行必须是XML文档声明", "文档必须包含根元素", "每个开始标记必须和结束标记配对使用"],
-      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_46_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_46_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_46_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=46 与题干空号（70）不一致，按题干空号对齐题号，页面题号/批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-071", "paper": "2025-11", "no": 71,
-      "module": "english", "topic": "专业英语·编程的乐趣",
-      "stem": "Why is （71） fun? What delights may its practitioner expect as his reward? First is the sheer joy of making things. As the child delights in his mud pie, so the adult enjoys building things, especially things of his own design. Second is the pleasure of making things that are useful to other people. Third is the fascination of fashioning complex puzzle-like objects of interlocking moving parts and watching them work in subtle cycles, playing out the consequences of principles built in from the beginning. Fourth is the joy of always learning, which springs from the （72） nature of the task. In one way or another the problem is ever new, and its solver learns something: sometimes （73） ，sometimes theoretical, and sometimes both. Finally, there is the delight of working in such a tractable medium. The （74） , like the poet, works only slightly removed from pure thought-stuff. Few media of creation are so flexible, so easy to polish and rework, so readily capable of realizing grand conceptual structures.Yet the program （75） , unlike the poet's words, is real in the sense that it moves and works, producing visible outputs separate from the construct itself. It prints results, draws pictures, produces sounds, moves arms. Programming then is fun because it gratifies creative longings built deep within us and delights sensibilities we have in common with all men.",
-      "options": ["writing", "programming", "composing", "working"],
-      "answer": 1, "explanation": "四段解析见解析文件。", "group": 5, "blank": 1,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_71_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_71_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_71_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=71 对应题干第 71 空，五空共用同一篇文章并按 group=5 登记；页面批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-072", "paper": "2025-11", "no": 72,
-      "module": "english", "topic": "专业英语·编程的乐趣",
-      "stem": "Why is （71） fun? What delights may its practitioner expect as his reward? First is the sheer joy of making things. As the child delights in his mud pie, so the adult enjoys building things, especially things of his own design. Second is the pleasure of making things that are useful to other people. Third is the fascination of fashioning complex puzzle-like objects of interlocking moving parts and watching them work in subtle cycles, playing out the consequences of principles built in from the beginning. Fourth is the joy of always learning, which springs from the （72） nature of the task. In one way or another the problem is ever new, and its solver learns something: sometimes （73） ，sometimes theoretical, and sometimes both. Finally, there is the delight of working in such a tractable medium. The （74） , like the poet, works only slightly removed from pure thought-stuff. Few media of creation are so flexible, so easy to polish and rework, so readily capable of realizing grand conceptual structures.Yet the program （75） , unlike the poet's words, is real in the sense that it moves and works, producing visible outputs separate from the construct itself. It prints results, draws pictures, produces sounds, moves arms. Programming then is fun because it gratifies creative longings built deep within us and delights sensibilities we have in common with all men.",
-      "options": ["repeating", "basic", "advance", "non-repeating"],
-      "answer": 3, "explanation": "四段解析见解析文件。", "group": 5, "blank": 2,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_72_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_72_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_72_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=72 对应题干第 72 空，五空共用同一篇文章并按 group=5 登记；页面批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-073", "paper": "2025-11", "no": 73,
-      "module": "english", "topic": "专业英语·编程的乐趣",
-      "stem": "Why is （71） fun? What delights may its practitioner expect as his reward? First is the sheer joy of making things. As the child delights in his mud pie, so the adult enjoys building things, especially things of his own design. Second is the pleasure of making things that are useful to other people. Third is the fascination of fashioning complex puzzle-like objects of interlocking moving parts and watching them work in subtle cycles, playing out the consequences of principles built in from the beginning. Fourth is the joy of always learning, which springs from the （72） nature of the task. In one way or another the problem is ever new, and its solver learns something: sometimes （73） ，sometimes theoretical, and sometimes both. Finally, there is the delight of working in such a tractable medium. The （74） , like the poet, works only slightly removed from pure thought-stuff. Few media of creation are so flexible, so easy to polish and rework, so readily capable of realizing grand conceptual structures.Yet the program （75） , unlike the poet's words, is real in the sense that it moves and works, producing visible outputs separate from the construct itself. It prints results, draws pictures, produces sounds, moves arms. Programming then is fun because it gratifies creative longings built deep within us and delights sensibilities we have in common with all men.",
-      "options": ["lexical", "semantic", "syntactical", "practical"],
-      "answer": 3, "explanation": "四段解析见解析文件。", "group": 5, "blank": 3,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_73_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_73_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_73_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=73 对应题干第 73 空，五空共用同一篇文章并按 group=5 登记；页面批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-074", "paper": "2025-11", "no": 74,
-      "module": "english", "topic": "专业英语·编程的乐趣",
-      "stem": "Why is （71） fun? What delights may its practitioner expect as his reward? First is the sheer joy of making things. As the child delights in his mud pie, so the adult enjoys building things, especially things of his own design. Second is the pleasure of making things that are useful to other people. Third is the fascination of fashioning complex puzzle-like objects of interlocking moving parts and watching them work in subtle cycles, playing out the consequences of principles built in from the beginning. Fourth is the joy of always learning, which springs from the （72） nature of the task. In one way or another the problem is ever new, and its solver learns something: sometimes （73） ，sometimes theoretical, and sometimes both. Finally, there is the delight of working in such a tractable medium. The （74） , like the poet, works only slightly removed from pure thought-stuff. Few media of creation are so flexible, so easy to polish and rework, so readily capable of realizing grand conceptual structures.Yet the program （75） , unlike the poet's words, is real in the sense that it moves and works, producing visible outputs separate from the construct itself. It prints results, draws pictures, produces sounds, moves arms. Programming then is fun because it gratifies creative longings built deep within us and delights sensibilities we have in common with all men.",
-      "options": ["programmer", "poet", "architect", "doctor"],
-      "answer": 0, "explanation": "四段解析见解析文件。", "group": 5, "blank": 4,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_74_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_74_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_74_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=74 对应题干第 74 空，五空共用同一篇文章并按 group=5 登记；页面批次归属待核对；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-11-075", "paper": "2025-11", "no": 75,
-      "module": "english", "topic": "专业英语·编程的乐趣",
-      "stem": "Why is （71） fun? What delights may its practitioner expect as his reward? First is the sheer joy of making things. As the child delights in his mud pie, so the adult enjoys building things, especially things of his own design. Second is the pleasure of making things that are useful to other people. Third is the fascination of fashioning complex puzzle-like objects of interlocking moving parts and watching them work in subtle cycles, playing out the consequences of principles built in from the beginning. Fourth is the joy of always learning, which springs from the （72） nature of the task. In one way or another the problem is ever new, and its solver learns something: sometimes （73） ，sometimes theoretical, and sometimes both. Finally, there is the delight of working in such a tractable medium. The （74） , like the poet, works only slightly removed from pure thought-stuff. Few media of creation are so flexible, so easy to polish and rework, so readily capable of realizing grand conceptual structures.Yet the program （75） , unlike the poet's words, is real in the sense that it moves and works, producing visible outputs separate from the construct itself. It prints results, draws pictures, produces sounds, moves arms. Programming then is fun because it gratifies creative longings built deep within us and delights sensibilities we have in common with all men.",
-      "options": ["scale", "size", "code", "construct"],
-      "answer": 3, "explanation": "四段解析见解析文件。", "group": 5, "blank": 5,
-      "source": "单源·待核对（公开逐题页/考生回忆版）", "sourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_75_xuanze.html",
-      "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://www.rkpass.cn/tk_timu/6_1051_75_xuanze.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://www.rkpass.cn/tk_timu/6_1051_75_xuanze.html；题面与四选项取自软考在线标注为 2025 年下半年软件设计师的逐题页，答案取自同源解析接口；该页 tihao=75 对应题干第 75 空，五空共用同一篇文章并按 group=5 登记；页面批次归属待核对；不提升 verified。"
     }
   ]);
 })(window.RK);

@@ -230,7 +230,8 @@
 
     var q = s.list[s.idx];
     var picked = s.picked[s.idx];
-    var answered = picked !== undefined;
+    var isCase = q.paperType === 'afternoon' && q.kind === 'case';
+    var answered = picked !== undefined || isCase;
     var mod = RK.MODULE_MAP[q.module];
     var h = '';
 
@@ -244,13 +245,13 @@
     h += '<span class="spacer"></span><span class="q-index">原题 ' + q.no + '</span>';
     h += '</div>';
 
-    h += '<div class="q-stem">' + renderStem(q) + '</div>';
+    h += '<div class="q-stem">' + (isCase ? U.esc(q.stem).replace(/\n/g, '<br />') : renderStem(q)) + '</div>';
     h += RK.media.renderBlocks(q);
     var fill = RK.answer.isFill(q);
     if (fill) {
       h += RK.answer.renderInputs(q, answered ? picked : null);
       if (!answered) h += '<div class="q-actions"><button type="button" class="btn" data-submit>提交本题</button></div>';
-    } else {
+    } else if (!isCase) {
       h += optionsHint(q);
       h += '<div class="opts">';
       q.options.forEach(function (opt, i) {
@@ -266,7 +267,25 @@
       h += '</div>';
     }
 
-    if (answered && fill) {
+    if (isCase) {
+      h += '<div class="case-answers">';
+      (q.blanks || []).forEach(function (b, i) {
+        h += '<div class="case-answer-row"><span class="case-answer-label">' + U.esc(b.label || ('问题 ' + (i + 1))) + '</span>' +
+          '<span class="case-answer-text">' + U.esc(b.answerText || '') + '</span></div>';
+      });
+      h += '</div>';
+      var caseEx = RK.real.explanationFor(q);
+      h += '<div class="explain"><div class="ex-title">只读归档 · 不参与判分</div>' +
+        '<div class="ex-sec"><span class="ex-label">参考答案</span><span class="ex-answer">' + U.esc(q.answerText || caseEx.answer || '') + '</span></div>' +
+        '<div class="ex-sec"><span class="ex-label">解题思路</span><span>' + U.esc(caseEx.idea) + '</span></div>' +
+        '<div class="ex-sec"><span class="ex-label">推导过程</span><span>' + U.esc(caseEx.derivation) + '</span></div>' +
+        (caseEx.points ? '<div class="ex-sec"><span class="ex-label">关键知识点</span><span>' + U.esc(caseEx.points) + '</span></div>' : '') +
+        (caseEx.pitfalls ? '<div class="ex-sec"><span class="ex-label">易错点</span><span>' + U.esc(caseEx.pitfalls) + '</span></div>' : '') +
+        '<div class="ex-source">解析来源：' + U.esc(caseEx.source) +
+        '<br />题面：' + sourceLink(q.source, q.sourceUrl) +
+        ' · 答案：' + sourceLink(q.answerSource, q.answerSourceUrl) +
+        ' · 原解析出处：' + U.esc(q.explanationSource || '未提供') + '</div></div>';
+    } else if (answered && fill) {
       h += RK.answer.renderFeedback(q, picked);
       if (q.explanation) h += '<div class="explain"><div class="ex-sec"><span class="ex-label">解析</span><span>' + U.esc(q.explanation) + '</span></div></div>';
     } else if (answered) {
@@ -288,7 +307,14 @@
         '</div></div>';
     }
 
-    h += EX.toolbar(s);
+    if (isCase) {
+      h += '<div class="q-toolbar">' +
+        '<button class="btn btn-ghost" data-act="prev"' + (s.idx === 0 ? ' disabled' : '') + '>上一题</button>' +
+        (s.idx === s.list.length - 1 ? '<button class="btn" data-act="finish">完成浏览</button>' : '<button class="btn" data-act="next">下一题</button>') +
+        '<span class="spacer"></span><button class="btn btn-sm btn-ghost" data-act="reset">重新开始</button></div>';
+    } else {
+      h += EX.toolbar(s);
+    }
 
     return h;
   }
@@ -384,8 +410,8 @@
     h += '<div class="real-filter-row"><span class="real-filter-label">卷型</span>' +
       '<div class="seg" id="real-type">' +
       '<button type="button" class="seg-btn is-on" data-type="morning">上午卷 · 选择题</button>' +
-      '<button type="button" class="seg-btn" data-type="afternoon" disabled title="下午案例卷暂未入库">下午卷 · 待补</button>' +
-      '</div><span class="dim" style="font-size:12px">当前只入库上午选择题</span></div>';
+      '<button type="button" class="seg-btn" data-type="afternoon">下午卷 · 只读归档</button>' +
+      '</div><span class="dim" style="font-size:12px">下午卷仅供浏览，不参与判分</span></div>';
 
     h += '<div class="real-filter-row"><span class="real-filter-label">模块</span><div class="mod-pick real-mod">';
     RK.MODULES.forEach(function (m) {

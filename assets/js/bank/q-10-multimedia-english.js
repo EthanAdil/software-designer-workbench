@@ -241,11 +241,11 @@
       'enforce authentication and encryption of the traffic：对外提供 AI 服务时应启用身份认证与流量"加密"（如 TLS），防止数据与模型在传输中被窃听或篡改。', 3)
     ,
     {
-      id: 'MM-017', module: 'multimedia', topic: '采样定理', difficulty: 2, points: ['multimedia|音频'],
-      stem: '对最高频率为 20kHz 的声音进行采样，采样频率至少应为（ ）。',
-      options: ['20kHz', '30kHz', '40kHz', '10kHz'],
-      answer: 2,
-      explanation: '奈奎斯特采样定理要求采样频率 ≥ 信号最高频率的 2 倍，即 ≥ 40kHz；直接取 20kHz 会混叠失真。',
+      id: 'MM-017', module: 'multimedia', topic: '采样定理·最高频率', difficulty: 2, points: ['multimedia|音频'],
+      stem: '若以 44.1kHz 的采样频率对模拟信号进行采样，为能无失真恢复原信号，被采样信号的最高频率不能超过（ ）。',
+      options: ['22.05kHz', '44.1kHz', '88.2kHz', '20kHz'],
+      answer: 0,
+      explanation: '由奈奎斯特采样定理 fs ≥ 2fmax，得 fmax ≤ fs/2 = 44.1kHz/2 = 22.05kHz。20kHz 是人耳听感上限，低于 22.05kHz，故 CD 采用 44.1kHz 可无失真覆盖人耳可听范围；88.2kHz 是采样频率的两倍，并非可恢复的最高频率。',
       tags: ['计算', '易错']
     },
     {

@@ -482,4 +482,31 @@
       selfComposed: true
     }
   });
+
+  RK.real.registerExplanations({
+    "ZR-2019-11-RK-023": {
+      idea: "前趋图中前驱完成后用 V 唤醒后继，后继开始前用 P 等待前驱。",
+      derivation: "P1 没有前驱，执行完毕后要按前趋图释放对应后继信号量，因此空①先执行一次 V(S1)，空②再连续 V(S2)V(S3)，与来源给出的答案一致。",
+      points: "前驱—后继关系可转化为信号量；前驱完成时 V，后继开始前 P；一条边对应一次唤醒。",
+      pitfalls: "把 V 与 P 的方向写反；漏掉一个后继对应的 V 操作。",
+      source: "https://www.rkpass.cn/tk_timu/6_655_23_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2019-11-RK-024": {
+      idea: "一个进程有多个后继时要连续 V，有多个前驱时要连续 P。",
+      derivation: "P3 完成后同时唤醒 P4、P5，需连续执行两次 V；P4 开始前要确认前驱已释放对应信号量，因此填入前四个操作中的后一组，与来源答案一致。",
+      points: "一个进程可对应多条出边与入边；出边用连续 V 唤醒，入边用连续 P 汇合。",
+      pitfalls: "把连续 V 的对象写错；混淆 P4 与 P5 的等待条件。",
+      source: "https://www.rkpass.cn/tk_timu/6_655_24_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2019-11-RK-025": {
+      idea: "汇合点前需等待全部前驱，完成后再唤醒后续进程。",
+      derivation: "P5 执行完应释放 P6 等待的信号量，P6 开始前需等待其两个前驱信号；来源给出的组合符合这一同步关系。",
+      points: "PV 程序空位需与前趋图逐边对应；汇合节点用连续 P；释放后继用 V。",
+      pitfalls: "漏掉汇合前的某个 P；把 P5 与 P6 的释放关系颠倒。",
+      source: "https://www.rkpass.cn/tk_timu/6_655_25_xuanze.html",
+      selfComposed: true
+    }
+  });
 })(window.RK);

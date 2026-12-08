@@ -65,4 +65,114 @@
     'ZR-2022-05-074': { idea:'支持活动不能拆成固定阶段。', derivation:'与系统分析、设计、实施不同，系统支持由若干持续活动组成，无法合理拆分为项目必须依次执行的阶段，因此空格语义对应“被分解”。', points:'decomposed into 表示被分解为；系统支持是并行持续活动；分析、设计、实施才具有阶段性。', pitfalls:'把 composed 或 formed 当成被动搭配；混淆持续性活动与阶段性任务。', source:A },
     'ZR-2022-05-075': { idea:'支持项目由具体事件引发。', derivation:'每项支持活动都对应实现一个系统时遇到的特定问题、事件或机会，语义上是“被触发”，固定搭配为 be triggered by。', points:'triggered 表示被触发；问题、事件、机会是支持项目的诱因；主动形式 trigger 与过去分词搭配需区分。', pitfalls:'把 caused 或 produced 与 by 搭配后的语义差异忽略；忽略专业英语中的固定表达。', source:A }
   });
+
+  RK.real.registerExplanations({
+    "ZR-2022-05-RK-017": {
+      idea: "关键路径由最长工期决定，里程碑是否在关键路径上需沿路径累计耗时。",
+      derivation: "按活动图从起点到终点逐条累加历时，包含里程碑 F 的路径为最长路径，因此第一空取 F。",
+      points: "关键路径是 AOE 网中源点到汇点的最长路径；关键活动延误会直接延长总工期。",
+      pitfalls: "把最短路径当成关键路径；只看某条边的耗时而忽略整条路径。",
+      source: "https://www.rkpass.cn/tk_timu/6_788_17_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2022-05-RK-018": {
+      idea: "活动延误只有在关键路径上才会等量转化为总工期延误。",
+      derivation: "活动 AD 推迟 5 天、DF 由原工期延长到 15 天，按活动图重算受影响的路径长度，最终总工期比原计划多 5 天。",
+      points: "关键活动的总时差为零；非关键活动在时差范围内延误不影响总工期；路径需重新计算。",
+      pitfalls: "把所有延误简单相加；忽略活动所在路径是否为关键路径。",
+      source: "https://www.rkpass.cn/tk_timu/6_788_18_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2022-05-RK-024": {
+      idea: "全文件名要从根目录逐级写到目标文件。",
+      derivation: "根据目录树，f2.java 位于 C 盘 ProgramFile 下的 Java-prog 目录中，完整路径需从盘符开始逐级写出，因此取包含 C:\\ProgramFile\\Java-prog\\f2.java 的表述。",
+      points: "绝对路径从根目录开始；Windows 路径用盘符与反斜杠分级；相对路径从当前工作目录开始。",
+      pitfalls: "把相对路径当成全文件名；从中间目录开始写导致路径不完整。",
+      source: "https://www.rkpass.cn/tk_timu/6_788_24_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2022-05-RK-025": {
+      idea: "相对路径只写当前目录以下的部分。",
+      derivation: "当前工作目录为 ProgramFile，目标文件位于其下的 Java-prog 目录，所以相对路径只需写 Java-prog 加文件名。",
+      points: "相对路径的起点是当前工作目录；“..”表示返回上级目录；绝对路径与相对路径不可混用。",
+      pitfalls: "把盘符或 ProgramFile 再写一遍；漏掉目标文件所在子目录。",
+      source: "https://www.rkpass.cn/tk_timu/6_788_25_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2022-05-RK-026": {
+      idea: "前驱完成时用 V 通知后继，后继开始前用 P 等待前驱。",
+      derivation: "P1 完成后应释放其直接后继等待的信号量，P3 开始前又必须等待两个前驱；来源给出的空 a、b 组合对应“先 V(S2)，再 P(S1)P(S2)”。",
+      points: "PV 程序空位必须逐边对应前趋图；多前驱用连续 P；多后继用连续 V。",
+      pitfalls: "把 V 写成 P；漏掉多前驱中的某个等待。",
+      source: "https://www.rkpass.cn/tk_timu/6_788_26_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2022-05-RK-027": {
+      idea: "同一前趋图的不同空位对应不同进程的同步动作。",
+      derivation: "P2 所在分支完成后要唤醒其后继，P4 开始前要等待对应前驱信号；来源给出的组合体现连续 V 后再 P 的同步顺序。",
+      points: "前趋图中一个进程可有多条出边；连续 V 用于广播唤醒；进入临界区前用 P 等待。",
+      pitfalls: "混淆 P2 与 P3 的唤醒对象；把连续 V 误写成连续 P。",
+      source: "https://www.rkpass.cn/tk_timu/6_788_27_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2022-05-RK-028": {
+      idea: "汇合节点需等待全部前驱完成后才能继续。",
+      derivation: "P6 前的同步点要等待两个前驱信号量，完成后再释放后继；来源给出的组合为连续两次 P 后再一次 V。",
+      points: "汇合点使用连续 P；释放后继使用 V；信号量初值与边数保持一致。",
+      pitfalls: "漏掉汇合前的一个 P；把最后的 V 写成 P。",
+      source: "https://www.rkpass.cn/tk_timu/6_788_28_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2022-05-RK-029": {
+      idea: "螺旋模型的核心是瀑布的阶段控制加上演化迭代，并引入风险分析。",
+      derivation: "螺旋模型在每个螺旋周期中沿瀑布模型的阶段推进，同时通过原型演化逐步完善需求，并显式增加风险识别与分析，故应取两种模型的组合。",
+      points: "瀑布模型强调阶段顺序；演化模型强调迭代完善；螺旋模型增加风险分析。",
+      pitfalls: "把螺旋模型等同于原型模型；忽略风险分析这一显著特征。",
+      source: "https://www.rkpass.cn/tk_timu/6_788_29_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2022-05-RK-043": {
+      idea: "活动图序列必须满足分支监护条件与汇合次序。",
+      derivation: "按图中从起点到终点的可行流向，经过活动 1、3、4 的序列可达终点，而包含活动 2 的组合在对应监护条件下无法形成该顺序。",
+      points: "活动图描述控制流；分支上标注监护条件；合并节点等待进入的分支。",
+      pitfalls: "只看活动编号大小而忽略流向；把不可达分支拼入序列。",
+      source: "https://www.rkpass.cn/tk_timu/6_788_43_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2022-05-RK-054": {
+      idea: "事务是不可分割的逻辑工作单位。",
+      derivation: "事务中的操作要么全部成功提交，要么全部回滚，不能只执行一部分，也不允许在执行过程中被随意拆分，这对应原子性。",
+      points: "事务具有原子性、一致性、隔离性与持久性；原子性要求全做或全不做。",
+      pitfalls: "把原子性理解为可拆分；把一致性误当成“必须都做”的直接表述。",
+      source: "https://www.rkpass.cn/tk_timu/6_788_54_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2022-05-RK-055": {
+      idea: "GRANT 语句的语义是授予权限。",
+      derivation: "数据库安全机制中，GRANT 用于把指定权限授予用户，即用户授权；建立视图则用于限制用户可见的数据范围。",
+      points: "GRANT 授予权限，REVOKE 收回权限；视图可提供数据可见性控制。",
+      pitfalls: "把 GRANT 当成回收权限；把视图当成加密机制。",
+      source: "https://www.rkpass.cn/tk_timu/6_788_55_xuanze.html",
+      selfComposed: true
+    },
+    "ZR-2022-05-RK-065": {
+      idea: "Prim 算法每步选取连接已选顶点集合与外部顶点的最小权边。",
+      derivation: "从起点开始按贪心策略逐次扩展，依次纳入权值最小的可行边，最终最小生成树各边权值之和为 15。",
+      points: "Prim 从顶点出发扩展；Kruskal 按边权排序；最小生成树包含全部顶点且无环。",
+      pitfalls: "把最大权边纳入；将 Prim 与 Kruskal 的选边顺序混淆。",
+      source: "https://www.rkpass.cn/tk_timu/6_788_65_xuanze.html",
+      selfComposed: true
+    }
+  });
+
+  RK.real.registerExplanations({
+    'ZR-2022-05-RK-042': {
+      idea: 'strict 组合片段要求消息严格按照图示先后次序发生。',
+      derivation: '图中 strict 片段内的消息 a 位于前一部分，b、c 位于其后；按生命线与顺序约束，只有先 a、再 b、最后 c 的序列能够发生，与来源给出的四字母序列一致。',
+      points: 'UML 序列图纵轴为时间；strict 组合片段要求 Operand 严格按顺序执行；消息先后由生命线位置与组合片段共同约束。',
+      pitfalls: '把 b、c 的先后颠倒；忽略 strict 片段的严格顺序约束。',
+      source: 'https://www.rkpass.cn/tk_timu/6_788_42_xuanze.html',
+      selfComposed: true
+    }
+  });
 })(window.RK);

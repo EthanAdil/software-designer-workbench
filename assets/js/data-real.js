@@ -92,7 +92,8 @@
   R.register = function (list) {
     (list || []).forEach(function (q) {
       if (!q || !q.id || R.qIndex[q.id]) return;
-      q.stem = cleanStem(q.stem);
+      /* 下午案例题的题干含「（1）功能点」等编号，不能当填空占位改写 */
+      if (q.kind !== 'case') q.stem = cleanStem(q.stem);
       var p = R.paperMap[q.paper] || {};
       q.kind = q.kind || 'choice';
       q.answer = Number(q.answer);

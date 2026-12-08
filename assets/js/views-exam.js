@@ -35,8 +35,8 @@
       var seq = EXAMS.cases.indexOf(paper);
       list = buildCasePaper(paper, seq < 0 ? 0 : seq);
     } else {
-      /* 每套卷一次性乱序，答题、答题卡、交卷解析共用同一套顺序 */
-      list = RK.buildPaper(paper.rules).map(RK.variant);
+      /* 模考按真实上午卷 75 道单选排版；看图/表格/代码/填空类在「刷题练习」中演练 */
+      list = RK.buildPaper(paper.rules, function (q) { return q.kind === 'choice'; }).map(RK.variant);
     }
     sess = {
       paper: paper,

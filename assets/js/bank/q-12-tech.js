@@ -99,19 +99,19 @@
     }
     ,
     {
-      id: 'TECH-019', module: 'tech', topic: '云计算服务模式', difficulty: 1, points: ['tech|云计算与大数据'],
-      stem: '用户通过浏览器直接使用在线办公软件，无需安装与维护，属于（ ）。',
+      id: 'TECH-019', module: 'tech', topic: '云计算服务模式·IaaS', difficulty: 1, points: ['tech|云计算与大数据'],
+      stem: '某企业不再自建机房，转而向云服务商租用虚拟机、块存储与网络带宽，并自行安装操作系统和业务软件。这种服务模式属于（ ）。',
       options: ['SaaS', 'IaaS', 'PaaS', 'DaaS'],
-      answer: 0,
-      explanation: 'SaaS 直接交付可用软件；IaaS 提供虚拟机/存储/网络等基础设施，PaaS 提供开发运行平台与中间件。在线办公是典型 SaaS。',
+      answer: 1,
+      explanation: 'IaaS 提供虚拟机、存储、网络等基础设施资源，用户自行安装操作系统、中间件与应用，管理自由度最高；SaaS 直接交付可用的软件，PaaS 提供开发运行平台与中间件，DaaS 交付的是虚拟桌面。',
       tags: ['概念']
     },
     {
-      id: 'TECH-020', module: 'tech', topic: '大数据4V', difficulty: 2, points: ['tech|云计算与大数据'],
-      stem: '大数据 4V 中 Value（价值密度低）的含义是（ ）。',
-      options: ['数据本身没有任何价值', '单位数据价值低，需要挖掘提炼', '数据量不够大', '数据处理速度慢'],
+      id: 'TECH-020', module: 'tech', topic: '大数据4V·Velocity', difficulty: 2, points: ['tech|云计算与大数据'],
+      stem: '大数据 4V 中，"Velocity"所指的特征是（ ）。',
+      options: ['数据规模达到 PB 乃至 EB 级', '数据到达速度快，需要实时或近实时处理', '数据类型涵盖结构化、半结构化与非结构化', '单位数据中蕴含的价值密度低'],
       answer: 1,
-      explanation: '4V 为 Volume 体量大、Velocity 速度快、Variety 类型多、Value 价值密度低；价值密度低指海量数据中有用信息占比小，需要分析挖掘，不是无价值。',
+      explanation: '4V 为 Volume（体量大，PB/EB 级）、Velocity（速度快，数据持续高速到达且要求低时延处理）、Variety（类型多，结构化/半结构化/非结构化）、Value（价值密度低）。本题描述的是 Velocity，其余三项分别对应 Volume、Variety 与 Value。',
       tags: ['概念', '易错']
     },
     {
@@ -123,11 +123,11 @@
       tags: ['概念']
     },
     {
-      id: 'TECH-022', module: 'tech', topic: '5G场景', difficulty: 1, points: ['tech|物联网、区块链与新兴应用'],
-      stem: '5G 三大应用场景中，面向低时延高可靠通信的是（ ）。',
-      options: ['eMBB', 'mMTC', 'NB-IoT', 'uRLLC'],
-      answer: 3,
-      explanation: '5G 三大场景为 eMBB 增强移动宽带、mMTC 海量机器类通信、uRLLC 超可靠低时延通信；NB-IoT 属物联网窄带接入，不是 5G 三大场景之一。',
+      id: 'TECH-022', module: 'tech', topic: '5G场景·mMTC', difficulty: 1, points: ['tech|物联网、区块链与新兴应用'],
+      stem: '智慧城市抄表与传感器网络中，每平方公里需接入数以万计的低功耗终端，对连接密度要求极高。这类场景属于 5G 三大应用场景中的（ ）。',
+      options: ['uRLLC', 'mMTC', 'eMBB', 'NB-IoT'],
+      answer: 1,
+      explanation: '5G 三大场景：eMBB 增强移动宽带（高速率，如 4K/8K 视频、VR）、mMTC 海量机器类通信（高连接密度、低功耗，如传感器与抄表）、uRLLC 超可靠低时延通信（如远程手术、车联网）。NB-IoT 是窄带物联网技术，不属于 5G 三大场景。',
       tags: ['概念', '必背']
     }
   ]);

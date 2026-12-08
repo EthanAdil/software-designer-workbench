@@ -54,7 +54,7 @@
       stem: '某关系模式已满足 3NF 但不满足 BCNF，其可能的原因是（ ）。',
       options: ['存在非主属性对候选键的部分依赖', '存在主属性对候选键的部分或传递依赖', '存在非主属性对候选键的传递依赖', '属性不是原子的'],
       answer: 1,
-      explanation: '3NF 允许主属性对码的传递依赖（决定因素不是候选键但被依赖者是主属性）。BCNF 要求所有非平凡函数依赖的决定因素都必须是候选键，条件更严。B、D 都是 2NF/3NF 已排除的情况。',
+      explanation: '3NF 允许主属性对码的传递依赖（决定因素不是候选键但被依赖者是主属性）。BCNF 要求所有非平凡函数依赖的决定因素都必须是候选键，条件更严。A、C 分别由 2NF 和 3NF 排除，D 由 1NF 排除；3NF 仍允许主属性依赖非候选决定因素，BCNF 才禁止。',
       tags: ['概念', '难点']
     },
     {
@@ -188,9 +188,9 @@
     {
       id: 'DB-024', module: 'database', topic: '规范化', difficulty: 3, points: ['database|关系代数与规范化'],
       stem: '关系 R(A,B,C,D)，函数依赖集 F={AB→C, C→D, D→A}，则 R 的候选键是（ ）。',
-      options: ['只有 BC', 'AB 与 CD', 'AB 与 BC', '只有 AB'],
+      options: ['只有 BC', 'AB 与 CD', 'AB、BC 与 BD', '只有 AB'],
       answer: 2,
-      explanation: '(AB)+ = {A,B,C,D}（AB→C，再由 C→D）；(BC)+ = {A,B,C,D}（C→D 得 D，D→A 得 A）。两者都不能再约简，故候选键为 AB 与 BC。CD 的闭包为 {A,C,D}，不含 B，不是键。',
+      explanation: '(AB)+ = {A,B,C,D}（AB→C，再由 C→D）；(BC)+ = {A,B,C,D}（C→D 得 D，D→A 得 A）；(BD)+ = {A,B,C,D}（D→A 得 A，再由 AB→C 得 C）。三者都不能再约简，故候选键为 AB、BC 与 BD。CD 的闭包为 {A,C,D}，不含 B，不是键。',
       tags: ['计算', '难点']
     },
     {
@@ -212,9 +212,9 @@
     {
       id: 'DB-027', module: 'database', topic: 'SQL', difficulty: 3, points: ['database|SQL'],
       stem: '关于 EXISTS 子查询，下列说法正确的是（ ）。',
-      options: ['它等价于 NOT IN', '它是相关子查询，对外表的每一行执行一次，只判断是否返回行', '它是非相关子查询，整个查询只执行一次', '它必须返回具体的数据值'],
+      options: ['它等价于 NOT IN', '相关 EXISTS 子查询对外表的每一行执行一次，只判断是否返回行', '它是非相关子查询，整个查询只执行一次', '它必须返回具体的数据值'],
       answer: 1,
-      explanation: 'EXISTS 只关心子查询是否至少返回一行，不返回值本身；子查询中引用外表的列使其成为相关子查询，逻辑上对外表每行执行一次。NOT EXISTS 常用于实现"全部"语义，与 NOT IN 在含 NULL 时行为不同。',
+      explanation: 'EXISTS 只关心子查询是否至少返回一行，不返回值本身；子查询中引用外表的列时成为相关子查询，逻辑上对外表每行执行一次，B 正是这种情况。若不引用外表列则为非相关 EXISTS，整个查询只执行一次，不能一概认为 EXISTS 都是相关子查询。NOT EXISTS 常用于实现"全部"语义，与 NOT IN 在含 NULL 时行为不同。',
       tags: ['概念', '难点']
     },
     {

@@ -262,7 +262,7 @@
       id: 'NET-045', module: 'network', topic: 'VLAN', difficulty: 2, points: ['network|传输介质与编码'],
       stem: '在交换网络中用于隔离广播域的技术是（ ）。',
       options: ['链路聚合', 'VLAN', 'STP', 'NAT'],
-      answer: 2,
+      answer: 1,
       explanation: 'VLAN 把物理局域网按端口或标签划成多个逻辑网，隔离广播域；普通交换机只隔离冲突域、不隔离广播域。STP 防环路，NAT 做地址转换。',
       tags: ['概念', '易错']
     },
