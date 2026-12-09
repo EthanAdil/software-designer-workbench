@@ -35,6 +35,10 @@
       "module": "software-engineering",
       "topic": "数据流图",
       "kind": "case",
+      "figures": [
+        { "src": "assets/img/real/2020-11-af/q1-fig1-1.webp", "alt": "图 1-1 智能检测系统上下文数据流图，含 E1~E4", "caption": "图 1-1 上下文数据流图" },
+        { "src": "assets/img/real/2020-11-af/q1-fig1-2.webp", "alt": "图 1-2 智能检测系统数据流图，含 D1~D3", "caption": "图 1-2 数据流图" }
+      ],
       "stem": "试题一（共 15 分）\n阅读下列说明和数据流图，回答问题 1 至问题 4。\n【说明】某工厂智能检测系统：基础信息管理、检测模型部署、图像采集、缺陷检测（一张图像不合格即产品不合格，记录产品型号与不合格类型）、质量检测（展示检测情况、质量报警、远程控制）、模型监控。采用结构化方法得到图 1-1 上下文数据流图与图 1-2 数据流图（图见原卷）。\n【问题 1】（4 分）用说明中的语句给出图 1-1 实体 E1~E4 名称。\n【问题 2】（3 分）用说明中的语句给出图 1-2 数据存储 D1~D3 名称。\n【问题 3】（5 分）补齐图 1-2 中缺失的数据流及其起点和终点。\n【问题 4】（3 分）用结构化语言描述“缺陷检测”的加工逻辑。",
       "blanks": [
         { "id": "q1-1", "label": "问题 1 · E1~E4", "answerText": "E1 检测设备；E2 管理员；E3 检测业务员；E4 监控人员" },
@@ -117,6 +121,9 @@
       "module": "programming-language",
       "topic": "中介者模式 · Java",
       "kind": "case",
+      "figures": [
+        { "src": "assets/img/real/2020-11-af/q6-fig6-1.webp", "alt": "图 6-1 中介者模式类图，含 WebServiceMediator、WebService、Amazon、Ebay", "caption": "图 6-1 类图" }
+      ],
       "stem": "试题六（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】整合不同电商平台的支付接口，采用中介者（Mediator）模式使客户无需关心具体支付接口，类图见图 6-1。\n【Java 代码节选】interface WebServiceMediator{ public （1）; public void SetAmazon(WebService amazon); public void SetEbay(WebService ebay); } abstract class WebService{ protected （2） mediator; public abstract void SetMediator(WebServiceMediator mediator); public （3）; public abstract void search(double money); } class ConcreteServiceMediator ... buy(double money, WebService service){ if(service==amazon) amazon.search(money); else ebay.search(money); } class Amazon/Ebuy extends WebService{ buyService(double money){ （4）/（5）; } }\n【问题】填充（1）~（5）。",
       "blanks": [
         { "id": "q6-1", "label": "(1)~(3)", "answerText": "(1) void buy(double money, WebService service)；(2) WebServiceMediator；(3) abstract void buyService(double money)" },

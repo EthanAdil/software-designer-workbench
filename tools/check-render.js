@@ -13,8 +13,8 @@ const files = [
   'assets/js/data-exams.js',
   'assets/js/data-real.js'
 ].concat(jsFiles('assets/js/bank'), jsFiles('assets/js/real'),
-  ['views-plan.js', 'views-dashboard.js', 'views-knowledge.js', 'views-afternoon.js', 'views-docs.js',
-    'views-practice.js', 'views-real.js', 'views-exam.js', 'views-review.js']
+  ['favorites.js', 'views-plan.js', 'views-dashboard.js', 'views-knowledge.js', 'views-afternoon.js', 'views-docs.js',
+    'views-practice.js', 'views-real.js', 'views-exam.js', 'views-review.js', 'views-favorites.js']
     .map(f => 'assets/js/' + f));
 load(sandbox, files);
 
@@ -203,20 +203,50 @@ if (!comboCount || comboCount[1] !== '8') {
   problems.push('自选模块练习题量折算不符：期望 8 题，实际 ' + (comboCount ? comboCount[1] : '未渲染'));
 }
 check('exam', {}, 600);
+check('exam', { tab: 'stages' }, 600);
+check('exam', { tab: 'mocks' }, 600);
 check('assessment', {}, 600);
 check('review', {}, 300);
 check('stats', {}, 500);
 
+/* 收藏 / 重点：双键存储、卡片按钮与三维筛选（2026-12-09） */
+RK.favorites.set('fav', 'OS-001', true);
+RK.favorites.set('star', 'ZR-2020-11-001', true);
+check('favorites', {}, 300);
+check('favorites', { s: 'fav' }, 200);
+check('favorites', { s: 'star', src: 'real' }, 100);
+const favHtml = RK.router.routes.favorites.render({});
+if (!favHtml.includes('OS-001') || !favHtml.includes('ZR-2020-11-001')) {
+  problems.push('收藏 / 重点模块未汇总两个键的题目');
+}
+if (!RK.router.routes.favorites.render({ s: 'star', src: 'mock' }).includes('没有题目')) {
+  problems.push('收藏 / 重点模块来源筛选未生效');
+}
+if (!RK.router.routes.practice.render({ m: 'os' }).includes('data-fav-toggle="fav"')) {
+  problems.push('模拟题卡片缺少收藏按钮');
+}
+if (!RK.router.routes.real.render({ q: 'ZR-2020-11-001' }).includes('data-fav-toggle="star"')) {
+  problems.push('真题卡片缺少重点按钮');
+}
+RK.favorites.remove('fav', 'OS-001');
+RK.favorites.remove('star', 'ZR-2020-11-001');
+
 ['stage-1', 'mock-01', 'case-01', 'case-02', 'case-03', 'case-04'].forEach(id => check('exam', { p: id }, 500));
 check('assessment', { p: 'stage-1' }, 500);
 
-/* 阶段测评与模拟考试必须是两套列表：测评页只出 3 套测评，模拟考试页只出模拟考试与下午卷 */
-const stageHtml = RK.router.routes.assessment.render({});
-const examHtml = RK.router.routes.exam.render({});
-if (!stageHtml.includes('assessment?p=stage-1')) problems.push('assessment 页缺少 stage-1 入口');
-if (stageHtml.includes('模拟考试（上午卷）')) problems.push('assessment 页不应列出模拟考试');
-if (stageHtml.includes('下午卷（应用技术）')) problems.push('assessment 页不应列出下午卷');
-if (examHtml.includes('阶段一测评') || examHtml.includes('stage-1')) problems.push('exam 页不应再列出阶段测评');
+/* 测评与考试合并页：阶段测评 / 模拟考试通过页内标签切换；旧 assessment 深链保留但落到阶段测评 */
+const stageHtml = RK.router.routes.exam.render({ tab: 'stages' });
+const mocksHtml = RK.router.routes.exam.render({ tab: 'mocks' });
+const legacyHtml = RK.router.routes.assessment.render({});
+if (!stageHtml.includes('stats-tab active" href="#/exam?tab=stages"')) problems.push('阶段测评标签未高亮');
+if (!stageHtml.includes('exam?tab=mocks')) problems.push('阶段测评标签缺少模拟考试页签');
+if (!stageHtml.includes('exam?p=stage-1')) problems.push('阶段测评标签缺少 stage-1 入口');
+if (stageHtml.includes('模拟考试（上午卷）')) problems.push('阶段测评标签不应列出模拟考试');
+if (stageHtml.includes('下午卷（应用技术）')) problems.push('阶段测评标签不应列出下午卷');
+if (!mocksHtml.includes('stats-tab active" href="#/exam?tab=mocks"')) problems.push('模拟考试标签未高亮');
+if (!mocksHtml.includes('exam?p=mock-01') || !mocksHtml.includes('exam?p=case-01')) problems.push('模拟考试标签缺少模考 / 下午卷入口');
+if (mocksHtml.includes('阶段一测评') || mocksHtml.includes('stage-1')) problems.push('模拟考试标签不应列出阶段测评');
+if (!legacyHtml.includes('exam?p=stage-1') || legacyHtml.includes('模拟考试（上午卷）')) problems.push('assessment 旧深链未落到阶段测评标签');
 
 /* 有错题时渲染一次，覆盖错因下拉与结论输入 */
 RK.record.answer('CS-001', false, 3, [2, 0, 3, 1]);
@@ -313,7 +343,9 @@ if (RK.record.practiceScoresAll().length !== 2) problems.push('练习会话记�
 const practiceHtml = RK.router.routes.stats.render({ tab: 'practice' });
 ['练习成绩分析', '刷题数量', '正确率', '历史累计（自编作答）', 'data-ps="kind"', 'data-ps="module"',
   'data-ps-drill=', 'id="ps-line"', 'id="ps-kind-bars"', 'data-backup-key="practiceScores"',
-  'data-backup-key="afternoonAnswers"', '全部 11 类数据'
+  'data-backup-key="afternoonAnswers"',   'data-backup-key="afternoonRealAnswers"',
+  'data-backup-key="afternoonRealScores"', 'data-backup-key="favorites"',
+  'data-backup-key="stars"', '完整导出含全部'
 ].forEach(k => {
   if (!practiceHtml.includes(k)) problems.push('成绩分析页缺少练习分区内容: ' + k);
 });
@@ -325,6 +357,72 @@ const unifiedHtml = RK.router.routes.stats.render({ tab: 'unified' });
 });
 if (/undefined|NaN/.test(practiceHtml) || /undefined|NaN/.test(unifiedHtml)) {
   problems.push('练习 / 综合视图渲染出现 undefined/NaN');
+}
+
+/* 错题重做会话：两类题都提供「移出错题本」入口，非错题会话不出现（2026-12-09） */
+const pracWrongHtml = RK.router.routes.practice.render({ w: '1' });
+if (!pracWrongHtml.includes('移出错题本') || !pracWrongHtml.includes('data-remove-wrong')) {
+  problems.push('模拟题错题重做会话缺少移出错题本入口');
+}
+const realWrongHtml = RK.router.routes.real.render({ w: '1' });
+if (!realWrongHtml.includes('移出错题本') || !realWrongHtml.includes('data-remove-wrong')) {
+  problems.push('真题错题重做会话缺少移出错题本入口');
+}
+if (RK.router.routes.practice.render({ r: '5' }).includes('data-remove-wrong')) {
+  problems.push('非错题会话不应出现移出错题本入口');
+}
+
+/* 会话内移出后同步跳过该题：列表缩短、作答下标左移、正确 / 错误重算 */
+const dropSession = RK.exercise.createSession('drop-test', [
+  { id: 'D1', module: 'os', answer: 1, options: ['a', 'b'] },
+  { id: 'D2', module: 'os', answer: 0, options: ['a', 'b'] },
+  { id: 'D3', module: 'os', answer: 1, options: ['a', 'b'] }
+], 'w', 'drop');
+dropSession.picked = { 0: 1, 1: 1 };
+dropSession.correct = 1;
+dropSession.wrong = 1;
+dropSession.idx = 1;
+RK.exercise.drop(dropSession, 1);
+if (dropSession.list.map(q => q.id).join(',') !== 'D1,D3') {
+  problems.push('移出后会话题目列表不正确：' + dropSession.list.map(q => q.id).join(','));
+}
+if (dropSession.picked[0] !== 1 || dropSession.picked[1] !== undefined || dropSession.idx !== 1) {
+  problems.push('移出后会话作答下标未同步左移');
+}
+if (dropSession.correct !== 1 || dropSession.wrong !== 0) {
+  problems.push('移出后会话正确 / 错误计数未重算');
+}
+
+/* 孤儿错题（题号已不在题库）不进入列表、统计与回刷：两类待办清空时统计归零 */
+sandbox.localStorage.setItem('rk_sd_wrong', JSON.stringify({
+  'GHOST-MOCK-1': { count: 3, resolved: false, ts: Date.now() }
+}));
+sandbox.localStorage.setItem('rk_sd_real_wrong', JSON.stringify({
+  'GHOST-REAL-1': { count: 1, stage: 'todo', ts: Date.now() }
+}));
+const emptyReviewHtml = RK.router.routes.review.render({});
+[
+  '<span class="kpi-label">待复习</span><span class="kpi-value">0 <small>题</small></span>',
+  '<span class="kpi-label">自编待攻克</span><span class="kpi-value">0 <small>题</small></span>',
+  '真题错题（0）', '模拟题错题（0）'
+].forEach(k => {
+  if (!emptyReviewHtml.includes(k)) problems.push('孤儿错题未从统计中排除: ' + k);
+});
+if (RK.realRecord.stats().total !== 0 || Object.keys(RK.record.validWrongAll()).length !== 0) {
+  problems.push('孤儿错题仍计入有效错题统计');
+}
+const orphanBrush = RK.brush.stats();
+if (orphanBrush.mastered !== 0 || orphanBrush.due !== 0 || orphanBrush.count !== 0) {
+  problems.push('孤儿错题仍计入回刷统计');
+}
+
+/* 清空全部记录必须同时删除收藏 / 重点两个键 */
+RK.store.set('favorites', [{ id: 'OS-001', ts: 1 }]);
+RK.store.set('stars', [{ id: 'ZR-2020-11-001', ts: 1 }]);
+RK.record.clearAll();
+if (sandbox.localStorage.getItem('rk_sd_favorites') !== null ||
+    sandbox.localStorage.getItem('rk_sd_stars') !== null) {
+  problems.push('清空全部记录未删除收藏 / 重点键');
 }
 
 console.log('');

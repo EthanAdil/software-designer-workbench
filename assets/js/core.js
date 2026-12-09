@@ -210,9 +210,130 @@ window.RK = window.RK || {};
     realWrong: 'real_wrong',
     realScores: 'real_scores',
     realSel: 'real_sel',
-    theme: 'theme'
+    afternoonRealAnswers: 'afternoon_real_answers',
+    afternoonRealScores: 'afternoon_real_scores',
+    favorites: 'favorites',
+    stars: 'stars',
+    theme: 'theme',
+    brushRule: 'review_brush'
   };
   RK.KEYS = KEYS;
+
+  /* ------------------------------------------------------------------
+   * 5a. 已掌握回刷：规则、到期排期与回刷记录
+   * 规则全局存 rk_sd_review_brush；每题的 brushCount / brushRight / lastBrush /
+   * lastBrushTs / brushLevel / brushDueTs 随错题记录一起存，旧记录缺字段按缺省值处理。
+   * ------------------------------------------------------------------ */
+  var DAY_MS = 24 * 60 * 60 * 1000;
+  var CURVE_DAYS = [1, 2, 4, 7, 15, 30];
+  var BRUSH_MODES = ['manual', 'interval', 'curve'];
+
+  RK.brush = {
+    CURVE_DAYS: CURVE_DAYS,
+    MODES: BRUSH_MODES,
+    rule: function () {
+      var r = RK.store.get(KEYS.brushRule, {});
+      var mode = BRUSH_MODES.indexOf(r && r.mode) >= 0 ? r.mode : 'manual';
+      var days = r && Number(r.days);
+      if (!days || !isFinite(days) || days < 1) days = 7;
+      return { mode: mode, days: Math.min(365, Math.round(days)) };
+    },
+    modeLabel: function (mode) {
+      return mode === 'interval' ? '固定间隔' : (mode === 'curve' ? '遗忘曲线' : '手动触发');
+    },
+    setRule: function (mode, days) {
+      if (BRUSH_MODES.indexOf(mode) < 0) return false;
+      var n = Number(days);
+      if (!n || !isFinite(n) || n < 1) n = 7;
+      RK.store.set(KEYS.brushRule, { mode: mode, days: Math.min(365, Math.round(n)) });
+      return true;
+    },
+    isMastered: function (w, isReal) {
+      if (!w) return false;
+      if (isReal) return !!(RK.real && RK.real.stageOf(w) === 'done');
+      return !!w.resolved;
+    },
+    /* 手动标记已掌握：按当前规则排下一次到期；手动模式完全由用户触发，不排期 */
+    onMaster: function (w) {
+      if (!w) return;
+      var r = RK.brush.rule();
+      w.brushLevel = 0;
+      if (r.mode === 'interval') w.brushDueTs = Date.now() + r.days * DAY_MS;
+      else if (r.mode === 'curve') w.brushDueTs = Date.now() + CURVE_DAYS[0] * DAY_MS;
+      else w.brushDueTs = 0;
+    },
+    /* 退回未掌握：清排期与阶梯，再次掌握时从第一阶开始 */
+    onUnmaster: function (w) {
+      if (!w) return;
+      w.brushDueTs = 0;
+      w.brushLevel = 0;
+    },
+    /* 回刷作答：累计次数与最近结果；答对顺延到期，答错清排期由原状态逻辑退回未掌握 */
+    applyAnswer: function (w, isRight) {
+      if (!w) return;
+      var now = Date.now();
+      var r = RK.brush.rule();
+      w.brushCount = (Number(w.brushCount) || 0) + 1;
+      if (isRight) w.brushRight = (Number(w.brushRight) || 0) + 1;
+      w.lastBrush = isRight ? 'right' : 'wrong';
+      w.lastBrushTs = now;
+      if (!isRight) { RK.brush.onUnmaster(w); return; }
+      if (r.mode === 'curve') {
+        var lv = Math.min((Number(w.brushLevel) || 0) + 1, CURVE_DAYS.length - 1);
+        w.brushLevel = lv;
+        w.brushDueTs = now + CURVE_DAYS[lv] * DAY_MS;
+      } else if (r.mode === 'interval') {
+        w.brushDueTs = now + r.days * DAY_MS;
+      } else {
+        w.brushDueTs = 0;
+      }
+    },
+    /* 手动模式取全部已掌握题；自动模式取已到期题，旧记录未排期按到期处理；
+     * 只取题库中仍存在的题，题库删改后遗留的孤儿记录不进入回刷队列 */
+    dueIds: function (isReal) {
+      var wrong = isReal ? RK.realRecord.validWrongAll() : RK.record.validWrongAll();
+      var rule = RK.brush.rule();
+      var now = Date.now();
+      return Object.keys(wrong).filter(function (id) {
+        var w = wrong[id];
+        if (!RK.brush.isMastered(w, isReal)) return false;
+        if (rule.mode === 'manual') return true;
+        var due = Number(w.brushDueTs) || 0;
+        return !due || due <= now;
+      }).sort(function (a, b) {
+        return (Number(wrong[a].brushDueTs) || 0) - (Number(wrong[b].brushDueTs) || 0);
+      });
+    },
+    /* 回刷进度：真题与模拟题各算各的已掌握/待回刷，累计次数与正确率合并；
+     * 统计基数与回刷队列一致，均只认题库中仍存在的题 */
+    stats: function () {
+      var rule = RK.brush.rule();
+      var now = Date.now();
+      var out = {
+        rule: rule, mastered: 0, due: 0, count: 0, right: 0,
+        real: { mastered: 0, due: 0 }, mock: { mastered: 0, due: 0 }
+      };
+      [['real', RK.realRecord.validWrongAll(), true], ['mock', RK.record.validWrongAll(), false]].forEach(function (row) {
+        var key = row[0];
+        var isReal = row[2];
+        Object.keys(row[1]).forEach(function (id) {
+          var w = row[1][id];
+          out.count += Number(w.brushCount) || 0;
+          out.right += Number(w.brushRight) || 0;
+          if (!RK.brush.isMastered(w, isReal)) return;
+          out.mastered += 1;
+          out[key].mastered += 1;
+          var due = Number(w.brushDueTs) || 0;
+          if (rule.mode === 'manual' || !due || due <= now) {
+            out.due += 1;
+            out[key].due += 1;
+          }
+        });
+      });
+      out.rate = out.count ? out.right / out.count : null;
+      return out;
+    }
+  };
 
   /* 按本次展示顺序取出所选选项文本；缺少 order 时按题库原顺序兜底 */
   RK.pickText = function (qid, choice, order) {
@@ -226,7 +347,7 @@ window.RK = window.RK || {};
 
   /* 自编与真题共用作答累计；真题通过 cfg 指定 id、选项文本与复习三态的额外字段 */
   RK.createAnswerRecorder = function (keys, cfg) {
-    return function (q, isRight, choice, order) {
+    return function (q, isRight, choice, order, brush) {
       if (cfg.validate && !cfg.validate(q)) return;
       var id = cfg.id(q);
       var all = RK.store.get(keys.answers, {});
@@ -247,14 +368,16 @@ window.RK = window.RK || {};
         /* 另存所选选项文本：选项重排后旧 order 会失效，文本可让“我的答案”继续正确展示 */
         w.choiceText = cfg.choiceText(q, choice, order);
         w.ts = Date.now();
-        if (cfg.onWrong) cfg.onWrong(w);
+        if (cfg.onWrong) cfg.onWrong(w, brush);
         w.resolved = false;
+        if (brush) RK.brush.applyAnswer(w, false);
         wrong[id] = w;
         RK.store.set(keys.wrong, wrong);
       } else if (wrong[id]) {
         var w2 = wrong[id];
-        if (cfg.onRight) cfg.onRight(w2);
+        if (cfg.onRight) cfg.onRight(w2, brush);
         else w2.resolved = true;
+        if (brush) RK.brush.applyAnswer(w2, true);
         RK.store.set(keys.wrong, wrong);
       }
     };
@@ -268,6 +391,15 @@ window.RK = window.RK || {};
     }),
     answersAll: function () { return RK.store.get(KEYS.answers, {}); },
     wrongAll: function () { return RK.store.get(KEYS.wrong, {}); },
+    /* 题库删改后可能留下题号已不存在的错题记录：列表、统计与回刷只认有效题，原始记录仍保留在存储与备份中 */
+    validWrongAll: function () {
+      var wrong = RK.store.get(KEYS.wrong, {});
+      var out = {};
+      Object.keys(wrong).forEach(function (id) {
+        if (RK.qIndex[id]) out[id] = wrong[id];
+      });
+      return out;
+    },
     removeWrong: function (qid) {
       var wrong = RK.store.get(KEYS.wrong, {});
       delete wrong[qid];
@@ -280,6 +412,16 @@ window.RK = window.RK || {};
       if (!w) return false;
       if (patch && typeof patch.cause === 'string') w.cause = patch.cause;
       if (patch && typeof patch.conclusion === 'string') w.conclusion = patch.conclusion;
+      RK.store.set(KEYS.wrong, wrong);
+      return true;
+    },
+    /* 手动标记 / 取消已掌握：保留错因与结论，回刷排期随状态重置 */
+    setMastered: function (qid, mastered) {
+      var wrong = RK.store.get(KEYS.wrong, {});
+      var w = wrong[qid];
+      if (!w) return false;
+      w.resolved = !!mastered;
+      if (mastered) RK.brush.onMaster(w); else RK.brush.onUnmaster(w);
       RK.store.set(KEYS.wrong, wrong);
       return true;
     },
@@ -478,6 +620,441 @@ window.RK = window.RK || {};
       take.forEach(function (q) { used[q.id] = true; picked.push(q); });
     });
     return U.shuffle(picked);
+  };
+
+  /* ------------------------------------------------------------------
+   * 7b. 真题命题规则抽题引擎
+   * 口径（2026-12-09 用户确认）：
+   *   - 考点 = module|topic；权重 = 该考点在全部上午真题中的出现题数
+   *   - 题型结构 = 上午真题 kind 分布；难度配比 = 易:中:难 3:5:2
+   *   - 真题无 difficulty/points：按同考点自编题的 difficulty 与 tags 代理映射
+   *   - 真题与模拟题按考点配对接力：先真题后模拟题，逐对可追溯
+   * ------------------------------------------------------------------ */
+  RK.paperEngine = (function () {
+    var DIFF_BAG = [1, 1, 1, 2, 2, 2, 2, 2, 3, 3];
+    var COG_RULES = [
+      { key: '记忆', tags: ['记忆', '必背'] },
+      { key: '理解', tags: ['概念', '分析'] },
+      { key: '应用', tags: ['计算', '应用'] }
+    ];
+
+    function topicKey(q) {
+      return (q && q.module ? q.module : '') + '|' + (q && q.topic ? q.topic : '未标注考点');
+    }
+
+    function cognitiveOf(q) {
+      var tags = (q && q.tags) || [];
+      for (var i = 0; i < COG_RULES.length; i++) {
+        for (var j = 0; j < tags.length; j++) {
+          if (COG_RULES[i].tags.indexOf(tags[j]) >= 0) return COG_RULES[i].key;
+        }
+      }
+      return '理解';
+    }
+
+    function dominant(list, getter, fallback) {
+      var count = {};
+      list.forEach(function (q) { var k = String(getter(q)); count[k] = (count[k] || 0) + 1; });
+      var best = fallback;
+      var max = -1;
+      Object.keys(count).forEach(function (k) { if (count[k] > max) { max = count[k]; best = k; } });
+      return best;
+    }
+
+    function mockIndex() {
+      var byTopic = {};
+      var byModule = {};
+      RK.bank.morning.forEach(function (q) {
+        var k = topicKey(q);
+        if (!byTopic[k]) byTopic[k] = [];
+        byTopic[k].push(q);
+        if (!byModule[q.module]) byModule[q.module] = [];
+        byModule[q.module].push(q);
+      });
+      return { byTopic: byTopic, byModule: byModule };
+    }
+
+    function mockMeta(q) {
+      return { difficulty: Number(q.difficulty) || 2, cognitive: cognitiveOf(q), proxy: false };
+    }
+
+    function realMeta(q, idx) {
+      var same = idx.byTopic[topicKey(q)] || [];
+      var pool = same.length ? same : (idx.byModule[q.module] || []);
+      var sum = 0;
+      pool.forEach(function (x) { sum += Number(x.difficulty) || 2; });
+      /* 同考点自编题的平均难度向上取整：真题一般取该考点的较难问法 */
+      var proxyDiff = pool.length ? Math.max(1, Math.min(3, Math.ceil(sum / pool.length))) : 2;
+      return {
+        difficulty: proxyDiff,
+        cognitive: pool.length ? dominant(pool, cognitiveOf, '理解') : '理解',
+        proxy: true,
+        proxyCount: pool.length
+      };
+    }
+
+    function metaFor(q, source, idx) {
+      return source === 'real' ? realMeta(q, idx) : mockMeta(q);
+    }
+
+    function realStats() {
+      var weights = {};
+      var kinds = {};
+      var total = 0;
+      ((RK.real && RK.real.questions) || []).forEach(function (q) {
+        if (q.paperType !== 'morning') return;
+        var k = topicKey(q);
+        weights[k] = (weights[k] || 0) + 1;
+        var kind = q.kind || 'choice';
+        kinds[kind] = (kinds[kind] || 0) + 1;
+        total += 1;
+      });
+      return { weights: weights, kinds: kinds, total: total };
+    }
+
+    /* 最大余数法：考点权重 → 抽题配额；不足配额时按权重回填，保证总题量不缩水 */
+    function allocate(keys, n, weights, wsum, groups) {
+      var w = function (k) { return weights[k] || 1; };
+      var raw = keys.map(function (k) { return { key: k, v: n * w(k) / wsum }; });
+      var want = {};
+      var used = 0;
+      raw.forEach(function (r) { want[r.key] = Math.floor(r.v); used += want[r.key]; });
+      raw.slice().sort(function (a, b) {
+        return (b.v - Math.floor(b.v)) - (a.v - Math.floor(a.v)) || (w(b.key) - w(a.key));
+      }).forEach(function (r) { if (used < n) { want[r.key] += 1; used += 1; } });
+      if (n >= keys.length) {
+        keys.forEach(function (k) {
+          if (want[k] > 0) return;
+          var donor = null;
+          keys.forEach(function (d) {
+            if (d === k || want[d] <= 1) return;
+            var surplus = want[d] - n * w(d) / wsum;
+            if (!donor || surplus > donor.surplus) donor = { key: d, surplus: surplus };
+          });
+          if (donor) { want[donor.key] -= 1; want[k] = 1; }
+        });
+      }
+      var cap = {};
+      var got = 0;
+      keys.forEach(function (k) { cap[k] = Math.min(want[k], groups[k].length); got += cap[k]; });
+      var deficit = n - got;
+      var byW = keys.slice().sort(function (a, b) { return w(b) - w(a); });
+      while (deficit > 0) {
+        var moved = false;
+        for (var i = 0; i < byW.length && deficit > 0; i++) {
+          if (cap[byW[i]] < groups[byW[i]].length) { cap[byW[i]] += 1; deficit -= 1; moved = true; }
+        }
+        if (!moved) break;
+      }
+      var out = [];
+      keys.forEach(function (k) { for (var j = 0; j < cap[k]; j++) out.push({ key: k }); });
+      return out;
+    }
+
+    function pick(list, used, diffTarget, kindTarget, source, idx) {
+      var cand = (list || []).filter(function (q) { return !used[q.id]; });
+      if (!cand.length) return null;
+      var byDiff = cand.filter(function (q) { return metaFor(q, source, idx).difficulty === Number(diffTarget); });
+      var base = byDiff.length ? byDiff : cand;
+      var byKind = base.filter(function (q) { return (q.kind || 'choice') === kindTarget; });
+      var pool = byKind.length ? byKind : base;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    /* 难度回填：目标 3:5:2；考点内凑不齐时在同模块内调剂，保持模块与可追溯信息一致 */
+    function rebalance(list, trace, target, source, idx) {
+      var cur = { 1: 0, 2: 0, 3: 0 };
+      trace.forEach(function (x) { if (cur[x.difficulty] !== undefined) cur[x.difficulty] += 1; });
+      var all = source === 'real'
+        ? ((RK.real && RK.real.questions) || []).filter(function (q) { return q.paperType === 'morning'; })
+        : RK.bank.morning;
+      var used = {};
+      list.forEach(function (q) { used[q.id] = true; });
+      [1, 2, 3].forEach(function (need) {
+        var guard = 0;
+        while (cur[need] < target[need] && guard++ < trace.length) {
+          var donor = null;
+          [1, 2, 3].forEach(function (d) {
+            if (donor === null && d !== need && cur[d] > target[d]) donor = d;
+          });
+          if (donor === null) break;
+          var si = -1;
+          for (var k = 0; k < trace.length; k++) {
+            if (trace[k].difficulty === donor) { si = k; break; }
+          }
+          if (si < 0) break;
+          var repl = null;
+          for (var n = 0; n < all.length; n++) {
+            var cand = all[n];
+            if (used[cand.id] || cand.module !== trace[si].module) continue;
+            if (metaFor(cand, source, idx).difficulty !== need) continue;
+            repl = cand;
+            break;
+          }
+          if (!repl) break;
+          var old = list[si];
+          delete used[old.id];
+          used[repl.id] = true;
+          list[si] = repl;
+          var m2 = metaFor(repl, source, idx);
+          trace[si] = {
+            topicKey: topicKey(repl), module: repl.module, topic: repl.topic || '未标注考点',
+            difficulty: m2.difficulty, cognitive: m2.cognitive, kind: repl.kind || 'choice',
+            proxy: m2.proxy, source: source
+          };
+          cur[donor] -= 1;
+          cur[need] += 1;
+        }
+      });
+    }
+
+    function diffTarget(n) {
+      var t = { 1: Math.round(n * 0.3), 2: Math.round(n * 0.5), 3: 0 };
+      t[3] = Math.max(0, n - t[1] - t[2]);
+      return t;
+    }
+
+    /* 按真题规则从任意题库抽题；source 决定元数据代理方向 */
+    function select(pool, n, source) {
+      if (!pool || !pool.length || n <= 0) return { list: [], trace: [] };
+      var idx = mockIndex();
+      var stats = realStats();
+      var groups = {};
+      var order = [];
+      pool.forEach(function (q) {
+        var k = topicKey(q);
+        if (!groups[k]) { groups[k] = []; order.push(k); }
+        groups[k].push(q);
+      });
+      var weights = {};
+      var wsum = 0;
+      order.forEach(function (k) { weights[k] = stats.weights[k] || 1; wsum += weights[k]; });
+      var slots = allocate(order, Math.min(n, pool.length), weights, wsum, groups);
+
+      var kindBag = [];
+      Object.keys(stats.kinds).forEach(function (k) {
+        var c = Math.round(slots.length * stats.kinds[k] / (stats.total || 1));
+        for (var i = 0; i < c; i++) kindBag.push(k);
+      });
+      while (kindBag.length < slots.length) kindBag.push('choice');
+      kindBag.length = slots.length;
+      U.shuffle(kindBag);
+
+      var diffBag = [];
+      for (var i = 0; i < slots.length; i++) diffBag.push(DIFF_BAG[i % DIFF_BAG.length]);
+      U.shuffle(diffBag);
+
+      var used = {};
+      var list = [];
+      var trace = [];
+      slots.forEach(function (slot, si) {
+        var q = pick(groups[slot.key], used, diffBag[si], kindBag[si], source, idx);
+        if (!q) return;
+        used[q.id] = true;
+        list.push(q);
+        var m = metaFor(q, source, idx);
+        trace.push({
+          topicKey: slot.key, module: q.module, topic: q.topic || '未标注考点',
+          difficulty: m.difficulty, cognitive: m.cognitive, kind: q.kind || 'choice',
+          proxy: m.proxy, source: source
+        });
+      });
+      rebalance(list, trace, diffTarget(slots.length), source, idx);
+      return { list: list, trace: trace };
+    }
+
+    /* 自选模块练习：按模块题量配额，真题 + 同考点模拟题配对接力，先真题后模拟题 */
+    function paired(opts) {
+      var items = opts.items || [];
+      var idx = mockIndex();
+      var usedMock = {};
+      var realList = [];
+      var realTrace = [];
+      var needMock = [];
+      items.forEach(function (it) {
+        var total = Math.max(1, Number(it.count) || 0);
+        var nReal = Math.ceil(total / 2);
+        var nMock = Math.floor(total / 2);
+        var realAll = ((RK.real && RK.real.questions) || []).filter(function (q) {
+          return q.paperType === 'morning' && q.module === it.key;
+        });
+        var mockAll = RK.bank.morning.filter(function (q) { return q.module === it.key; });
+        if (!realAll.length || !mockAll.length) return;
+        var rs = select(realAll, nReal, 'real');
+        rs.trace.forEach(function (rt, i) {
+          if (!rs.list[i]) return;
+          realList.push(rs.list[i]);
+          realTrace.push(rt);
+          needMock.push(i < nMock);
+        });
+      });
+      /* 全局统一难度预算：避免按模块小样本取整后高档全部丢失 */
+      rebalance(realList, realTrace, diffTarget(realList.length), 'real', idx);
+
+      var list = [];
+      var trace = [];
+      var pairTrace = [];
+      realTrace.forEach(function (rt, i) {
+        var realQ = realList[i];
+        list.push(realQ);
+        trace.push(rt);
+        if (!needMock[i]) return;
+        var k = rt.topicKey;
+        var same = (idx.byTopic[k] || []).filter(function (q) { return !usedMock[q.id]; });
+        var approx = false;
+        if (!same.length) {
+          approx = true;
+          same = (idx.byModule[rt.module] || []).filter(function (q) { return !usedMock[q.id]; });
+        }
+        var mq = pick(same, usedMock, rt.difficulty, rt.kind, 'mock', idx);
+        if (!mq) return;
+        usedMock[mq.id] = true;
+        list.push(mq);
+        var mm = mockMeta(mq);
+        trace.push({
+          topicKey: k, module: rt.module, topic: rt.topic,
+          difficulty: mm.difficulty, cognitive: mm.cognitive, kind: mq.kind || 'choice',
+          proxy: false, source: 'mock'
+        });
+        pairTrace.push({
+          topicKey: k, module: rt.module, topic: rt.topic,
+          realId: realQ.id, mockId: mq.id,
+          difficulty: rt.difficulty, mockDifficulty: mm.difficulty,
+          cognitive: rt.cognitive, kind: rt.kind, approx: approx, proxy: rt.proxy
+        });
+      });
+      return { list: list, trace: trace, pairs: pairTrace };
+    }
+
+    /* 大纲要点索引：一题可挂多个要点，专业英语两点共用同批题属预期 */
+    function syllabusIndex() {
+      var byPoint = {};
+      RK.bank.morning.forEach(function (q) {
+        (q.points || []).forEach(function (k) {
+          if (!byPoint[k]) byPoint[k] = [];
+          byPoint[k].push(q);
+        });
+      });
+      return byPoint;
+    }
+
+    /* 真题考点 → 大纲要点：同 module|topic 的自编题点为主要点；无同名题时按模块要点均摊 */
+    function realPointWeights() {
+      var idx = mockIndex();
+      var weight = {};
+      ((RK.real && RK.real.questions) || []).forEach(function (q) {
+        if (q.paperType !== 'morning') return;
+        var mocks = idx.byTopic[topicKey(q)] || [];
+        var keys = [];
+        if (mocks.length) {
+          var count = {};
+          mocks.forEach(function (m) {
+            (m.points || []).forEach(function (p) { count[p] = (count[p] || 0) + 1; });
+          });
+          Object.keys(count).sort(function (a, b) { return count[b] - count[a]; }).slice(0, 1).forEach(function (p) {
+            keys.push(p);
+          });
+        } else {
+          var mod = RK.syllabus && RK.syllabus.modules[q.module];
+          ((mod && mod.points) || []).forEach(function (p) { keys.push(q.module + '|' + p.title); });
+        }
+        keys.forEach(function (p) { weight[p] = (weight[p] || 0) + 1; });
+      });
+      return weight;
+    }
+
+    /* 自选模块练习：按大纲要点抽模拟题；真题只提供要点权重与小结对照，不进入练习列表 */
+    function bySyllabus(opts) {
+      var items = opts.items || [];
+      var idx = mockIndex();
+      var byPoint = syllabusIndex();
+      var weights = realPointWeights();
+      var stats = realStats();
+      var used = {};
+      var list = [];
+      var trace = [];
+      var pointRows = [];
+
+      var totalWanted = 0;
+      items.forEach(function (it) { totalWanted += Math.max(1, Number(it.count) || 0); });
+      var kindBag = [];
+      Object.keys(stats.kinds).forEach(function (k) {
+        var c = Math.round(totalWanted * stats.kinds[k] / (stats.total || 1));
+        for (var i = 0; i < c; i++) kindBag.push(k);
+      });
+      while (kindBag.length < totalWanted) kindBag.push('choice');
+      U.shuffle(kindBag);
+      var kindCursor = 0;
+
+      items.forEach(function (it) {
+        var count = Math.max(1, Number(it.count) || 0);
+        var mod = RK.syllabus && RK.syllabus.modules[it.key];
+        var keys = ((mod && mod.points) || []).map(function (p) { return it.key + '|' + p.title; })
+          .filter(function (k) { return (byPoint[k] || []).length > 0; });
+        if (!keys.length) return;
+        var wsum = 0;
+        keys.forEach(function (k) { wsum += weights[k] || 1; });
+        allocate(keys, count, weights, wsum, byPoint).forEach(function (slot) {
+          var key = slot.key;
+          var kind = kindBag[kindCursor++ % kindBag.length] || 'choice';
+          var q = pick(byPoint[key], used, 2, kind, 'mock', idx);
+          if (!q) return;
+          used[q.id] = true;
+          list.push(q);
+          var m = mockMeta(q);
+          var title = key.indexOf('|') >= 0 ? key.slice(key.indexOf('|') + 1) : key;
+          trace.push({
+            topicKey: key, module: it.key, topic: title,
+            difficulty: m.difficulty, cognitive: m.cognitive, kind: q.kind || 'choice',
+            proxy: false, source: 'mock'
+          });
+          pointRows.push({
+            topicKey: key, module: it.key, topic: title, realCount: weights[key] || 0,
+            mockId: q.id, difficulty: m.difficulty, cognitive: m.cognitive, kind: q.kind || 'choice'
+          });
+        });
+      });
+
+      /* 难度配比与题型分布在全局统一调剂，调剂后同步对照表 */
+      rebalance(list, trace, diffTarget(list.length), 'mock', idx);
+      pointRows.forEach(function (row, i) {
+        row.difficulty = trace[i] ? trace[i].difficulty : row.difficulty;
+        row.mockId = list[i] ? list[i].id : row.mockId;
+        row.kind = trace[i] ? trace[i].kind : row.kind;
+      });
+      return { list: list, trace: trace, pairs: pointRows };
+    }
+
+    /* 自选真题练习·上午题：同一套命题规则，只从真题池抽 */
+    function real(opts) {
+      var pool = ((RK.real && RK.real.questions) || []).filter(function (q) {
+        if (q.paperType !== 'morning') return false;
+        if (opts.modules && opts.modules.length && opts.modules.indexOf(q.module) < 0) return false;
+        if (opts.years && opts.years.length && opts.years.indexOf(q.year) < 0) return false;
+        return true;
+      });
+      var r = select(pool, Number(opts.total) || 0, 'real');
+      r.matched = pool.length;
+      return r;
+    }
+
+    return {
+      topicKey: topicKey,
+      cognitiveOf: cognitiveOf,
+      realStats: realStats,
+      select: select,
+      paired: paired,
+      bySyllabus: bySyllabus,
+      real: real,
+      meta: metaFor
+    };
+  })();
+
+  /* 练习成绩 items 可能来自真题（mixed 模式）；统计层统一解析，避免只认自编 qIndex */
+  RK.statQuestion = function (it) {
+    if (!it) return null;
+    if (it.source === 'real') return (RK.real && RK.real.qIndex[it.id]) || null;
+    return RK.qIndex[it.id] || null;
   };
 
   /* ------------------------------------------------------------------
@@ -828,7 +1405,7 @@ window.RK = window.RK || {};
       subEl.textContent = typeof view.sub === 'function' ? view.sub(r.params) : (view.sub || '');
       viewEl.innerHTML = view.render(r.params);
 
-      var route = r.name;
+      var route = view.navRoute || r.name;
       Array.prototype.forEach.call(document.querySelectorAll('.nav-item'), function (a) {
         a.classList.toggle('active', a.getAttribute('data-route') === route);
       });

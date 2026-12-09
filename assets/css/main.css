@@ -400,6 +400,29 @@ h1, h2, h3, h4 { margin: 0; font-weight: 650; letter-spacing: -.01em; }
 .seg-btn:hover { color: var(--text); }
 .seg-btn.is-on { background: var(--primary); color: #fff; }
 
+/* ---------- 错题列表分页：条数切换 + 页码跳转，状态与当前范围同屏可见 ---------- */
+.pager {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 12px; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.pager-main { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pager-label { font-size: 13px; font-weight: 600; color: var(--text); }
+.seg-pg { padding: 2px; }
+.seg-pg .seg-btn { min-width: 38px; padding: 4px 8px; font-size: 12px; }
+.pager-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.pager-page {
+  min-width: 30px; padding: 4px 7px;
+  border: 1px solid var(--border); border-radius: 7px;
+  background: var(--surface); color: var(--text-2);
+  font: inherit; font-size: 12px; font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.pager-page:hover { border-color: var(--primary); color: var(--primary); }
+.pager-page.is-on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.pager-gap { padding: 0 2px; color: var(--text-3); font-size: 12px; }
+.pager-status { font-size: 11.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
 /* ---------- 自定义下拉（错因筛选）：触发器与弹层同宽、同一套 token ---------- */
 .cause-select { position: relative; width: 150px; max-width: 100%; flex: 0 0 150px; }
 .cause-trigger {
@@ -786,21 +809,6 @@ canvas.chart { display: block; width: 100%; max-width: 100%; }
   padding: 22px 24px;
 }
 .modal h3 { font-size: 17px; margin-bottom: 8px; }
-.modal.modal-wide { width: min(860px, 100%); }
-.modal .tpl-table {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-}
-.modal .tpl-table .table { margin: 0; font-size: 12.5px; }
-.modal .tpl-table th { white-space: nowrap; }
-.modal .tpl-table td { white-space: normal; overflow-wrap: anywhere; }
-.modal .tpl-table th:nth-child(1) { width: 70px; }
-.modal .tpl-table th:nth-child(2) { width: 24%; }
-.modal .tpl-table th:nth-child(3),
-.modal .tpl-table th:nth-child(4) { width: 14%; }
-.modal .tpl-table th:nth-child(5) { width: 82px; }
-.modal .tpl-table td:nth-child(1) { white-space: nowrap; }
 
 .toast {
   position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 16px);

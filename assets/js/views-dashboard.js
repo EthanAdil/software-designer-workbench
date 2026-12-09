@@ -107,8 +107,8 @@
       }
       html += '<div class="divider"></div>';
       html += '<div class="row-wrap">' +
-        '<a class="btn btn-sm" href="#/exam">进入模拟考试</a>' +
-        '<a class="btn btn-sm btn-ghost" href="#/assessment">阶段测评</a>' +
+        '<a class="btn btn-sm" href="#/exam?tab=mocks">进入模拟考试</a>' +
+        '<a class="btn btn-sm btn-ghost" href="#/exam?tab=stages">阶段测评</a>' +
         '<a class="btn btn-sm btn-ghost" href="#/review">错题本</a>' +
         '<a class="btn btn-sm btn-ghost" href="#/knowledge">知识模块</a>' +
         '</div>';

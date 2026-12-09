@@ -56,7 +56,9 @@
       "module": "computer-system", "topic": "浮点数运算·溢出",
       "stem": "浮点数加减运算时，____可能导致阶码上溢。",
       "options": ["右规", "对阶", "尾数运算", "左规"],
-      "answer": 2, "explanation": "来源未提供解析，依据题面与知识点自编；单源回忆版，待核对。", "group": 1, "blank": 0
+      "answer": 2, "explanation": "正确选项为「尾数运算」：同号尾数相加可能产生进位，使尾数绝对值达到或超过 1；为恢复规格化必须右规，右规使尾数右移 1 位、阶码加 1，若阶码已达可表示上限，加 1 后即发生阶码上溢。对阶不产生更大的阶码，左规使阶码减 1、可能下溢。", "group": 1, "blank": 0,
+      "answerSource": "希赛网 2025 年上半年真题答案（尾数运算）", "answerSourceUrl": "https://www.educity.cn/rk/5430028.html",
+      "note": "2026-12-09 复核：按希赛答案页第 5 题取 C（尾数运算）；技术链为尾数运算进位 → 右规使阶码加 1 → 可能上溢。原解析文件后段误用「软件中断」解析，已删除并重写。"
     },
     {
       "id": "ZR-2025-05-006", "paper": "2025-05", "no": 6,
@@ -313,39 +315,6 @@
       "answerSource": "单源·待核对（考生回忆版答案）", "answerSourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
       "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；题面为考生简记，题号按回忆表序号对齐；原回忆表含图片占位，按文字题面收录；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-05-005", "paper": "2025-05", "no": 5,
-      "module": "os", "topic": "软件中断",
-      "stem": "下列事件中，会触发软件中断的是____。",
-      "options": ["按键输入","电源故障","寄存器溢出","除零异常"],
-      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（考生回忆版）", "sourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
-      "answerSource": "单源·待核对（考生回忆版答案）", "answerSourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；考生回忆表将“除零异常”同时列在正确答案与选项，按语义对齐为选项末位；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-05-006", "paper": "2025-05", "no": 6,
-      "module": "software-engineering", "topic": "内聚类型",
-      "stem": "若一个模块各部分中前一部分的输出是后一部分的输入，则该模块的内聚类型是____。",
-      "options": ["功能内聚","巧合内聚","通信内聚","顺序内聚"],
-      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（考生回忆版）", "sourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
-      "answerSource": "单源·待核对（考生回忆版答案）", "answerSourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；希赛网同题四选项与回忆表一致，答案取回忆表；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-05-007", "paper": "2025-05", "no": 7,
-      "module": "software-engineering", "topic": "等价类划分",
-      "stem": "登录时设置手机号正确/错误、邮箱号正确/错误所采用的测试方法是____。",
-      "options": ["边界值分析","路径覆盖","条件覆盖","等价类划分"],
-      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（考生回忆版）", "sourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
-      "answerSource": "单源·待核对（考生回忆版答案）", "answerSourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；回忆表题面简记，按等价类划分语义对齐；不提升 verified。"
     },
     {
       "id": "ZR-2025-05-011", "paper": "2025-05", "no": 11,

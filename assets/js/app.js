@@ -32,6 +32,7 @@
 
   function boot() {
     RK.theme.init();
+    if (RK.favorites) RK.favorites.init();
 
     if (RK.realRecord && RK.realRecord.removeBackfilledScores) {
       var removed = RK.realRecord.removeBackfilledScores();

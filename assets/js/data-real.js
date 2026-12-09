@@ -270,13 +270,15 @@
         w.stage = patch.stage;
         w.resolved = (patch.stage === 'done');
         w.reviewTs = Date.now();
+        if (patch.stage === 'done') RK.brush.onMaster(w); else RK.brush.onUnmaster(w);
       }
       RK.store.set(KEYS.wrong, wrong);
       return true;
     },
-    /* 错因统计：按复习状态、错因、模块计数；「未归因」显式计入，便于发现待整理条目 */
+    /* 错因统计：按复习状态、错因、模块计数；「未归因」显式计入，便于发现待整理条目。
+     * 只统计题库中仍存在的真题，题库删改后的孤儿记录不计入，避免列表为空时统计仍有数 */
     stats: function () {
-      var wrong = RK.store.get(KEYS.wrong, {});
+      var wrong = RK.realRecord.validWrongAll();
       var stages = { todo: 0, doing: 0, done: 0 };
       var causes = {};
       var modules = {};
@@ -298,6 +300,15 @@
     },
     answersAll: function () { return RK.store.get(KEYS.answers, {}); },
     wrongAll: function () { return RK.store.get(KEYS.wrong, {}); },
+    /* 题号已不在真题库的旧记录不计入列表、统计与回刷队列；原始记录保留，备份不受影响 */
+    validWrongAll: function () {
+      var wrong = RK.store.get(KEYS.wrong, {});
+      var out = {};
+      Object.keys(wrong).forEach(function (id) {
+        if (R.qIndex[id]) out[id] = wrong[id];
+      });
+      return out;
+    },
     /* 成绩记录：每次练习完成一条，与 rk_sd_exams 分开 */
     scoresAll: function () { return RK.store.get(SCORE_KEY, []); },
     finishScore: function (meta, s) {
@@ -313,13 +324,131 @@
       return list.length - kept.length;
     },
     unresolvedIds: function () {
-      var wrong = RK.realRecord.wrongAll();
+      var wrong = RK.realRecord.validWrongAll();
       return Object.keys(wrong).filter(function (id) { return stageOf(wrong[id]) !== 'done'; });
     },
     removeWrong: function (id) {
       var wrong = RK.store.get(KEYS.wrong, {});
       delete wrong[id];
       RK.store.set(KEYS.wrong, wrong);
+    }
+  };
+
+  /* ------------------------------------------------------------------
+   * 下午真题：考试式作答只记录文本、不判分；分数由用户后期按记录 ID 录入，
+   * 与上午真题 real_scores、自编下午题 afternoon_scores 完全隔离。
+   * ------------------------------------------------------------------ */
+  var AR_KEYS = {
+    answers: RK.KEYS.afternoonRealAnswers,
+    scores: RK.KEYS.afternoonRealScores
+  };
+
+  RK.afternoonRealRecord = {
+    answersAll: function () { return RK.store.get(AR_KEYS.answers, []); },
+    scoresAll: function () { return RK.store.get(AR_KEYS.scores, []); },
+
+    /* 一次下午卷作答提交 → 一条作答记录；只存逐空文本，无正确率、无折算分 */
+    submit: function (list, answers, recordId) {
+      var items = [];
+      (list || []).forEach(function (q) {
+        var a = (answers || {})[q.id] || {};
+        var text = {};
+        (q.blanks || []).forEach(function (b) {
+          var v = String(a[b.id] === undefined ? '' : a[b.id]).trim();
+          if (v) text[b.id] = v;
+        });
+        items.push({
+          qid: q.id,
+          no: q.no,
+          topic: q.topic || '',
+          paper: q.paper,
+          title: String(q.stem || '').slice(0, 60),
+          answers: text
+        });
+      });
+      var all = RK.store.get(AR_KEYS.answers, []);
+      var rec = null;
+      if (recordId) {
+        for (var i = 0; i < all.length; i += 1) {
+          if (all[i].id === recordId) { rec = all[i]; break; }
+        }
+      }
+      var first = list && list[0];
+      var meta = first && R.paperMap[first.paper];
+      if (!rec) {
+        var ts = Date.now();
+        var seq = all.filter(function (r) { return r.ts === ts; }).length + 1;
+        rec = {
+          id: 'AFR-' + ts + '-' + seq,
+          ts: ts,
+          paperKey: first ? first.paper : null,
+          paperLabel: meta ? meta.label : ''
+        };
+        all.push(rec);
+      }
+      rec.items = items;
+      rec.count = items.length;
+      rec.answered = items.filter(function (it) { return Object.keys(it.answers).length > 0; }).length;
+      rec.updatedTs = Date.now();
+      RK.store.set(AR_KEYS.answers, all);
+      return rec;
+    },
+
+    /* 分数录入：0~75，允许 0.5 分；同一记录重复录入覆盖，按 recordId 关联 */
+    setScore: function (recordId, score) {
+      var n = Number(score);
+      if (!recordId || isNaN(n) || n < 0 || n > 75) return null;
+      n = Math.round(n * 2) / 2;
+      var all = RK.store.get(AR_KEYS.answers, []);
+      var ok = all.some(function (r) { return r.id === recordId; });
+      if (!ok) return null;
+      var list = RK.store.get(AR_KEYS.scores, []);
+      var row = null;
+      for (var i = 0; i < list.length; i += 1) {
+        if (list[i].recordId === recordId) { row = list[i]; break; }
+      }
+      if (!row) {
+        row = { recordId: recordId, ts: Date.now() };
+        list.push(row);
+      }
+      row.score = n;
+      row.updatedTs = Date.now();
+      RK.store.set(AR_KEYS.scores, list);
+      return row;
+    },
+
+    scoreOf: function (recordId) {
+      var list = RK.store.get(AR_KEYS.scores, []);
+      for (var i = 0; i < list.length; i += 1) {
+        if (list[i].recordId === recordId) return list[i];
+      }
+      return null;
+    },
+
+    /* 成绩分析取数：作答记录左连分数记录，未录分的记录仍可见但不进平均分 */
+    rows: function () {
+      var answers = RK.store.get(AR_KEYS.answers, []);
+      return answers.slice().sort(function (a, b) { return b.ts - a.ts; }).map(function (r) {
+        var sc = RK.afternoonRealRecord.scoreOf(r.id);
+        return {
+          id: r.id, ts: r.ts, paperKey: r.paperKey, paperLabel: r.paperLabel,
+          count: r.count, answered: r.answered, items: r.items,
+          score: sc ? sc.score : null, scoreTs: sc ? (sc.updatedTs || sc.ts) : null
+        };
+      });
+    },
+
+    stats: function () {
+      var rows = RK.afternoonRealRecord.rows();
+      var scored = rows.filter(function (r) { return r.score !== null; });
+      var values = scored.map(function (r) { return r.score; });
+      return {
+        attempts: rows.length,
+        scored: scored.length,
+        avg: values.length ? Math.round(values.reduce(function (a, b) { return a + b; }, 0) / values.length * 10) / 10 : null,
+        best: values.length ? Math.max.apply(null, values) : null,
+        latest: scored.length ? scored[0] : null
+      };
     }
   };
 })(window.RK);

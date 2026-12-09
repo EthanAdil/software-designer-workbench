@@ -54,17 +54,38 @@
   }
 
   /* ---------------- 列表 ---------------- */
-  /* mode：'all' 全部分组 / 'stages' 只列阶段测评 / 'mocks' 只列模拟考试与下午卷 */
-  function renderList(mode) {
-    mode = mode || 'all';
-    var h = '';
+  /* 合并页：阶段测评 / 模拟考试通过页内标签切换，默认阶段测评 */
+  function currentListTab(params) {
+    return params && params.tab === 'mocks' ? 'mocks' : 'stages';
+  }
+
+  function listHref(kind) {
+    return kind === 'stage' ? '#/exam?tab=stages' : '#/exam?tab=mocks';
+  }
+
+  function renderTabs(active) {
+    var list = [
+      { key: 'stages', label: '阶段测评', href: '#/exam?tab=stages' },
+      { key: 'mocks', label: '模拟考试', href: '#/exam?tab=mocks' }
+    ];
+    var h = '<div class="stats-tabs" role="tablist" aria-label="测评与考试" style="margin-bottom:16px">';
+    list.forEach(function (t) {
+      var on = t.key === active;
+      h += '<a class="stats-tab' + (on ? ' active' : '') + '" href="' + t.href + '" role="tab" aria-selected="' + on + '">' + t.label + '</a>';
+    });
+    return h + '</div>';
+  }
+
+  function renderList(tab) {
+    tab = tab === 'mocks' ? 'mocks' : 'stages';
+    var h = renderTabs(tab);
     var records = RK.record.examsAll();
     var best = {};
     records.forEach(function (r) {
       if (!best[r.paperId] || r.score > best[r.paperId].score) best[r.paperId] = r;
     });
 
-    function card(p, base) {
+    function card(p) {
       var rec = best[p.id];
       /* 配置的合格/目标分是 75 题制口径，列表页统一折算到卷面；下午卷卷面满分按 75 分 */
       var n = p.paper === 'afternoon' ? 75 : (p.rules || []).reduce(function (a, r) { return a + r.count; }, 0) || 75;
@@ -74,35 +95,33 @@
         (rec ? RK.ui.badge('最高 ' + rec.score + ' 分', rec.score >= scaled(p.targetScore || 60, rec.total || 75) ? 'badge-ok' : 'badge-warn') : RK.ui.badge('未完成', 'badge-plain')) + '</div>';
       h2 += '<p class="dim" style="font-size:13px;margin:0">' + U.esc(p.desc) + '</p>';
       h2 += '<div class="row-wrap" style="font-size:12px;color:var(--text-3)">' +
-        '<span>' + (p.paper === 'afternoon' ? p.duration + ' 分钟' : p.duration + ' 分钟') + '</span>' +
+        '<span>' + p.duration + ' 分钟</span>' +
         '<span>合格 ' + scaled(p.passScore || 45, n) + ' 分</span>' +
         (p.targetScore ? '<span>目标 ' + scaled(p.targetScore, n) + ' 分</span>' : '') +
         (p.difficulty ? '<span>' + p.difficulty + '</span>' : '') +
         '</div>';
-      h2 += '<div class="row-wrap"><a class="btn btn-sm" href="' + base + '?p=' + p.id + '">开始</a>' +
+      h2 += '<div class="row-wrap"><a class="btn btn-sm" href="#/exam?p=' + p.id + '">开始</a>' +
         (rec ? '<a class="btn btn-sm btn-ghost" href="#/stats">查看成绩</a>' : '') + '</div>';
       h2 += '</div>';
       return h2;
     }
 
-    if (mode !== 'mocks') {
+    if (tab === 'stages') {
       h += '<div class="card"><div class="card-head"><h2>阶段测评</h2>' +
         '<span class="hint">每阶段结束做一次，检验该阶段掌握情况（40~45 题 / 45~50 分钟）</span></div>';
-      h += '<div class="grid grid-3">' + EXAMS.stages.map(function (p) { return card(p, '#/assessment'); }).join('') + '</div></div>';
+      h += '<div class="grid grid-3">' + EXAMS.stages.map(card).join('') + '</div></div>';
+      return h;
     }
 
-    if (mode !== 'stages') {
-      h += '<div class="card' + (h ? ' mt-16' : '') + '"><div class="card-head"><h2>模拟考试（上午卷）</h2>' +
-        '<span class="hint">75 题 / 120 分钟 / 75 分，两科连考中的第一科</span></div>';
-      h += '<div class="grid grid-3">' + EXAMS.mocks.map(function (p) { return card(p, '#/exam'); }).join('') + '</div>';
-      h += '<div class="dim mt-8" style="font-size:12.5px">说明：题库为按考点自编练习题，非官方真题。模拟考试用于固定节奏与查漏，建议在 W27、W28 配合历年真题使用。</div></div>';
+    h += '<div class="card"><div class="card-head"><h2>模拟考试（上午卷）</h2>' +
+      '<span class="hint">75 题 / 120 分钟 / 75 分，两科连考中的第一科</span></div>';
+    h += '<div class="grid grid-3">' + EXAMS.mocks.map(card).join('') + '</div>';
+    h += '<div class="dim mt-8" style="font-size:12.5px">说明：题库为按考点自编练习题，非官方真题。模拟考试用于固定节奏与查漏，建议在 W27、W28 配合历年真题使用。</div></div>';
 
-      h += '<div class="card mt-16"><div class="card-head"><h2>下午卷（应用技术）</h2>' +
-        '<span class="hint">5 道案例题 / 120 分钟 / 75 分，交卷后对照参考答案自评</span></div>';
-      h += '<div class="grid grid-3">' + EXAMS.cases.map(function (p) { return card(p, '#/exam'); }).join('') + '</div>';
-      h += '<div class="dim mt-8" style="font-size:12.5px">下午卷评分靠人工自评：先独立作答，再展开参考答案逐问打分，最后提交自评结果。</div></div>';
-    }
-
+    h += '<div class="card mt-16"><div class="card-head"><h2>下午卷（应用技术）</h2>' +
+      '<span class="hint">5 道案例题 / 120 分钟 / 75 分，交卷后对照参考答案自评</span></div>';
+    h += '<div class="grid grid-3">' + EXAMS.cases.map(card).join('') + '</div>';
+    h += '<div class="dim mt-8" style="font-size:12.5px">下午卷评分靠人工自评：先独立作答，再展开参考答案逐问打分，最后提交自评结果。</div></div>';
     return h;
   }
 
@@ -157,7 +176,8 @@
     h += '<div class="q-head">' +
       '<span class="badge" style="background:' + (mod ? mod.color : '#666') + ';color:#fff">' + U.esc(mod ? mod.short : '') + '</span>' +
       (q.topic ? '<span class="badge badge-plain">' + U.esc(q.topic) + '</span>' : '') +
-      '<span class="spacer"></span><span class="q-index">第 ' + (sess.idx + 1) + ' / ' + sess.list.length + ' 题</span></div>';
+      '<span class="spacer"></span><span class="q-index">第 ' + (sess.idx + 1) + ' / ' + sess.list.length + ' 题</span>' +
+      (RK.favorites ? RK.favorites.buttons(q.id) : '') + '</div>';
 
     if (q.kind === 'choice') {
       h += '<div class="q-stem">' + U.esc(q.stem) + '</div><div class="opts">';
@@ -245,7 +265,7 @@
     }
     h += '</div>';
 
-    h += '<div class="row mt-16"><a class="btn" href="#/exam">返回试卷列表</a>' +
+    h += '<div class="row mt-16"><a class="btn" href="' + listHref(r.kind) + '">返回试卷列表</a>' +
       '<a class="btn btn-ghost" href="#/review">去错题本</a>' +
       '<a class="btn btn-ghost" href="#/stats">看成绩趋势</a></div>';
 
@@ -281,7 +301,7 @@
     });
 
     h += '<div class="row mt-16"><button class="btn" data-act="commit-case">提交自评得分</button>' +
-      '<a class="btn btn-ghost" href="#/exam">放弃本次成绩</a></div>';
+      '<a class="btn btn-ghost" href="' + listHref(sess.paper.kind) + '">放弃本次成绩</a></div>';
     h += '</div>';
     return h;
   }
@@ -302,7 +322,7 @@
     });
     h += '</tbody></table></div>';
 
-    h += '<div class="row mt-16"><a class="btn" href="#/exam">返回试卷列表</a><a class="btn btn-ghost" href="#/stats">看成绩趋势</a></div>';
+    h += '<div class="row mt-16"><a class="btn" href="' + listHref(r.kind) + '">返回试卷列表</a><a class="btn btn-ghost" href="#/stats">看成绩趋势</a></div>';
     return h;
   }
 
@@ -440,17 +460,34 @@
 
   /* ---------------- 路由 ---------------- */
   var examView = {
-    title: '模拟考试',
-    sub: '模拟考试固定节奏：上午卷 75 题 / 120 分钟，下午卷 5 题自评；两科都需 ≥45 分',
+    title: function (params) {
+      if (!params || !params.p) return '测评与考试';
+      var paper = EXAMS.index[params.p];
+      if (!paper) return '测评与考试';
+      return paper.kind === 'stage' ? '阶段测评' : '模拟考试';
+    },
+    sub: function (params) {
+      if (!params || !params.p) {
+        return currentListTab(params) === 'stages'
+          ? '每阶段结束做一次，检验该阶段掌握情况；交卷给出模块得分与达标判定'
+          : '上午卷 75 题 / 120 分钟，下午卷 5 题自评；固定节奏与查漏补缺';
+      }
+      var paper = EXAMS.index[params.p];
+      if (!paper) return '未找到试卷，可返回列表重新选择';
+      if (paper.kind === 'stage') return '限时完成，交卷后给出模块得分与达标判定';
+      if (paper.paper === 'afternoon') return '5 道案例题 / 120 分钟 / 75 分，交卷后对照参考答案自评';
+      return '75 题 / 120 分钟 / 75 分，两科连考中的第一科';
+    },
     render: function (params) {
+      params = params || {};
       if (!params.p) {
         sess = null;
-        return renderList('mocks');
+        return renderList(currentListTab(params));
       }
       var paper = EXAMS.index[params.p];
       if (!paper) {
         sess = null;
-        return RK.ui.empty('未找到试卷：' + params.p) + renderList('mocks');
+        return RK.ui.empty('未找到试卷：' + params.p) + renderList(currentListTab(params));
       }
       if (!sess || sess.paper.id !== paper.id) {
         startSession(paper);
@@ -548,13 +585,19 @@
 
   RK.router.add('exam', examView);
 
-  /* 阶段测评独立页：只列 4 套阶段测评，模拟考试与下午卷在「模拟考试」页。
-     #/assessment?p=stage-1 这类历史/深链同样复用考试视图，标题与菜单高亮留在阶段测评。 */
+  /* 历史深链 #/assessment 保留：落到合并页的阶段测评标签，并高亮「测评与考试」菜单。
+     计划页与总览页仍在用 #/assessment?p=stage-x，不能直接删路由。 */
   RK.router.add('assessment', {
-    title: '阶段测评',
-    sub: '每阶段一次，检验该阶段掌握度；模拟考试与下午卷在「模拟考试」页',
+    navRoute: 'exam',
+    title: function (params) {
+      return params && params.p ? examView.title(params) : '测评与考试';
+    },
+    sub: function (params) {
+      return examView.sub({ p: params && params.p, tab: 'stages' });
+    },
     render: function (params) {
-      if (params && params.p) return examView.render(params);
+      params = params || {};
+      if (params.p) return examView.render({ p: params.p, tab: 'stages' });
       sess = null;
       return renderList('stages');
     },

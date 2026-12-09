@@ -624,7 +624,9 @@
     h += '<span class="badge" style="background:' + (t ? t.color : '#666') + ';color:#fff">' + U.esc(t ? t.short : q.type) + '</span>';
     h += '<span class="badge badge-plain">' + U.esc(q.topic || '') + '</span>';
     h += diffBadge(diffOf(q));
-    h += '<span class="spacer"></span><span class="q-index">' + q.id + '</span></div>';
+    h += '<span class="spacer"></span><span class="q-index">' + q.id + '</span>';
+    if (RK.favorites) h += RK.favorites.buttons(q.id);
+    h += '</div>';
 
     h += '<h2 style="font-size:17px;margin-bottom:10px">' + U.esc(questionTitle(q)) + '</h2>';
     h += '<div class="q-stem" style="font-size:14px">' + U.esc(questionStem(q)).replace(/\n/g, '<br>') + '</div>';

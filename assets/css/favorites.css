@@ -1,0 +1,60 @@
+/* 收藏 / 重点模块专用样式（零依赖，沿用 main.css 主题变量） */
+.fav-page { padding: 20px; }
+
+.fav-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: var(--text-2);
+  font-size: 13.5px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.fav-summary b { color: var(--primary); font-size: 16px; margin: 0 3px; }
+
+.fav-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+.fav-toolbar .dim { margin-left: 6px; font-size: 12.5px; }
+.fav-module { margin-left: auto; font-size: 12.5px; color: var(--text-2); }
+.fav-module select {
+  margin-left: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.fav-actions { display: inline-flex; gap: 6px; margin-right: 8px; }
+.fav-toggle.is-on { border-color: var(--warn); color: var(--warn); background: var(--warn-weak); }
+
+.fav-list { display: flex; flex-direction: column; gap: 10px; }
+.fav-row { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); overflow: hidden; }
+.fav-row-head { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; }
+.fav-row-main { flex: 1; min-width: 0; }
+.fav-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.badge-warn { color: var(--warn); background: var(--warn-weak); }
+.fav-row-title { font-size: 14px; color: var(--text); line-height: 1.55; }
+.fav-row-id { margin-top: 4px; font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+.fav-row-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+
+.fav-detail { padding: 14px; border-top: 1px dashed var(--border-strong); background: var(--surface); }
+.fav-stem { font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+.fav-opts { margin: 8px 0; padding-left: 24px; line-height: 1.8; font-size: 13.5px; }
+.fav-opt-key { font-family: var(--mono); color: var(--primary); margin-right: 4px; }
+.fav-blanks { margin: 8px 0; padding-left: 22px; line-height: 1.8; font-size: 13px; color: var(--text-2); }
+.fav-answer { margin-top: 10px; color: var(--success); font-size: 13px; }
+.fav-explain { margin-top: 6px; color: var(--text-2); font-size: 13px; line-height: 1.7; }
+.fav-jump { margin-top: 10px; }
+
+@media (max-width: 720px) {
+  .fav-row-head { flex-direction: column; }
+  .fav-row-actions { justify-content: flex-start; }
+  .fav-module { margin-left: 0; }
+}

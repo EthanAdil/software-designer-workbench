@@ -36,6 +36,10 @@
       "module": "software-engineering",
       "topic": "数据流图",
       "kind": "case",
+      "figures": [
+        { "src": "assets/img/real/2022-11-af/q1-fig1-1.webp", "alt": "图 1-1 计量检定云端软件上下文数据流图，含 E1~E4", "caption": "图 1-1 上下文数据流图" },
+        { "src": "assets/img/real/2022-11-af/q1-fig1-2.webp", "alt": "图 1-2 计量检定云端软件 0 层数据流图，含 P1~P6、D1~D5", "caption": "图 1-2 0 层数据流图" }
+      ],
       "stem": "试题一（共 15 分）\n阅读下列说明和数据流图，回答问题 1 至问题 4。\n【说明】开发计量检定云端软件：数据接收（充电监测数据、计量数据、心跳数据并分别存储）、基础数据维护、数据分析（误差分析、查询统计）、充电桩检定（记录检定结果与时间）、异常告警、检定信息获取（供第三方服务查询）。采用结构化方法得到图 1-1 上下文数据流图与图 1-2 的 0 层数据流图（图见原卷）。\n【问题 1】（4 分）用说明中的词语给出图 1-1 中实体 E1~E4 的名称。\n【问题 2】（5 分）用说明中的词语给出图 1-2 中数据存储 D1~D5 的名称。\n【问题 3】（4 分）根据说明和图中术语，补充图 1-2 中缺失的数据流及其起点和终点。\n【问题 4】（2 分）根据说明，给出“充电监测与计量数据”数据流的组成。",
       "blanks": [
         { "id": "q1-1", "label": "问题 1 · E1~E4", "answerText": "E1 计量装置；E2 管理员；E3 计量检测人员；E4 第三方服务" },
@@ -57,6 +61,9 @@
       "module": "database",
       "topic": "数据库设计",
       "kind": "case",
+      "figures": [
+        { "src": "assets/img/real/2022-11-af/q2-fig2-1.webp", "alt": "图 2-1 营销公司业务管理系统实体联系图", "caption": "图 2-1 实体联系图" }
+      ],
       "stem": "试题二（共 15 分）\n阅读下列说明，回答问题 1 至问题 3。\n【说明】营销公司业务管理系统数据库设计：分公司（编号、名称、地址、电话，编号唯一；每个分公司多家专卖店）；专卖店（店号、名称、店长、分公司编号、地址、电话；每店一名店长、店长只负责一店；每店多名职员）；职员（职员号、姓名、专卖店号、岗位、电话、薪资）。\n【逻辑结构设计】分公司（分公司编号，分公司名，地址，电话）；专卖店（专卖店号，专卖店名，（a），地址，电话）；职员（职员号，职员名，（b），岗位，电话，薪资）。\n【问题 1】（6 分）图 2-1 缺少三个联系，补充联系及联系类型。\n【问题 2】（6 分）补（a）（b）属性；给出专卖店主键（c）/外键（d）、职员主键（e）/外键（f）。\n【问题 3】（3 分）每位职员至少填一位紧急联系人（姓名、关系、电话），给出新增实体（g）、联系类型（h）及关系模式。",
       "blanks": [
         { "id": "q2-1", "label": "问题 1 · 三个联系", "answerText": "联系 1 分公司和专卖店 1:*（一对多）；联系 2 专卖店和店长 1:1；联系 3 专卖店和职员 1:*（一对多）" },
@@ -77,6 +84,11 @@
       "module": "oo-uml",
       "topic": "UML 建模 · 设计模式",
       "kind": "case",
+      "figures": [
+        { "src": "assets/img/real/2022-11-af/q3-fig3-1.webp", "alt": "图 3-1 温度控制模块界面，标注 FahrenheitEditBox、TemperatureBar 等控件", "caption": "图 3-1 温度控制模块界面" },
+        { "src": "assets/img/real/2022-11-af/q3-fig3-2.webp", "alt": "图 3-2 温度控制用例图，含 U1~U4 与 include 关系", "caption": "图 3-2 用例图" },
+        { "src": "assets/img/real/2022-11-af/q3-fig3-3.webp", "alt": "图 3-3 温度控制类图，含 C1~C8", "caption": "图 3-3 类图" }
+      ],
       "stem": "试题三（共 15 分）\n阅读下列说明和 UML 图，回答问题 1 至问题 3。\n【说明】温度控制模块界面提供华氏度与摄氏度两种单位，输入一种单位自动换算另一种；Raise/Lower 按钮改变温度值；温度计随数值同步变化。采用面向对象方法得到图 3-2 用例图和图 3-3 类图（图见原卷）。\n【问题 1】（6 分）给出 U1~U4 对应用例名。\n【问题 2】（5 分）给出 C1~C8 对应类名（使用图 3-1 中词汇）。\n【问题 3】（4 分）改造为任意计量单位换算的通用 GUI，应增加哪种设计模式？说明原因（不超过 50 字）。",
       "blanks": [
         { "id": "q3-1", "label": "问题 1 · U1~U4", "answerText": "U1 显示温度；U2 显示华氏度；U3 温度计显示；U4 单位换算" },
@@ -117,6 +129,9 @@
       "module": "programming-language",
       "topic": "外观模式 · C++",
       "kind": "case",
+      "figures": [
+        { "src": "assets/img/real/2022-11-af/q5-fig5-1.webp", "alt": "图 5-1 外观模式类图，Patient、Disposer、Facade 及子类", "caption": "图 5-1 类图" }
+      ],
       "stem": "试题五（共 15 分）\n阅读下列说明和 C++ 代码，将应填入（n）处的字句写出。\n【说明】Facade（外观）模式为多个复杂子系统提供一致接口。以医院为例，患者需完成挂号、门诊、取药，设置接待员代患者完成这些步骤，患者只与接待员交互。类图见图 5-1（见原卷）。\n【C++ 代码节选】class Patient{ public: （1）; }; class Disposer{ public: （2）; }; class Facade{ private: Patient *patient; public: Facade(Patient *patient); void dispose(){ registry->dispose(patient); doctor->dispose(patient); pharmacy->dispose(patient); } }; main 中 Patient *patient = （3）; （4） f = （5）; （6）;\n【问题】填充（1）~（6）。",
       "blanks": [
         { "id": "q5-1", "label": "(1)~(2)", "answerText": "(1) virtual string getName() = 0；(2) virtual void dispose(Patient * patient) = 0" },
@@ -137,6 +152,9 @@
       "module": "programming-language",
       "topic": "外观模式 · Java",
       "kind": "case",
+      "figures": [
+        { "src": "assets/img/real/2022-11-af/q6-fig6-1.webp", "alt": "图 6-1 外观模式类图，Patient、Disposer、Facade 及子类", "caption": "图 6-1 类图" }
+      ],
       "stem": "试题六（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】同试题五，使用外观模式简化患者就医流程。类图见图 6-1（见原卷）。\n【Java 代码节选】interface Patient{ （1）; } interface Disposer{ （2）; } class Facade{ private Patient patient; void dispose(){ registry.dispose(patient); doctor.dispose(patient); pharmacy.dispose(patient); } } main 中 Patient patient = （3）; （4） f = （5）; （6）;\n【问题】填充（1）~（6）。",
       "blanks": [
         { "id": "q6-1", "label": "(1)~(2)", "answerText": "(1) String getName()；(2) void dispose(Patient patient)" },

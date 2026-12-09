@@ -15,6 +15,7 @@
     },
 
     counters: function (s) {
+      if (!s.list.length) return '';
       var answered = Object.keys(s.picked).length;
       var rate = answered ? s.correct / answered : null;
       return '<span class="mono">第 ' + Math.min(s.idx + 1, s.list.length) + ' / ' + s.list.length + ' 题</span>' +
@@ -22,6 +23,31 @@
         '<span class="badge badge-ok">正确 ' + s.correct + '</span>' +
         '<span class="badge badge-bad">错误 ' + s.wrong + '</span>' +
         '<span class="badge badge-plain">正确率 ' + (rate === null ? '—' : U.pct(rate)) + '</span>';
+    },
+
+    /* 从会话队列移除指定题：其余题的作答下标同步左移，正确 / 错误计数重算，
+     * 供错题重做会话「移出错题本」后原地跳过该题；题目本身已由调用方从错题本删除 */
+    drop: function (s, idx) {
+      if (!s || !s.list || idx < 0 || idx >= s.list.length) return false;
+      s.list.splice(idx, 1);
+      if (s.trace) s.trace.splice(idx, 1);
+      var picked = {};
+      s.correct = 0;
+      s.wrong = 0;
+      Object.keys(s.picked).forEach(function (key) {
+        var i = Number(key);
+        if (i === idx) return;
+        var at = i > idx ? i - 1 : i;
+        picked[at] = s.picked[key];
+        var q = s.list[at];
+        if (!q) return;
+        if (RK.answer ? RK.answer.isRight(q, s.picked[key]) : (s.picked[key] === q.answer)) s.correct += 1;
+        else s.wrong += 1;
+      });
+      s.picked = picked;
+      if (s.idx >= s.list.length) s.idx = s.list.length - 1;
+      if (s.idx < 0) s.idx = 0;
+      return true;
     },
 
     toolbar: function (s) {

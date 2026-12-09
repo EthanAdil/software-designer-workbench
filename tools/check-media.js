@@ -49,6 +49,41 @@ DIRS.forEach(dir => {
   });
 });
 
+/* 2) 下午案例题：题干提到图号必须有对应 figures，且图号与 caption/alt 对应 */
+const { createSandbox, load, jsFiles } = require('./vm-sandbox');
+const sb = createSandbox(false);
+load(sb, [
+  'assets/js/core.js', 'assets/js/data-syllabus.js', 'assets/js/data-plan.js',
+  'assets/js/data-exams.js', 'assets/js/data-real.js'
+].concat(jsFiles('assets/js/bank'), jsFiles('assets/js/real')));
+const FIG_RE = /图\s*(\d+[-–—]\d+)/g;
+let caseFigs = 0;
+(sb.window.RK.real.questions || []).forEach(q => {
+  if (q.paperType !== 'afternoon' || q.kind !== 'case') return;
+  const stem = String(q.stem || '');
+  const nums = [];
+  let m;
+  FIG_RE.lastIndex = 0;
+  while ((m = FIG_RE.exec(stem)) !== null) {
+    if (nums.indexOf(m[1]) < 0) nums.push(m[1]);
+  }
+  if (!nums.length) return;
+  caseFigs += 1;
+  const figs = q.figures || [];
+  if (!figs.length) {
+    errors.push(q.id + '：题干提到图 ' + nums.join('、') + ' 但 figures 为空');
+    return;
+  }
+  nums.forEach(function (n) {
+    var hit = figs.some(function (f) {
+      var s = [f.caption, f.alt, f.src].join(' ');
+      return s.indexOf('图 ' + n) >= 0 || s.indexOf('图' + n) >= 0;
+    });
+    if (!hit) errors.push(q.id + '：图 ' + n + ' 无对应配图（caption/alt 未标注图号）');
+  });
+});
+console.log('下午案例配图检查：' + caseFigs + ' 题含图号');
+
 console.log('媒体引用：' + refs + ' 处，去重文件合计 ' + (total / 1024 / 1024).toFixed(2) + ' MB');
 if (total > MAX_TOTAL) errors.push('媒体总量超过 ' + Math.round(MAX_TOTAL / 1024 / 1024) + ' MB');
 

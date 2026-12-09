@@ -5,17 +5,6 @@
   var U = RK.U;
   var LETTERS = U.letters;
 
-  /* 导出/速记表字段：与 docs/05-错题周次归档 的前五列保持一致，后面是自动附带的元信息 */
-  var CSV_COLUMNS = ['题号', '题目', '我的答案', '正确答案', '错因', '一句话结论', '模块', '考点', '错误次数', '状态', '最近错误时间'];
-  var TEMPLATE_COLUMNS = ['题号', '题目', '我的答案', '正确答案', '错因', '一句话结论'];
-  var TEMPLATE_EXAMPLE = ['CS-001', '8 位补码的表示范围', 'B（-127 ~ +127）', 'A（-128 ~ +127）', '公式记错',
-    '补码负端比正端多一个 -2^(n-1)：先写 -2^(n-1) ~ 2^(n-1)-1，再代入 n=8'];
-
-  /* CSV 单元格统一加引号并转义，避免逗号、引号、换行破坏列 */
-  function csvCell(v) {
-    return '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"';
-  }
-
   /* 导出文件统一走 Blob → 临时链接 → 自动回收 */
   function downloadBlob(text, mime, filename) {
     var blob = new Blob([text], { type: mime });
@@ -42,18 +31,6 @@
     return { opts: opts, answerIdx: answerIdx, pickedIdx: pickedIdx };
   }
 
-  function optionText(q, order, idx, text) {
-    /* 有作答时保存的文本就优先用它，选项重排后仍能显示当时选的内容 */
-    if (text !== undefined && text !== null && text !== '') {
-      var letter = (idx === undefined || idx === null || idx < 0) ? '' : LETTERS[idx] + '. ';
-      return letter + text;
-    }
-    if (idx === undefined || idx === null || idx < 0) return '';
-    var opt = q.options[order ? order[idx] : idx];
-    if (opt === undefined) return '';
-    return LETTERS[idx] + '. ' + opt;
-  }
-
   /* 每题的错因下拉 + 一句话结论输入；值直接落在 wrong 记录上 */
   function noteRow(qid, info) {
     var cause = info.cause || '';
@@ -75,6 +52,70 @@
 
   /* ---------------- 真题错题：错因整理、三态复习、统计 ---------------- */
   var realFilter = { stage: 'all', cause: 'all' };
+
+  /* ---------------- 错题列表分页：状态仅本次会话，随切页 / 切条数即时重渲染 ---------------- */
+  var PAGE_SIZES = [10, 20, 40, 100];
+  var pageState = {
+    real: { size: 20, page: 1 },
+    mockTodo: { size: 20, page: 1 },
+    mockDone: { size: 20, page: 1 }
+  };
+
+  /* 校正页码：数据变少或条数变大后落到最后一页，空数据时回到第 1 页 */
+  function pageSlice(key, total) {
+    var st = pageState[key] || (pageState[key] = { size: 20, page: 1 });
+    var size = PAGE_SIZES.indexOf(st.size) >= 0 ? st.size : 20;
+    var pages = Math.max(1, Math.ceil(total / size));
+    var page = Math.min(pages, Math.max(1, Math.round(st.page) || 1));
+    st.size = size;
+    st.page = page;
+    return {
+      size: size, page: page, pages: pages, total: total,
+      start: (page - 1) * size, end: Math.min(total, page * size)
+    };
+  }
+
+  /* 页码窗口：最多显示 7 个位置，跨越较多页时用省略号收拢 */
+  function pageNums(page, pages) {
+    if (pages <= 7) {
+      var all = [];
+      for (var i = 1; i <= pages; i++) all.push(i);
+      return all;
+    }
+    var out = [1];
+    var lo = Math.max(2, page - 1);
+    var hi = Math.min(pages - 1, page + 1);
+    if (lo > 2) out.push('…');
+    for (var j = lo; j <= hi; j++) out.push(j);
+    if (hi < pages - 1) out.push('…');
+    out.push(pages);
+    return out;
+  }
+
+  function pagerHtml(key, total, name) {
+    if (!total) return '';
+    var p = pageSlice(key, total);
+    var sizes = PAGE_SIZES.map(function (n) {
+      return '<button type="button" class="seg-btn' + (p.size === n ? ' is-on' : '') +
+        '" data-pg-key="' + key + '" data-pg-size="' + n + '">' + n + '</button>';
+    }).join('');
+    var nums = pageNums(p.page, p.pages).map(function (n) {
+      if (n === '…') return '<span class="pager-gap">…</span>';
+      return '<button type="button" class="pager-page' + (n === p.page ? ' is-on' : '') +
+        '" data-pg-key="' + key + '" data-pg-page="' + n + '"' +
+        (n === p.page ? ' aria-current="page"' : '') + '>' + n + '</button>';
+    }).join('');
+    return '<div class="pager" data-pager="' + key + '">' +
+      '<div class="pager-main"><span class="pager-label">' + U.esc(name) + '</span>' +
+      '<span class="dim">每页</span><div class="seg seg-pg">' + sizes + '</div><span class="dim">条</span>' +
+      '<div class="pager-nav">' +
+      '<button type="button" class="btn btn-sm btn-ghost" data-pg-key="' + key + '" data-pg-step="-1"' +
+      (p.page <= 1 ? ' disabled' : '') + '>上一页</button>' + nums +
+      '<button type="button" class="btn btn-sm btn-ghost" data-pg-key="' + key + '" data-pg-step="1"' +
+      (p.page >= p.pages ? ' disabled' : '') + '>下一页</button></div></div>' +
+      '<div class="pager-status dim">共 ' + p.total + ' 条 · 当前 ' + (p.start + 1) + '–' + p.end +
+      ' 条 · 第 ' + p.page + ' / ' + p.pages + ' 页</div></div>';
+  }
 
   /* 真题错题的错因下拉 + 自由结论，附按错因自动生成的结论建议 */
   function realNoteRow(qid, info) {
@@ -122,6 +163,62 @@
     return h + '</div>';
   }
 
+  /* ---------------- 已掌握回刷：规则、提醒与进度 ---------------- */
+  function brushKpi(label, value, small) {
+    return '<div class="kpi"><span class="kpi-label">' + U.esc(label) + '</span>' +
+      '<span class="kpi-value">' + value + (small ? ' <small>' + U.esc(small) + '</small>' : '') + '</span></div>';
+  }
+
+  function brushInfo(w) {
+    if (!w) return '';
+    var n = Number(w.brushCount) || 0;
+    var last = w.lastBrush === 'right' ? '答对' : (w.lastBrush === 'wrong' ? '答错' : '未回刷');
+    var when = w.lastBrushTs ? U.fmtDateTime(w.lastBrushTs) : '';
+    var due = Number(w.brushDueTs) || 0;
+    return '回刷 ' + n + ' 次 · 最近 ' + last + (when ? '（' + when + '）' : '') +
+      ' · 下次 ' + (due ? U.fmtDateTime(due) : '未排期');
+  }
+
+  function renderBrushCard() {
+    var st = RK.brush.stats();
+    var rule = st.rule;
+    var progress = st.mastered ? (st.mastered - st.due) / st.mastered : 0;
+    var h = '<div class="card mt-16" id="brush-card"><div class="card-head"><h2>已掌握题目回刷</h2>' +
+      '<span class="hint">规则：rk_sd_review_brush · 回刷记录随错题一起备份</span></div>' +
+      '<p class="dim" style="font-size:12.5px;line-height:1.75">已掌握不等于永久记住。按规则把已掌握题重新放回复习队列：答错立即退回未掌握，答对恢复已掌握并顺延下次回刷；遗忘曲线阶梯为 1 / 2 / 4 / 7 / 15 / 30 天。</p>' +
+      '<details class="mt-8" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px">' +
+      '<summary style="cursor:pointer;font-size:13px;font-weight:600">回刷规则说明（触发 / 频率 / 筛选排序 / 完成 / 状态）</summary>' +
+      '<div class="dim" style="font-size:12.5px;line-height:1.85;margin-top:10px">' +
+      '<div><strong>触发条件</strong>：只有进入「已掌握」状态的错题会进入回刷池——真题为三态中的「已掌握」，自编题为「已掌握」标记。手动模式下全部已掌握题随时可回刷；固定间隔与遗忘曲线模式下，只有到期（下次回刷时间 ≤ 当前）或从未排期的旧记录才进入待回刷，未到期的跳过。入口为本卡下方两个回刷按钮，练习首页也显示待回刷数与入口。</div>' +
+      '<div><strong>回刷频率</strong>：手动触发不排期，完全由你点按钮发起；固定间隔默认 7 天，可在上方改成 1–365 天，每次答对后按该天数顺延；遗忘曲线按 1 / 2 / 4 / 7 / 15 / 30 天六阶，首次标记已掌握排第 1 阶（1 天），答对逐级升阶至最高 30 天，答错清零重来。</div>' +
+      '<div><strong>错题筛选与排序</strong>：先按已掌握过滤，再按到期时间过滤（手动模式跳过到期判断）；真题与自编题分池，分别由「回刷已掌握真题」「回刷已掌握自编题」进入。队列按下次回刷时间升序排列，最早到期的排在最前，无排期旧记录视为 0 同样优先。</div>' +
+      '<div><strong>完成判定</strong>：答完队列最后一题并点「完成」才结算本轮会话；每题作答即时写回错题记录（回刷次数、最近结果、正确率）。会话小结显示已答题数 / 总题数与正确率；巩固进度按 (已掌握 − 待回刷) / 已掌握 计算，手动模式不显示进度条。</div>' +
+      '<div><strong>状态流转</strong>：答对保留已掌握状态并按规则顺延下次回刷；答错立即退回未掌握（真题回「待复习」、自编取消已掌握），同时清空排期与曲线阶数，下次重新掌握时从第 1 阶开始。错题本内也可手动标记已掌握或重新加入复习，效果与答对 / 答错一致，且保留原错因与一句话结论。</div>' +
+      '</div></details>' +
+      '<div class="row-wrap mt-8" style="gap:8px"><span class="dim" style="font-size:12.5px">回刷规则</span>' +
+      '<div class="seg" id="brush-mode">';
+    [['manual', '手动触发'], ['interval', '固定间隔'], ['curve', '遗忘曲线']].forEach(function (pair) {
+      h += '<button type="button" class="seg-btn' + (rule.mode === pair[0] ? ' is-on' : '') +
+        '" data-brush-mode="' + pair[0] + '">' + pair[1] + '</button>';
+    });
+    h += '</div><label class="note-field"><span class="note-label">间隔天数</span>' +
+      '<input type="number" min="1" max="365" step="1" data-brush-days value="' + rule.days + '"' +
+      (rule.mode === 'interval' ? '' : ' disabled') + ' /></label></div>';
+    h += '<div class="grid grid-4 mt-16">' +
+      brushKpi('已掌握合计', st.mastered, '题') +
+      brushKpi('待回刷', st.due, '题') +
+      brushKpi('累计回刷', st.count, '次') +
+      brushKpi('回刷正确率', st.rate === null ? '—' : U.pct(st.rate)) + '</div>';
+    h += '<div class="dim mt-8" style="font-size:12px">真题：已掌握 ' + st.real.mastered + ' / 待回刷 ' + st.real.due +
+      ' · 自编：已掌握 ' + st.mock.mastered + ' / 待回刷 ' + st.mock.due +
+      (rule.mode === 'manual' ? ' · 手动模式下全部已掌握题均可随时回刷' : ' · 已排期巩固进度 ' + U.pct(progress)) + '</div>';
+    if (rule.mode !== 'manual') h += RK.ui.bar(progress);
+    h += '<div class="row-wrap mt-8">' +
+      '<a class="btn btn-sm btn-soft" href="#/real?b=1">回刷已掌握真题（' + st.real.due + '）</a>' +
+      '<a class="btn btn-sm btn-ghost" href="#/practice?b=1">回刷已掌握自编题（' + st.mock.due + '）</a></div>';
+    return h + '</div>';
+  }
+
   /* 错因筛选：自定义下拉，触发器与弹层同宽，复用工作台 token（原生 select 弹层无法定制） */
   function causeSelectHtml(realStats) {
     var values = ['all'].concat(RK.CAUSES);
@@ -141,118 +238,6 @@
     return h + '</div></div>';
   }
 
-  function copyText(text, okMsg) {
-    /* 先用同步 execCommand，file:// 与旧浏览器也能立刻给出反馈；失败再试剪贴板 API */
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    if (ok) { RK.toast(okMsg); return; }
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { RK.toast(okMsg); },
-        function () { RK.toast('复制失败，请手动选中表格文本'); });
-    } else {
-      RK.toast('复制失败，请手动选中表格文本');
-    }
-  }
-
-  /* 导出期间禁用按钮并显示进度，避免连点导出两份 */
-  function withLoading(btn, busyText, done) {
-    if (!btn || btn.getAttribute('data-busy') === '1') return;
-    var old = btn.textContent;
-    btn.setAttribute('data-busy', '1');
-    btn.disabled = true;
-    btn.textContent = busyText;
-    setTimeout(function () {
-      try { done(); } finally {
-        btn.textContent = old;
-        btn.disabled = false;
-        btn.removeAttribute('data-busy');
-      }
-    }, 260);
-  }
-
-  function exportRows() {
-    var wrong = RK.record.wrongAll();
-    var ids = Object.keys(wrong).sort(function (a, b) {
-      var ra = wrong[a].resolved ? 1 : 0;
-      var rb = wrong[b].resolved ? 1 : 0;
-      if (ra !== rb) return ra - rb;          /* 待攻克在前 */
-      return (wrong[b].ts || 0) - (wrong[a].ts || 0); /* 组内最近错误优先 */
-    });
-    var rows = [];
-    ids.forEach(function (id) {
-      var q = RK.getQuestion(id);
-      var info = wrong[id];
-      if (!q) return;
-      var order = (info.order && info.order.length === q.options.length) ? info.order : null;
-      var answerIdx = order ? order.indexOf(q.answer) : q.answer;
-      rows.push([
-        q.id,
-        q.stem,
-        optionText(q, order, info.choice, info.choiceText),
-        optionText(q, order, answerIdx),
-        info.cause || '未归因',
-        info.conclusion || '未填写',
-        RK.moduleName(q.module),
-        q.topic || '',
-        info.count || 0,
-        info.resolved ? '已掌握' : '待攻克',
-        info.ts ? U.fmtDateTime(info.ts) : ''
-      ]);
-    });
-    return rows;
-  }
-
-  function exportCsv() {
-    var rows = exportRows();
-    if (!rows.length) {
-      RK.toast('当前没有可导出的错题');
-      return;
-    }
-    var lines = [CSV_COLUMNS.map(csvCell).join(',')];
-    rows.forEach(function (r) { lines.push(r.map(csvCell).join(',')); });
-    var content = '\uFEFF' + lines.join('\r\n');   /* BOM：Excel 直接识别 UTF-8 中文 */
-    downloadBlob(content, 'text/csv;charset=utf-8', '错题本-' + U.today() + '.csv');
-    RK.toast('已导出 ' + rows.length + ' 题（CSV，UTF-8）');
-  }
-
-  function openTemplate() {
-    var head = TEMPLATE_COLUMNS.map(function (c) { return '<th>' + U.esc(c) + '</th>'; }).join('');
-    var example = TEMPLATE_EXAMPLE.map(function (c) { return '<td>' + U.esc(c) + '</td>'; }).join('');
-    var html =
-      '<p class="dim" style="font-size:12.5px;margin:0 0 10px">' +
-      '一题一行，只写题干关键词；错因从标签中选一个；一句话结论写成下次可执行的动作。' +
-      '示例行仅说明写法，复制后可删除。</p>' +
-      '<div class="tpl-table"><table class="table"><thead><tr>' + head + '</tr></thead>' +
-      '<tbody><tr>' + example + '</tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>' +
-      '<div class="dim mt-8" style="font-size:12px">导出的 CSV 与上表列一致，另附模块、考点、错误次数、状态、最近错误时间。</div>' +
-      '<div class="row-wrap mt-16"><a class="btn btn-sm btn-ghost" href="' +
-      encodeURI('docs/05-错题周次归档.html') + '" target="_blank" rel="noopener">打开错题周次归档</a>' +
-      '<span class="dim" style="font-size:12px">复制后可直接粘贴到 Excel / WPS</span></div>';
-    RK.modal({
-      title: '错题速记表',
-      html: html,
-      okText: '复制表头',
-      cancelText: '关闭',
-      onMount: function (mask) {
-        var box = mask.querySelector('.modal');
-        if (box) box.classList.add('modal-wide');
-      },
-      onOk: function () {
-        copyText(TEMPLATE_COLUMNS.join('\t') + '\n' + TEMPLATE_EXAMPLE.join('\t'), '已复制表头与示例');
-        return false;   /* 保持弹层打开，方便继续粘贴或查看 */
-      }
-    });
-    RK.toast('速记表已加载');
-  }
-
   /* ---------------- 导出备份：版本、分类与结构说明 ----------------
    * v1（旧备份）：仅 exportedAt + answers / wrong / exams / tasks，继续兼容导入。
    * v2：新增 _meta（format / version / mode / categories / schema），根字段按需包含 11 类；
@@ -266,7 +251,7 @@
       desc: '题号 → { right, wrong, last, ts }：累计答对/答错次数、最近是否答对、时间戳',
       read: function () { return RK.record.answersAll(); } },
     { key: 'wrong', label: '自编错题（含错因/结论）', store: 'wrong', type: 'object',
-      desc: '题号 → { count, choice, choiceText, order, resolved, cause, conclusion, ts }；cause / conclusion 即用户笔记',
+      desc: '题号 → { count, choice, choiceText, order, resolved, cause, conclusion, ts, brushCount, brushRight, lastBrush, lastBrushTs, brushLevel, brushDueTs }；后六项为回刷记录',
       read: function () { return RK.record.wrongAll(); } },
     { key: 'exams', label: '成绩记录', store: 'exams', type: 'array',
       desc: '数组，每次测评/模拟考试一条：{ paperId, name, kind, score, total, passScore, ts, usedSec, byModule }；byModule 为 [{ key, total, right }]，旧记录可能没有',
@@ -281,7 +266,7 @@
       desc: '真题 id → { right, wrong, last, ts }，与自编作答相互独立',
       read: function () { return RK.realRecord.answersAll(); } },
     { key: 'realWrong', label: '真题错题（含复习状态）', store: 'real_wrong', type: 'object',
-      desc: '真题 id → { count, choice, choiceText, order, resolved, stage, cause, conclusion, reviewTs, ts }；stage 为 todo / doing / done',
+      desc: '真题 id → { count, choice, choiceText, order, resolved, stage, cause, conclusion, reviewTs, ts, brushCount, brushRight, lastBrush, lastBrushTs, brushLevel, brushDueTs }；stage 为 todo / doing / done，后六项为回刷记录',
       read: function () { return RK.realRecord.wrongAll(); } },
     { key: 'realScores', label: '真题成绩记录', store: 'real_scores', type: 'array',
       desc: '数组，每次真题练习一条：{ id, ts, mode, paperKey, filter, total, answered, correct, rate, score, usedSec, byModule }；usedSec 为会话创建到完成的秒数',
@@ -294,7 +279,22 @@
       read: function () { return RK.store.get('practice_sel', {}); } },
     { key: 'afternoonAnswers', label: '下午题作答', store: 'afternoon_answers', type: 'object',
       desc: '题号 → { id, ts, qid, title, type, typeKey, difficulty, score, max, rate, answers }；answers 为逐问作答文本，同题保留最近一次',
-      read: function () { return RK.store.get('afternoon_answers', {}); } }
+      read: function () { return RK.store.get('afternoon_answers', {}); } },
+    { key: 'afternoonRealAnswers', label: '下午真题作答', store: 'afternoon_real_answers', type: 'array',
+      desc: '数组，每次下午真题作答一条：{ id, ts, paperKey, paperLabel, count, answered, items }；items 为逐题逐空文本，不判分',
+      read: function () { return RK.afternoonRealRecord.answersAll(); } },
+    { key: 'afternoonRealScores', label: '下午真题录入分数', store: 'afternoon_real_scores', type: 'array',
+      desc: '数组：{ recordId, ts, score, updatedTs }；recordId 关联下午真题作答记录，score 为 0~75 本人录入分',
+      read: function () { return RK.afternoonRealRecord.scoresAll(); } },
+    { key: 'favorites', label: '题目收藏', store: 'favorites', type: 'array',
+      desc: '数组：[{ id, ts }]，题目 id 与收藏时间戳；与重点标记相互独立',
+      read: function () { return RK.favorites ? RK.favorites.favAll() : []; } },
+    { key: 'stars', label: '重点标记', store: 'stars', type: 'array',
+      desc: '数组：[{ id, ts }]，题目 id 与重点标记时间戳；与收藏相互独立',
+      read: function () { return RK.favorites ? RK.favorites.starAll() : []; } },
+    { key: 'brushRule', label: '已掌握回刷规则', store: 'review_brush', type: 'object',
+      desc: '{ mode, days }：mode 为 manual / interval / curve，days 为固定间隔天数；每题回刷次数与最近结果随两类错题记录一起导出',
+      read: function () { return RK.brush.rule(); } }
   ];
 
   function isPlainObject(v) {
@@ -489,12 +489,13 @@
   }
 
   /* 标签维度独立统计：真题读 rk_sd_real_wrong，模拟题读 rk_sd_wrong。
-   * 五个维度共用同一组分母（本标签错题数），切换标签只换数据源，不改口径，故两组可直接对比。
+   * 五个维度共用同一组分母（本标签有效错题数）；题号已不在题库的孤儿记录不计入，
+   * 保证统计与列表一致；切换标签只换数据源，不改口径，故两组可直接对比。
    * 时间维度基于每题最后一次答错时间 ts，是存量结构视角，不是逐次新增趋势。
    */
   function reviewStatsData(kind) {
     var isReal = kind === 'real';
-    var wrong = isReal ? RK.realRecord.wrongAll() : RK.record.wrongAll();
+    var wrong = isReal ? RK.realRecord.validWrongAll() : RK.record.validWrongAll();
     var ids = Object.keys(wrong);
     var causes = {}, modules = {}, status = {};
     var tiers = [0, 0, 0];
@@ -609,14 +610,17 @@
     title: '错题本',
     sub: '真题 / 模拟题分类浏览：真题错题重点管理（错因 + 建议 + 三态复习），模拟题错题沿用原流程',
     render: function () {
-      var wrong = RK.record.wrongAll();
+      /* 只读取题库中仍存在的错题：题库删改后的孤儿记录全部隐藏，
+       * 使 KPI、统计卡与列表共用同一分母，清空后同步归零 */
+      var wrong = RK.record.validWrongAll();
       var ids = Object.keys(wrong);
       var unresolved = ids.filter(function (id) { return !wrong[id].resolved; });
       var resolved = ids.filter(function (id) { return wrong[id].resolved; });
-      var realWrong = RK.realRecord.wrongAll();
+      var realWrong = RK.realRecord.validWrongAll();
       var realStats = RK.realRecord.stats();
 
       var h = renderReviewTabs();
+      h += renderBrushCard();
 
       /* ---------- 标签页一：真题错题（置顶、独立存储、重点管理） ---------- */
       h += '<section id="review-panel-real" role="tabpanel" aria-label="真题错题"' +
@@ -647,26 +651,34 @@
       }
       h += '</div>';
 
-      var realGroups = {};
+      var realList = [];
+      var realTotals = {};
       Object.keys(realWrong).forEach(function (id) {
         var q = RK.real.get(id);
         if (!q) return;
         var st = RK.real.stageOf(realWrong[id]);
         if (realFilter.stage !== 'all' && st !== realFilter.stage) return;
         if (realFilter.cause !== 'all' && (realWrong[id].cause || '未归因') !== realFilter.cause) return;
-        (realGroups[q.module] = realGroups[q.module] || []).push({ q: q, info: realWrong[id], stage: st });
+        realList.push({ q: q, info: realWrong[id], stage: st });
+        realTotals[q.module] = (realTotals[q.module] || 0) + 1;
       });
-      var realShown = Object.keys(realGroups).reduce(function (n, k) { return n + realGroups[k].length; }, 0);
+      var realShown = realList.length;
+      var realPage = pageSlice('real', realShown);
 
       if (!realStats.total) {
         h += RK.ui.empty('暂无真题错题。到「真题题库」做一套卷，答错的题会自动收录到这里。');
       } else if (!realShown) {
         h += RK.ui.empty('当前筛选没有匹配题目，点「清空筛选」查看全部。');
       } else {
+        h += pagerHtml('real', realShown, '真题错题');
+        var realGroups = {};
+        realList.slice(realPage.start, realPage.end).forEach(function (item) {
+          (realGroups[item.q.module] = realGroups[item.q.module] || []).push(item);
+        });
         Object.keys(realGroups).forEach(function (key) {
           var list = realGroups[key];
           h += '<div class="point-block"><h4><i class="dot" style="background:' + RK.moduleColor(key) + '"></i> ' +
-            U.esc(RK.moduleName(key)) + '（' + list.length + '）</h4>';
+            U.esc(RK.moduleName(key)) + '（本页 ' + list.length + ' / 共 ' + realTotals[key] + '）</h4>';
           list.forEach(function (item) {
             var q = item.q;
             var info = item.info;
@@ -684,6 +696,7 @@
               '<span class="badge ' + (info.cause ? 'badge-warn' : 'badge-plain') + '" data-cause-badge>' +
               U.esc(info.cause || '未归因') + '</span></summary>' +
               '<div class="q-stem mt-8" style="font-size:13.5px">' + U.esc(q.stem) + '</div>' +
+              (RK.favorites ? RK.favorites.buttons(q.id) : '') +
               RK.media.renderBlocks(q) +
               '<div class="row-wrap mt-8 tag-row">' +
               '<span class="badge badge-plain">' + U.esc(RK.moduleName(q.module)) + '</span>' +
@@ -707,6 +720,7 @@
               '<div class="ex-source">解析来源：' + U.esc(ex.source) + '</div></div>';
             h += realNoteRow(q.id, info);
             h += stageRow(q.id, item.stage);
+            h += '<div class="dim mt-8" style="font-size:12px">' + U.esc(brushInfo(info)) + '</div>';
             h += '<div class="row mt-8"><a class="btn btn-sm btn-ghost" href="#/real?q=' + encodeURIComponent(q.id) + '">单题重做</a>' +
               '<a class="btn btn-sm btn-ghost" href="#/knowledge?m=' + encodeURIComponent(q.module) + '">看该模块要点</a>' +
               '<button class="btn btn-sm btn-ghost" data-remove-real="' + U.esc(q.id) + '">移除</button></div>';
@@ -714,6 +728,7 @@
           });
           h += '</div>';
         });
+        h += pagerHtml('real', realShown, '真题错题');
       }
       h += '</div>';
       h += renderReviewStats('real');
@@ -737,37 +752,43 @@
       if (!ids.length) {
         h += '<div class="card mt-16">' + RK.ui.empty('模拟题错题本还是空的。先去刷题或做一套模拟考试，答错的题会自动收录。') +
           '<div class="row-wrap center mt-16" style="justify-content:center"><a class="btn" href="#/practice">去刷题</a>' +
-          '<button class="btn btn-ghost" type="button" data-act="template">打开速记表</button>' +
-          '<button class="btn btn-ghost" type="button" data-act="export-csv" disabled title="暂无模拟题错题可导出">导出 CSV</button>' +
+          '<a class="btn btn-ghost" href="' + encodeURI('docs/05-错题周次归档.html') +
+          '" target="_blank" rel="noopener">打开错题周次归档</a>' +
           '</div></div>';
         h += renderReviewStats('mock') + '</section>';
         return h;
       }
 
-      var groups = {};
-      unresolved.concat(resolved).forEach(function (id) {
+      var todoList = [];
+      var todoTotals = {};
+      unresolved.forEach(function (id) {
         var q = RK.getQuestion(id);
         if (!q) return;
-        var key = q.module;
-        (groups[key] = groups[key] || []).push({ q: q, info: wrong[id], resolved: wrong[id].resolved });
+        todoList.push({ q: q, info: wrong[id] });
+        todoTotals[q.module] = (todoTotals[q.module] || 0) + 1;
       });
+      var todoPage = pageSlice('mockTodo', todoList.length);
 
       h += '<div class="card mt-16"><div class="card-head"><h2>自编待攻克清单</h2>' +
         '<div class="row-wrap" style="justify-content:flex-end">' +
         '<a class="btn btn-sm btn-soft" href="#/practice?w=1">全部重做</a>' +
-        '<button class="btn btn-sm btn-ghost" type="button" data-act="template">打开速记表</button>' +
-        '<button class="btn btn-sm btn-ghost" type="button" data-act="export-csv" ' +
-        'title="导出全部错题为 CSV：题号、题目、我的答案、正确答案、错因、一句话结论、模块、考点、错误次数、状态、最近错误时间">导出 CSV</button>' +
+        '<a class="btn btn-sm btn-ghost" href="' + encodeURI('docs/05-错题周次归档.html') +
+        '" target="_blank" rel="noopener">打开错题周次归档</a>' +
         '</div></div>';
-      if (!unresolved.length) {
+      if (!todoList.length) {
         h += RK.ui.empty('自编待攻克清单已清空，保持住');
+      } else {
+        h += pagerHtml('mockTodo', todoList.length, '自编待攻克');
       }
 
-      Object.keys(groups).forEach(function (key) {
-        var list = groups[key].filter(function (x) { return !x.resolved; });
-        if (!list.length) return;
+      var todoGroups = {};
+      todoList.slice(todoPage.start, todoPage.end).forEach(function (item) {
+        (todoGroups[item.q.module] = todoGroups[item.q.module] || []).push(item);
+      });
+      Object.keys(todoGroups).forEach(function (key) {
+        var list = todoGroups[key];
         h += '<div class="point-block"><h4><i class="dot" style="background:' + RK.moduleColor(key) + '"></i> ' +
-          U.esc(RK.moduleName(key)) + '（' + list.length + '）</h4>';
+          U.esc(RK.moduleName(key)) + '（本页 ' + list.length + ' / 共 ' + todoTotals[key] + '）</h4>';
         list.forEach(function (item) {
           var q = item.q;
           var info = item.info;
@@ -781,6 +802,7 @@
             '<span class="badge ' + (info.cause ? 'badge-warn' : 'badge-plain') + '" data-cause-badge>' +
             U.esc(info.cause || '未归因') + '</span></summary>' +
             '<div class="q-stem mt-8" style="font-size:13.5px">' + U.esc(q.stem) + '</div>' +
+            (RK.favorites ? RK.favorites.buttons(q.id) : '') +
             RK.media.renderBlocks(q) +
             '<div class="opts">';
           opts.forEach(function (opt, i) {
@@ -792,24 +814,37 @@
           h += '</div>';
           h += '<div class="explain"><div class="ex-title ok">正确答案 ' + LETTERS[answerIdx] + '</div>' + U.esc(q.explanation) + '</div>';
           h += noteRow(q.id, info);
+          h += '<div class="dim mt-8" style="font-size:12px">' + U.esc(brushInfo(info)) + '</div>';
           h += '<div class="row mt-8"><a class="btn btn-sm btn-ghost" href="#/knowledge?m=' + q.module + '">看该模块要点</a>' +
+            '<button class="btn btn-sm btn-ghost" data-master="' + U.esc(q.id) + '">标记已掌握</button>' +
             '<button class="btn btn-sm btn-ghost" data-remove="' + q.id + '">移除</button></div>';
           h += '</details>';
         });
         h += '</div>';
       });
+      if (todoList.length) h += pagerHtml('mockTodo', todoList.length, '自编待攻克');
       h += '</div>';
 
-      if (resolved.length) {
+      var doneList = [];
+      resolved.forEach(function (id) {
+        var q = RK.getQuestion(id);
+        if (q) doneList.push({ q: q, info: wrong[id] });
+      });
+      var donePage = pageSlice('mockDone', doneList.length);
+
+      if (doneList.length) {
         h += '<div class="card mt-16"><div class="card-head"><h2>自编已掌握</h2>' +
           '<span class="hint">答对后自动标记，可再次移除</span></div>';
-        resolved.forEach(function (id) {
-          var q = RK.getQuestion(id);
-          if (!q) return;
+        h += pagerHtml('mockDone', doneList.length, '自编已掌握');
+        doneList.slice(donePage.start, donePage.end).forEach(function (item) {
+          var q = item.q;
           h += '<div class="task"><span class="task-text">' + U.esc(q.stem.slice(0, 60)) + '… <span class="dim">(' + q.id + ')</span></span>' +
             '<span class="badge badge-ok">已掌握</span>' +
+            '<span class="dim mono" style="font-size:11.5px">' + U.esc(brushInfo(item.info)) + '</span>' +
+            '<button class="btn btn-sm btn-ghost" data-unmaster="' + U.esc(q.id) + '">重新加入复习</button>' +
             '<button class="btn btn-sm btn-ghost" data-remove="' + q.id + '">移除</button></div>';
         });
+        h += pagerHtml('mockDone', doneList.length, '自编已掌握');
         h += '</div>';
       }
       h += renderReviewStats('mock') + '</section>';
@@ -855,6 +890,24 @@
       document.addEventListener('keydown', onKeyDown);
 
       el.addEventListener('click', function (e) {
+        /* 分页：每页条数 / 页码 / 上一页下一页，切条数回到第 1 页 */
+        var pg = e.target.closest('[data-pg-size], [data-pg-page], [data-pg-step]');
+        if (pg) {
+          var key = pg.getAttribute('data-pg-key');
+          var ps = pageState[key];
+          if (!ps) return;
+          if (pg.hasAttribute('data-pg-size')) {
+            ps.size = Number(pg.getAttribute('data-pg-size')) || 20;
+            ps.page = 1;
+          } else if (pg.hasAttribute('data-pg-page')) {
+            ps.page = Number(pg.getAttribute('data-pg-page')) || 1;
+          } else {
+            ps.page += Number(pg.getAttribute('data-pg-step')) || 0;
+          }
+          RK.router.render();
+          return;
+        }
+
         /* 错因自定义下拉：展开 / 收起 */
         var toggle = e.target.closest('[data-cause-toggle]');
         if (toggle) {
@@ -867,6 +920,7 @@
         var causeOpt = e.target.closest('[data-cause-value]');
         if (causeOpt) {
           realFilter.cause = causeOpt.getAttribute('data-cause-value') || 'all';
+          pageState.real.page = 1;
           RK.router.render();
           return;
         }
@@ -875,12 +929,14 @@
         var fs = e.target.closest('[data-filter-stage]');
         if (fs) {
           realFilter.stage = fs.getAttribute('data-filter-stage');
+          pageState.real.page = 1;
           RK.router.render();
           return;
         }
         if (e.target.closest('[data-filter-reset]')) {
           realFilter.stage = 'all';
           realFilter.cause = 'all';
+          pageState.real.page = 1;
           RK.router.render();
           return;
         }
@@ -905,18 +961,33 @@
           return;
         }
 
-        /* 工具栏：打开速记表 / 导出 CSV，先进入按钮加载态再做动作 */
-        var actBtn = e.target.closest('[data-act]');
-        if (actBtn) {
-          var act = actBtn.getAttribute('data-act');
-          if (act === 'template') {
-            withLoading(actBtn, '加载中…', openTemplate);
-            return;
+        /* 回刷规则切换：保存后立即重算到期与统计 */
+        var bm = e.target.closest('[data-brush-mode]');
+        if (bm) {
+          var mode = bm.getAttribute('data-brush-mode');
+          var dayInput = el.querySelector('[data-brush-days]');
+          RK.brush.setRule(mode, dayInput && dayInput.value);
+          RK.toast('回刷规则：' + RK.brush.modeLabel(mode));
+          RK.router.render();
+          return;
+        }
+
+        /* 自编题：手动标记已掌握 / 重新加入复习队列 */
+        var mb = e.target.closest('[data-master]');
+        if (mb) {
+          if (RK.record.setMastered(mb.getAttribute('data-master'), true)) {
+            RK.toast('已标记为已掌握，并加入回刷队列');
+            RK.router.render();
           }
-          if (act === 'export-csv') {
-            withLoading(actBtn, '导出中…', exportCsv);
-            return;
+          return;
+        }
+        var ub = e.target.closest('[data-unmaster]');
+        if (ub) {
+          if (RK.record.setMastered(ub.getAttribute('data-unmaster'), false)) {
+            RK.toast('已退回待攻克，重新加入复习队列');
+            RK.router.render();
           }
+          return;
         }
 
         var btn = e.target.closest('[data-remove]');
@@ -928,6 +999,20 @@
 
       /* 错因 / 结论：change 时落库，不打断输入 */
       el.addEventListener('change', function (e) {
+        var bd = e.target.closest('[data-brush-days]');
+        if (bd) {
+          var rule = RK.brush.rule();
+          var n = Number(bd.value);
+          if (!n || n < 1 || n > 365 || Math.round(n) !== n) {
+            RK.toast('间隔天数需为 1—365 的整数');
+            bd.value = rule.days;
+            return;
+          }
+          RK.brush.setRule(rule.mode, n);
+          RK.toast('固定间隔：' + RK.brush.rule().days + ' 天');
+          RK.router.render();
+          return;
+        }
         var field = e.target.closest('[data-note]');
         if (!field) return;
         var qid = field.getAttribute('data-qid');
@@ -1775,7 +1860,7 @@
     var out = [];
     (list || []).forEach(function (r) {
       (r.items || []).forEach(function (it) {
-        var q = RK.qIndex[it.id];
+        var q = RK.statQuestion(it);
         if (!q) return;
         out.push({ id: it.id, q: q, ok: !!it.ok, ts: r.ts, rec: r });
       });
@@ -1794,7 +1879,7 @@
       if (psFilter.modes.length && psFilter.modes.indexOf(r.mode) < 0) return false;
       if (psFilter.kinds.length || psFilter.modules.length) {
         var hit = (r.items || []).some(function (it) {
-          var q = RK.qIndex[it.id];
+          var q = RK.statQuestion(it);
           if (!q) return false;
           if (psFilter.kinds.length && psFilter.kinds.indexOf(q.kind || 'choice') < 0) return false;
           if (psFilter.modules.length && psFilter.modules.indexOf(q.module) < 0) return false;
@@ -2152,7 +2237,7 @@
       var rate = r.answered ? r.correct / r.answered : null;
       var byMod = {};
       (r.items || []).forEach(function (it) {
-        var q = RK.qIndex[it.id];
+        var q = RK.statQuestion(it);
         if (!q) return;
         var row = byMod[q.module] || (byMod[q.module] = { key: q.module, total: 0, right: 0 });
         row.total += 1;
@@ -2184,7 +2269,7 @@
       if (unFilter.kinds.length) {
         if (!r.detail) return false;
         var hit = (r.raw.items || []).some(function (it) {
-          var q = RK.qIndex[it.id];
+          var q = RK.statQuestion(it);
           return q && unFilter.kinds.indexOf(q.kind || 'choice') >= 0;
         });
         if (!hit) return false;
@@ -2218,7 +2303,7 @@
     list.forEach(function (r) {
       if (!r.detail) return;
       (r.raw.items || []).forEach(function (it) {
-        var q = RK.qIndex[it.id];
+        var q = RK.statQuestion(it);
         if (!q) return;
         var k = q.module + '|' + (q.topic || '未标注考点');
         var row = byTopic[k] || (byTopic[k] = { key: k, module: q.module, topic: q.topic || '未标注考点', total: 0, right: 0 });
@@ -2434,12 +2519,49 @@
   /* URL 参数 tab 可指定页签，便于从其他页面直达；无参数时沿用页内状态 */
   function resolveTab(params) {
     var tab = params && params.tab;
-    return (tab === 'real' || tab === 'practice' || tab === 'mock' || tab === 'unified') ? tab : statsTab;
+    return (tab === 'real' || tab === 'afternoonReal' || tab === 'practice' || tab === 'mock' || tab === 'unified') ? tab : statsTab;
+  }
+
+  /* 下午真题成绩：作答记录与分数按 recordId 关联，独立统计，不混入其他成绩来源 */
+  function renderAfternoonRealStats() {
+    var st = RK.afternoonRealRecord.stats();
+    var rows = RK.afternoonRealRecord.rows();
+    var h = '<section class="card"><div class="card-head"><h2>下午真题分析</h2>' +
+      '<span class="hint">考试式作答仅记录文本，不自动判分；分数由本人按作答记录 ID 录入</span></div>';
+    h += '<div class="grid grid-3">' +
+      '<div class="kpi"><span class="kpi-label">作答次数</span><span class="kpi-value">' + st.attempts + '</span></div>' +
+      '<div class="kpi"><span class="kpi-label">已录分</span><span class="kpi-value">' + st.scored + ' <small>次</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">平均 / 最高</span><span class="kpi-value">' +
+      (st.avg === null ? '—' : st.avg + ' / ' + st.best) + ' <small>/ 75</small></span></div></div>';
+    h += '<div class="dim mt-8" style="font-size:12px">取数口径：仅下午真题作答记录与本人录入分数；不混入上午真题 real_scores、自编下午题 afternoon_scores 与模考 exams。</div>';
+    h += '</section>';
+
+    h += '<div class="card mt-16"><div class="card-head"><h2>作答记录与分数录入</h2>' +
+      '<span class="hint">分数 0~75，可填 0.5；重复录入覆盖同一记录</span></div>';
+    if (!rows.length) {
+      h += '<div class="empty">还没有下午真题作答记录。到「真题题库 → 下午卷」按考试方式完成一套后，会在此生成记录。</div></div>';
+      return h;
+    }
+    h += '<table class="table"><thead><tr><th>记录 ID</th><th>套卷</th><th>作答时间</th><th>大题 / 已作答</th><th>分数</th><th>录入</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr><td class="mono" style="font-size:11.5px">' + U.esc(r.id) + '</td>' +
+        '<td>' + U.esc(r.paperLabel || r.paperKey || '—') + '</td>' +
+        '<td class="mono">' + U.fmtDateTime(r.ts) + '</td>' +
+        '<td class="mono">' + r.answered + ' / ' + r.count + '</td>' +
+        '<td class="mono"><strong>' + (r.score === null ? '—' : r.score) + '</strong></td>' +
+        '<td><div class="row" style="gap:6px"><input type="number" min="0" max="75" step="0.5" ' +
+        'value="' + (r.score === null ? '' : r.score) + '" placeholder="0~75" ' +
+        'data-af-real-score="' + U.esc(r.id) + '" style="width:88px" />' +
+        '<button type="button" class="btn btn-sm" data-act="af-real-score-save" data-id="' + U.esc(r.id) + '">保存</button></div></td></tr>';
+    });
+    h += '</tbody></table></div>';
+    return h;
   }
 
   function renderStatsTabs(tab) {
     var tabs = [
       { key: 'real', label: '真题分析' },
+      { key: 'afternoonReal', label: '下午真题分析' },
       { key: 'practice', label: '练习分析' },
       { key: 'mock', label: '模拟题分析' },
       { key: 'unified', label: '综合视图' }
@@ -2461,7 +2583,8 @@
       var tab = resolveTab(params);
       var h = renderStatsTabs(tab);
       h += tab === 'real' ? renderRealStats() :
-        tab === 'practice' ? renderPracticeStats() :
+        tab === 'afternoonReal' ? renderAfternoonRealStats() :
+          tab === 'practice' ? renderPracticeStats() :
           tab === 'mock' ? renderMockStats() : renderUnifiedStats();
 
       h += '<section class="stats-common">' +
@@ -2552,6 +2675,7 @@
       });
 
       if (tab === 'real') mountRealStats(el);
+      else if (tab === 'afternoonReal') { /* 分数录入在下方统一 click 委托处理，无图表 */ }
       else if (tab === 'practice') mountPracticeStats(el);
       else if (tab === 'mock') mountMockStats(el);
       else mountUnifiedStats(el);
@@ -2589,6 +2713,18 @@
         if (!btn) return;
         var act = btn.getAttribute('data-act');
 
+        if (act === 'af-real-score-save') {
+          var id = btn.getAttribute('data-id');
+          var input = el.querySelector('[data-af-real-score="' + id + '"]');
+          var raw = input ? String(input.value || '') : '';
+          if (!raw.trim()) { RK.toast('请先填写分数'); return; }
+          var saved = RK.afternoonRealRecord.setScore(id, raw);
+          if (!saved) { RK.toast('分数需为 0~75'); return; }
+          RK.toast('已保存 ' + saved.score + ' 分');
+          RK.router.render();
+          return;
+        }
+
         if (act === 'import') {
           var fileInput = el.querySelector('#import-file');
           if (fileInput) fileInput.click();
@@ -2612,7 +2748,7 @@
         if (act === 'clear') {
           RK.modal({
             title: '确认清空全部记录？',
-            html: '<p class="muted">将删除计划打卡、错题本、作答统计与成绩记录，且无法恢复。建议先导出备份。</p>',
+            html: '<p class="muted">将删除计划打卡、错题本、作答统计、成绩记录、题目收藏与重点标记，且无法恢复。建议先导出备份。</p>',
             okText: '确认清空',
             onOk: function () {
               RK.record.clearAll();
