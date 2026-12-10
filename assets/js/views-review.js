@@ -478,7 +478,7 @@
   /* 错题本标签：复用成绩分析 stats-tabs 样式；两个面板常驻 DOM，切换只改可见性 */
   function renderReviewTabs() {
     var realOn = reviewTab === 'real';
-    return '<div class="stats-tabs" role="tablist" aria-label="错题本分类">' +
+    return '<div class="stats-tabs mt-16" role="tablist" aria-label="错题本分类">' +
       '<button type="button" class="stats-tab' + (realOn ? ' active' : '') +
       '" data-review-tab="real" role="tab" aria-selected="' + realOn +
       '" aria-controls="review-panel-real">真题错题</button>' +
@@ -619,8 +619,8 @@
       var realWrong = RK.realRecord.validWrongAll();
       var realStats = RK.realRecord.stats();
 
-      var h = renderReviewTabs();
-      h += renderBrushCard();
+      var h = renderBrushCard();
+      h += renderReviewTabs();
 
       /* ---------- 标签页一：真题错题（置顶、独立存储、重点管理） ---------- */
       h += '<section id="review-panel-real" role="tabpanel" aria-label="真题错题"' +
