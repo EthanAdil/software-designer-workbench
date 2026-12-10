@@ -16,8 +16,8 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 31,
-    "absent": "第 11~14、28~30、33~37、38~55、59~60、62~64、67~75 题（共 44 题）：其中第 11、33~37、39、41~45、48~52、54、59~60、62~64、67、69~75 题（31 题）原由 rkpass 逐题页补入，经核对该卷为旧题拼装，已整批移除；其余第 12~14、28~30、38、40、46~47、53、55、68 题公开来源仍仅有答案关键词、缺图题面或错卷，维持缺口。恢复缺口待可核对原卷。",
+    "included": 37,
+    "absent": "第 11~14、28~30、33、40~55、59~60、62~64、67~75 题（共 38 题）：其中第 11、33~37、39、41~45、48~52、54、59~60、62~64、67、69~75 题（31 题）原由 rkpass 逐题页补入，经核对该卷为旧题拼装，已整批移除；其余第 12~14、28~30、38、40、46~47、53、55、68 题公开来源仍仅有答案关键词、缺图题面或错卷，维持缺口。恢复缺口待可核对原卷。",
     "excluded": "rkpass（软考在线）2025 下卷为旧题拼装（第 43 题＝2018 下第 3 题、第 41 题＝2019 上第 66 题、第 44 题＝2019 上第 59 题、第 33 题＝2011 下第 33 题），已移除由其补入的 31 题；恢复缺口待可核对原卷。希赛网页面仅显示第 1~8 题；第 9~10 题取自公众号同源回忆题；答案表题号错位，仅按题面语义可对齐者补入，其余题号不猜题。",
     "source": "https://www.educity.cn/ccbp/5437189.html",
     "sourceLabel": "希赛网 / 希赛架构师公众号（考生回忆版·待核对）",
@@ -335,6 +335,72 @@
       "answerSource": "同源解析（单源·待核对）", "answerSourceUrl": "https://m.educity.cn/tiku/60492635.html",
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
       "note": "单源·待核对；来源 URL https://m.educity.cn/tiku/60492635.html；题面与四选项取自希赛网题库考生回忆版逐题页，答案取自同站 2025 下半年基础知识真题答案表第 27 项“从H的根结点到权值0.08和0.10对应的叶结点路径长度相同”；逐题页本身隐藏答案，属于同站跨页对齐，答案表题号与逐题页未直接对应，待核对；不提升 verified。"
+    },
+    {
+      "id": "ZR-2025-11-034", "paper": "2025-11", "no": 34,
+      "module": "software-engineering", "topic": "内聚类型",
+      "stem": "以下内聚类型中，内聚程度最高的是（34）。",
+      "options": ["逻辑内聚", "时间内聚", "功能内聚", "通信内聚"],
+      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "单源·待核对（人人文库）", "sourceUrl": "https://m.renrendoc.com/paper/534560599.html",
+      "answerSource": "同页答案与解析（单源·待核对）", "answerSourceUrl": "https://m.renrendoc.com/paper/534560599.html",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
+      "note": "2026-12-10 联网补入；题面、四选项与答案取自人人文库《2025年下半年（软件设计师）基础知识真题+答案》第 34 题，单源·待核对，不提升 verified。"
+    },
+    {
+      "id": "ZR-2025-11-035", "paper": "2025-11", "no": 35,
+      "module": "software-engineering", "topic": "耦合类型",
+      "stem": "以下耦合类型中，耦合程度最低的是（35）。",
+      "options": ["数据耦合", "控制耦合", "公共耦合", "内容耦合"],
+      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "单源·待核对（人人文库）", "sourceUrl": "https://m.renrendoc.com/paper/534560599.html",
+      "answerSource": "同页答案与解析（单源·待核对）", "answerSourceUrl": "https://m.renrendoc.com/paper/534560599.html",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
+      "note": "2026-12-10 联网补入；同源题面与答案，单源·待核对。"
+    },
+    {
+      "id": "ZR-2025-11-036", "paper": "2025-11", "no": 36,
+      "module": "software-engineering", "topic": "黑盒测试",
+      "stem": "以下测试方法中，属于黑盒测试的是（36）。",
+      "options": ["语句覆盖", "判定覆盖", "边界值分析", "路径覆盖"],
+      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "单源·待核对（人人文库）", "sourceUrl": "https://m.renrendoc.com/paper/534560599.html",
+      "answerSource": "同页答案与解析（单源·待核对）", "answerSourceUrl": "https://m.renrendoc.com/paper/534560599.html",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
+      "note": "2026-12-10 联网补入；同源题面与答案，单源·待核对。"
+    },
+    {
+      "id": "ZR-2025-11-037", "paper": "2025-11", "no": 37,
+      "module": "software-engineering", "topic": "确认测试",
+      "stem": "检查软件产品是否符合需求定义的测试阶段是（37）。",
+      "options": ["单元测试", "集成测试", "确认测试", "系统测试"],
+      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "单源·待核对（人人文库）", "sourceUrl": "https://m.renrendoc.com/paper/534560599.html",
+      "answerSource": "同页答案与解析（单源·待核对）", "answerSourceUrl": "https://m.renrendoc.com/paper/534560599.html",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
+      "note": "2026-12-10 联网补入；同源题面与答案，单源·待核对。"
+    },
+    {
+      "id": "ZR-2025-11-038", "paper": "2025-11", "no": 38,
+      "module": "software-engineering", "topic": "关键路径",
+      "stem": "某软件项目的活动图如下，顶点表示项目里程碑，边表示活动，边上的数字表示活动持续时间（天）：A→B(3)、A→C(2)、B→D(5)、C→D(3)、D→E(2)、D→F(3)、E→G(4)、F→G(5)。该项目的关键路径长度为（38）天。",
+      "options": ["14", "15", "16", "17"],
+      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "单源·待核对（人人文库）", "sourceUrl": "https://m.renrendoc.com/paper/534560599.html",
+      "answerSource": "同页答案与解析（单源·待核对）", "answerSourceUrl": "https://m.renrendoc.com/paper/534560599.html",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
+      "note": "2026-12-10 联网补入；题面含活动图文字化边表，答案同源；单源·待核对。"
+    },
+    {
+      "id": "ZR-2025-11-039", "paper": "2025-11", "no": 39,
+      "module": "software-engineering", "topic": "松弛时间",
+      "stem": "使用第 38 题的活动图，活动 E 的松弛时间为（39）天。",
+      "options": ["0", "1", "2", "3"],
+      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "source": "单源·待核对（人人文库）", "sourceUrl": "https://m.renrendoc.com/paper/534560599.html",
+      "answerSource": "同页答案与解析（单源·待核对）", "answerSourceUrl": "https://m.renrendoc.com/paper/534560599.html",
+      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
+      "note": "2026-12-10 联网补入；题面与第 38 题共用活动图，答案同源；单源·待核对。"
     }
   ]);
 })(window.RK);

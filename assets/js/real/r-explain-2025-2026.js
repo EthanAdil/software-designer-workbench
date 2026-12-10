@@ -585,6 +585,12 @@
       pitfalls: "把 service 层混入三层架构；忽略前文已列三层名称。",
       source: "https://www.rkpass.cn/tk_timu/6_1018_75_xuanze.html",
       selfComposed: true
-    }
+    },
+    'ZR-2025-11-034': { answer: '功能内聚（C）', idea: '内聚按模块内部元素联系紧密程度分级，单一功能最高。', derivation: '功能内聚要求模块所有元素共同完成一个单一功能；顺序、通信、过程、时间、逻辑、偶然依次更弱。', points: '内聚等级：功能>顺序>通信>过程>时间>逻辑>偶然。', pitfalls: '通信内聚关注同一数据结构，不是最高。', source: 'https://m.renrendoc.com/paper/534560599.html' },
+    'ZR-2025-11-035': { answer: '数据耦合（A）', idea: '耦合按模块间依赖强度分级，仅传简单数据最弱。', derivation: '数据耦合只通过参数传递简单数据；控制耦合传控制信息，公共耦合共享全局区，内容耦合直接访问内部。', points: '耦合等级：数据<标记<控制<外部<公共<内容。', pitfalls: '数据耦合最低，内容耦合最高。', source: 'https://m.renrendoc.com/paper/534560599.html' },
+    'ZR-2025-11-036': { answer: '边界值分析（C）', idea: '黑盒只看输入输出，不关注内部路径。', derivation: '边界值分析、等价类划分、错误推测与因果图是典型黑盒方法；语句/判定/路径覆盖均属白盒。', points: '黑盒 vs 白盒测试方法分类。', pitfalls: '判定覆盖和路径覆盖都不是黑盒。', source: 'https://m.renrendoc.com/paper/534560599.html' },
+    'ZR-2025-11-037': { answer: '确认测试（C）', idea: '确认测试验证软件功能与性能是否符合需求定义。', derivation: '单元测试查模块实现，集成测试查接口，确认测试对照需求规格，系统测试结合软硬件整体环境。', points: '测试层次与验证对象。', pitfalls: '系统测试不是直接对照需求定义的确认阶段。', source: 'https://m.renrendoc.com/paper/534560599.html' },
+    'ZR-2025-11-038': { answer: '16 天（C）', idea: '关键路径是活动网中最长路径。', derivation: '路径 A-B-D-F-G = 3+5+3+5=16，长于 A-B-D-E-G=14、A-C-D-F-G=13、A-C-D-E-G=11。', points: '关键路径计算：逐路径求时长取最大。', pitfalls: '不要只比较单条分支；需枚举全部路径。', source: 'https://m.renrendoc.com/paper/534560599.html' },
+    'ZR-2025-11-039': { answer: '2 天（C）', idea: '松弛时间=最晚开始-最早开始。', derivation: 'E 最早开始为 D 完成时刻 8，最早完成 10；G 最迟需在 16 时刻完成，故 E 最迟开始 10，松弛 10-8=2。', points: '松弛时间计算与关键路径联动。', pitfalls: '以项目总工期 16 为基准，不是以 14 为基准。', source: 'https://m.renrendoc.com/paper/534560599.html' },
   });
 })(window.RK);
