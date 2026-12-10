@@ -73,7 +73,8 @@
     {
       "id": "ZR-2019-05-AF-05", "paper": "2019-05-af", "no": 5,
       "module": "programming-language", "topic": "策略模式 · Java", "kind": "case",
-      "stem": "试题五（共 15 分）\n某汽车竞速游戏需模拟长轮胎和短轮胎急刹车的不同痕迹，并支持后续扩展，采用策略（Strategy）模式，类图见原卷。\n【Java 代码节选】interface BrakeBehavior{ public （1）; } class LongWheelBrake/ShortWheelBrake implements BrakeBehavior{ public void stop(){...} } abstract class Car{ protected （2） wheel; public void brake(){ （3）; } } class ShortWheelCar extends Car{ public ShortWheelCar(BrakeBehavior behavior){ （4）; } } main 中 car1.（5）;\n【问题】填（1）~（5）。",
+      "stem": "试题五（共 15 分）\n某汽车竞速游戏需模拟长轮胎和短轮胎急刹车的不同痕迹，并支持后续扩展，采用策略（Strategy）模式，类图如下。\n【Java 代码节选】interface BrakeBehavior{ public （1）; } class LongWheelBrake/ShortWheelBrake implements BrakeBehavior{ public void stop(){...} } abstract class Car{ protected （2） wheel; public void brake(){ （3）; } } class ShortWheelCar extends Car{ public ShortWheelCar(BrakeBehavior behavior){ （4）; } } main 中 car1.（5）;\n【问题】填（1）~（5）。",
+      "figures": [{"src": "assets/img/real/2019-05-af/q5-class.webp", "alt": "策略模式类图：Car 聚合 BrakeBehavior，派生 ShortWheelCar、LongWheelCar；BrakeBehavior 派生 LongWheelBrake、ShortWheelBrake", "caption": "图 5-1 类图（2019 年上半年下午试卷原图）"}],
       "blanks": [
         { "id": "q5-1", "label": "(1)~(5)", "answerText": "(1) void stop()；(2) BrakeBehavior；(3) wheel.stop()；(4) wheel = behavior；(5) brake()" }
       ],

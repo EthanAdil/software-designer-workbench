@@ -107,7 +107,8 @@
       "module": "programming-language",
       "topic": "策略模式 · Java",
       "kind": "case",
-      "stem": "试题五（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】类 Interval 表示由上下界定义的区间，要求用不同格式显示，采用策略模式；具体类图见原卷（标注更新中）。\n【Java 代码节选】interface PrintStrategy{ public （1）; } class Intervals{ public void printInterval(PrintStrategy pr){ （2）; } } class PrintIntervalsComma/Dots/Line implements PrintStrategy{ public void doPrint(Interval val){...} } public static PrintStrategy getStrategy(TYPE type){ switch(type){ case COMMA: （3）; break; case DOTS: （4）; break; case LINE: （5）; } }\n【问题】填（1）~（5）。",
+      "stem": "试题五（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】类 Interval 表示由上下界定义的区间，要求用不同格式显示，采用策略模式；类图如下（原卷标注“更新中”，按代码结构重绘）。\n【Java 代码节选】interface PrintStrategy{ public （1）; } class Intervals{ public void printInterval(PrintStrategy pr){ （2）; } } class PrintIntervalsComma/Dots/Line implements PrintStrategy{ public void doPrint(Interval val){...} } public static PrintStrategy getStrategy(TYPE type){ switch(type){ case COMMA: （3）; break; case DOTS: （4）; break; case LINE: （5）; } }\n【问题】填（1）~（5）。",
+      "figures": [{"src": "assets/img/real/2023-05-af/q5-strategy-class.webp", "alt": "策略模式类图：Intervals 持有 PrintStrategy 接口，三个 PrintIntervalsXxx 实现类", "caption": "图 5-1 类图（原卷标注更新中，按代码结构重绘）"}],
       "blanks": [
         { "id": "q5-1", "label": "(1)~(2)", "answerText": "(1) void doPrint(Interval val)（或 abstract void doPrint(Interval val)）；(2) pr.doPrint(this)" },
         { "id": "q5-2", "label": "(3)~(5)", "answerText": "(3) st = new PrintIntervalsComma()；(4) st = new PrintIntervalsDots()；(5) st = new PrintIntervalsLine()" }
@@ -126,7 +127,8 @@
       "module": "programming-language",
       "topic": "策略模式 · C++",
       "kind": "case",
-      "stem": "试题六（共 15 分）\n阅读下列说明和 C++ 代码，将应填入（n）处的字句写出。\n【说明】同试题五，用策略模式实现区间不同格式显示，类图见原卷（标注更新中）。\n【问题】填（1）~（5）。",
+      "stem": "试题六（共 15 分）\n阅读下列说明和 C++ 代码，将应填入（n）处的字句写出。\n【说明】同试题五，用策略模式实现区间不同格式显示，类图如下（原卷标注“更新中”，按代码结构重绘）。\n【问题】填（1）~（5）。",
+      "figures": [{"src": "assets/img/real/2023-05-af/q5-strategy-class.webp", "alt": "策略模式类图：Intervals 持有 PrintStrategy 接口，三个 PrintIntervalsXxx 实现类", "caption": "图 5-1 类图（与试题五共用，原卷标注更新中，按代码结构重绘）"}],
       "blanks": [
         { "id": "q6-1", "label": "(1)~(2)", "answerText": "(1) virtual void doPrint(Interval *val) = 0；(2) ptr->doPrint(this)" },
         { "id": "q6-2", "label": "(3)~(5)", "answerText": "(3) st = new PrintIntervalsComma()；(4) st = new PrintIntervalsDots()；(5) st = new PrintIntervalsLine()" }

@@ -30,7 +30,8 @@
     {
       "id": "ZR-2024-11-001", "paper": "2024-11", "no": 1,
       "module": "os", "topic": "文件路径·相对路径与绝对路径",
-      "stem": "若某文件系统的目录结构如下图所示（原卷目录结构图未入库，仅按可核对文字条件与选项作答），假设用户要访问文件 fault.swf，且当前工作目录为 Swtools，则该文件的相对路径和绝对路径分别为____。",
+      "stem": "若某文件系统的目录结构如下图所示（原卷图未入库，下图按答案口径重绘），假设用户要访问文件 fault.swf，且当前工作目录为 Swtools，则该文件的相对路径和绝对路径分别为____。",
+      "figures": [{"src": "assets/img/real/2024-11/q1-directory.webp", "alt": "目录结构：根目录\\ → Swtools → flash → fault.swf，当前工作目录 Swtools", "caption": "目录结构示意图（按答案口径重绘，非原卷图）"}],
       "options": ["\\Swtools\\flash\\ 和 flash\\", "flash\\ 和 \\Swtools\\flash\\", "Swtools\\flash 和 \\flash\\", "\\flash 和 \\Swtools\\flash\\"],
       "answer": 1, "explanation": "回忆版未提供解析，四段解析见解析文件。", "group": 1, "blank": 0,
       "source": "希赛网（2024 下基础知识真题汇总）", "sourceUrl": "https://www.educity.cn/npdp/5444515.html",

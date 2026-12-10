@@ -17,7 +17,8 @@
     {
       "id": "ZR-2025-11-AF-05", "paper": "2025-11-af", "no": 5,
       "module": "programming-language", "topic": "观察者模式 · 智能家居联动", "kind": "case",
-      "stem": "试题五（共 15 分）\n某智能家居系统需实现空调、灯光联动：离家事件关闭空调与灯光；回家事件打开空调（26℃）并调灯光为暖光。采用观察者（Observer）模式，类图见原卷。\n【问题 1】（4 分）定义抽象主题 Subject 与抽象观察者 Observer。\n【问题 2】（4 分）设计具体主题 EventManager，含注册/注销观察者与通知方法。\n【问题 3】（4 分）设计具体观察者“空调控制器”“灯光控制器”，实现 Observer 接口。\n【问题 4】（3 分）说明观察者模式在本场景的优势（至少两点）。",
+      "stem": "试题五（共 15 分）\n某智能家居系统需实现空调、灯光联动：离家事件关闭空调与灯光；回家事件打开空调（26℃）并调灯光为暖光。采用观察者（Observer）模式，类图如下。\n【问题 1】（4 分）定义抽象主题 Subject 与抽象观察者 Observer。\n【问题 2】（4 分）设计具体主题 EventManager，含注册/注销观察者与通知方法。\n【问题 3】（4 分）设计具体观察者“空调控制器”“灯光控制器”，实现 Observer 接口。\n【问题 4】（3 分）说明观察者模式在本场景的优势（至少两点）。",
+      "figures": [{"src": "assets/img/real/2025-11-af/q5-observer-class.webp", "alt": "观察者模式类图：Subject/Observer 接口，EventManager 实现 Subject，AirConditioner/LightController 实现 Observer", "caption": "观察者模式类图（按答案口径重绘，非原卷图）"}],
       "blanks": [
         { "id": "q5-1", "label": "问题 1", "answerText": "interface Subject { void attach(Observer o); void detach(Observer o); void notifyObservers(String event); }；interface Observer { void update(String event); }" },
         { "id": "q5-2", "label": "问题 2", "answerText": "class EventManager implements Subject { private List<Observer> observers=new ArrayList<>(); public void attach(Observer o){observers.add(o);} public void detach(Observer o){observers.remove(o);} public void notifyObservers(String event){for(Observer o:observers) o.update(event);} }" },
