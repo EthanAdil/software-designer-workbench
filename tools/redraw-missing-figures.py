@@ -93,22 +93,6 @@ def draw_q2024_dir():
     im.save(out, "WEBP", quality=90)
     print("saved", out)
 
-def draw_q2024_dfd():
-    """2024-11 试题一：在线作业批改系统上下文图（E1学生/E2讲师/E3教务人员）"""
-    im, d = canvas(820, 420)
-    f = font(20); fs = font(17)
-    d.text((25, 12), "在线作业批改系统上下文数据流图（按题目答案重绘）", font=font(20), fill=(0, 0, 0))
-    centered_box(d, (330, 165, 490, 245), "在线作业\n批改系统", f, width=2)
-    ext = [("E1 学生", 60), ("E2 讲师", 340), ("E3 教务人员", 620)]
-    for nm, x in ext:
-        centered_box(d, (x, 300, x + 150, 370), nm, fs, width=2)
-        d.line((x + 75, 300, 410, 245), fill="black", width=2)
-    d.text((60, 390), "D1 提交的作业表、D2 学生表、D3 讲师表、D4 批改后的作业表（0 层图数据存储）", font=fs, fill=(0, 0, 0))
-    out = OUT / "2024-11-af" / "q1-dfd.webp"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    im.save(out, "WEBP", quality=90)
-    print("saved", out)
-
 def draw_q2025_observer():
     """2025-11 试题五：观察者模式类图"""
     im, d = canvas(880, 500)
@@ -130,13 +114,12 @@ def draw_q2025_observer():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", help="只生成指定图（如 q48 / dir / dfd24 / observer / strategy / dfd24af）")
+    ap.add_argument("--only", help="只生成指定图（如 q48 / dir / dfd24 / observer / strategy）")
     args = ap.parse_args()
     jobs = {
         "q48": draw_q48_answer,
         "strategy": draw_q2023_strategy,
         "dir": draw_q2024_dir,
-        "dfd24af": draw_q2024_dfd,
         "observer": draw_q2025_observer,
     }
     for name, fn in jobs.items():

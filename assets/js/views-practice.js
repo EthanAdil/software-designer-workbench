@@ -9,6 +9,7 @@
 
   var SCALES = [20, 30, 40, 75];   /* 自选模块练习的总题量档位 */
   var SEL_KEY = 'practice_sel';    /* 勾选模块与档位记忆，前缀 rk_sd_ 由 RK.store 统一加 */
+  var COVER_KEY = 'practice_cover'; /* 跨会话覆盖记录：{ [模块key]: [当前轮已抽过的题id...] } */
 
   /**
    * 自选模块练习的题量分配：
@@ -82,10 +83,63 @@
     return { total: sum, items: items };
   }
 
+  /* 跨会话覆盖记录：按模块独立记录当前轮已抽过的题 id，抽满一轮后清空重新计 */
+  function coverRead() {
+    var v = RK.store.get(COVER_KEY, null);
+    return (v && Object.prototype.toString.call(v) === '[object Object]') ? v : {};
+  }
+
+  function coverWrite(v) { RK.store.set(COVER_KEY, v); }
+
+  function coverSeen(keys) {
+    var data = coverRead();
+    var out = {};
+    keys.forEach(function (k) { (data[k] || []).forEach(function (id) { out[id] = true; }); });
+    return out;
+  }
+
+  function coverStats(keys) {
+    var data = coverRead();
+    return keys.map(function (k) {
+      var total = (RK.byModule[k] || []).length;
+      return { key: k, total: total, done: Math.min((data[k] || []).length, total) };
+    });
+  }
+
+  function coverLine(keys) {
+    var parts = coverStats(keys).map(function (c) {
+      return U.esc(RK.MODULE_MAP[c.key].short) + ' ' + c.done + '/' + c.total;
+    });
+    return '本轮覆盖：' + (parts.length ? parts.join(' · ') : '未勾选模块') +
+      ' <button type="button" class="btn btn-sm btn-ghost" data-act="combo-reset">重置覆盖进度</button>';
+  }
+
+  function coverMark(keys, questions) {
+    var data = coverRead();
+    keys.forEach(function (k) {
+      var pool = RK.byModule[k] || [];
+      if (!pool.length) return;
+      var ids = data[k] || [];
+      var has = {};
+      ids.forEach(function (id) { has[id] = true; });
+      questions.forEach(function (q) {
+        if (q.module === k && !has[q.id]) { ids.push(q.id); has[q.id] = true; }
+      });
+      data[k] = ids.length >= pool.length ? [] : ids;  /* 一轮抽满，下一轮从头开始 */
+    });
+    coverWrite(data);
+  }
+
+  function coverReset(keys) {
+    var data = coverRead();
+    keys.forEach(function (k) { delete data[k]; });
+    coverWrite(data);
+  }
+
   function combinedList(keys, scale) {
     var mods = [];
     keys.forEach(function (k) { if (RK.MODULE_MAP[k]) mods.push(RK.MODULE_MAP[k]); });
-    return RK.paperEngine.bySyllabus({ items: planCombined(mods, scale).items });
+    return RK.paperEngine.bySyllabus({ items: planCombined(mods, scale).items, seen: coverSeen(keys) });
   }
 
   function savedSelection() {
@@ -147,7 +201,10 @@
       return U.shuffle(RK.byModule[params.m]);
     }
     if (params.c) {
-      return combinedList(params.c.split(','), Number(params.n) || 30);
+      var keys = params.c.split(',');
+      var built = combinedList(keys, Number(params.n) || 30);
+      coverMark(keys, built.list || built);
+      return built;
     }
     var n = Number(params.r) || 30;
     return U.sample(RK.bank.morning, n);
@@ -323,8 +380,9 @@
       '<span class="hint">按大纲 57 要点抽模拟题 · 真题只作权重与对照</span></div>';
     h += '<p class="dim" style="font-size:12.5px;margin-bottom:10px;line-height:1.75">' +
       '模块范围 = 勾选模块；题量 = 档位 × 模块权重合计 ÷ 75（缩小版上午卷）。' +
-      '在此范围内按考试大纲要点逐个抽自编模拟题：要点权重取真题出现频次，题型按上午真题分布，' +
-      '难度 3:5:2，认知层次由 tags 代理；真题不进入练习列表，小结列出要点权重与对应模拟题。</p>';
+      '优先抽本轮未做过的题，逐次累计覆盖所选模块全部题目，抽满一轮后自动开启新一轮；' +
+      '要点按真题权重排序轮询，题型与难度只作软倾向（易:中:难 ≈ 3:5:2），认知层次由 tags 代理；' +
+      '真题不进入练习列表，小结列出要点权重与对应模拟题。</p>';
     h += '<div class="mod-pick">';
     RK.MODULES.forEach(function (m) {
       var on = sel.keys.indexOf(m.key) >= 0;
@@ -350,6 +408,7 @@
     });
     h += '</div><span class="spacer"></span>' +
       '<button type="button" class="btn" data-act="combo-start">开始练习</button></div>';
+    h += '<div class="mt-8" id="combo-cover" style="font-size:12.5px;color:var(--text-2)">' + coverLine(sel.keys) + '</div>';
     h += '<div class="mt-8" id="combo-preview" style="font-size:12.5px;color:var(--text-2);line-height:1.75"></div>';
     h += '</div>';
     return h;
@@ -370,6 +429,8 @@
   }
 
   function previewCombined(el) {
+    var coverBox = el.querySelector('#combo-cover');
+    if (coverBox) coverBox.innerHTML = coverLine(pickedKeys(el));
     var box = el.querySelector('#combo-preview');
     if (!box) return;
     var keys = pickedKeys(el);
@@ -384,8 +445,8 @@
       return U.esc(RK.MODULE_MAP[it.key].short) + ' ' + it.count;
     });
     box.innerHTML = '本次将抽 <strong>' + plan.total + '</strong> 题：' + parts.join(' · ') +
-      '<br>按考试大纲 57 要点抽模拟题：要点权重取真题出现频次，题型按上午真题分布，' +
-      '难度 易:中:难 = 3:5:2，认知层次由 tags 代理；真题不在本次练习中出题。题库不足时按实际题量出题。';
+      '<br>优先抽本轮未做过的题，要点按真题权重排序轮询；题型与难度只作软倾向' +
+      '（易:中:难 ≈ 3:5:2），认知层次由 tags 代理；真题不在本次练习中出题。题库不足时按实际题量出题。';
   }
 
   function mountHome(el) {
@@ -402,6 +463,14 @@
     });
 
     el.addEventListener('click', function (e) {
+      var reset = e.target.closest ? e.target.closest('[data-act="combo-reset"]') : null;
+      if (reset) {
+        coverReset(pickedKeys(el));
+        RK.toast('已重置所选模块的覆盖进度，将从未抽过的题重新开始');
+        previewCombined(el);
+        return;
+      }
+
       var bulk = e.target.closest ? e.target.closest('[data-act="combo-all"],[data-act="combo-none"]') : null;
       if (bulk) {
         var check = bulk.getAttribute('data-act') === 'combo-all';

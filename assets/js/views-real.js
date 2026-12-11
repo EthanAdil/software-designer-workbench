@@ -50,6 +50,7 @@
       (label ? '，即题干' + label + '；其余横线请在同一原题的其他题目中作答' : '') + '。</div>';
   }
   var SEL_KEY = 'real_sel';
+  var COVER_KEY = 'real_cover'; /* 跨会话覆盖记录：{ [模块key]: [当前轮已抽过的真题id...] } */
   /* 0 = 全部匹配题；75 = 上午卷满卷题量，与真题总题量一致 */
   var SCALES = [0, 20, 30, 50, 75];
   /* 下午卷考试结构：五类各 1 题，题序按卷面试题一~五；Java 只取程序语言模块中的 Java 题 */
@@ -203,17 +204,69 @@
     return { list: list, trace: trace, traceKind: 'afternoon' };
   }
 
+  /* 跨会话覆盖记录：按模块存当前轮已抽过的真题 id，抽满该模块题池自动清零开新一轮 */
+  function coverRead() {
+    var v = RK.store.get(COVER_KEY, null);
+    return (v && Object.prototype.toString.call(v) === '[object Object]') ? v : {};
+  }
+
+  function coverWrite(v) { RK.store.set(COVER_KEY, v); }
+
+  function coverSeen(keys) {
+    var data = coverRead();
+    var out = {};
+    keys.forEach(function (k) { (data[k] || []).forEach(function (id) { out[id] = true; }); });
+    return out;
+  }
+
+  function coverMark(keys, questions) {
+    var data = coverRead();
+    keys.forEach(function (k) {
+      var pool = RK.real.byModule[k] || [];
+      if (!pool.length) return;
+      var ids = data[k] || [];
+      var has = {};
+      ids.forEach(function (id) { has[id] = true; });
+      questions.forEach(function (q) {
+        if (q.module === k && !has[q.id]) { ids.push(q.id); has[q.id] = true; }
+      });
+      data[k] = ids.length >= pool.length ? [] : ids;
+    });
+    coverWrite(data);
+  }
+
+  function coverDoneInPool(keys, years) {
+    var seen = coverSeen(keys);
+    var done = 0;
+    var total = 0;
+    RK.real.filterQuestions({ years: years, paperTypes: ['morning'], modules: keys }).forEach(function (q) {
+      total++;
+      if (seen[q.id]) done++;
+    });
+    return { done: done, total: total };
+  }
+
+  function coverReset(keys) {
+    var data = coverRead();
+    keys.forEach(function (k) { delete data[k]; });
+    coverWrite(data);
+  }
+
   function buildCustom(params) {
     var types = splitParam(params.t);
     var n = Number(params.n) || 0;
     /* 下午题按考试结构五类各 1 题；上午题走统一的命题规则抽题 */
     if (isAfternoon(types)) return buildAfternoonCustom(params);
     if (types.length === 1 && types[0] === 'morning') {
-      return RK.paperEngine.real({
+      var mods = splitParam(params.m);
+      var built = RK.paperEngine.real({
         years: splitParam(params.y).map(Number),
-        modules: splitParam(params.m),
-        total: n
+        modules: mods,
+        total: n,
+        seen: coverSeen(mods)
       });
+      coverMark(mods, built.list);
+      return built;
     }
     var pool = customPool(params);
     return n > 0 ? U.sample(pool, Math.min(n, pool.length)) : U.shuffle(pool);
@@ -552,7 +605,7 @@
     var h = '<div class="card mt-16 real-builder"><div class="card-head"><h2>自选真题练习</h2>' +
       '<span class="hint">上午按年份 / 模块组合；下午按大纲固定五类各 1 题</span></div>';
     h += '<p class="dim" style="font-size:12.5px;line-height:1.75;margin-bottom:10px">' +
-      '上午题：年份与模块至少各选 1 个，题量档只设上限，匹配题不足时按实际题量出题；按真题命题规则抽题（考点权重取真题出现频次，题型按上午真题分布，难度 3:5:2），点选立即判题并显示四段解析，答错进真题错题清单。<br>' +
+      '上午题：年份与模块至少各选 1 个，题量档只设上限，匹配题不足时按实际题量出题；按真题命题规则抽题（考点权重取真题出现频次，题型按上午真题分布，难度 3:5:2），优先抽当前轮未做过的题、累计覆盖所选范围全部真题，抽满一轮自动重开；点选立即判题并显示四段解析，答错进真题错题清单。<br>' +
       '下午题：题型由大纲固定为软件工程 / 数据库 / 面向对象 / 数据结构 / 程序语言 Java 各 1 题，仅按年份限定范围，模块与题量档不参与；范围内某类不足则不开练，不跨类补齐、不超出所选年份，同套不重复。' +
       '2025 / 2026 部分为单源回忆题（待核对），不能当完整套卷计时。</p>';
 
@@ -600,6 +653,7 @@
         (n > 0 ? n + ' 题' : '全部') + '</button>';
     });
     h += '</div></span><span class="spacer"></span><button type="button" class="btn" data-act="real-start">开始练习</button></div>';
+    h += '<div class="mt-8" id="real-cover" style="font-size:12.5px;color:var(--text-2)"></div>';
     h += '<div class="mt-8 real-preview" id="real-preview"></div>';
     h += '</div>';
     return h;
@@ -782,6 +836,16 @@
     var box = el.querySelector('#real-preview');
     if (!box) return;
     var sel = checkedSelection(el);
+    var coverBox = el.querySelector('#real-cover');
+    if (coverBox) {
+      if (!sel.years.length || !sel.modules.length || isAfternoon(sel.types)) {
+        coverBox.innerHTML = '';
+      } else {
+        var cov = coverDoneInPool(sel.modules, sel.years);
+        coverBox.innerHTML = '当前轮已覆盖 <strong>' + cov.done + '</strong> / ' + cov.total + ' 题' +
+          ' <button type="button" class="btn btn-sm btn-ghost" data-act="real-cover-reset">重置覆盖进度</button>';
+      }
+    }
     var aft = isAfternoon(sel.types);
     var modRow = el.querySelector('#real-mod-row');
     var modBulk = el.querySelector('#real-mod-bulk');
@@ -832,7 +896,7 @@
       });
       box.innerHTML = head + '<br>上午题按真题命题规则抽取（结构预览，每次开始重新随机）：考点 ' +
         Object.keys(topics).length + ' 个 · 难度 易 ' + diff[1] + ' / 中 ' + diff[2] + ' / 难 ' + diff[3] +
-        '（目标 3:5:2）· 题型按上午真题分布。';
+        '（目标 3:5:2）· 题型按上午真题分布 · 优先抽本轮未做过的题。';
     }
   }
 
@@ -884,6 +948,15 @@
         for (var j = 0; j < btns.length; j++) btns[j].classList.remove('is-on');
         seg.classList.add('is-on');
         saveSelection(checkedSelection(el));
+        previewReal(el);
+        return;
+      }
+
+      var coverBtn = e.target.closest ? e.target.closest('[data-act="real-cover-reset"]') : null;
+      if (coverBtn) {
+        var cur = checkedSelection(el);
+        coverReset(cur.modules);
+        RK.toast('已重置真题覆盖进度，将从未做过的题重新开始');
         previewReal(el);
         return;
       }

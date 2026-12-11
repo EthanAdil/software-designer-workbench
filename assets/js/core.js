@@ -751,9 +751,16 @@ window.RK = window.RK || {};
       return out;
     }
 
-    function pick(list, used, diffTarget, kindTarget, source, idx) {
+    /* seen 为可选「本轮已抽过的题 id」映射：新题足够时只在新题里抽，避免跨会话重复。
+     * strict=true 时若要点内全是旧题则返回 null，让调用方跳到其它要点。 */
+    function pick(list, used, diffTarget, kindTarget, source, idx, seen, strict) {
       var cand = (list || []).filter(function (q) { return !used[q.id]; });
       if (!cand.length) return null;
+      if (seen) {
+        var fresh = cand.filter(function (q) { return !seen[q.id]; });
+        if (fresh.length) cand = fresh;
+        else if (strict) return null;
+      }
       var byDiff = cand.filter(function (q) { return metaFor(q, source, idx).difficulty === Number(diffTarget); });
       var base = byDiff.length ? byDiff : cand;
       var byKind = base.filter(function (q) { return (q.kind || 'choice') === kindTarget; });
@@ -762,7 +769,8 @@ window.RK = window.RK || {};
     }
 
     /* 难度回填：目标 3:5:2；考点内凑不齐时在同模块内调剂，保持模块与可追溯信息一致 */
-    function rebalance(list, trace, target, source, idx) {
+    function rebalance(list, trace, target, source, idx, seen) {
+      seen = seen || {};
       var cur = { 1: 0, 2: 0, 3: 0 };
       trace.forEach(function (x) { if (cur[x.difficulty] !== undefined) cur[x.difficulty] += 1; });
       var all = source === 'real'
@@ -788,6 +796,8 @@ window.RK = window.RK || {};
             var cand = all[n];
             if (used[cand.id] || cand.module !== trace[si].module) continue;
             if (metaFor(cand, source, idx).difficulty !== need) continue;
+            /* 覆盖优先：本轮已做过的题不参与回填，宁可难度配比不达标也不重复出题 */
+            if (seen[cand.id]) continue;
             repl = cand;
             break;
           }
@@ -814,8 +824,9 @@ window.RK = window.RK || {};
       return t;
     }
 
-    /* 按真题规则从任意题库抽题；source 决定元数据代理方向 */
-    function select(pool, n, source) {
+    /* 按真题规则从任意题库抽题；source 决定元数据代理方向。
+     * seen 可选：覆盖优先，先跨要点只抽未做过的题，全池新题不足才回退。 */
+    function select(pool, n, source, seen) {
       if (!pool || !pool.length || n <= 0) return { list: [], trace: [] };
       var idx = mockIndex();
       var stats = realStats();
@@ -827,9 +838,28 @@ window.RK = window.RK || {};
         groups[k].push(q);
       });
       var weights = {};
-      var wsum = 0;
-      order.forEach(function (k) { weights[k] = stats.weights[k] || 1; wsum += weights[k]; });
-      var slots = allocate(order, Math.min(n, pool.length), weights, wsum, groups);
+      order.forEach(function (k) { weights[k] = stats.weights[k] || 1; });
+      var slots;
+      if (seen) {
+        /* 覆盖优先：按「本轮已抽次数少、真题权重高」动态轮询要点，
+         * 避免 allocate 固定把配额给高权重要点导致其它考点永远抽不到 */
+        var taken = {};
+        Object.keys(seen).forEach(function (id) {
+          var q = source === 'real'
+            ? (RK.real && RK.real.qIndex && RK.real.qIndex[id]) : null;
+          if (q) { var k = topicKey(q); taken[k] = (taken[k] || 0) + 1; }
+        });
+        var ordered = order.slice().sort(function (a, b) {
+          return (taken[a] || 0) - (taken[b] || 0) || weights[b] - weights[a] || (Math.random() - 0.5);
+        });
+        slots = [];
+        var want = Math.min(n, pool.length);
+        for (var i = 0; i < want; i++) slots.push({ key: ordered[i % ordered.length] });
+      } else {
+        var wsum = 0;
+        order.forEach(function (k) { wsum += weights[k]; });
+        slots = allocate(order, Math.min(n, pool.length), weights, wsum, groups);
+      }
 
       var kindBag = [];
       Object.keys(stats.kinds).forEach(function (k) {
@@ -847,9 +877,8 @@ window.RK = window.RK || {};
       var used = {};
       var list = [];
       var trace = [];
-      slots.forEach(function (slot, si) {
-        var q = pick(groups[slot.key], used, diffBag[si], kindBag[si], source, idx);
-        if (!q) return;
+
+      function add(slot, q) {
         used[q.id] = true;
         list.push(q);
         var m = metaFor(q, source, idx);
@@ -858,8 +887,42 @@ window.RK = window.RK || {};
           difficulty: m.difficulty, cognitive: m.cognitive, kind: q.kind || 'choice',
           proxy: m.proxy, source: source
         });
-      });
-      rebalance(list, trace, diffTarget(slots.length), source, idx);
+      }
+
+      /* 阶段一：按 slot 要点只抽未做过的题，旧题要点跳过。
+       * 阶段二：仍未凑满时，跨全部要点补未做过的题；只有全池无新题才回退旧题。 */
+      for (var si = 0; si < slots.length && list.length < slots.length; si++) {
+        var slot = slots[si];
+        var q = pick(groups[slot.key], used, diffBag[si], kindBag[si], source, idx, seen, true);
+        if (q) add(slot, q);
+      }
+      if (list.length < slots.length) {
+        /* 跨要点全局补新题：按要点排序轮询，直到所有新题用尽 */
+        var order2 = order.slice().sort(function (a, b) { return weights[b] - weights[a]; });
+        var cursor = 0;
+        var guard = 0;
+        while (list.length < slots.length && guard++ <= slots.length * order2.length) {
+          var got = false;
+          for (var t = 0; t < order2.length && list.length < slots.length; t++) {
+            var k = order2[(cursor + t) % order2.length];
+            var fresh = (groups[k] || []).filter(function (x) { return !used[x.id] && (!seen || !seen[x.id]); });
+            if (!fresh.length) continue;
+            var pickIdx = kindBag.length ? (list.length % kindBag.length) : 0;
+            add({ key: k }, fresh[Math.floor(Math.random() * fresh.length)]);
+            cursor = (cursor + t + 1) % order2.length;
+            got = true;
+            break;
+          }
+          if (!got) break;
+        }
+      }
+      /* 最后兜底：全池新题确实不足才用旧题补齐，保证题量不缩水 */
+      for (var sj = 0; sj < slots.length && list.length < slots.length; sj++) {
+        var slot2 = slots[sj];
+        var q2 = pick(groups[slot2.key], used, diffBag[sj], kindBag[sj], source, idx, seen, false);
+        if (q2) add(slot2, q2);
+      }
+      rebalance(list, trace, diffTarget(list.length), source, idx, seen);
       return { list: list, trace: trace };
     }
 
@@ -963,9 +1026,12 @@ window.RK = window.RK || {};
       return weight;
     }
 
-    /* 自选模块练习：按大纲要点抽模拟题；真题只提供要点权重与小结对照，不进入练习列表 */
+    /* 自选模块练习：按大纲要点抽模拟题；真题只提供要点权重与小结对照，不进入练习列表
+     * 覆盖优先：opts.seen 为「本轮已抽过的题 id」映射，优先从未抽过的题中取；
+     * 仅当候选要点可见题全部抽过才回退全池，保证跨会话累计覆盖不遗漏。 */
     function bySyllabus(opts) {
       var items = opts.items || [];
+      var seen = opts.seen || {};
       var idx = mockIndex();
       var byPoint = syllabusIndex();
       var weights = realPointWeights();
@@ -986,37 +1052,79 @@ window.RK = window.RK || {};
       U.shuffle(kindBag);
       var kindCursor = 0;
 
+      function add(q, key, module) {
+        used[q.id] = true;
+        list.push(q);
+        var m = mockMeta(q);
+        var title = key.indexOf('|') >= 0 ? key.slice(key.indexOf('|') + 1) : key;
+        trace.push({
+          topicKey: key, module: module, topic: title,
+          difficulty: m.difficulty, cognitive: m.cognitive, kind: q.kind || 'choice',
+          proxy: false, source: 'mock'
+        });
+        pointRows.push({
+          topicKey: key, module: module, topic: title, realCount: weights[key] || 0,
+          mockId: q.id, difficulty: m.difficulty, cognitive: m.cognitive, kind: q.kind || 'choice'
+        });
+      }
+
       items.forEach(function (it) {
         var count = Math.max(1, Number(it.count) || 0);
         var mod = RK.syllabus && RK.syllabus.modules[it.key];
         var keys = ((mod && mod.points) || []).map(function (p) { return it.key + '|' + p.title; })
           .filter(function (k) { return (byPoint[k] || []).length > 0; });
         if (!keys.length) return;
-        var wsum = 0;
-        keys.forEach(function (k) { wsum += weights[k] || 1; });
-        allocate(keys, count, weights, wsum, byPoint).forEach(function (slot) {
-          var key = slot.key;
-          var kind = kindBag[kindCursor++ % kindBag.length] || 'choice';
-          var q = pick(byPoint[key], used, 2, kind, 'mock', idx);
-          if (!q) return;
-          used[q.id] = true;
-          list.push(q);
-          var m = mockMeta(q);
-          var title = key.indexOf('|') >= 0 ? key.slice(key.indexOf('|') + 1) : key;
-          trace.push({
-            topicKey: key, module: it.key, topic: title,
-            difficulty: m.difficulty, cognitive: m.cognitive, kind: q.kind || 'choice',
-            proxy: false, source: 'mock'
-          });
-          pointRows.push({
-            topicKey: key, module: it.key, topic: title, realCount: weights[key] || 0,
-            mockId: q.id, difficulty: m.difficulty, cognitive: m.cognitive, kind: q.kind || 'choice'
-          });
+
+        /* 要点按真题权重降序排、同权重内随机；游标每抽一题前进，低权重要点也能轮到。
+         * 权重只决定起点与优先次序，不再是「分不到配额就永远抽不到」的硬约束。 */
+        var order = keys.slice().sort(function (a, b) {
+          return (weights[b] || 1) - (weights[a] || 1) || (Math.random() - 0.5);
         });
+        var cursor = 0;
+        var placed = 0;
+        /* 两阶段：先跨要点只抽未做过的题；整模块新题抽完才回退全池。
+         * 单个要点耗尽时跳到其它要点，不提前把旧题混进来。 */
+        var phases = [true, false];
+        for (var ph = 0; ph < phases.length && placed < count; ph++) {
+          var onlyFresh = phases[ph];
+          var guard = 0;
+          while (placed < count && guard++ <= count * order.length) {
+            var advanced = false;
+            for (var t = 0; t < order.length && placed < count; t++) {
+              var key = order[(cursor + t) % order.length];
+              var pool = (byPoint[key] || []).filter(function (q) {
+                return !used[q.id] && (!onlyFresh || !seen[q.id]);
+              });
+              if (!pool.length) continue;
+              var kind = kindBag[kindCursor++ % kindBag.length] || 'choice';
+              /* 题型只作软倾向：匹配不到就放宽，不因 kind 把候选池收窄到抽不到新题 */
+              var byKind = pool.filter(function (q) { return (q.kind || 'choice') === kind; });
+              var base = byKind.length ? byKind : pool;
+              add(base[Math.floor(Math.random() * base.length)], key, it.key);
+              placed++;
+              cursor = (cursor + t + 1) % order.length;
+              advanced = true;
+              break;
+            }
+            if (!advanced) break;
+          }
+        }
+        /* 兜底：本轮配额仍未凑满时跨要点补齐，仍保证单次会话内不重复 */
+        if (placed < count) {
+          var rest = [];
+          keys.forEach(function (k) {
+            (byPoint[k] || []).forEach(function (q) { if (!used[q.id]) rest.push({ key: k, q: q }); });
+          });
+          U.shuffle(rest);
+          for (var r = 0; r < rest.length && placed < count; r++) {
+            add(rest[r].q, rest[r].key, it.key);
+            placed++;
+          }
+        }
       });
 
       /* 难度配比与题型分布在全局统一调剂，调剂后同步对照表 */
-      rebalance(list, trace, diffTarget(list.length), 'mock', idx);
+      rebalance(list, trace, diffTarget(list.length), 'mock', idx, seen);
       pointRows.forEach(function (row, i) {
         row.difficulty = trace[i] ? trace[i].difficulty : row.difficulty;
         row.mockId = list[i] ? list[i].id : row.mockId;
@@ -1033,7 +1141,7 @@ window.RK = window.RK || {};
         if (opts.years && opts.years.length && opts.years.indexOf(q.year) < 0) return false;
         return true;
       });
-      var r = select(pool, Number(opts.total) || 0, 'real');
+      var r = select(pool, Number(opts.total) || 0, 'real', opts.seen);
       r.matched = pool.length;
       return r;
     }
