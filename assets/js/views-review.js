@@ -129,7 +129,7 @@
       '<label class="note-field"><span class="note-label">错因</span>' +
       '<select data-note="cause" data-note-src="real" data-qid="' + U.esc(qid) + '">' + opts + '</select></label>' +
       '<label class="note-field"><span class="note-label">一句话结论</span>' +
-      '<input type="text" data-note="conclusion" data-note-src="real" data-qid="' + U.esc(qid) + '" maxlength="80" ' +
+      '<input type="text" data-note="conclusion" data-note-src="real" data-qid="' + U.esc(qid) + '" maxlength="120" ' +
       'placeholder="写下这次的具体动作，可覆盖下方建议" value="' + U.esc(info.conclusion || '') + '" /></label>' +
       '</div>' +
       '<div class="ex-suggest" data-advice>' + (advice ?
@@ -292,6 +292,9 @@
     { key: 'stars', label: '重点标记', store: 'stars', type: 'array',
       desc: '数组：[{ id, ts }]，题目 id 与重点标记时间戳；与收藏相互独立',
       read: function () { return RK.favorites ? RK.favorites.starAll() : []; } },
+    { key: 'favPractice', label: '收藏题练习记录', store: 'fav_practice', type: 'object',
+      desc: '题 id → { count, right, wrong, lastOk, ts }：收藏 / 重点题的练习次数、累计对错与最近结果；独立于主统计与错题本',
+      read: function () { return RK.favorites ? RK.favorites.practiceAll() : {}; } },
     { key: 'brushRule', label: '已掌握回刷规则', store: 'review_brush', type: 'object',
       desc: '{ mode, days }：mode 为 manual / interval / curve，days 为固定间隔天数；每题回刷次数与最近结果随两类错题记录一起导出',
       read: function () { return RK.brush.rule(); } }
@@ -377,8 +380,7 @@
           downloadBlob(text, 'application/json;charset=utf-8', 'ruankao-sd-backup-' + U.today() + '.json');
           setBackupProgress(el, '3/3 导出完成：' + keys.length + ' 类数据 · ' +
             (text.length / 1024).toFixed(1) + ' KB');
-          RK.toast('已导出' + (payload._meta.mode === 'full' ? '完整' : '选择性') +
-            '备份（v' + BACKUP_VERSION + '）');
+          RK.toast('已导出' + (payload._meta.mode === 'full' ? '完整' : '选择性') + '备份');
         } catch (e) {
           setBackupProgress(el, '导出失败：' + (e && e.message ? e.message : '无法生成文件'), true);
           RK.toast('导出失败，请重试');
@@ -2646,7 +2648,7 @@
         }).join('') + '</div></div>';
       h += '<div id="backup-progress" class="dim mt-8" style="font-size:12px;min-height:18px" role="status" aria-live="polite"></div>';
       h += '<div class="row-wrap">' +
-        '<button class="btn btn-ghost" data-act="export">导出备份（JSON · v' + BACKUP_VERSION + '）</button>' +
+        '<button class="btn btn-ghost" data-act="export">导出备份（JSON）</button>' +
         '<button class="btn btn-ghost" data-act="import">导入备份（JSON）</button>' +
         '<button class="btn btn-ghost" data-act="clear">清空全部记录</button>' +
         '<input type="file" id="import-file" accept=".json,application/json" hidden />' +

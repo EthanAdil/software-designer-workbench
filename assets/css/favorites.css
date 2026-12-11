@@ -34,6 +34,20 @@
 .fav-actions { display: inline-flex; gap: 6px; margin-right: 8px; }
 .fav-toggle.is-on { border-color: var(--warn); color: var(--warn); background: var(--warn-weak); }
 
+/* 刷题进度：分母为当前筛选范围内的可判分题 */
+.fav-progress { padding: 12px 0 4px; border-bottom: 1px solid var(--border); }
+.fav-progress-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font-size: 13.5px; color: var(--text); margin-bottom: 8px; }
+.fav-progress-head .dim { font-size: 12.5px; }
+.fav-prac-actions { margin-top: 12px; }
+
+/* 逐题练习区 */
+.fav-practice .q-head { flex-wrap: wrap; }
+.fav-practice .q-index { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+.fav-counters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.fav-qbox { padding-top: 6px; }
+.fav-qbox .q-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.fav-qbox .q-actions { margin: 12px 0 4px; }
+
 .fav-list { display: flex; flex-direction: column; gap: 10px; }
 .fav-row { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); overflow: hidden; }
 .fav-row-head { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; }
@@ -54,7 +68,11 @@
 .fav-jump { margin-top: 10px; }
 
 @media (max-width: 720px) {
+  .fav-page { padding: 14px; }
   .fav-row-head { flex-direction: column; }
   .fav-row-actions { justify-content: flex-start; }
   .fav-module { margin-left: 0; }
+  .fav-progress-head .dim { line-height: 1.7; }
+  .fav-counters { gap: 6px; }
+  .fav-qbox .q-toolbar .btn { flex: 1 1 auto; }
 }

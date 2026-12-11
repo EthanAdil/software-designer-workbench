@@ -214,6 +214,7 @@ window.RK = window.RK || {};
     afternoonRealScores: 'afternoon_real_scores',
     favorites: 'favorites',
     stars: 'stars',
+    favPractice: 'fav_practice',
     theme: 'theme',
     brushRule: 'review_brush'
   };

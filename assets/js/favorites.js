@@ -1,16 +1,18 @@
 /* ==========================================================================
  * favorites.js —— 题目收藏 / 重点标记：存储、条目汇总与共用按钮
- * 两个独立 localStorage 键：rk_sd_favorites、rk_sd_stars
- * 值为数组 [{ id, ts }]，与备份分类、clearAll 共用 RK.store 前缀
+ * 两个独立 localStorage 键：rk_sd_favorites、rk_sd_stars，值为数组 [{ id, ts }]
+ * 练习记录独立存 rk_sd_fav_practice（对象：题 id → { count, right, wrong, lastOk, ts }），
+ * 不写入主答题统计或错题本；与备份分类、clearAll 共用 RK.store 前缀
  * ========================================================================== */
 (function (RK) {
   'use strict';
   var U = RK.U;
   var FAV_KEY = 'favorites';
   var STAR_KEY = 'stars';
+  var PRACTICE_KEY = 'fav_practice';
   var F = {};
 
-  F.keys = { favorites: FAV_KEY, stars: STAR_KEY };
+  F.keys = { favorites: FAV_KEY, stars: STAR_KEY, practice: PRACTICE_KEY };
 
   function read(key) {
     var raw = RK.store.get(key, []);
@@ -54,6 +56,61 @@
 
   F.counts = function () {
     return { favorites: F.favAll().length, stars: F.starAll().length };
+  };
+
+  /* ---------------- 收藏题练习记录：独立键，不进主统计与错题本 ----------------
+   * 每题 { count, right, wrong, lastOk, ts }：累计练习次数 / 正确 / 错误次数 /
+   * 最近一次是否正确 / 最近作答时间；状态由 lastOk 派生（未做 / 正确 / 错误）。
+   * 只统计仍存在于题库的题，题库删改后的孤儿记录不计入进度。 */
+  function practiceAll() {
+    var raw = RK.store.get(PRACTICE_KEY, {});
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    return raw;
+  }
+  F.practiceAll = practiceAll;
+
+  F.practiceOf = function (id) {
+    var r = practiceAll()[id];
+    return r || { count: 0, right: 0, wrong: 0, lastOk: false, ts: 0 };
+  };
+
+  /* 状态：未做 todo / 正确 right / 错误 wrong */
+  F.practiceState = function (id) {
+    var r = practiceAll()[id];
+    if (!r || !Number(r.count)) return 'todo';
+    return r.lastOk ? 'right' : 'wrong';
+  };
+
+  F.practiceAnswer = function (id, ok) {
+    var all = practiceAll();
+    var r = all[id] || { count: 0, right: 0, wrong: 0, lastOk: false, ts: 0 };
+    r.count = (Number(r.count) || 0) + 1;
+    if (ok) r.right = (Number(r.right) || 0) + 1;
+    else r.wrong = (Number(r.wrong) || 0) + 1;
+    r.lastOk = !!ok;
+    r.ts = Date.now();
+    all[id] = r;
+    write(PRACTICE_KEY, all);
+    return r;
+  };
+
+  /* 进度：给一组题 id，返回已做 / 正确 / 错误 / 正确率与累计作答次数 */
+  F.practiceStats = function (ids) {
+    var all = practiceAll();
+    var done = 0, right = 0, wrong = 0, attempts = 0, totalRight = 0;
+    ids.forEach(function (id) {
+      var r = all[id];
+      if (!r || !Number(r.count)) return;
+      done += 1;
+      attempts += Number(r.count) || 0;
+      totalRight += Number(r.right) || 0;
+      if (r.lastOk) right += 1; else wrong += 1;
+    });
+    return {
+      total: ids.length, done: done, todo: ids.length - done,
+      right: right, wrong: wrong, attempts: attempts,
+      rate: done ? right / done : null
+    };
   };
 
   function question(id) {
