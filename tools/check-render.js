@@ -55,24 +55,34 @@ check('docs', {}, 600);
 
 /* 下午题学习：学习路径 / 题型讲解 / 专项练习 / 学习进度 */
 check('afternoon', {}, 800);
+check('afternoon', { tab: 'study' }, 800);
 check('afternoon', { tab: 'docs' }, 800);
 check('afternoon', { tab: 'docs', k: 'code' }, 800);
 check('afternoon', { tab: 'practice' }, 800);
 check('afternoon', { tab: 'practice', k: 'db', d: '2' }, 400);
 check('afternoon', { tab: 'practice', k: 'dfd', d: 'all', start: '1' }, 600);
 check('afternoon', { tab: 'practice', w: '1', start: '1' }, 100);
+check('afternoon', { tab: 'practice', rp: '2023-05-af', start: '1' }, 800);
 check('afternoon', { tab: 'progress' }, 800);
 const afHome = RK.router.routes.afternoon.render({});
-['分阶段学习路线', '建议学习顺序', '五类题型速览'].forEach(k => {
+['两阶段学习', '分阶段学习路线', '建议学习顺序', '考前速记 · 必背句式'].forEach(k => {
   if (!afHome.includes(k)) problems.push('下午题学习页缺少区块: ' + k);
 });
+const afStudy = RK.router.routes.afternoon.render({ tab: 'study' });
+['第一阶段 · 考点精讲', '第二阶段 · 对应练习', 'SP-UML-08', 'SP-DB-08', 'SP-DFD-06', 'SP-DB-09', 'SP-ALG-08', '考点自测'].forEach(k => {
+  if (!afStudy.includes(k)) problems.push('下午题考点精讲页缺少区块: ' + k);
+});
 const afDoc = RK.router.routes.afternoon.render({ tab: 'docs', k: 'dfd' });
-['解题思路', '示例分析', '参考答案', '交卷前检查清单'].forEach(k => {
+['题型特征', '逐考点讲解与作答方法', '示例分析', '参考答案', '交卷前检查清单'].forEach(k => {
   if (!afDoc.includes(k)) problems.push('下午题讲解页缺少区块: ' + k);
 });
 const afPractice = RK.router.routes.afternoon.render({ tab: 'practice' });
-['选择练习范围', '基础', '进阶', '冲刺', '重做下午错题'].forEach(k => {
+['选择练习范围', '基础', '进阶', '冲刺', '重做下午错题', '用真题检验 · 下午卷逐题自评'].forEach(k => {
   if (!afPractice.includes(k)) problems.push('下午题练习页缺少内容: ' + k);
+});
+const afRealSelf2 = RK.router.routes.afternoon.render({ tab: 'practice', rp: '2023-05-af', start: '1' });
+['逐题自评', '提交作答并查看参考答案', 'af-rs-total'].forEach(k => {
+  if (!afRealSelf2.includes(k)) problems.push('下午真题自评页缺少内容: ' + k);
 });
 const afSession = RK.router.routes.afternoon.render({ tab: 'practice', k: 'dfd', d: 'all', start: '1' });
 if (!afSession.includes('提交并查看参考答案') || !afSession.includes('data-af-ans')) {

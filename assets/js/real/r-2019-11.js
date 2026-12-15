@@ -4,8 +4,10 @@
  *   https://www.educity.cn/rk/zt/201911fenshu/zhentipdf/prog1.pdf
  * 答案来源：信管网《2019 年下半年软件设计师上午综合知识真题文字版》
  *   https://m.cnitpm.com/pm1/100721.html
- * 2026-11-30 采集：两源题块结构一致（51 块 / 71 空）后按块对齐；题号为本卷组序，
- *   与原卷题号可能有偏差；答案未与官方解析本逐题核对，verified=single-source。
+ * 2026-11-30 采集：两源题块结构一致（51 块 / 71 空）后按块对齐；2026-12-15 按官方
+ *   原卷校正题号并补入第 48~51 题，全卷 75/75；其余记录 no 与原卷一致；既有记录题级
+ *   id 保留组序后缀以兼容作答与错题记录，新增题 id 加 A 后缀。答案未与官方解析本
+ *   逐题核对，verified=single-source。
  * ========================================================================== */
 (function (RK) {
   RK.real.registerPaper({
@@ -16,9 +18,9 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 71,
-    "absent": "第 23~25 题前趋图与 PV 程序已按 rkpass 单源补入；原卷 72~75 对应本库 no 67~71 的专业英语组，已逐空收录，不重复登记；另有约 4 题未在希赛文本层出现，题号不可定位，未猜补。",
-    "excluded": "第 23~25 题按 2026-12-08 单源即补口径取 rkpass 单源，题面与原图齐全但三源答案互相矛盾，维持 single-source；专业英语组在原卷为 71~75，本库按文本层组序登记为 67~71，rkpass 复核题面与答案一致，未重复补号；其余原卷缺题仍不猜补。",
+    "included": 75,
+    "absent": "无：第 48~51 题已于 2026-12-15 按官方原卷补入（48/49 内存分区、50 有限自动机正规式、51 数据库两级映像）；第 23~25 题前趋图与 PV 程序按 rkpass 单源补入。原组序 48~71 的既有记录保留 id 后缀，题号已校正为 52~75。",
+    "excluded": "第 23~25 题按 2026-12-08 单源即补口径取 rkpass 单源，题面与原图齐全但三源答案互相矛盾，维持 single-source；第 48~51 题由官方原卷补入，题面以官方 PDF 为准，答案按题面与公开解析核对；新增记录 id 加 A 后缀，避免与保留组序后缀的既有 id 冲突。",
     "source": "https://www.educity.cn/rk/zt/201911fenshu/zhentipdf/prog1.pdf",
     "sourceLabel": "希赛网《2019 下半年软件设计师上午真题》PDF（文本层）",
     "answerSource": "信管网《2019 年下半年软件设计师上午综合知识真题文字版》逐题答案",
@@ -26,8 +28,8 @@
     "explanationSource": "原卷未提供解析；本库按题面与知识点自编四段解析",
     "verified": "single-source",
     "pending": false,
-    "verifyNote": "单源录入·答案待核对",
-    "sourceNote": "题面取希赛 PDF 文本层；答案取信管网逐题答案。两源题块结构一致（51 块 / 71 空）后按块对齐录入，题号为本卷组序（多空组按空计号），与原卷题号可能有偏差；2026-11-30 复核第 45 题（Drawing）、第 61 题（27%）、第 68 题（response）并校正。2026-12-01 联网核对 23~25：版本 A（希赛/信管网，p1~p5/S1~S6，三组选项清晰但答案仅单个 C）与版本 B（51CTO，p1~p6/S1~S8，分空答案在 51CTO 软考/51CTO 博客/CSDN 三源互相矛盾）题面与信号量编号均不同，按不猜题口径维持缺口；本地 no=67~71 专业英语题干与软考吧「2019 年 11 月上午卷第 71~75 题」逐字一致，原「组序 72~75 文本层未给出」系按 75−68 推算、非文本层实际题号，已按文本层实际修正为「原卷约 4 题未在文本层出现、题号不可定位」。；2026-12-08 rkpass 深挖：paper_id=655，逐页 product_id 调 tk_jiexi.jsp 补入第 23~25 题（答案 C/A/D）；第 72~75 题经 rkpass 页面核对与本库 no 67~71 专业英语组逐字一致，按语义对齐题号原则不重复登记。",
+    "verifyNote": "单源录入·答案待核对；题号已按官方原卷校正，48~51 已补入",
+    "sourceNote": "题面取希赛 PDF 文本层；答案取信管网逐题答案。两源题块结构一致（51 块 / 71 空）后按块对齐录入，题号为本卷组序（多空组按空计号），与原卷题号可能有偏差（以下历史复核题号均为当时组序；现存 no 已按原卷校正，比历史组序大 4）；2026-11-30 复核第 45 题（Drawing）、第 61 题（27%）、第 68 题（response）并校正。2026-12-01 联网核对 23~25：版本 A（希赛/信管网，p1~p5/S1~S6，三组选项清晰但答案仅单个 C）与版本 B（51CTO，p1~p6/S1~S8，分空答案在 51CTO 软考/51CTO 博客/CSDN 三源互相矛盾）题面与信号量编号均不同，按不猜题口径维持缺口；本地 no=67~71 专业英语题干与软考吧「2019 年 11 月上午卷第 71~75 题」逐字一致，原「组序 72~75 文本层未给出」系按 75−68 推算、非文本层实际题号，已按文本层实际修正为「原卷约 4 题未在文本层出现、题号不可定位」；2026-12-08 rkpass 深挖：paper_id=655，逐页 product_id 调 tk_jiexi.jsp 补入第 23~25 题（答案 C/A/D）；第 72~75 题经 rkpass 页面核对与本库 no 67~71 专业英语组逐字一致，按语义对齐题号原则不重复登记。2026-12-15 按官方原卷（docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf）核对：原卷第 48/49 题为内存分区、第 50 题为有限自动机正规式、第 51 题为数据库两级映像，希赛文本层均未给出；原记录 no=48~71 实际对应原卷 52~75，已整体后移 4 位，题级 id 保留组序后缀以兼容既有作答与错题记录。此前「72~75 组序差、内容满卷」的表述作废。2026-12-15 补入 48~51：题面取官方原卷 PDF（第 361~362 页），48/49 栈区/堆区、50 (0|10)*、51 概念模式到内模式；q50 配图从原卷提取；新增记录 id 用 048A~051A，避免与保留组序后缀的既有 id 冲突。",
     "sourceScope": "希赛网（题面）+ 信管网（答案）；本项目既有题库无 2019 年下半年卷，无重复。"
   });
 
@@ -409,7 +411,65 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-048", "paper": "2019-11", "no": 48,
+      "id": "ZR-2019-11-048A", "paper": "2019-11", "no": 48,
+      "module": "programming-language", "topic": "内存分区·栈区",
+      "stem": "计算机执行程序时，内存分为静态数据区、代码区、栈区和堆区。其中（）一般在进行函数调用和返回时由系统进行控制和管理，（）由用户在程序中根据需要申请和释放。",
+      "options": ["静态数据域", "代码区", "栈区", "堆区"],
+      "answer": 2, "group": 2, "blank": 1,
+      "source": "官方原卷（2009—2021 上午试卷 PDF）",
+      "sourceUrl": "docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf",
+      "answerSource": "官方原卷题面 + 公开解析核对（栈区）",
+      "explanationSource": "按官方原卷题面与知识点自编四段解析",
+      "verified": "single-source",
+      "note": "2026-12-15 由官方原卷补入；id 加 A 后缀以避开保留组序后缀的既有记录；函数调用由系统管理栈区。",
+      "explanation": "官方原卷未提供解析；按题面与知识点自编；单源·待核对。",
+    },
+    {
+      "id": "ZR-2019-11-049A", "paper": "2019-11", "no": 49,
+      "module": "programming-language", "topic": "内存分区·堆区",
+      "stem": "计算机执行程序时，内存分为静态数据区、代码区、栈区和堆区。其中（）一般在进行函数调用和返回时由系统进行控制和管理，（）由用户在程序中根据需要申请和释放。",
+      "options": ["静态数据域", "代码区", "栈区", "堆区"],
+      "answer": 3, "group": 2, "blank": 2,
+      "source": "官方原卷（2009—2021 上午试卷 PDF）",
+      "sourceUrl": "docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf",
+      "answerSource": "官方原卷题面 + 公开解析核对（堆区）",
+      "explanationSource": "按官方原卷题面与知识点自编四段解析",
+      "verified": "single-source",
+      "note": "2026-12-15 由官方原卷补入；id 加 A 后缀以避开保留组序后缀的既有记录；堆区由用户申请、释放。",
+      "explanation": "官方原卷未提供解析；按题面与知识点自编；单源·待核对。",
+    },
+    {
+      "id": "ZR-2019-11-050A", "paper": "2019-11", "no": 50,
+      "module": "programming-language", "topic": "有限自动机·正规式",
+      "kind": "figure-choice",
+      "figures": [{"src": "assets/img/real/2019-11/q50-nfa.webp", "alt": "有限自动机：q0 自环 0，q0 经 1 到 q1，q1 经 0 回 q0，q0 为初态与终态", "caption": "图 50-1 有限自动机状态转换图（官方原卷）"}],
+      "stem": "某有限自动机的状态转换图如下图所示，与该自动机等价的正规式是（）。",
+      "options": ["(0|1)*", "(0|10)*", "0*(10)*", "0*(1|0)*"],
+      "answer": 1, "group": 1, "blank": 0,
+      "source": "官方原卷（2009—2021 上午试卷 PDF）",
+      "sourceUrl": "docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf",
+      "answerSource": "官方原卷状态转换图推导（(0|10)*）",
+      "explanationSource": "按官方原卷图与知识点自编四段解析",
+      "verified": "single-source",
+      "note": "2026-12-15 由官方原卷补入；配图从原卷 PDF 提取；q0 读 0 自环、读 1 到 q1、q1 读 0 回 q0，q0 为终态。",
+      "explanation": "官方原卷未提供解析；按题面与知识点自编；单源·待核对。",
+    },
+    {
+      "id": "ZR-2019-11-051A", "paper": "2019-11", "no": 51,
+      "module": "database", "topic": "数据库三级模式与两级映像",
+      "stem": "以下关于数据库两级映像的叙述中，正确的是（）。",
+      "options": ["模式/内模式映像实现了外模式到内模式之间的相互转换", "模式/内模式映像实现了概念模式到内模式之间的相互转换", "外模式/模式的映像实现了概念模式到内模式之间的相互转换", "外模式/内模式的映像实现了外模式到内模式之间的相互转换"],
+      "answer": 1, "group": 1, "blank": 0,
+      "source": "官方原卷（2009—2021 上午试卷 PDF）",
+      "sourceUrl": "docs/真题/2009-2023真题官方卷/01-官方真题-2009上-2021下软件设计师上午试卷.pdf",
+      "answerSource": "官方原卷题面 + 公开解析核对（概念模式到内模式）",
+      "explanationSource": "按官方原卷题面与知识点自编四段解析",
+      "verified": "single-source",
+      "note": "2026-12-15 由官方原卷补入；id 加 A 后缀以避开保留组序后缀的既有记录；模式/内模式映像保证物理独立性。",
+      "explanation": "官方原卷未提供解析；按题面与知识点自编；单源·待核对。",
+    },
+    {
+      "id": "ZR-2019-11-048", "paper": "2019-11", "no": 52,
       "module": "database", "topic": "关系模式",
       "stem": "给定关系 R（U，Fr）其中属性属 U={A，B，C，D}，函数依赖集 Fr={A→BC，B→D}关系 S（U，Fs），其中属性集 U={ACE}，函数依赖集 Fs={A→C，C→E}R和 S 的主键分别为（），关于 Fr 和 Fs 的叙述，正确的是（）",
       "options": ["A 和 A", "AB 和 A", "A 和 AC", "AB 和 AC"],
@@ -417,7 +477,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-049", "paper": "2019-11", "no": 49,
+      "id": "ZR-2019-11-049", "paper": "2019-11", "no": 53,
       "module": "database", "topic": "关系模式",
       "stem": "给定关系 R（U，Fr）其中属性属 U={A，B，C，D}，函数依赖集 Fr={A→BC，B→D}关系 S（U，Fs），其中属性集 U={ACE}，函数依赖集 Fs={A→C，C→E}R和 S 的主键分别为（），关于 Fr 和 Fs 的叙述，正确的是（）",
       "options": ["Fr 蕴含 A→B，A→C，但 Fr 不存在传递依赖", "Fs 蕴含 A→E，Fs 存在传递依赖，但 Fr 不存在传递依赖", "Fr，Fs 分别蕴含 A→D，A→E，故 Fr，Fs 都存在传递依赖", "Fr 蕴含 A→D，Fr 存在传递依赖，但是 Fs 不存在传递依赖"],
@@ -425,7 +485,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-050", "paper": "2019-11", "no": 50,
+      "id": "ZR-2019-11-050", "paper": "2019-11", "no": 54,
       "module": "database", "topic": "关系代数",
       "stem": "给定关系 R（A，B，CD）和 S（B，C，E，F）与关系代数表达式等价的 SQL 语句如下SELECT（）FROM R，S（）；",
       "options": ["R. A，R. B，S. F", "R. A，S. B，S. E", "R. A，S. E，S. F", "R. A，S. B，S. F"],
@@ -433,7 +493,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-051", "paper": "2019-11", "no": 51,
+      "id": "ZR-2019-11-051", "paper": "2019-11", "no": 55,
       "module": "database", "topic": "关系代数",
       "stem": "给定关系 R（A，B，CD）和 S（B，C，E，F）与关系代数表达式等价的 SQL 语句如下SELECT（）FROM R，S（）；",
       "options": ["WHERE R. B=S. B", "HAVING R. B=S. B", "WHERE R. B=S. E", "HAVING R. B=S. E"],
@@ -441,7 +501,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-052", "paper": "2019-11", "no": 52,
+      "id": "ZR-2019-11-052", "paper": "2019-11", "no": 56,
       "module": "database", "topic": "事务特性",
       "stem": "事务的（）是指，当某个事务提交（COMMIT）后，对数据库的更新操作可能还停留在服务器磁盘缓冲区而未写入到磁盘时，即使系统发生障碍事务的执行结果仍不会丢失",
       "options": ["原子性", "一致性", "隔离性", "持久性"],
@@ -449,7 +509,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-053", "paper": "2019-11", "no": 53,
+      "id": "ZR-2019-11-053", "paper": "2019-11", "no": 57,
       "module": "ds-algorithm", "topic": "矩阵压缩存储",
       "stem": "对于一个 n 阶的对称矩阵 A，将其下三角区域（含主对角线）的元素按行存储在一维数组中，设元素 A[i][y]存放在 S[k]中，且 S[1]=A[0][0]，则 R 与 i，y（i<=y）的对应关系是（）",
       "options": ["K=i（i+1）/2+y-1", "k=i（i+1）/2+y+1", "K=i（i-1）/2+y-1", "k=i（i-1）/2+y-1"],
@@ -457,7 +517,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-054", "paper": "2019-11", "no": 54,
+      "id": "ZR-2019-11-054", "paper": "2019-11", "no": 58,
       "module": "ds-algorithm", "topic": "二叉树遍历",
       "stem": "某二叉树的中序，先序遍历序列分别为{20，30，10，50，40}，{10，20，30，40，50}则该二叉树的后序遍历序列为（）",
       "options": ["50，40，30，20，10.", "30，20，10，50，40", "30，20，50，40，10", "20，30，10，40，50"],
@@ -465,7 +525,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-055", "paper": "2019-11", "no": 55,
+      "id": "ZR-2019-11-055", "paper": "2019-11", "no": 59,
       "module": "ds-algorithm", "topic": "树的性质",
       "stem": "某树共有 n 个结点，其中所有分支结点的度为 k（即每个非叶子结点的子树数目），则该树中叶子结点的个数为（）",
       "options": ["（n（k+1）-1）/k", "（n（k+1）+1）/k", "（n（k-1）+1）/k", "（n（k-1）-1）/k"],
@@ -473,7 +533,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-056", "paper": "2019-11", "no": 56,
+      "id": "ZR-2019-11-056", "paper": "2019-11", "no": 60,
       "module": "ds-algorithm", "topic": "图的存储与遍历",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q43-graph.webp", "alt": "有向图：顶点 1~5，含 1→3、2→1、2→5、4→2、4→5 等有向边", "caption": "图 43-1 有向图"}],
@@ -483,7 +543,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-057", "paper": "2019-11", "no": 57,
+      "id": "ZR-2019-11-057", "paper": "2019-11", "no": 61,
       "module": "ds-algorithm", "topic": "图的存储与遍历",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q43-graph.webp", "alt": "有向图：顶点 1~5，含 1→3、2→1、2→5、4→2、4→5 等有向边", "caption": "图 43-1 有向图"}],
@@ -493,7 +553,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-058", "paper": "2019-11", "no": 58,
+      "id": "ZR-2019-11-058", "paper": "2019-11", "no": 62,
       "module": "ds-algorithm", "topic": "排序复杂度",
       "stem": "对 N 个数排序，最坏情况下时间复杂度最低的算法是（）排序算法",
       "options": ["插入", "冒泡", "归并", "快速"],
@@ -501,7 +561,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-059", "paper": "2019-11", "no": 59,
+      "id": "ZR-2019-11-059", "paper": "2019-11", "no": 63,
       "module": "ds-algorithm", "topic": "贪心算法",
       "stem": "采用贪心算法保证能求得最优解的问题是（）",
       "options": ["0-1 背包", "矩阵链乘", "最长公共子序列", "邻分（分数）背包"],
@@ -509,7 +569,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-060", "paper": "2019-11", "no": 60,
+      "id": "ZR-2019-11-060", "paper": "2019-11", "no": 64,
       "module": "ds-algorithm", "topic": "哈夫曼编码",
       "kind": "table-choice",
       "table": {"caption": "表 46-1 字符频率", "headerRows": 1, "headerCols": 1, "rows": [["字符", "a", "b", "c", "d", "e"], ["频率（%）", "40", "10", "20", "16", "14"]]},
@@ -519,7 +579,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-061", "paper": "2019-11", "no": 61,
+      "id": "ZR-2019-11-061", "paper": "2019-11", "no": 65,
       "module": "ds-algorithm", "topic": "哈夫曼编码",
       "kind": "table-choice",
       "table": {"caption": "表 46-1 字符频率", "headerRows": 1, "headerCols": 1, "rows": [["字符", "a", "b", "c", "d", "e"], ["频率（%）", "40", "10", "20", "16", "14"]]},
@@ -529,7 +589,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-062", "paper": "2019-11", "no": 62,
+      "id": "ZR-2019-11-062", "paper": "2019-11", "no": 66,
       "module": "network", "topic": "TCP/IP 与 OSI 分层",
       "stem": "在 TCP/IP 网络中，建立连接进行可靠通信是在（）完成，此功能在 OSI/RM 中是在（）层来实现的。",
       "options": ["网络层", "数据链路层", "应用层", "传输层"],
@@ -537,7 +597,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-063", "paper": "2019-11", "no": 63,
+      "id": "ZR-2019-11-063", "paper": "2019-11", "no": 67,
       "module": "network", "topic": "TCP/IP 与 OSI 分层",
       "stem": "在 TCP/IP 网络中，建立连接进行可靠通信是在（）完成，此功能在 OSI/RM 中是在（）层来实现的。",
       "options": ["网络层", "数据链路层", "应用层", "传输层"],
@@ -545,7 +605,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-064", "paper": "2019-11", "no": 64,
+      "id": "ZR-2019-11-064", "paper": "2019-11", "no": 68,
       "module": "network", "topic": "IPv6 地址空间",
       "stem": "IPv6 的地址空间是 IPv4 的（）倍。",
       "options": ["4", "96", "128", "2^96"],
@@ -553,7 +613,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-065", "paper": "2019-11", "no": 65,
+      "id": "ZR-2019-11-065", "paper": "2019-11", "no": 69,
       "module": "network", "topic": "无线通信",
       "stem": "下列无线通信技术中，通信距离最短的是（）",
       "options": ["蓝牙", "窄带微波", "CDMA", "蜂窝通信"],
@@ -561,7 +621,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-066", "paper": "2019-11", "no": 66,
+      "id": "ZR-2019-11-066", "paper": "2019-11", "no": 70,
       "module": "network", "topic": "电子邮件·MIME",
       "stem": "在发送电子邮件附加多媒体数据时需采用（）协议来支持邮件传输",
       "options": ["MIME", "SMIP", "POP3", "IMAP4"],
@@ -569,7 +629,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-067", "paper": "2019-11", "no": 67,
+      "id": "ZR-2019-11-067", "paper": "2019-11", "no": 71,
       "module": "english", "topic": "专业英语",
       "stem": "You are developing a sevver-side enterprise application. It must support a variety of different clients including desktop browsers ,mobile browsers and native mobile applications. The application might also expose an API for 3rd parties to customer. It might also（）with other applications via either web services or a message broker. The application handles requests（HTTP requests and messages）by executing business logic；accessing a databse；exchanging messages with other systems；and returning a HTML /JSON/XML （） . There are logical components corresponding to different functional areas of the application. What's the application' s deployment architecture?Define an architecture that structures the application as a set of（），collaborating services. This approach corresponds to the Y-axis of the ScaleCube. Each service is；Flighly maintainable and testable-enables rapid and frequent development and deployment. Loosely coupled with other services-enables a team to work independently（the majority of time on their servicers）without being impouted by changes to other services and without affecting other services.（） deployable-enable a team to deploy their services without having to cortdinate with other teams. Capable of being developed by a small team-essential for high productivity by avoiding the high communication head of large teams. Services （） using either synchronous protocols such as HTTP/REST or a synchronous protocols such as AMQP. Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using some particular pattern.",
       "options": ["integrate", "Coordinate", "cooperate", "Communicate"],
@@ -577,7 +637,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-068", "paper": "2019-11", "no": 68,
+      "id": "ZR-2019-11-068", "paper": "2019-11", "no": 72,
       "module": "english", "topic": "专业英语",
       "stem": "You are developing a sevver-side enterprise application. It must support a variety of different clients including desktop browsers ,mobile browsers and native mobile applications. The application might also expose an API for 3rd parties to customer. It might also（）with other applications via either web services or a message broker. The application handles requests（HTTP requests and messages）by executing business logic；accessing a databse；exchanging messages with other systems；and returning a HTML /JSON/XML （） . There are logical components corresponding to different functional areas of the application. What's the application' s deployment architecture?Define an architecture that structures the application as a set of（），collaborating services. This approach corresponds to the Y-axis of the ScaleCube. Each service is；Flighly maintainable and testable-enables rapid and frequent development and deployment. Loosely coupled with other services-enables a team to work independently（the majority of time on their servicers）without being impouted by changes to other services and without affecting other services.（） deployable-enable a team to deploy their services without having to cortdinate with other teams. Capable of being developed by a small team-essential for high productivity by avoiding the high communication head of large teams. Services （） using either synchronous protocols such as HTTP/REST or a synchronous protocols such as AMQP. Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using some particular pattern.",
       "options": ["request", "response", "text", "File"],
@@ -585,7 +645,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-069", "paper": "2019-11", "no": 69,
+      "id": "ZR-2019-11-069", "paper": "2019-11", "no": 73,
       "module": "english", "topic": "专业英语",
       "stem": "You are developing a sevver-side enterprise application. It must support a variety of different clients including desktop browsers ,mobile browsers and native mobile applications. The application might also expose an API for 3rd parties to customer. It might also（）with other applications via either web services or a message broker. The application handles requests（HTTP requests and messages）by executing business logic；accessing a databse；exchanging messages with other systems；and returning a HTML /JSON/XML （） . There are logical components corresponding to different functional areas of the application. What's the application' s deployment architecture?Define an architecture that structures the application as a set of（），collaborating services. This approach corresponds to the Y-axis of the ScaleCube. Each service is；Flighly maintainable and testable-enables rapid and frequent development and deployment. Loosely coupled with other services-enables a team to work independently（the majority of time on their servicers）without being impouted by changes to other services and without affecting other services.（） deployable-enable a team to deploy their services without having to cortdinate with other teams. Capable of being developed by a small team-essential for high productivity by avoiding the high communication head of large teams. Services （） using either synchronous protocols such as HTTP/REST or a synchronous protocols such as AMQP. Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using some particular pattern.",
       "options": ["loosely coupled", "loosely cohesion", "High coupled", "Highly cohesion"],
@@ -593,7 +653,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-070", "paper": "2019-11", "no": 70,
+      "id": "ZR-2019-11-070", "paper": "2019-11", "no": 74,
       "module": "english", "topic": "专业英语",
       "stem": "You are developing a sevver-side enterprise application. It must support a variety of different clients including desktop browsers ,mobile browsers and native mobile applications. The application might also expose an API for 3rd parties to customer. It might also（）with other applications via either web services or a message broker. The application handles requests（HTTP requests and messages）by executing business logic；accessing a databse；exchanging messages with other systems；and returning a HTML /JSON/XML （） . There are logical components corresponding to different functional areas of the application. What's the application' s deployment architecture?Define an architecture that structures the application as a set of（），collaborating services. This approach corresponds to the Y-axis of the ScaleCube. Each service is；Flighly maintainable and testable-enables rapid and frequent development and deployment. Loosely coupled with other services-enables a team to work independently（the majority of time on their servicers）without being impouted by changes to other services and without affecting other services.（） deployable-enable a team to deploy their services without having to cortdinate with other teams. Capable of being developed by a small team-essential for high productivity by avoiding the high communication head of large teams. Services （） using either synchronous protocols such as HTTP/REST or a synchronous protocols such as AMQP. Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using some particular pattern.",
       "options": ["Dependently", "Independently", "Coordinately", "Integratedly"],
@@ -601,7 +661,7 @@
       "explanation": "原卷（希赛文本版）未提供解析；答案取自信管网逐题答案，推导请结合题面与对应考点自行核对。",
     },
     {
-      "id": "ZR-2019-11-071", "paper": "2019-11", "no": 71,
+      "id": "ZR-2019-11-071", "paper": "2019-11", "no": 75,
       "module": "english", "topic": "专业英语",
       "stem": "You are developing a sevver-side enterprise application. It must support a variety of different clients including desktop browsers ,mobile browsers and native mobile applications. The application might also expose an API for 3rd parties to customer. It might also（）with other applications via either web services or a message broker. The application handles requests（HTTP requests and messages）by executing business logic；accessing a databse；exchanging messages with other systems；and returning a HTML /JSON/XML （） . There are logical components corresponding to different functional areas of the application. What's the application' s deployment architecture?Define an architecture that structures the application as a set of（），collaborating services. This approach corresponds to the Y-axis of the ScaleCube. Each service is；Flighly maintainable and testable-enables rapid and frequent development and deployment. Loosely coupled with other services-enables a team to work independently（the majority of time on their servicers）without being impouted by changes to other services and without affecting other services.（） deployable-enable a team to deploy their services without having to cortdinate with other teams. Capable of being developed by a small team-essential for high productivity by avoiding the high communication head of large teams. Services （） using either synchronous protocols such as HTTP/REST or a synchronous protocols such as AMQP. Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using some particular pattern.",
       "options": ["interoprate", "coordinate", "communicate", "depend"],

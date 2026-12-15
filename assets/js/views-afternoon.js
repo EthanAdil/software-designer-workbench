@@ -13,7 +13,9 @@
     scores: 'afternoon_scores',
     wrong: 'afternoon_wrong',
     answers: 'afternoon_answers',
-    points: 'afternoon_mastered_points'
+    points: 'afternoon_mastered_points',
+    quiz: 'afternoon_quiz_passed',
+    realSelf: 'afternoon_real_self'
   };
   var DIFF = { 1: '基础', 2: '进阶', 3: '冲刺' };
   var sess = null;
@@ -67,67 +69,27 @@
     }
     return null;
   }
-  function guideOf(q) {
-    var g = answerGuides();
-    if (!g || !q) return null;
-    var own = (g.byQuestion || {})[q.id] || null;
-    var sub = guideSubtypeOf(q);
-    if (!sub && !own) return null;
-    return { sub: sub, own: own };
-  }
-  /* 五类固定字段 -> 统一渲染；知识点/考点用列表，步骤用编号，关键词用徽章，示例用 af-ask */
-  function guideFields(g) {
-    if (!g) return '';
-    var h = '';
-    function listBlock(label, arr) {
-      if (!arr || !arr.length) return '';
-      var s = '<div class="point-block" style="margin-top:10px"><h4>' + label + '</h4><ul class="af-checklist">';
-      arr.forEach(function (x) { s += '<li>' + U.esc(x) + '</li>'; });
-      return s + '</ul></div>';
-    }
-    h += listBlock('知识点清单', g.knowledge);
-    h += listBlock('常见考点', g.examPoints);
-    if (g.steps && g.steps.length) {
-      h += '<div class="point-block" style="margin-top:10px"><h4>标准答题步骤</h4><div class="path-list">';
-      g.steps.forEach(function (st, i) {
-        h += '<div class="path-step"><span class="step-no">' + (i + 1) + '</span>' +
-          '<span style="font-size:12.8px;line-height:1.7">' + U.esc(st) + '</span></div>';
-      });
-      h += '</div></div>';
-    }
-    if (g.keywords && g.keywords.length) {
-      h += '<div class="point-block" style="margin-top:10px"><h4>得分关键词（阅卷按词找分）</h4><div class="row-wrap" style="margin-top:6px">';
-      g.keywords.forEach(function (k) { h += '<span class="badge badge-plain">' + U.esc(k) + '</span>'; });
-      h += '</div></div>';
-    }
-    if (g.exampleThinking && g.exampleThinking.length) {
-      h += '<div class="point-block" style="margin-top:10px"><h4>示例作答思路</h4>';
-      g.exampleThinking.forEach(function (ex) {
-        h += '<div class="af-ask"><div class="af-ask-q">' + U.esc(ex.q) + '</div>' +
-          '<div class="dim" style="font-size:12.8px;line-height:1.75;margin-top:4px">' + U.esc(ex.approach) + '</div>' +
-          '<div class="af-takeaway">踩分关键词：' + U.esc(ex.keywords) + '</div></div>';
-      });
-      h += '</div>';
-    }
-    return h;
-  }
+  /* 提交后作答指引：只从 studyPoints 单一来源取“本题对应考点”的答题技巧与示例踩分，再链到考点精讲 */
   function renderAnswerGuide(q) {
-    var pair = guideOf(q);
-    if (!pair || isFillQ(q)) return '';
-    var g = answerGuides();
+    if (isFillQ(q)) return '';
+    var pts = pointsForQuestion(q.id);
+    if (!pts.length) return '';
     var h = '<div class="explain mt-16" style="border-left-color:var(--primary)">' +
-      '<div class="ex-title ok">本题作答指引 · 提交后揭晓</div>' +
-      '<p class="dim" style="font-size:12.5px;line-height:1.7;margin:0 0 4px">' + U.esc(g.note || '') + '</p>';
-    if (pair.sub) {
-      h += '<h4 style="margin:10px 0 0;font-size:13.5px">一、本类通用指引 · ' + U.esc(pair.sub.label) + '</h4>' +
-        guideFields(pair.sub);
-    }
-    if (pair.own) {
-      h += '<h4 style="margin:14px 0 0;font-size:13.5px">二、本题专属补充</h4>' +
-        '<div class="explain" style="border-left-color:var(--warn);margin-top:6px">' +
-        '<div class="ex-title">' + U.esc(pair.own.focus || (q.id + ' 专属补充')) + '</div>' +
-        guideFields(pair.own) + '</div>';
-    }
+      '<div class="ex-title ok">本题对应考点 · 答题要点（提交后揭晓）</div>';
+    pts.forEach(function (p) {
+      h += '<div class="af-ask"><div class="af-ask-q"><a href="#/afternoon?tab=study&kp=' +
+        encodeURIComponent(p.id) + '">' + U.esc(p.id) + ' ' + U.esc(p.title) + '</a></div>';
+      if (p.tips && p.tips.length) {
+        h += '<div class="row-wrap" style="margin-top:4px;gap:6px">' +
+          p.tips.map(function (t) { return '<span class="badge badge-plain">' + U.esc(t) + '</span>'; }).join(' ') +
+          '</div>';
+      }
+      if (p.example) {
+        h += '<div class="af-takeaway">示例踩分：' + U.esc(p.example.key) + '</div>';
+      }
+      h += '</div>';
+    });
+    h += '<div class="dim" style="font-size:12px;line-height:1.7;margin-top:6px">完整讲解、作答步骤与示例见「考点精讲」，点上方考点直达。</div>';
     return h + '</div>';
   }
 
@@ -176,6 +138,7 @@
     return { total: list.length, mastered: mastered };
   }
   /* 阶段二练习链接：掌握后才可点击，未掌握显示锁定提示（门禁） */
+  /* 阶段二练习链接：掌握后才可点击，未掌握显示锁定提示（门禁） */
   function pointPracticeLinks(p) {
     var h = '';
     var ok = isMastered(p.id);
@@ -190,6 +153,158 @@
       }
     });
     return h;
+  }
+
+  /* 考点自测 + 掌握条件：自测通过或关联题最近得分率 ≥60% 才可标记已掌握 */
+  function quizPassedAll() { return RK.store.get(KEYS.quiz, {}); }
+  function isQuizPassed(id) { return !!quizPassedAll()[id]; }
+  function setQuizPassed(id) {
+    var all = quizPassedAll();
+    all[id] = true;
+    RK.store.set(KEYS.quiz, all);
+  }
+  function pointById(id) {
+    var cfg = studyCfg();
+    var pts = cfg ? (cfg.points || []) : [];
+    for (var i = 0; i < pts.length; i++) if (pts[i].id === id) return pts[i];
+    return null;
+  }
+  function normText(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+  function quizCheck(p, answer) {
+    var a = normText(answer);
+    var keys = p && p.quiz ? (p.quiz.keys || []) : [];
+    var hit = [], miss = [];
+    keys.forEach(function (k) { if (a.indexOf(normText(k)) >= 0) hit.push(k); else miss.push(k); });
+    return { hit: hit, miss: miss, passed: keys.length > 0 && miss.length === 0 };
+  }
+  function practicePassedOf(p) {
+    var last = {};
+    scoresAll().forEach(function (s) {
+      if ((p.questions || []).indexOf(s.qid) >= 0) last[s.qid] = Number(s.rate) || 0;
+    });
+    return Object.keys(last).some(function (k) { return last[k] >= 0.6; });
+  }
+  function canMaster(p) { return !!p && (isQuizPassed(p.id) || practicePassedOf(p)); }
+  function masterHintText(p, done) {
+    if (done) return '已掌握';
+    if (isQuizPassed(p.id)) return '自测已通过，可标记已掌握';
+    if (practicePassedOf(p)) return '关联题得分率 ≥60%，可标记已掌握';
+    return '掌握条件：通过下方自测，或关联题得分率 ≥60%';
+  }
+
+  /* ---------------- 真题下午卷逐题自评（每题 0~15，满分 75；独立存储） ---------------- */
+  function realPapers() {
+    var R = window.RK && RK.real;
+    if (!R || !R.papers) return [];
+    return R.papers.filter(function (p) {
+      return p.paperType === 'afternoon' && (R.byPaper[p.key] || []).length > 0;
+    }).sort(function (a, b) { return String(b.key).localeCompare(String(a.key)); });
+  }
+  function realSelfAll() { return RK.store.get(KEYS.realSelf, {}); }
+  function realSelfOf(paperKey) {
+    var r = realSelfAll()[paperKey];
+    return r || { answers: {}, revealed: {}, scores: {}, ts: 0 };
+  }
+  function saveRealSelf(paperKey, rec) {
+    rec.ts = Date.now();
+    var all = realSelfAll();
+    all[paperKey] = rec;
+    RK.store.set(KEYS.realSelf, all);
+  }
+  /* 满分 75：1~4 必答分求和 + 5/6 二选一取较高分 */
+  function realSelfTotal(paperKey) {
+    var R = window.RK && RK.real;
+    var qs = (R && R.byPaper[paperKey]) || [];
+    var rec = realSelfOf(paperKey);
+    var sum = 0, n = 0, alts = [];
+    qs.forEach(function (q) {
+      var s = rec.scores ? rec.scores[q.id] : undefined;
+      if (typeof s !== 'number') return;
+      if (q.no <= 4) { sum += s; n++; }
+      else if (q.no === 5 || q.no === 6) alts.push(s);
+    });
+    if (alts.length) { sum += Math.max.apply(null, alts); n++; }
+    return { total: Math.round(sum * 10) / 10, scored: n };
+  }
+  function renderRealSelfCards(paperKey) {
+    var R = RK.real;
+    var qs = (R.byPaper[paperKey] || []).slice().sort(function (a, b) { return a.no - b.no; });
+    var rec = realSelfOf(paperKey);
+    var h = '';
+    qs.forEach(function (q) {
+      var rv = !!(rec.revealed && rec.revealed[q.id]);
+      var sc = rec.scores ? rec.scores[q.id] : undefined;
+      var ans = (rec.answers && rec.answers[q.id]) || {};
+      h += '<div class="af-sub" data-af-rs="' + U.esc(q.id) + '">';
+      h += '<div class="row-wrap" style="justify-content:space-between;gap:6px;align-items:flex-start">' +
+        '<div class="af-sub-q">试题 ' + q.no + ' · ' + U.esc(q.topic || '') + '</div>' +
+        '<span class="badge badge-plain">15 分</span></div>';
+      h += '<div class="af-ref" style="margin-top:8px;white-space:normal">' +
+        U.esc(q.stem || '').replace(/\n/g, '<br />') + '</div>';
+      if (RK.media && RK.media.renderBlocks) h += RK.media.renderBlocks(q);
+      (q.blanks || []).forEach(function (b) {
+        var bkey = q.id + '|' + b.id;
+        h += '<div style="margin-top:8px"><div class="af-ask-q" style="font-size:13px">' + U.esc(b.label || '') + '</div>' +
+          '<textarea class="af-ans" data-af-rs-ans="' + U.esc(bkey) + '"' + (rv ? ' disabled' : '') +
+          ' placeholder="按真题考试方式逐问作答">' + U.esc(ans[b.id] || '') + '</textarea></div>';
+      });
+      if (!rv) {
+        h += '<div class="row mt-8"><button type="button" class="btn btn-sm" data-af-act="rs-reveal" data-id="' +
+          U.esc(q.id) + '">提交作答并查看参考答案</button></div>';
+      } else {
+        h += '<div class="explain" style="margin-top:10px;border-left-color:var(--success)"><div class="ex-title ok">参考答案</div>';
+        (q.blanks || []).forEach(function (b) {
+          h += '<div class="af-ask"><div class="af-ask-q" style="font-weight:600">' + U.esc(b.label || '') + '</div>' +
+            '<div class="af-ref">' + U.esc(b.answerText || '') + '</div></div>';
+        });
+        var ex = RK.real.explanationFor ? RK.real.explanationFor(q) : null;
+        if (ex) {
+          h += '<div class="dim" style="font-size:12.5px;line-height:1.75;margin-top:6px">思路：' + U.esc(ex.idea || '') + '</div>';
+          if (ex.pitfalls) h += '<div class="dim" style="font-size:12.5px;line-height:1.75">易错点：' + U.esc(ex.pitfalls) + '</div>';
+        }
+        h += '</div>';
+        h += '<div class="af-score-row">本题自评：<input type="number" min="0" max="15" step="1" data-af-rs-score="' +
+          U.esc(q.id) + '" value="' + (typeof sc === 'number' ? sc : '') + '" placeholder="0~15" /> / 15 分 ' +
+          '<span class="dim" style="font-size:12px">对照参考答案按点自评</span></div>';
+      }
+      h += '</div>';
+    });
+    return h;
+  }
+  function renderRealSelf(params) {
+    var h = tabs('practice');
+    var R = RK.real;
+    var paperKey = params.rp;
+    var paper = R && R.paperMap ? R.paperMap[paperKey] : null;
+    var qs = (R && R.byPaper[paperKey]) || [];
+    if (!paper || !qs.length) {
+      return h + '<div class="card mt-16"><div class="empty">未找到该下午真题套卷或该套无已入库题目。</div>' +
+        '<div class="row mt-16"><a class="btn" href="#/afternoon?tab=practice">返回专项练习</a></div></div>';
+    }
+    var tot = realSelfTotal(paperKey);
+    h += '<div class="card mt-16"><div class="row" style="align-items:flex-start"><div>' +
+      '<h2 style="font-size:18px">' + U.esc(paper.label) + ' · 逐题自评</h2>' +
+      '<p class="muted mt-8" style="font-size:13px;line-height:1.8;margin:0">' +
+      '考试规则：第 1–4 题必答，第 5 / 6 题二选一，每题 15 分，满分 75 分。' +
+      '先独立作答，再点“提交作答并查看参考答案”，对照参考答案按点自评 0~15 分；本卷共入库 ' + qs.length + ' 题' +
+      (paper.included && paper.included < 6 ? '（片段，缺题以原卷标注为准）' : '') + '。</p>' +
+      '</div><span class="spacer"></span><strong id="af-rs-total" style="font-size:15px">' + tot.total + ' / 75 分</strong></div>' +
+      '<div class="row-wrap mt-8"><a class="btn btn-sm btn-ghost" href="#/afternoon?tab=practice">返回专项练习</a>' +
+      '<a class="btn btn-sm btn-ghost" href="#/real">打开真题题库</a></div></div>';
+    h += '<div class="card mt-16" id="af-real-self">' + renderRealSelfCards(paperKey) + '</div>';
+    return h;
+  }
+  function realPaperRow(p) {
+    var R = RK.real;
+    var tot = realSelfTotal(p.key);
+    var done = tot.scored > 0;
+    return '<div class="task"><span class="task-text">' +
+      '<span class="badge badge-plain">' + U.esc(p.label) + '</span> ' +
+      '<span class="dim">已入库 ' + (R.byPaper[p.key] || []).length + ' 题</span>' +
+      (done ? ' <span class="badge badge-ok">已自评 ' + tot.total + ' / 75 分</span>'
+            : ' <span class="badge badge-plain">未自评</span>') + '</span>' +
+      '<a class="btn btn-sm btn-soft" href="#/afternoon?tab=practice&rp=' + encodeURIComponent(p.key) +
+      '&start=1">' + (done ? '继续自评' : '开始自评') + '</a></div>';
   }
 
   /* 作答按题号保留最近一次：同题重做后导出不会出现重复题 */
@@ -265,7 +380,28 @@
   }
 
   /* ---------------- 进度计算 ---------------- */
-  /* 单题型进度 = 已学标记 40% + 已练覆盖 30% + 平均自评得分率 30% */
+  function pointsOfGroup(groupKey) {
+    var cfg = studyCfg();
+    if (!cfg) return [];
+    return (cfg.points || []).filter(function (p) { return p.group === groupKey; });
+  }
+
+  function pointsForQuestion(qid) {
+    var cfg = studyCfg();
+    if (!cfg) return [];
+    return (cfg.points || []).filter(function (p) { return (p.questions || []).indexOf(qid) >= 0; });
+  }
+
+  function pointsLinkHtml(qid) {
+    var pts = pointsForQuestion(qid);
+    if (!pts.length) return '';
+    return pts.map(function (p) {
+      return '<a class="badge badge-plain" title="' + U.esc(p.id + ' ' + p.title) +
+        '" href="#/afternoon?tab=study&kp=' + encodeURIComponent(p.id) + '">回看 ' + U.esc(p.id) + '</a>';
+    }).join(' ');
+  }
+
+  /* 单题型进度 = 考点掌握 40% + 已练覆盖 30% + 平均自评得分率 30%；填空无考点用 覆盖 50% + 得分率 50% */
   function statsOf(type) {
     var pool = questionsOf(type);
     var scores = scoresAll().filter(function (s) { return s.typeKey === type.key; });
@@ -278,8 +414,12 @@
     var attempted = Object.keys(seen).length;
     var coverage = pool.length ? Math.min(1, attempted / pool.length) : 0;
     var avgRate = scores.length ? sumRate / scores.length : null;
-    var learned = isLearned(type.key);
-    var progress = (learned ? 0.4 : 0) + coverage * 0.3 + (avgRate || 0) * 0.3;
+    var pts = pointsOfGroup(type.key);
+    var mastered = pts.filter(function (p) { return isMastered(p.id); }).length;
+    var mastery = pts.length ? mastered / pts.length : 0;
+    var progress = pts.length
+      ? mastery * 0.4 + coverage * 0.3 + (avgRate || 0) * 0.3
+      : coverage * 0.5 + (avgRate || 0) * 0.5;
     var wrong = unresolvedWrong().filter(function (q) {
       var g = groupOf(q);
       return g && g.key === type.key;
@@ -290,7 +430,9 @@
       attempts: scores.length,
       avgRate: avgRate,
       coverage: coverage,
-      learned: learned,
+      learned: isLearned(type.key),
+      mastered: mastered,
+      pointsTotal: pts.length,
       progress: progress,
       wrong: wrong
     };
@@ -298,20 +440,24 @@
 
   function overallStats() {
     var rows = AF.types.map(statsOf);
-    var progress = 0, learned = 0, attempted = 0, attempts = 0, rateSum = 0;
+    var ps = pointsStats();
+    var total = 0, attempted = 0, attempts = 0, rateSum = 0;
     rows.forEach(function (r) {
-      progress += r.progress;
-      if (r.learned) learned += 1;
+      total += r.total;
       attempted += r.attempted;
       attempts += r.attempts;
       rateSum += (r.avgRate || 0) * r.attempts;
     });
+    var coverage = total ? Math.min(1, attempted / total) : 0;
+    var mastery = ps.total ? ps.mastered / ps.total : 0;
+    var avgRate = attempts ? rateSum / attempts : null;
     return {
-      progress: rows.length ? progress / rows.length : 0,
-      learned: learned,
+      progress: mastery * 0.4 + coverage * 0.3 + (avgRate || 0) * 0.3,
+      mastered: ps.mastered,
+      pointsTotal: ps.total,
       attempted: attempted,
       attempts: attempts,
-      avgRate: attempts ? rateSum / attempts : null
+      avgRate: avgRate
     };
   }
 
@@ -400,20 +546,19 @@
       '<div class="kpi"><span class="kpi-label">完成题量</span><span class="kpi-value">5 <small>/ 6 选 5</small></span></div>' +
       '</div>';
     h += '<div class="divider"></div>';
-    h += '<div class="row" style="justify-content:space-between"><span class="dim" style="font-size:12.5px">本模块总进度（已学 40% + 覆盖 30% + 得分率 30%）</span>' +
+    h += '<div class="row" style="justify-content:space-between"><span class="dim" style="font-size:12.5px">本模块总进度（考点掌握 40% + 已练覆盖 30% + 平均得分率 30%）</span>' +
       '<strong style="font-size:13px">' + U.pct(o.progress) + '</strong></div>' + progressBar(o.progress);
     h += '<div class="row-wrap mt-8" style="font-size:12px;color:var(--text-3)">' +
-      '<span>已学 ' + o.learned + '/' + AF.types.length + ' 类</span><span>·</span>' +
+      '<span>已掌握 ' + o.mastered + '/' + o.pointsTotal + ' 个考点</span><span>·</span>' +
       '<span>已练 ' + o.attempted + ' 道</span><span>·</span>' +
       '<span>平均得分率 ' + (o.avgRate === null ? '—' : U.pct(o.avgRate)) + '</span>' +
       '</div></div>';
 
-    var ps = pointsStats();
     h += '<div class="card"><div class="row" style="align-items:flex-start"><div>' +
       '<h2 style="font-size:15.5px">两阶段学习：考点精讲 → 对应练习</h2>' +
       '<div class="dim mt-8" style="font-size:12.8px;line-height:1.75">' +
       '先逐考点学知识点讲解、作答方法与答题技巧，标记“已掌握”后才解锁该考点的练习。' +
-      '当前已掌握 ' + ps.mastered + ' / ' + ps.total + ' 个考点（覆盖大纲六章）。</div>' +
+      '当前已掌握 ' + o.mastered + ' / ' + o.pointsTotal + ' 个考点（覆盖大纲六章）。</div>' +
       '</div><span class="spacer"></span><a class="btn" href="#/afternoon?tab=study">进入考点精讲</a></div></div>';
 
     h += '<div class="card"><div class="card-head"><h2>分阶段学习路线</h2>' +
@@ -429,34 +574,45 @@
     orderKeys.forEach(function (key, i) {
       var t = typeByKey(key);
       if (!t) return;
-      var st = statsOf(t);
       h += '<div class="path-step af-order-step">' +
         '<span class="step-no">' + (i + 1) + '</span>' +
         '<div class="af-order-body"><div class="row-wrap" style="gap:6px">' +
         '<strong>' + U.esc(t.name) + '</strong>' +
         '<span class="badge badge-plain">' + U.esc(t.slot) + '</span>' +
-        (st.learned ? '<span class="badge badge-ok">已学</span>' : '') +
         '</div><div class="dim" style="font-size:12.5px;line-height:1.7;margin-top:3px">' + U.esc(t.summary) + '</div>' +
         '<div class="row-wrap mt-8">' + typeActionLinks(t) + '</div></div></div>';
     });
     h += '</div></div>';
 
-    h += '<div class="card"><div class="card-head"><h2>五类题型速览</h2><span class="hint">含填空专项；点“看讲解”查看解题思路与示例分析</span></div>';
-    h += '<div class="grid grid-2">';
-    AF.types.forEach(function (t) {
-      var st = statsOf(t);
-      h += '<div class="card af-type-card" style="box-shadow:none;background:var(--surface-2)">';
-      h += '<div class="mod-top"><span class="mod-name"><i class="dot" style="background:' + t.color + '"></i> ' + U.esc(t.name) + '</span>' +
-        '<span class="mod-weight">' + U.esc(t.slot) + '</span></div>';
-      h += '<p class="dim" style="font-size:12.5px;line-height:1.7;margin:6px 0">' + U.esc(t.summary) + '</p>';
-      h += '<div class="row" style="justify-content:space-between;font-size:12px;color:var(--text-3)">' +
-        '<span>题库 ' + st.total + ' 道</span><span>' + (st.learned ? '已学' : '未学') + ' · ' + U.pct(st.progress) + '</span></div>';
-      h += progressBar(st.progress);
-      h += '<div class="mt-8">' + typeActionLinks(t) + '</div>';
+    h += renderCheatSheet();
+    return h;
+  }
+
+  /* 考前速记：把全部考点的 tips（答题技巧 / 得分关键词）按题型聚合去重 */
+  function renderCheatSheet() {
+    var cfg = studyCfg();
+    if (!cfg) return '';
+    var groups = ['dfd', 'uml', 'db', 'algo', 'code'];
+    var h = '<div class="card"><div class="card-head"><h2>考前速记 · 必背句式</h2>' +
+      '<span class="hint">每个考点 1–3 句必背句式（答题技巧 / 得分关键词），按题型分块，考前逐条自测</span></div>' +
+      '<details class="af-rec"><summary><span class="af-chevron"></span>' +
+      '<span class="af-rec-title">展开必背句式清单</span></summary><div class="af-rec-detail">';
+    groups.forEach(function (g) {
+      var t = typeByKey(g);
+      var list = (cfg.points || []).filter(function (p) { return p.group === g; });
+      if (!list.length) return;
+      h += '<div class="af-detail-block"><div class="af-detail-label">' +
+        '<i class="dot" style="background:' + (t ? t.color : 'var(--primary)') + '"></i> ' +
+        U.esc(t ? t.name : g) + '（' + list.length + ' 个考点）</div>';
+      list.forEach(function (p) {
+        h += '<div class="af-detail-line"><div style="font-size:12.8px;line-height:1.7"><strong>' +
+          U.esc(p.id) + ' ' + U.esc(p.title) + '</strong></div><ul class="af-checklist" style="margin-top:2px">' +
+          (p.tips || []).map(function (tip) { return '<li>' + U.esc(tip) + '</li>'; }).join('') +
+          '</ul></div>';
+      });
       h += '</div>';
     });
-    h += '</div></div>';
-
+    h += '</div></details></div>';
     return h;
   }
 
@@ -467,6 +623,7 @@
     var fillType = t.key === 'fill' || typeof t.guide.example === 'string';
     var h = tabs('docs');
     h += '<div class="mt-16">' + typePills(t.key, '#/afternoon?tab=docs') + '</div>';
+    h += '<div class="dim mt-8" style="font-size:12px;line-height:1.7">本页看整题特征、示例分析与交卷检查；逐考点的知识点讲解、作答方法与答题技巧见 <a href="#/afternoon?tab=study">考点精讲</a>。</div>';
 
     h += '<div class="grid mt-16 af-doc-grid" style="grid-template-columns:minmax(0,1fr) 320px">';
     h += '<div class="card">';
@@ -479,21 +636,21 @@
     h += '<div class="explain mt-16" style="border-left-color:' + t.color + '"><div class="ex-title">题型特征</div>' + U.esc(fillType ? t.guide.trait : t.guide.form) + '</div>';
     h += '<div class="explain mt-8" style="border-left-color:var(--primary)"><div class="ex-title">考情提示</div>' + U.esc(t.examHint) + '</div>';
 
-    h += '<div class="divider"></div>';
-    h += '<h3 style="font-size:14.5px;margin-bottom:8px">解题思路</h3>';
-    h += '<div class="path-list">';
     if (fillType) {
+      h += '<div class="divider"></div>';
+      h += '<h3 style="font-size:14.5px;margin-bottom:8px">解题思路</h3>';
+      h += '<div class="path-list">';
       t.guide.steps.forEach(function (step, i) {
         h += '<div class="path-step"><span class="step-no">' + (i + 1) + '</span><span style="font-size:12.8px">' + U.esc(step) + '</span></div>';
       });
+      h += '</div>';
     } else {
-      t.guide.steps.forEach(function (step, i) {
-        h += '<div class="path-step"><span class="step-no">' + (i + 1) + '</span>' +
-          '<div><strong style="font-size:13.5px">' + U.esc(step.title) + '</strong>' +
-          '<div class="dim" style="font-size:12.8px;line-height:1.75;margin-top:2px">' + U.esc(step.desc) + '</div></div></div>';
-      });
+      var groupPts = pointsOfGroup(t.key);
+      h += '<div class="explain mt-16" style="border-left-color:var(--primary)"><div class="ex-title">逐考点讲解与作答方法</div>' +
+        '<div style="font-size:12.8px;line-height:1.75">本类共 ' + groupPts.length +
+        ' 个考点，知识点讲解、标准答题步骤、答题技巧 / 得分关键词与示例作答见「考点精讲」（按考点学完可解锁对应练习）。' +
+        '<a class="btn btn-sm btn-soft" style="margin-left:8px" href="#/afternoon?tab=study">去考点精讲</a></div></div>';
     }
-    h += '</div>';
 
     h += '<div class="divider"></div>';
     h += '<h3 style="font-size:14.5px;margin-bottom:8px">示例分析</h3>';
@@ -523,28 +680,26 @@
 
     /* 侧栏 */
     h += '<div class="stack">';
-    h += '<div class="card"><div class="card-head"><h2>要点速览</h2></div>';
-    t.points.forEach(function (blk) {
-      h += '<div class="point-block" style="margin-top:10px"><h4>' + U.esc(blk.title) + '</h4><ul>';
-      blk.items.forEach(function (it) { h += '<li>' + U.esc(it) + '</li>'; });
-      h += '</ul></div>';
-    });
-    h += '</div>';
-
-    h += '<div class="card"><div class="card-head"><h2>学习路径</h2></div><div class="path-list">';
     if (fillType) {
+      h += '<div class="card"><div class="card-head"><h2>要点速览</h2></div>';
+      t.points.forEach(function (blk) {
+        h += '<div class="point-block" style="margin-top:10px"><h4>' + U.esc(blk.title) + '</h4><ul>';
+        blk.items.forEach(function (it) { h += '<li>' + U.esc(it) + '</li>'; });
+        h += '</ul></div>';
+      });
+      h += '</div>';
+    }
+
+    if (fillType) {
+      h += '<div class="card"><div class="card-head"><h2>学习路径</h2></div><div class="path-list">';
       if (t.path.goal) h += '<div class="path-step" style="padding:9px 11px"><strong>目标</strong><div class="dim">' + U.esc(t.path.goal) + '</div></div>';
       if (t.path.weeks) h += '<div class="path-step" style="padding:9px 11px"><strong>节奏</strong><div class="dim">' + U.esc(t.path.weeks) + '</div></div>';
       (t.path.tasks || []).forEach(function (p, i) {
         h += '<div class="path-step" style="padding:9px 11px"><span class="step-no">' + (i + 1) + '</span><span style="font-size:12.8px">' + U.esc(p) + '</span></div>';
       });
       if (t.path.advice) h += '<div class="path-step" style="padding:9px 11px"><strong>建议</strong><div class="dim">' + U.esc(t.path.advice) + '</div></div>';
-    } else {
-      t.path.forEach(function (p, i) {
-        h += '<div class="path-step" style="padding:9px 11px"><span class="step-no">' + (i + 1) + '</span><span style="font-size:12.8px">' + U.esc(p) + '</span></div>';
-      });
+      h += '</div></div>';
     }
-    h += '</div></div>';
 
     h += '<div class="card"><div class="card-head"><h2>高频失分点</h2></div><div class="explain" style="border-left-color:var(--danger)">';
     t.pitfalls.forEach(function (p) { h += '<div style="margin:3px 0;font-size:12.8px">× ' + U.esc(p) + '</div>'; });
@@ -554,7 +709,7 @@
       '<p class="dim" style="font-size:12.5px;line-height:1.7">看完整篇讲解后，先自己复述解题步骤，再做 1 道本类题目。</p>' +
       '<div class="stack">' +
       '<button type="button" class="btn btn-sm' + (st.learned ? ' btn-ghost' : '') + '" data-af-act="learn" data-key="' + t.key + '">' +
-      (st.learned ? '取消“已学完”标记' : '标记本类已学完') + '</button>' +
+      (st.learned ? '取消“已读”标记' : '标记本类已读') + '</button>' +
       '<a class="btn btn-sm btn-soft" href="#/afternoon?tab=practice&k=' + t.key + '">练本类题目</a>' +
       '<a class="btn btn-sm btn-ghost" href="' + U.assetUrl(encodeURI(t.doc)) + '" target="_blank" rel="noopener">打开 ' + U.esc(t.docSection) + '</a>' +
       '</div></div>';
@@ -564,12 +719,14 @@
   }
 
   /* ---------------- 考点精讲：两阶段（先知识+方法，后练习） ---------------- */
-  function renderStudyPoint(p) {
+  function renderStudyPoint(p, openId) {
     var done = isMastered(p.id);
-    var h = '<details class="af-rec point-block" style="margin-top:8px">';
+    var h = '<details class="af-rec point-block" style="margin-top:8px" data-af-kp="' + U.esc(p.id) + '"' +
+      (openId === p.id ? ' open' : '') + '>';
     h += '<summary><span class="af-chevron"></span><span class="af-rec-title">' +
       '<span class="badge badge-plain">' + U.esc(p.id) + '</span> ' + U.esc(p.title) + '</span>' +
-      (done ? '<span class="badge badge-ok">已掌握</span>' : '') + '</summary>';
+      '<span class="badge badge-ok" data-af-master-badge="' + U.esc(p.id) + '"' +
+      (done ? '' : ' style="display:none"') + '>已掌握</span></summary>';
     h += '<div class="af-rec-detail">';
     h += '<div class="row-wrap">' + (p.chapters || []).map(function (c) {
       return '<span class="badge badge-plain">' + U.esc(c) + '</span>';
@@ -592,10 +749,28 @@
         '<div class="af-ask"><div class="af-ask-q">' + U.esc(p.example.q) + '</div>' +
         '<div class="af-takeaway">踩分关键词：' + U.esc(p.example.key) + '</div></div></div>';
     }
+    if (p.quiz) {
+      var qp = isQuizPassed(p.id);
+      h += '<div class="af-detail-block"><div class="af-detail-label">考点自测（写出关键词即通过）</div>' +
+        '<div class="af-ask"><div class="af-ask-q">' + U.esc(p.quiz.q) + '</div>' +
+        '<textarea class="af-ans" data-af-quiz="' + U.esc(p.id) + '"' + (qp ? ' disabled' : '') +
+        ' placeholder="先默写作答，再点检查；写出关键词即可，不必逐字一致"></textarea>' +
+        '<div class="row-wrap mt-8" style="gap:8px;align-items:center">' +
+        '<button type="button" class="btn btn-sm" data-af-act="quiz-check" data-id="' + U.esc(p.id) + '"' + (qp ? ' disabled' : '') + '>' +
+        (qp ? '自测已通过' : '检查自测') + '</button>' +
+        '<span class="dim" data-af-quiz-res="' + U.esc(p.id) + '" style="font-size:12px">' + (qp ? '已通过' : '') + '</span></div>' +
+        '<details class="af-rec" style="margin-top:8px"><summary><span class="af-chevron"></span><span class="af-rec-title">查看参考答案与关键词</span></summary>' +
+        '<div class="af-rec-detail"><div class="af-detail-text">' + U.esc(p.quiz.a) + '</div>' +
+        '<div class="row-wrap mt-8">' + (p.quiz.keys || []).map(function (k) {
+          return '<span class="badge badge-plain">' + U.esc(k) + '</span>';
+        }).join(' ') + '</div></div></details>' +
+        '</div></div>';
+    }
     h += '<div class="row mt-8" style="gap:8px;flex-wrap:wrap">' +
       '<button type="button" class="btn btn-sm' + (done ? ' btn-ghost' : '') +
       '" data-af-act="master" data-id="' + U.esc(p.id) + '">' +
       (done ? '取消“已掌握”标记' : '标记本考点已掌握') + '</button>' +
+      '<span class="dim" data-af-master-hint="' + U.esc(p.id) + '" style="font-size:12px">' + U.esc(masterHintText(p, done)) + '</span>' +
       '<span class="dim" style="font-size:12px">关联练习 ' + (p.questions || []).length + ' 道 · 阶段二解锁</span></div>';
     return h + '</div></details>';
   }
@@ -604,13 +779,14 @@
     var cfg = studyCfg();
     var h = tabs('study');
     if (!cfg) return h + '<div class="card mt-16">考点数据未加载（data-afternoon.js）</div>';
+    var openId = params && params.kp ? params.kp : '';
     var st = pointsStats();
     h += '<div class="card mt-16"><div class="row" style="align-items:flex-start"><div>' +
       '<h2 style="font-size:18px">考点精讲 · 两阶段学习</h2>' +
       '<p class="muted mt-8" style="font-size:13.5px;line-height:1.8;margin:0">' + U.esc(cfg.note) + '</p>' +
-      '</div><span class="spacer"></span><div style="width:160px;flex:0 0 auto">' +
+      '</div><span class="spacer"></span><div id="af-study-progress" style="width:160px;flex:0 0 auto">' +
       progressBar(st.total ? st.mastered / st.total : 0) + '</div>' +
-      '<strong style="font-size:13px;margin-left:8px">' + st.mastered + ' / ' + st.total + '</strong></div>';
+      '<strong id="af-study-mastered-count" style="font-size:13px;margin-left:8px">' + st.mastered + ' / ' + st.total + '</strong></div>';
     h += '<div class="divider"></div><div class="path-list">';
     (cfg.phases || []).forEach(function (ph) {
       h += '<div class="path-step"><span class="step-no">' + ph.no + '</span>' +
@@ -618,6 +794,8 @@
         '<div class="dim" style="font-size:12.8px;line-height:1.75;margin-top:2px">' + U.esc(ph.desc) + '</div></div></div>';
     });
     h += '</div></div>';
+    h += '<div class="dim mt-8" style="font-size:12px;line-height:1.7">本页按考点学知识点讲解、作答方法与答题技巧；' +
+      '整题特征、示例分析与交卷检查清单见 <a href="#/afternoon?tab=docs">题型讲解</a>。</div>';
 
     /* 第一阶段：逐考点讲解 + 作答方法 + 技巧 + 示例 */
     h += '<div class="card"><div class="card-head"><h2>第一阶段 · 考点精讲</h2>' +
@@ -630,31 +808,49 @@
       h += '<div class="point-block"><h4>' +
         '<i class="dot" style="background:' + (t ? t.color : 'var(--primary)') + '"></i> ' +
         U.esc(t ? t.name : g) + '（' + list.length + ' 考点）</h4>';
-      list.forEach(function (p) { h += renderStudyPoint(p); });
+      list.forEach(function (p) { h += renderStudyPoint(p, openId); });
       h += '</div>';
     });
     h += '</div>';
 
-    /* 第二阶段：掌握后解锁对应练习，题号直达 */
+    /* 第二阶段：只列已掌握考点的练习入口，题号直达 */
     h += '<div class="card"><div class="card-head"><h2>第二阶段 · 对应练习</h2>' +
-      '<span class="hint">标记“已掌握”后解锁该考点练习；点题目直达单题练习</span></div>';
+      '<span class="hint">已掌握考点解锁练习；点题目直达单题练习</span></div>' +
+      '<div id="af-study-phase2">' + renderStudyPhase2() + '</div></div>';
+    return h;
+  }
+
+  function renderStudyPhase2() {
+    var cfg = studyCfg();
+    if (!cfg) return '';
+    var h = '';
+    var groupOrder = ['dfd', 'uml', 'db', 'algo', 'code'];
+    var any = false;
     groupOrder.forEach(function (g) {
-      var list = (cfg.points || []).filter(function (p) { return p.group === g; });
+      var list = (cfg.points || []).filter(function (p) { return p.group === g && isMastered(p.id); });
       if (!list.length) return;
+      any = true;
       var t = typeByKey(g);
       h += '<div class="point-block"><h4>' +
         '<i class="dot" style="background:' + (t ? t.color : 'var(--primary)') + '"></i> ' +
         U.esc(t ? t.name : g) + '</h4>';
       list.forEach(function (p) {
-        var done = isMastered(p.id);
         h += '<div class="af-detail-line"><div class="row-wrap" style="justify-content:space-between;gap:6px">' +
           '<span><span class="badge badge-plain">' + U.esc(p.id) + '</span> ' + U.esc(p.title) + '</span>' +
-          (done ? '<span class="badge badge-ok">已解锁</span>' : '<span class="badge badge-plain">待掌握</span>') +
+          '<span class="badge badge-ok">已解锁</span>' +
           '</div><div class="row-wrap mt-8">' + pointPracticeLinks(p) + '</div></div>';
       });
       h += '</div>';
     });
-    h += '</div>';
+    var st = pointsStats();
+    var remain = st.total - st.mastered;
+    if (!any) {
+      h += '<div class="empty">还没有已掌握的考点。先回第一阶段学习并标记“已掌握”，对应练习会自动出现在这里。</div>';
+    } else if (remain > 0) {
+      h += '<div class="dim" style="font-size:12.5px;line-height:1.75;margin-top:10px">还有 ' + remain + ' 个考点待掌握，先回第一阶段学习并标记。</div>';
+    } else {
+      h += '<div class="dim" style="font-size:12.5px;line-height:1.75;margin-top:10px">全部 ' + st.total + ' 个考点已掌握，可进入「专项练习」或套卷实战。</div>';
+    }
     return h;
   }
 
@@ -726,14 +922,28 @@
     });
     h += '</div></div>';
 
+    h += '<div class="card"><div class="card-head"><h2>用真题检验 · 下午卷逐题自评</h2>' +
+      '<span class="hint">自编专项用于练方法，真题整卷用于检验应试</span></div>' +
+      '<p class="dim" style="font-size:12.5px;line-height:1.75;margin:0 0 10px">本模块 ' + bankCases + ' 道案例 + ' + bankFills +
+      ' 道填空为自编专项题；下面收录下午真题整卷（按固定五类组卷），可逐题作答、看参考答案并按每题 0~15 分自评，满分 75。</p>';
+    var rps = realPapers();
+    if (rps.length) {
+      rps.forEach(function (p) { h += realPaperRow(p); });
+    } else {
+      h += '<div class="empty">真题数据未加载，可到真题题库查看。</div>';
+    }
+    h += '<div class="row-wrap mt-8"><a class="btn btn-sm btn-ghost" href="#/real">打开真题题库</a></div></div>';
+
     if (wrong.length) {
       h += '<div class="card"><div class="card-head"><h2>待攻克下午错题</h2><span class="hint">得分率低于 60% 自动记入，达标后自动销号</span></div>';
       wrong.slice(0, 6).forEach(function (q) {
         var t = groupOf(q);
         var w = wrongAll()[q.id] || {};
+        var plink = pointsLinkHtml(q.id);
         h += '<div class="task"><span class="task-text">' +
           '<span class="badge badge-plain">' + U.esc(t ? t.short : q.type) + '</span> ' +
-          U.esc(questionTitle(q)) + ' <span class="dim">（' + q.id + ' · 错 ' + (w.count || 0) + ' 次）</span></span>' +
+          U.esc(questionTitle(q)) + ' <span class="dim">（' + q.id + ' · 错 ' + (w.count || 0) + ' 次）</span>' +
+          (plink ? '<span style="display:block;margin-top:4px">' + plink + '</span>' : '') + '</span>' +
           '<a class="btn btn-sm btn-ghost" href="#/afternoon?tab=practice&k=' + (t ? t.key : 'all') + '&d=' + diffOf(q) + '&start=1">重做</a></div>';
       });
       h += '</div>';
@@ -982,29 +1192,68 @@
 
   function renderPracticeSession(params) {
     ensureSession(params);
-    return '<div class="card">' +
+    var rules = '<div class="explain" style="margin-bottom:12px;border-left-color:var(--primary)">' +
+      '<div class="ex-title">答题纪律与时间</div>' +
+      '<div style="font-size:12.5px;line-height:1.7">先写编号再分点；用题目术语；关系模式标 PK/FK；SQL 写完整；复杂度写 O( )；不留空。' +
+      '建议 20~22 分钟/题，交卷前留 10 分钟检查。</div></div>';
+    return '<div class="card">' + rules +
       '<div class="row" id="af-counters" style="margin-bottom:14px">' + renderCounters() + '</div>' +
       '<div id="af-qbox">' + renderSessionBox() + '</div>' +
       '</div>';
   }
 
   /* ---------------- 学习进度 ---------------- */
+  function renderNextStep() {
+    var cfg = studyCfg();
+    var pts = cfg ? (cfg.points || []) : [];
+    var next = null;
+    for (var i = 0; i < pts.length; i++) {
+      if (!isMastered(pts[i].id)) { next = pts[i]; break; }
+    }
+    var wrong = unresolvedWrong();
+    var st = pointsStats();
+    var h = '<div class="card mt-16"><div class="card-head"><h2>下一步建议</h2>' +
+      '<span class="hint">按当前考点掌握与错题情况给出</span></div><div class="stack">';
+    if (next) {
+      h += '<div class="row-wrap" style="justify-content:space-between;gap:8px">' +
+        '<span style="font-size:12.8px">还有 <strong>' + (st.total - st.mastered) + '</strong> 个考点未掌握，下一考点：<strong>' +
+        U.esc(next.id) + ' ' + U.esc(next.title) + '</strong></span>' +
+        '<a class="btn btn-sm" href="#/afternoon?tab=study&kp=' + encodeURIComponent(next.id) + '">去学这个考点</a></div>';
+    } else if (st.total) {
+      h += '<div class="row-wrap" style="justify-content:space-between;gap:8px">' +
+        '<span style="font-size:12.8px">全部 ' + st.total + ' 个考点已掌握，进入套卷实战或真题检验。</span>' +
+        '<a class="btn btn-sm" href="#/afternoon?tab=practice">去专项练习</a></div>';
+    }
+    if (wrong.length) {
+      h += '<div class="row-wrap" style="justify-content:space-between;gap:8px">' +
+        '<span style="font-size:12.8px">有 <strong>' + wrong.length + '</strong> 道下午错题待攻克。</span>' +
+        '<a class="btn btn-sm btn-soft" href="#/afternoon?tab=practice&w=1&start=1">重做下午错题</a></div>';
+    }
+    if (!next && !wrong.length && st.total) {
+      h += '<div class="row-wrap" style="justify-content:space-between;gap:8px">' +
+        '<span style="font-size:12.8px">可去真题题库用下午卷检验。</span>' +
+        '<a class="btn btn-sm btn-soft" href="#/real">去真题题库</a></div>';
+    }
+    return h + '</div></div>';
+  }
+
   function renderProgress() {
     var o = overallStats();
     var h = tabs('progress');
+    h += renderNextStep();
 
     h += '<div class="card mt-16"><div class="card-head"><h2>整体进度</h2>' +
-      '<span class="hint">已学标记 40% + 已练覆盖 30% + 平均得分率 30%</span></div>';
+      '<span class="hint">考点掌握 40% + 已练覆盖 30% + 平均得分率 30%</span></div>';
     h += '<div class="grid grid-3">' +
       '<div class="kpi"><span class="kpi-label">总进度</span><span class="kpi-value">' + U.pct(o.progress) + '</span></div>' +
-      '<div class="kpi"><span class="kpi-label">已学题型</span><span class="kpi-value">' + o.learned + ' <small>/ ' + AF.types.length + '</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">已掌握考点</span><span class="kpi-value">' + o.mastered + ' <small>/ ' + o.pointsTotal + '</small></span></div>' +
       '<div class="kpi"><span class="kpi-label">已练题目</span><span class="kpi-value">' + o.attempted + ' <small>道</small></span></div>' +
       '</div>';
     h += '<div class="mt-16">' + progressBar(o.progress) + '</div>';
-    h += '<div class="dim mt-8" style="font-size:12px">总进度为各题型进度的平均值；平均得分率 ' +
+    h += '<div class="dim mt-8" style="font-size:12px">总进度由考点掌握率、已练覆盖率与平均得分率组成；平均得分率 ' +
       (o.avgRate === null ? '暂无' : U.pct(o.avgRate)) + '，累计作答 ' + o.attempts + ' 次。</div></div>';
 
-    h += '<div class="card"><div class="card-head"><h2>分题型进度</h2><span class="hint">“已学”可手动标记，练习数据自动累计</span></div>';
+    h += '<div class="card"><div class="card-head"><h2>分题型进度</h2><span class="hint">掌握状态在“考点精讲”标记，练习数据自动累计</span></div>';
     h += '<div class="grid grid-2">';
     AF.types.forEach(function (t) {
       var st = statsOf(t);
@@ -1012,15 +1261,14 @@
       h += '<div class="mod-top"><span class="mod-name"><i class="dot" style="background:' + t.color + '"></i> ' + U.esc(t.name) + '</span>' +
         '<span class="mod-weight">' + U.pct(st.progress) + '</span></div>';
       h += '<div class="row mt-8" style="justify-content:space-between;font-size:12px;color:var(--text-3)">' +
-        '<span>' + (st.learned ? '已学完' : '未标记已学') + '</span><span>已练 ' + st.attempted + ' / ' + st.total + ' 道</span></div>';
+        '<span>' + (st.pointsTotal ? '已掌握 ' + st.mastered + ' / ' + st.pointsTotal + ' 考点' : '填空专项') + '</span><span>已练 ' + st.attempted + ' / ' + st.total + ' 道</span></div>';
       h += progressBar(st.progress);
       h += '<div class="row-wrap mt-8" style="font-size:12px;color:var(--text-3)">' +
         '<span>覆盖 ' + U.pct(st.coverage) + '</span><span>·</span>' +
         '<span>平均 ' + (st.avgRate === null ? '—' : U.pct(st.avgRate)) + '</span><span>·</span>' +
         '<span>错题 ' + st.wrong + '</span></div>';
       h += '<div class="row-wrap mt-8">' +
-        '<button type="button" class="btn btn-sm' + (st.learned ? ' btn-ghost' : '') + '" data-af-act="learn" data-key="' + t.key + '">' +
-        (st.learned ? '取消已学' : '标记已学') + '</button>' +
+        '<a class="btn btn-sm btn-ghost" href="#/afternoon?tab=study">考点精讲</a>' +
         '<a class="btn btn-sm btn-ghost" href="#/afternoon?tab=docs&k=' + t.key + '">看讲解</a>' +
         '<a class="btn btn-sm btn-ghost" href="#/afternoon?tab=practice&k=' + t.key + '">去练习</a></div>';
       h += '</div>';
@@ -1033,12 +1281,14 @@
     if (!wrong.length) {
       h += '<div class="empty">暂无待攻克的下午错题。练习中得分率低于 60% 的题目会出现在这里。</div>';
     } else {
-      h += '<table class="table"><thead><tr><th>题目</th><th>题型</th><th>难度</th><th>最近得分率</th><th>错误次数</th><th>操作</th></tr></thead><tbody>';
+      h += '<table class="table"><thead><tr><th>题目</th><th>题型</th><th>考点</th><th>难度</th><th>最近得分率</th><th>错误次数</th><th>操作</th></tr></thead><tbody>';
       wrong.forEach(function (q) {
         var t = groupOf(q);
         var w = wrongAll()[q.id] || {};
         h += '<tr><td>' + U.esc(questionTitle(q)) + '<div class="dim mono" style="font-size:11.5px">' + q.id + '</div></td>' +
-          '<td>' + U.esc(t ? t.short : q.type) + '</td><td>' + DIFF[diffOf(q)] + '</td>' +
+          '<td>' + U.esc(t ? t.short : q.type) + '</td>' +
+          '<td>' + (pointsLinkHtml(q.id) || '—') + '</td>' +
+          '<td>' + DIFF[diffOf(q)] + '</td>' +
           '<td class="mono">' + (w.lastRate === undefined ? '—' : U.pct(w.lastRate)) + '</td>' +
           '<td class="mono">' + (w.count || 0) + '</td>' +
           '<td><a class="btn btn-sm btn-ghost" href="#/afternoon?tab=practice&k=' + (t ? t.key : 'all') + '&d=' + diffOf(q) + '&start=1">重做</a></td></tr>';
@@ -1413,22 +1663,92 @@
 
   /* ---------------- 交互 ---------------- */
   function mount(el, params) {
+    var rpKey = params && params.rp ? params.rp : '';
     el.addEventListener('click', function (e) {
       var learnBtn = e.target.closest('[data-af-act="learn"]');
       if (learnBtn) {
         var key = learnBtn.getAttribute('data-key');
         var on = toggleLearned(key);
-        RK.toast(on ? '已标记为学完' : '已取消“学完”标记');
+        RK.toast(on ? '已标记为已读' : '已取消“已读”标记');
         RK.router.render();
+        return;
+      }
+
+      var quizBtn = e.target.closest('[data-af-act="quiz-check"]');
+      if (quizBtn) {
+        var qid = quizBtn.getAttribute('data-id');
+        var qp = pointById(qid);
+        if (!qp || !qp.quiz) return;
+        var ta = el.querySelector('[data-af-quiz="' + qid + '"]');
+        var ans = ta ? ta.value : '';
+        var r = quizCheck(qp, ans);
+        var res = el.querySelector('[data-af-quiz-res="' + qid + '"]');
+        if (r.passed) {
+          setQuizPassed(qid);
+          if (ta) ta.disabled = true;
+          quizBtn.disabled = true;
+          quizBtn.textContent = '自测已通过';
+          if (res) res.textContent = '通过（命中 ' + r.hit.length + '/' + r.hit.length + ' 关键词）';
+          var qHint = el.querySelector('[data-af-master-hint="' + qid + '"]');
+          if (qHint) qHint.textContent = masterHintText(qp, isMastered(qid));
+          RK.toast('自测通过，可标记本考点已掌握');
+        } else if (res) {
+          res.textContent = String(ans || '').trim()
+            ? ('命中 ' + r.hit.length + '/' + (r.hit.length + r.miss.length) + '；还缺：' + r.miss.join('、'))
+            : '请先写出答案再点检查';
+        }
         return;
       }
 
       var masterBtn = e.target.closest('[data-af-act="master"]');
       if (masterBtn) {
         var pid = masterBtn.getAttribute('data-id');
+        var pObj = pointById(pid);
+        var wasMastered = isMastered(pid);
+        if (!wasMastered && pObj && !canMaster(pObj)) {
+          RK.toast('先完成下方考点自测，或做关联题达到 60% 得分率');
+          return;
+        }
         var mastered = toggleMastered(pid);
-        RK.toast(mastered ? '已掌握该考点，阶段二练习已解锁' : '已取消“已掌握”标记，练习重新锁定');
-        RK.router.render();
+        masterBtn.textContent = mastered ? '取消“已掌握”标记' : '标记本考点已掌握';
+        if (mastered) masterBtn.classList.add('btn-ghost'); else masterBtn.classList.remove('btn-ghost');
+        var badge = el.querySelector('[data-af-master-badge="' + pid + '"]');
+        if (badge) badge.style.display = mastered ? '' : 'none';
+        var mHint = el.querySelector('[data-af-master-hint="' + pid + '"]');
+        if (mHint && pObj) mHint.textContent = masterHintText(pObj, mastered);
+        var phase2 = el.querySelector('#af-study-phase2');
+        if (phase2) phase2.innerHTML = renderStudyPhase2();
+        var ps = pointsStats();
+        var cnt = el.querySelector('#af-study-mastered-count');
+        if (cnt) cnt.textContent = ps.mastered + ' / ' + ps.total;
+        var pbar = el.querySelector('#af-study-progress');
+        if (pbar) pbar.innerHTML = progressBar(ps.total ? ps.mastered / ps.total : 0);
+        RK.toast(mastered ? '已掌握该考点，阶段二练习已解锁' : '已取消“已掌握”标记，练习已收起');
+        return;
+      }
+
+      var rsReveal = e.target.closest('[data-af-act="rs-reveal"]');
+      if (rsReveal) {
+        if (!rpKey) return;
+        var rqid = rsReveal.getAttribute('data-id');
+        var rrec = realSelfOf(rpKey);
+        rrec.answers = rrec.answers || {};
+        rrec.revealed = rrec.revealed || {};
+        rrec.scores = rrec.scores || {};
+        var rbox = el.querySelector('[data-af-rs="' + rqid + '"]');
+        var ansMap = {};
+        if (rbox) {
+          var rTas = rbox.querySelectorAll('[data-af-rs-ans]');
+          for (var ri = 0; ri < rTas.length; ri++) {
+            var rk = rTas[ri].getAttribute('data-af-rs-ans');
+            ansMap[String(rk).split('|')[1]] = rTas[ri].value;
+          }
+        }
+        rrec.answers[rqid] = ansMap;
+        rrec.revealed[rqid] = true;
+        saveRealSelf(rpKey, rrec);
+        var rsBox = el.querySelector('#af-real-self');
+        if (rsBox) rsBox.innerHTML = renderRealSelfCards(rpKey);
         return;
       }
 
@@ -1591,6 +1911,32 @@
       var label = el.querySelector('#af-total');
       if (label) label.textContent = String(total);
     });
+
+    /* 真题下午卷逐题自评：保存分数并刷新总分（1~4 必答 + 5/6 二选一，满分 75） */
+    el.addEventListener('change', function (e) {
+      var inp = e.target.closest ? e.target.closest('[data-af-rs-score]') : null;
+      if (!inp || !rpKey) return;
+      var v = Number(inp.value);
+      if (isNaN(v)) v = 0;
+      v = Math.max(0, Math.min(15, Math.round(v)));
+      inp.value = String(v);
+      var rrec = realSelfOf(rpKey);
+      rrec.scores = rrec.scores || {};
+      rrec.scores[inp.getAttribute('data-af-rs-score')] = v;
+      saveRealSelf(rpKey, rrec);
+      var tot = realSelfTotal(rpKey);
+      var totEl = el.querySelector('#af-rs-total');
+      if (totEl) totEl.textContent = tot.total + ' / 75 分';
+    });
+
+    /* 考点深链（?tab=study&kp=SP-xxx）：展开考点并滚动定位（延后到 router.render 的 scrollTo(0,0) 之后） */
+    if (params && params.kp) {
+      var kpId = params.kp;
+      setTimeout(function () {
+        var kpEl = el.querySelector('[data-af-kp="' + kpId + '"]');
+        if (kpEl) { try { kpEl.scrollIntoView({ block: 'center' }); } catch (err) {} }
+      }, 0);
+    }
   }
 
   /* ---------------- 路由 ---------------- */
@@ -1602,6 +1948,7 @@
   RK.router.add('afternoon', {
     title: function (params) {
       var tab = currentTab(params);
+      if (params.rp) return '下午真题逐题自评';
       if (params.start) return '下午题专项练习';
       if (tab === 'study') return '下午题考点精讲';
       if (tab === 'docs') return '下午题题型讲解';
@@ -1611,16 +1958,18 @@
     },
     sub: function (params) {
       var tab = currentTab(params);
+      if (params.rp) return '真题下午卷逐题作答、查看参考答案并按每题 0~15 分自评';
       if (params.start) return '案例逐问自评、填空提交后自动判分；低于 60% 自动记入下午错题';
       if (tab === 'study') return '第一阶段逐考点学讲解与作答方法，掌握后解锁第二阶段对应练习';
-      if (tab === 'docs') return '题型特征、解题思路、示例分析与交卷前检查清单';
+      if (tab === 'docs') return '题型特征、示例分析与交卷前检查清单；逐考点讲解与作答方法见考点精讲';
       if (tab === 'practice') return '按题型与难度筛选题目，作答结果计入学习进度';
-      if (tab === 'progress') return '已学标记 + 练习覆盖 + 平均得分率，汇总各类题型进度';
+      if (tab === 'progress') return '考点掌握 + 练习覆盖 + 平均得分率，汇总各类题型进度';
       return '要点速览 + 分阶段学习路线 + 各类题型结构化讲解与作答练习';
     },
     render: function (params) {
       var tab = currentTab(params);
       if (tab === 'practice') {
+        if (params.rp) return renderRealSelf(params);
         if (params.start) return renderPracticeSession(params);
         return renderPracticeHome(params);
       }
