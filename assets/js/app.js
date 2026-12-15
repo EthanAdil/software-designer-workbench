@@ -16,6 +16,20 @@
     }
   }
 
+  /* 跨天自动刷新：零点后重算倒计时；仅日历相关视图重渲染，避免打断进行中的作答会话 */
+  function scheduleMidnightRefresh() {
+    var now = new Date();
+    var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 3);
+    var delay = next - now;
+    if (delay < 0 || delay > 86400000 + 5000) return;
+    setTimeout(function () {
+      renderCountdown();
+      var route = (window.location.hash || '').replace(/^#\//, '').split('?')[0];
+      if (route === 'dashboard' || route === 'plan') RK.router.render();
+      scheduleMidnightRefresh();
+    }, delay);
+  }
+
   function selfCheck() {
     var total = RK.bank.morning.length;
     var problems = [];
@@ -51,6 +65,7 @@
     window.addEventListener('hashchange', function () { RK.router.render(); });
 
     renderCountdown();
+    scheduleMidnightRefresh();
     selfCheck();
     RK.router.render();
   }

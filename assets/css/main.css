@@ -1119,6 +1119,38 @@ a.stats-tab { display: inline-block; text-decoration: none; line-height: 1.4; }
   font-size: 13px; color: var(--text-2);
 }
 .af-total-row strong { color: var(--text); }
+/* 下午题作答记录：点题目折叠 / 展开作答与参考答案 */
+.af-rec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13.5px; color: var(--text);
+}
+.af-rec > summary::-webkit-details-marker { display: none; }
+.af-rec > summary::after {
+  content: '展开'; margin-left: auto;
+  font-size: 11.5px; color: var(--text-3); white-space: nowrap;
+}
+.af-rec[open] > summary { color: var(--primary); font-weight: 600; }
+.af-rec[open] > summary::after { content: '收起'; color: var(--primary); }
+.af-chevron {
+  flex: 0 0 auto;
+  width: 0; height: 0;
+  border-left: 5px solid var(--text-3);
+  border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+  transition: transform .15s ease;
+}
+.af-rec[open] .af-chevron { transform: rotate(90deg); border-left-color: var(--primary); }
+.af-rec-title { min-width: 0; }
+.af-rec-detail {
+  margin-top: 9px; padding: 10px 12px;
+  border-left: 3px solid var(--primary-weak); border-radius: 8px;
+  background: var(--surface-2);
+}
+.af-detail-meta { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: 12px; color: var(--text-3); }
+.af-detail-block + .af-detail-block { margin-top: 9px; }
+.af-detail-label { margin-bottom: 4px; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.af-detail-text, .af-detail-line { font-size: 12.8px; line-height: 1.75; color: var(--text-2); }
+.af-detail-line { padding: 5px 0; border-top: 1px dashed var(--border); }
 @media (max-width: 980px) {
   .af-doc-grid { grid-template-columns: 1fr !important; }
 }

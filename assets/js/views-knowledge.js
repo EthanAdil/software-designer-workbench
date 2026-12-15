@@ -108,7 +108,7 @@
 
       html += '<div class="card"><div class="card-head"><h2>精要文档</h2></div>' +
         '<p class="dim" style="font-size:12.5px">完整版知识点梳理，含公式、对比表与答题模板。</p>' +
-        '<a class="btn btn-sm btn-ghost" href="' + encodeURI(mod.doc) + '" target="_blank" rel="noopener">打开文档</a>' +
+        '<a class="btn btn-sm btn-ghost" href="' + U.assetUrl(encodeURI(mod.doc)) + '" target="_blank" rel="noopener">打开文档</a>' +
         '<div class="dim mt-8" style="font-size:12px">HTML 版已声明 UTF-8，浏览器直接打开不会乱码；可打印或另存为 PDF</div></div>';
 
       html += '<div class="card"><div class="card-head"><h2>本模块题量</h2></div>';

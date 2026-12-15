@@ -4,13 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light dark" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <title>07 · 历年真题来源与考点索引 · 软件设计师</title>
-<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png" />
-<link rel="icon" href="../favicon.ico" sizes="any" />
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="../assets/css/main.css" />
-<link rel="stylesheet" href="../assets/css/doc.css" />
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=20261214f" />
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png?v=20261214f" />
+<link rel="icon" href="../favicon.ico?v=20261214f" sizes="any" />
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png?v=20261214f" />
+<link rel="stylesheet" href="../assets/css/main.css?v=20261214f" />
+<link rel="stylesheet" href="../assets/css/doc.css?v=20261214f" />
 </head>
 <body class="doc-body">
 <header class="doc-topbar">
@@ -305,6 +308,12 @@
 <p><strong>处理</strong>（用户确认②「从 2024 下卷移除该题并归档」）：删除 <code>r-2024-11-af.js</code> 与 <code>r-explain-2024-11-af.js</code>（单题片段卷、移除后无剩余题）、配图 <code>assets/img/real/2024-11-af/q1-dfd.webp</code>、<code>index.html</code> 两行注册、<code>tools/redraw-missing-figures.py</code> 的 <code>draw_q2024_dfd</code> 作业项；明细归档至 <code>docs/平台开发/开发任务清单.md</code> 2.94。</p>
 <p><strong>变动后基线</strong>：真题题库 <strong>1253 题 / 30 套卷</strong>（31→30），四段解析 1253/1253；下午卷 <strong>12 套 57 题</strong>（13→58→12/57）；2024 下下午由「片段 1/6」回到「未建卷 0/6」，下午实际缺口 44→<strong>45 道大题</strong>（套卷内 5 + 未建卷/片段待核 40）。上午卷与 109 题缺口不变。七项校验（<code>check-data/real/content/render/media/grading/coverage --strict</code>）复验全过。</p>
 <p><strong>边界</strong>：不把该题改写为 2015 下入库（本批只移除错标项，不新增场次）；2025 下、2026 下两个片段卷未改；2024 下待取得题面与答案同源、题号可对应的真实 2024 下材料再补。</p>
+<h3>13.7 移除 2025 上第 22 题（缺网络图，2026-12-14）</h3>
+<blockquote><p>13.1~13.6 为历史快照，数字保留原样；本节记录 2026-12-14 的最新变动，当前口径以本节为准。</p></blockquote>
+<p>用户反馈：2025 上第 22 题（<code>ZR-2025-05-022</code>）只有回忆文本「某活动在关键路径分析中的最晚可延迟天数为____」与 3/0/9/8 天四个候选，原网络图未公开，无法计算总时差，答案只能按回忆表数值对齐，条件不全、无法作答。</p>
+<p>联网复核（2026-12-14）：CSDN 148200104 为答案回忆表，第 22 行仅保留答案「3天」与候选数值，无题面与图；希赛公开 1–30 核对版第 22 题为「微服务架构」，并非同题；其余检索结果为其它年份或其它题目的关键路径例题，均不能作为本题原图。按「依赖图/表才能唯一确定答案的题，无图宁可不出」的口径移除。</p>
+<p><strong>处理</strong>：从 <code>assets/js/real/r-2025-05.js</code> 删除该题，套卷 <code>included</code> 75→74 并更新 <code>absent</code>/<code>excluded</code>/<code>sourceNote</code>；从 <code>assets/js/real/r-explain-2025-2026.js</code> 删除对应四段解析。未用自编网络图冒充原图。第 21 题同为回忆版缺图题，本次未要求，未改。</p>
+<p><strong>变动后基线</strong>：真题题库 <strong>1252 题 / 30 套卷</strong>，四段解析 1252/1252；2025 上回忆版 74/75，缺口第 22 题；17 套正式上午卷 1165 / 1275（缺 110，其中 2019 下 4 为组序编号差异），加希赛核对版 30 题后上午卷记录 1195 题，下午卷 12 套 57 题只读归档。第一章与第十一章表格为 2026-12-08 历史实测快照，数字不回改。校验：check-data / check-coverage --strict / check-real / check-content / check-media / check-render / check-version 均通过；<code>index.html</code> 缓存戳升至 <code>20261214a</code>，文档 HTML 已重建。</p>
 </main>
 <footer class="doc-footer">本文档由同名 Markdown 生成（UTF-8 编码）；内容修改请改 .md 后重新运行 <code>node tools/build-docs.js</code>。</footer>
 </body>

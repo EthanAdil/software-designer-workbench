@@ -7,6 +7,13 @@ window.RK = window.RK || {};
 (function (RK) {
   'use strict';
 
+  /* 资源版本：以 index.html 中 core.js 自身的 ?v= 为全站单一来源（file:// 下同样可用） */
+  RK.ASSET_VERSION = (function () {
+    var tag = document.currentScript || document.querySelector('script[src*="core.js"]');
+    var m = tag && /(?:^|[?&])v=([^&#]+)/.exec(tag.src || '');
+    return m ? m[1] : '';
+  })();
+
   /* ------------------------------------------------------------------
    * 1. 考试常量
    * ------------------------------------------------------------------ */
@@ -526,6 +533,15 @@ window.RK = window.RK || {};
     return String(s === undefined || s === null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  };
+
+  /* 站内资源 URL 统一带版本戳；外部链接与已带 v= 的地址原样返回，避免重复追加 */
+  U.assetUrl = function (url) {
+    var s = String(url || '').trim();
+    if (!s || !RK.ASSET_VERSION) return s;
+    if (/^(?:[a-z]+:)?\/\//i.test(s)) return s;
+    if (/[?&]v=/.test(s)) return s;
+    return s + (s.indexOf('?') >= 0 ? '&' : '?') + 'v=' + RK.ASSET_VERSION;
   };
 
   U.pad = function (n) { return n < 10 ? '0' + n : '' + n; };

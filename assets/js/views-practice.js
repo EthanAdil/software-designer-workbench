@@ -7,6 +7,44 @@
   var EX = RK.exercise;
   var session = null;
 
+  /* 与真题练习同口径：题干横线处恢复原题号高亮，选项上方标注对应原题号 */
+  var BLANK_RE = /_{2,}|（\s*\d*\s*）|\(\s*\)/g;
+  function blankLabel(q) {
+    if (!q || !(q.group > 1) || !(q.blank >= 1)) return '';
+    return '第 ' + q.blank + ' / ' + q.group + ' 空';
+  }
+  function renderStem(q) {
+    var stem = String(q.stem || '');
+    var num = q.no ? '（' + q.no + '）' : '';
+    if (!blankLabel(q)) {
+      if (!num) return U.esc(stem);
+      var one = stem.match(/_{2,}|（\s*\d*\s*）|\(\s*\)/);
+      if (!one) return U.esc(stem);
+      var at = stem.indexOf(one[0]);
+      return U.esc(stem.slice(0, at)) + '<span class="blank-mark is-current">' + num + '</span>' +
+        U.esc(stem.slice(at + one[0].length));
+    }
+    var out = '';
+    var last = 0;
+    var n = 0;
+    var m;
+    BLANK_RE.lastIndex = 0;
+    while ((m = BLANK_RE.exec(stem)) !== null) {
+      n += 1;
+      out += U.esc(stem.slice(last, m.index));
+      if (n === q.blank) out += '<span class="blank-mark is-current">' + num + '</span>';
+      else out += U.esc(m[0]);
+      last = m.index + m[0].length;
+    }
+    return out + U.esc(stem.slice(last));
+  }
+  function optionsHint(q) {
+    if (!q || !q.no) return '';
+    var label = blankLabel(q);
+    return '<div class="opts-hint">以下选项对应原题（' + q.no + '）' +
+      (label ? '，即题干' + label + '；其余横线请在同一原题的其他题目中作答' : '') + '。</div>';
+  }
+
   var SCALES = [20, 30, 40, 75];   /* 自选模块练习的总题量档位 */
   var SEL_KEY = 'practice_sel';    /* 勾选模块与档位记忆，前缀 rk_sd_ 由 RK.store 统一加 */
   var COVER_KEY = 'practice_cover'; /* 跨会话覆盖记录：{ [模块key]: [当前轮已抽过的题id...] } */
@@ -187,6 +225,10 @@
   }
 
   function buildList(params) {
+    if (params.q) {
+      var one = RK.getQuestion(params.q);
+      return one ? [one] : [];
+    }
     if (params.b) {
       return RK.brush.dueIds(false).map(function (id) {
         return RK.getQuestion(id);
@@ -211,18 +253,19 @@
   }
 
   function signature(params) {
-    return [params.m || '', params.r || '', params.w || '', params.b || '', params.c || '', params.n || ''].join('|');
+    return [params.q || '', params.m || '', params.r || '', params.w || '', params.b || '', params.c || '', params.n || ''].join('|');
   }
 
   function ensureSession(params) {
     var sig = signature(params);
-    if (session && session.sig === sig) return session;
+    if (session && session.sig === sig && !(params.q && session.done)) return session;
     /* 本次练习内每题固定一套乱序选项，重绘/回看不会变 */
     var built = buildList(params);
     var list = (built.list || built).map(RK.variant);
-    var mode = params.b ? 'b' : (params.w ? 'w' : (params.m ? 'm' : (params.c ? 'c' : 'r')));
+    var mode = params.q ? 'q' : (params.b ? 'b' : (params.w ? 'w' : (params.m ? 'm' : (params.c ? 'c' : 'r'))));
     var title = '随机练习';
-    if (mode === 'b') title = '已掌握题目回刷';
+    if (mode === 'q') title = '单题练习 · ' + params.q;
+    else if (mode === 'b') title = '已掌握题目回刷';
     else if (mode === 'w') title = '错题重做';
     else if (mode === 'm') title = RK.moduleName(params.m) + ' · 专项练习';
     else if (mode === 'c') {
@@ -260,7 +303,8 @@
     var s = session;
     if (!s.list.length) {
       var tip = '';
-      if (s.mode === 'b') tip = '暂无待回刷的自编题；可到错题本手动标记已掌握或调整回刷规则。';
+      if (s.mode === 'q') tip = '该自编题号不存在，请返回题号检索核对。';
+      else if (s.mode === 'b') tip = '暂无待回刷的自编题；可到错题本手动标记已掌握或调整回刷规则。';
       else if (s.mode === 'w') tip = '先去刷题积累错题，或错题已全部掌握。';
       else if (s.mode === 'c') tip = '勾选的模块题库为空，换一组模块试试。';
       return '<div class="empty">当前没有可练的题目。' + tip + '</div>';
@@ -288,16 +332,14 @@
     if (RK.favorites) h += RK.favorites.buttons(q.id);
     h += '</div>';
 
-    h += '<div class="q-stem">' + U.esc(q.stem) + '</div>';
+    h += '<div class="q-stem">' + renderStem(q) + '</div>';
     h += RK.media.renderBlocks(q);
     var fill = RK.answer.isFill(q);
     if (fill) {
       h += RK.answer.renderInputs(q, answered ? picked : null);
       if (!answered) h += '<div class="q-actions"><button type="button" class="btn" data-submit>提交本题</button></div>';
     } else {
-      if (tr && tr.source === 'real' && q.no) {
-        h += '<div class="opts-hint">以下选项对应原题（' + q.no + '）</div>';
-      }
+      if (tr && tr.source === 'real') h += optionsHint(q);
       h += '<div class="opts">';
       q.options.forEach(function (opt, i) {
         var cls = 'opt';
@@ -511,7 +553,7 @@
     title: '刷题练习',
     sub: '点击选项立即判题并显示解析，答错自动进入错题本',
     render: function (params) {
-      var isSession = params.m || params.r || params.w || params.b || params.c;
+      var isSession = params.q || params.m || params.r || params.w || params.b || params.c;
 
       if (!isSession) {
         var h = '';
@@ -570,7 +612,7 @@
 
     mount: function (el, params) {
       /* 首页：绑定勾选器、题量档与开始按钮 */
-      if (!params.c && !params.m && !params.r && !params.w && !params.b) {
+      if (!params.q && !params.c && !params.m && !params.r && !params.w && !params.b) {
         mountHome(el);
         return;
       }

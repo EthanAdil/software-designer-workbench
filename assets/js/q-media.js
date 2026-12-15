@@ -16,7 +16,8 @@
     var s = String(src || '').trim();
     if (!s || /[\s"'<>]/.test(s)) return '';
     if (/^(?:[a-z]+:)?\/\//i.test(s) || s.indexOf('..') >= 0) return '';
-    return s;
+    /* 统一带版本戳；data-zoom 回传的已带戳 URL 由 assetUrl 原样返回，不会重复追加 */
+    return U.assetUrl(s);
   }
 
   /* 选项文本：兼容纯字符串与 {img, text} 对象 */

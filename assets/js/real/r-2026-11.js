@@ -126,11 +126,11 @@
       "module": "ds-algorithm", "topic": "栈的出栈序列计数",
       "stem": "a、b、c、d、e 依次入栈，入栈后可停留、可出栈，出栈后不再入栈。以 d 开头的出栈序列个数为____。",
       "options": ["3", "6", "5", "4"],
-      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
       "source": "课课家考生回忆版（单源·待核对）", "sourceUrl": KK,
       "answerSource": "课课家考生回忆版答案（单源·待核对）", "answerSourceUrl": KK,
       "explanationSource": "https://m.blog.kokojia.com/ruank/b-4563.html", "verified": "single-source",
-      "note": "单源·待核对；另 1 源（按栈约束枚举的复核）给 4，矛盾点：课课家用完整排列的卡特兰数标 6，但限定 d 开头后 e 只能在 d 出栈后入栈，合法序列为四条；本源取 6，不提升 verified。"
+      "note": "单源·待核对；课课家答案 6 有误，系误用完整排列的卡特兰数口径。按栈约束枚举：d 首个出栈时 a、b、c 已入栈且 e 只能在 d 出栈后入栈，合法序列仅 4 条（decba、dceba、dcbea、dcbae）。2026-12-14 采纳枚举结论，答案由 6 订正为 4；题面仍单源，verified 不提升。"
     },
     item(20, 'programming-language', '宏展开优先级',
       '宏定义 #define SQUARE(x) x*x，调用 SQUARE(1+2) 的正确叙述是____。',

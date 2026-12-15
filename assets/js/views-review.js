@@ -5,6 +5,44 @@
   var U = RK.U;
   var LETTERS = U.letters;
 
+  /* 与真题练习同口径：题干横线处恢复原题号高亮，选项上方标注对应原题号 */
+  var BLANK_RE = /_{2,}|（\s*\d*\s*）|\(\s*\)/g;
+  function blankLabel(q) {
+    if (!q || !(q.group > 1) || !(q.blank >= 1)) return '';
+    return '第 ' + q.blank + ' / ' + q.group + ' 空';
+  }
+  function renderStem(q) {
+    var stem = String(q.stem || '');
+    var num = q.no ? '（' + q.no + '）' : '';
+    if (!blankLabel(q)) {
+      if (!num) return U.esc(stem);
+      var one = stem.match(/_{2,}|（\s*\d*\s*）|\(\s*\)/);
+      if (!one) return U.esc(stem);
+      var at = stem.indexOf(one[0]);
+      return U.esc(stem.slice(0, at)) + '<span class="blank-mark is-current">' + num + '</span>' +
+        U.esc(stem.slice(at + one[0].length));
+    }
+    var out = '';
+    var last = 0;
+    var n = 0;
+    var m;
+    BLANK_RE.lastIndex = 0;
+    while ((m = BLANK_RE.exec(stem)) !== null) {
+      n += 1;
+      out += U.esc(stem.slice(last, m.index));
+      if (n === q.blank) out += '<span class="blank-mark is-current">' + num + '</span>';
+      else out += U.esc(m[0]);
+      last = m.index + m[0].length;
+    }
+    return out + U.esc(stem.slice(last));
+  }
+  function optionsHint(q) {
+    if (!q || !q.no) return '';
+    var label = blankLabel(q);
+    return '<div class="opts-hint">以下选项对应原题（' + q.no + '）' +
+      (label ? '，即题干' + label + '；其余横线请在同一原题的其他题目中作答' : '') + '。</div>';
+  }
+
   /* 导出文件统一走 Blob → 临时链接 → 自动回收 */
   function downloadBlob(text, mime, filename) {
     var blob = new Blob([text], { type: mime });
@@ -697,7 +735,7 @@
               '<span class="badge badge-ok" data-stage-badge>' + U.esc(RK.real.STAGE_LABELS[item.stage]) + '</span>' +
               '<span class="badge ' + (info.cause ? 'badge-warn' : 'badge-plain') + '" data-cause-badge>' +
               U.esc(info.cause || '未归因') + '</span></summary>' +
-              '<div class="q-stem mt-8" style="font-size:13.5px">' + U.esc(q.stem) + '</div>' +
+              '<div class="q-stem mt-8" style="font-size:13.5px">' + renderStem(q) + '</div>' +
               (RK.favorites ? RK.favorites.buttons(q.id) : '') +
               RK.media.renderBlocks(q) +
               '<div class="row-wrap mt-8 tag-row">' +
@@ -705,7 +743,7 @@
               '<span class="badge badge-plain">' + U.esc(q.year || '未知') + ' 年</span>' +
               (q.paper && RK.real.paperMap[q.paper] ? '<span class="badge badge-plain">' + U.esc(RK.real.paperMap[q.paper].label) + '</span>' : '') +
               '</div>' +
-              (q.group > 1 ? '<div class="opts-hint">以下选项仅对应题干第 ' + q.blank + ' / ' + q.group + ' 空</div>' : '') +
+              optionsHint(q) +
               '<div class="opts">';
             opts.forEach(function (opt, i) {
               var cls = 'opt is-dim';

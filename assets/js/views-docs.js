@@ -139,7 +139,7 @@
   ];
 
   function item(d) {
-    return '<a class="doc-item" href="' + encodeURI(d.path) + '" target="_blank" rel="noopener">' +
+    return '<a class="doc-item" href="' + U.assetUrl(encodeURI(d.path)) + '" target="_blank" rel="noopener">' +
       '<span class="doc-item-title">' + U.esc(d.title) + '</span>' +
       '<span class="doc-item-desc">' + U.esc(d.desc) + '</span></a>';
   }

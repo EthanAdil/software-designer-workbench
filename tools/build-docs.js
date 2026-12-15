@@ -17,6 +17,14 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const DOCS = path.join(ROOT, 'docs');
 
+/* 资源版本：以 index.html 中 core.js 的 ?v= 为全站单一来源，避免维护第二份版本号 */
+const ASSET_VERSION = (function () {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const m = /core\.js\?v=([^"']+)/.exec(html);
+  return m ? m[1] : '';
+})();
+const Q = ASSET_VERSION ? '?v=' + ASSET_VERSION : '';
+
 /* ------------------------------ 行内渲染 ------------------------------ */
 
 function esc(s) {
@@ -236,7 +244,7 @@ function linkDocs(html, dir) {
   return html.replace(/(?<!<pre>)<code>([^<]*?\.md)<\/code>/g, function (m, name) {
     const href = path.basename(name, '.md') + '.html';
     if (!fs.existsSync(path.join(dir, href))) return m;
-    return '<a class="doc-link" href="' + encodeURI(href) + '"><code>' + name + '</code></a>';
+    return '<a class="doc-link" href="' + encodeURI(href) + Q + '"><code>' + name + '</code></a>';
   });
 }
 
@@ -249,13 +257,16 @@ function page(title, body, prefix, crumb) {
     '<meta charset="utf-8" />\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1" />\n' +
     '<meta name="color-scheme" content="light dark" />\n' +
+    '<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />\n' +
+    '<meta http-equiv="Pragma" content="no-cache" />\n' +
+    '<meta http-equiv="Expires" content="0" />\n' +
     '<title>' + esc(title) + '</title>\n' +
-    '<link rel="icon" type="image/svg+xml" href="' + prefix + 'assets/img/favicon.svg" />\n' +
-    '<link rel="icon" type="image/png" sizes="32x32" href="' + prefix + 'assets/img/favicon-32x32.png" />\n' +
-    '<link rel="icon" href="' + prefix + 'favicon.ico" sizes="any" />\n' +
-    '<link rel="apple-touch-icon" sizes="180x180" href="' + prefix + 'assets/img/apple-touch-icon.png" />\n' +
-    '<link rel="stylesheet" href="' + prefix + 'assets/css/main.css" />\n' +
-    '<link rel="stylesheet" href="' + prefix + 'assets/css/doc.css" />\n' +
+    '<link rel="icon" type="image/svg+xml" href="' + prefix + 'assets/img/favicon.svg' + Q + '" />\n' +
+    '<link rel="icon" type="image/png" sizes="32x32" href="' + prefix + 'assets/img/favicon-32x32.png' + Q + '" />\n' +
+    '<link rel="icon" href="' + prefix + 'favicon.ico' + Q + '" sizes="any" />\n' +
+    '<link rel="apple-touch-icon" sizes="180x180" href="' + prefix + 'assets/img/apple-touch-icon.png' + Q + '" />\n' +
+    '<link rel="stylesheet" href="' + prefix + 'assets/css/main.css' + Q + '" />\n' +
+    '<link rel="stylesheet" href="' + prefix + 'assets/css/doc.css' + Q + '" />\n' +
     '</head>\n' +
     '<body class="doc-body">\n' +
     '<header class="doc-topbar">\n' +
@@ -331,6 +342,8 @@ function main() {
     const s = stats(md, html);
     const problems = [];
     if (!/<meta charset="utf-8" \/>/.test(outHtml)) problems.push('缺少 charset 声明');
+    if (!/<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" \/>/.test(outHtml)) problems.push('缺少禁缓存 meta');
+    if (ASSET_VERSION && outHtml.indexOf('?v=' + ASSET_VERSION) < 0) problems.push('资源链接未带版本戳 ' + ASSET_VERSION);
     if (s.tr !== s.trExpect) problems.push('表格行数不符 ' + s.tr + '/' + s.trExpect);
     if (s.pre !== s.f) problems.push('代码块数量不符 ' + s.pre + '/' + s.f);
     if (/\uFFFD/.test(outHtml)) problems.push('含替换字符');

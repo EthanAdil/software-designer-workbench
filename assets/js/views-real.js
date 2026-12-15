@@ -602,7 +602,7 @@
 
   function renderBuilder() {
     var sel = savedSelection();
-    var h = '<div class="card mt-16 real-builder"><div class="card-head"><h2>自选真题练习</h2>' +
+    var h = '<div class="card real-builder"><div class="card-head"><h2>自选真题练习</h2>' +
       '<span class="hint">上午按年份 / 模块组合；下午按大纲固定五类各 1 题</span></div>';
     h += '<p class="dim" style="font-size:12.5px;line-height:1.75;margin-bottom:10px">' +
       '上午题：年份与模块至少各选 1 个，题量档只设上限，匹配题不足时按实际题量出题；按真题命题规则抽题（考点权重取真题出现频次，题型按上午真题分布，难度 3:5:2），优先抽当前轮未做过的题、累计覆盖所选范围全部真题，抽满一轮自动重开；点选立即判题并显示四段解析，答错进真题错题清单。<br>' +
@@ -672,7 +672,16 @@
 
     var h = '';
 
-    h += '<div class="card"><div class="card-head"><h2>历年真题 · 上午卷</h2>' +
+    h += renderBuilder();
+
+    h += '<div class="card mt-16"><div class="card-head"><h2>题号检索</h2>' +
+      '<span class="hint">支持真题与自编题，输入完整或开头题号，如 OO-004 / ZR-2020-11-001</span></div>' +
+      '<div class="q-fill-row"><input id="real-qid-search" type="text" autocomplete="off" ' +
+      'placeholder="输入题号，回车检索" aria-label="题号检索">' +
+      '<button type="button" class="btn" data-act="real-qid-search">检索</button></div>' +
+      '<div id="real-qid-results" class="mt-8"></div></div>';
+
+    h += '<div class="card mt-16"><div class="card-head"><h2>历年真题 · 上午卷</h2>' +
       '<span class="hint">' + loaded.length + ' 套已入库 / ' + pending.length + ' 套待补 · ' + total + ' 题</span></div>' +
       '<p class="dim" style="font-size:13px;line-height:1.8;margin-bottom:10px">' +
       '已入库 ' + U.esc(loadedLabels) + '；2025 / 2026 只收公开的少量考生回忆题（单源·待核对），不是完整套卷。' +
@@ -692,8 +701,6 @@
       '<a class="btn btn-ghost" href="#/real?b=1"' + (RK.brush.dueIds(true).length ? '' : ' style="opacity:.5;pointer-events:none"') + '>回刷已掌握真题</a>' +
       '<a class="btn btn-ghost" href="#/stats">真题成绩分析</a>' +
       '</div></div>';
-
-    h += renderBuilder();
 
     h += '<div class="card mt-16"><div class="card-head"><h2>按模块浏览</h2>' +
       '<span class="hint">点「浏览题目」看该模块历年题位与题干，点「开始练习」直接刷</span></div>';
@@ -754,6 +761,60 @@
       '</p></div>';
 
     return h;
+  }
+
+  /* ---------------- 题号检索 ---------------- */
+  function qidMatches(raw) {
+    var key = String(raw || '').trim().toUpperCase();
+    if (key.length < 2) return { key: key, short: true, exact: [], prefix: [] };
+    var exact = [];
+    var prefix = [];
+    function scan(index, source) {
+      if (!index) return;
+      Object.keys(index).forEach(function (id) {
+        var q = index[id];
+        if (!q) return;
+        var upper = String(id).toUpperCase();
+        var hit = { id: id, q: q, source: source };
+        if (upper === key) exact.push(hit);
+        else if (upper.indexOf(key) === 0) prefix.push(hit);
+      });
+    }
+    scan(RK.real.qIndex, '真题');
+    scan(RK.qIndex, '自编');
+    function cmp(a, b) { return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0); }
+    exact.sort(cmp); prefix.sort(cmp);
+    return { key: key, short: false, exact: exact, prefix: prefix };
+  }
+
+  function renderQidResults(raw) {
+    var r = qidMatches(raw);
+    if (!r.key) return '<div class="dim" style="font-size:12.5px">输入题号后按回车或点「检索」。</div>';
+    if (r.short) return '<div class="dim" style="font-size:12.5px">请至少输入 2 个字符。</div>';
+    var hits = r.exact.concat(r.prefix);
+    if (!hits.length) {
+      return '<div class="empty">未找到「' + U.esc(String(raw).trim()) + '」。真题 ID 形如 ZR-2020-11-001，自编题 ID 形如 OO-004。</div>';
+    }
+    var shown = hits.slice(0, 20);
+    var h = '<div class="dim" style="font-size:12.5px;margin-bottom:6px">' +
+      '匹配 ' + hits.length + ' 题' + (hits.length > shown.length ? '（显示前 20 题）' : '') +
+      (r.exact.length ? ' · 精确匹配优先' : ' · 前缀匹配') + '</div><div class="real-list">';
+    shown.forEach(function (hit) {
+      var q = hit.q;
+      var mod = RK.MODULE_MAP[q.module];
+      var href = hit.source === '真题' ? '#/real?q=' : '#/practice?q=';
+      h += '<a class="real-item" href="' + href + encodeURIComponent(hit.id) + '">' +
+        '<span class="mono" style="flex:0 0 108px;font-size:12px;color:var(--text-2)">' + U.esc(hit.id) + '</span>' +
+        '<span class="real-main">' +
+        '<span class="real-title">' + U.esc(q.topic || hit.source) +
+        (q.module && RK.moduleName ? ' · ' + U.esc(RK.moduleName(q.module)) : '') + '</span>' +
+        '<span class="real-stem">' + U.esc(String(q.stem || '').slice(0, 72)) + '</span>' +
+        '</span>' +
+        '<span class="badge badge-plain">' + hit.source + '</span>' +
+        (mod ? '<span class="badge" style="background:' + mod.color + ';color:#fff">' + U.esc(mod.short) + '</span>' : '') +
+        '</a>';
+    });
+    return h + '</div>';
   }
 
   /* ---------------- 浏览列表 ---------------- */
@@ -902,6 +963,21 @@
 
   function mountHome(el) {
     previewReal(el);
+
+    var qidInput = el.querySelector('#real-qid-search');
+    var qidBox = el.querySelector('#real-qid-results');
+    if (qidInput && qidBox) {
+      qidInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); qidBox.innerHTML = renderQidResults(qidInput.value); }
+      });
+    }
+    el.addEventListener('click', function (e) {
+      var qidBtn = e.target.closest ? e.target.closest('[data-act="real-qid-search"]') : null;
+      if (qidBtn && qidInput && qidBox) {
+        qidBox.innerHTML = renderQidResults(qidInput.value);
+        return;
+      }
+    });
 
     el.addEventListener('change', function (e) {
       var input = e.target.closest ? e.target.closest('.real-year input[data-year],.real-mod input[data-mod]') : null;
