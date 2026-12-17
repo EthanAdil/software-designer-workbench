@@ -15,6 +15,7 @@
     answers: 'afternoon_answers',
     points: 'afternoon_mastered_points',
     quiz: 'afternoon_quiz_passed',
+    quizRecords: 'afternoon_quiz_records',
     realSelf: 'afternoon_real_self'
   };
   var DIFF = { 1: '基础', 2: '进阶', 3: '冲刺' };
@@ -163,6 +164,13 @@
     all[id] = true;
     RK.store.set(KEYS.quiz, all);
   }
+  /* 自测通过留痕：每次通过追加一条，供“最近作答记录”展示；旧 passed 记录不补造答案 */
+  function quizRecordsAll() { return RK.store.get(KEYS.quizRecords, []); }
+  function addQuizRecord(rec) {
+    var all = quizRecordsAll();
+    all.push(rec);
+    RK.store.set(KEYS.quizRecords, all);
+  }
   function pointById(id) {
     var cfg = studyCfg();
     var pts = cfg ? (cfg.points || []) : [];
@@ -176,6 +184,41 @@
     var hit = [], miss = [];
     keys.forEach(function (k) { if (a.indexOf(normText(k)) >= 0) hit.push(k); else miss.push(k); });
     return { hit: hit, miss: miss, passed: keys.length > 0 && miss.length === 0 };
+  }
+  /* 给分点覆盖：只读比对，不写入分数 / 不参与自测通关判定 */
+  function scoreKeysFor(qid, sub) {
+    var cfg = (AF && AF.scoreKeys) || {};
+    var bySub = cfg[qid] || {};
+    return bySub[String(sub)] || [];
+  }
+  function coverageCheck(answer, keys) {
+    var a = normText(answer);
+    var hit = [], miss = [];
+    (keys || []).forEach(function (k) {
+      if (a.indexOf(normText(k)) >= 0) hit.push(k); else miss.push(k);
+    });
+    return { hit: hit, miss: miss };
+  }
+  function coverageHtml(answer, keys) {
+    if (!keys || !keys.length) return '';
+    var res = coverageCheck(answer, keys);
+    var h = '<div class="af-cov">';
+    h += '<div class="af-cov-title">给分点覆盖：命中 ' + res.hit.length + ' / ' + keys.length +
+      '，未覆盖 ' + res.miss.length + '（仅作提示，不影响自评分）</div>';
+    h += '<div class="af-cov-line"><span class="dim">已覆盖</span>';
+    if (res.hit.length) {
+      res.hit.forEach(function (k) { h += '<span class="badge badge-ok">' + U.esc(k) + '</span>'; });
+    } else {
+      h += '<span class="dim">无</span>';
+    }
+    h += '</div><div class="af-cov-line"><span class="dim">未覆盖</span>';
+    if (res.miss.length) {
+      res.miss.forEach(function (k) { h += '<span class="badge badge-bad">' + U.esc(k) + '</span>'; });
+    } else {
+      h += '<span class="badge badge-ok">全部覆盖</span>';
+    }
+    h += '</div></div>';
+    return h;
   }
   function practicePassedOf(p) {
     var last = {};
@@ -255,7 +298,8 @@
         h += '<div class="explain" style="margin-top:10px;border-left-color:var(--success)"><div class="ex-title ok">参考答案</div>';
         (q.blanks || []).forEach(function (b) {
           h += '<div class="af-ask"><div class="af-ask-q" style="font-weight:600">' + U.esc(b.label || '') + '</div>' +
-            '<div class="af-ref">' + U.esc(b.answerText || '') + '</div></div>';
+            '<div class="af-ref">' + U.esc(b.answerText || '') + '</div>' +
+            coverageHtml(ans[b.id] || '', scoreKeysFor(q.id, b.id)) + '</div>';
         });
         var ex = RK.real.explanationFor ? RK.real.explanationFor(q) : null;
         if (ex) {
@@ -751,14 +795,14 @@
     }
     if (p.quiz) {
       var qp = isQuizPassed(p.id);
-      h += '<div class="af-detail-block"><div class="af-detail-label">考点自测（写出关键词即通过）</div>' +
+      h += '<div class="af-detail-block"><div class="af-detail-label">考点自测（写出关键词即通过，可重复作答）</div>' +
         '<div class="af-ask"><div class="af-ask-q">' + U.esc(p.quiz.q) + '</div>' +
-        '<textarea class="af-ans" data-af-quiz="' + U.esc(p.id) + '"' + (qp ? ' disabled' : '') +
+        '<textarea class="af-ans" data-af-quiz="' + U.esc(p.id) + '"' +
         ' placeholder="先默写作答，再点检查；写出关键词即可，不必逐字一致"></textarea>' +
         '<div class="row-wrap mt-8" style="gap:8px;align-items:center">' +
-        '<button type="button" class="btn btn-sm" data-af-act="quiz-check" data-id="' + U.esc(p.id) + '"' + (qp ? ' disabled' : '') + '>' +
-        (qp ? '自测已通过' : '检查自测') + '</button>' +
-        '<span class="dim" data-af-quiz-res="' + U.esc(p.id) + '" style="font-size:12px">' + (qp ? '已通过' : '') + '</span></div>' +
+        '<button type="button" class="btn btn-sm" data-af-act="quiz-check" data-id="' + U.esc(p.id) + '">检查自测</button>' +
+        '<span class="dim" data-af-quiz-res="' + U.esc(p.id) + '" style="font-size:12px">' +
+        (qp ? '此前已通过，可重新作答' : '') + '</span></div>' +
         '<details class="af-rec" style="margin-top:8px"><summary><span class="af-chevron"></span><span class="af-rec-title">查看参考答案与关键词</span></summary>' +
         '<div class="af-rec-detail"><div class="af-detail-text">' + U.esc(p.quiz.a) + '</div>' +
         '<div class="row-wrap mt-8">' + (p.quiz.keys || []).map(function (k) {
@@ -1115,7 +1159,8 @@
           (st.revealed ? ' disabled' : '') + '>' + U.esc(val) + '</textarea>';
         if (st.revealed) {
           h += '<div class="explain" style="margin:10px 0 0"><div class="ex-title ok">参考答案</div>' +
-            '<div class="af-ref">' + U.esc(sub.answer) + '</div></div>';
+            '<div class="af-ref">' + U.esc(sub.answer) + '</div>' +
+            coverageHtml(st.answers[i], scoreKeysFor(q.id, i)) + '</div>';
           if (!st.saved) {
             var sv = st.scores[i] === undefined ? 0 : st.scores[i];
             h += '<div class="af-score-row"><span>本题自评</span>' +
@@ -1297,13 +1342,24 @@
     }
     h += '</div>';
 
-    var scores = scoresAll().slice().sort(function (a, b) { return b.ts - a.ts; }).slice(0, 10);
-    h += '<div class="card"><div class="card-head"><h2>最近作答记录</h2><span class="hint">保留全部记录，此处显示最近 10 次</span></div>';
-    if (!scores.length) {
-      h += '<div class="empty">还没有作答记录，先去练一道题目。</div>';
+    var rows = [];
+    scoresAll().forEach(function (s) { rows.push({ kind: 'score', ts: s.ts, rec: s }); });
+    quizRecordsAll().forEach(function (r) { rows.push({ kind: 'quiz', ts: r.ts, rec: r }); });
+    rows.sort(function (a, b) { return (Number(b.ts) || 0) - (Number(a.ts) || 0); });
+    h += '<div class="card"><div class="card-head"><h2>最近作答记录</h2><span class="hint">保留全部记录，此处显示最近 10 次；考点自测仅在通过时留痕</span></div>';
+    if (!rows.length) {
+      h += '<div class="empty">还没有作答记录，先去练一道题目或完成考点自测。</div>';
     } else {
       h += '<table class="table"><thead><tr><th>时间</th><th>题目</th><th>题型</th><th>难度</th><th>得分</th><th>结果</th></tr></thead><tbody>';
-      scores.forEach(function (s) {
+      rows.slice(0, 10).forEach(function (row) {
+        if (row.kind === 'quiz') {
+          h += '<tr><td class="dim">' + U.fmtDateTime(row.rec.ts) + '</td>' +
+            '<td>' + quizRecordCell(row.rec) + '</td>' +
+            '<td>考点自测</td><td>—</td><td class="mono">—</td>' +
+            '<td><span class="badge badge-ok">通过</span></td></tr>';
+          return;
+        }
+        var s = row.rec;
         var t = typeByKey(s.typeKey);
         h += '<tr><td class="dim">' + U.fmtDateTime(s.ts) + '</td>' +
           '<td>' + recordCell(s.title || s.qid, RK.getQuestion(s.qid), answersAll()[s.qid], s) + '</td>' +
@@ -1452,6 +1508,35 @@
       '<span class="af-chevron" aria-hidden="true"></span>' +
       '<span class="af-rec-title">' + U.esc(title || (q && q.id) || '—') + '</span></summary>' +
       '<div class="af-rec-detail">' + recordDetailHtml(q, rec, s) + '</div></details>';
+  }
+
+  /* 考点自测记录与练习记录同表展示，但不进入成绩统计与导出 */
+  function quizRecordCell(rec) {
+    var p = pointById(rec.pointId);
+    var title = (p ? p.id + ' ' + p.title : (rec.pointId || '考点自测')) + ' · 自测';
+    var h = '<details class="af-rec"><summary class="af-rec-summary">' +
+      '<span class="af-chevron" aria-hidden="true"></span>' +
+      '<span class="af-rec-title">' + U.esc(title) + '</span></summary>' +
+      '<div class="af-rec-detail"><div class="af-detail-meta">' +
+      '<span>考点 ' + U.esc(rec.pointId || '—') + '</span>' +
+      '<span>作答时间 ' + U.fmtDateTime(rec.ts) + '</span>' +
+      '<span class="badge badge-ok">通过</span></div>' +
+      '<div class="af-detail-block"><div class="af-detail-label">自测题</div>' +
+      '<div class="af-detail-text">' + U.esc(rec.question || (p && p.quiz && p.quiz.q) || '') + '</div></div>' +
+      '<div class="af-detail-block"><div class="af-detail-label">我的作答</div>' +
+      '<div class="af-detail-text">' + U.esc(rec.answer || '').replace(/\n/g, '<br>') + '</div></div>' +
+      '<div class="af-detail-block"><div class="af-detail-label">关键词命中</div><div class="row-wrap">' +
+      (rec.hit || []).map(function (k) {
+        return '<span class="badge badge-ok">' + U.esc(k) + '</span>';
+      }).join('') +
+      (rec.miss || []).map(function (k) {
+        return '<span class="badge badge-plain">未命中 ' + U.esc(k) + '</span>';
+      }).join('') + '</div></div>';
+    if (p) {
+      h += '<div class="row-wrap mt-8"><a class="btn btn-sm btn-ghost" href="#/afternoon?tab=study&kp=' +
+        encodeURIComponent(rec.pointId) + '">回看考点</a></div>';
+    }
+    return h + '</div></details>';
   }
 
   function scopeText(n, total) {
@@ -1685,13 +1770,21 @@
         var res = el.querySelector('[data-af-quiz-res="' + qid + '"]');
         if (r.passed) {
           setQuizPassed(qid);
-          if (ta) ta.disabled = true;
-          quizBtn.disabled = true;
-          quizBtn.textContent = '自测已通过';
-          if (res) res.textContent = '通过（命中 ' + r.hit.length + '/' + r.hit.length + ' 关键词）';
+          addQuizRecord({
+            id: 'AFQ-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            ts: Date.now(),
+            pointId: qid,
+            title: qp.title || qid,
+            question: qp.quiz.q,
+            answer: ans,
+            hit: r.hit,
+            miss: r.miss,
+            passed: true
+          });
+          if (res) res.textContent = '通过（命中 ' + r.hit.length + '/' + r.hit.length + ' 关键词），可继续重答';
           var qHint = el.querySelector('[data-af-master-hint="' + qid + '"]');
           if (qHint) qHint.textContent = masterHintText(qp, isMastered(qid));
-          RK.toast('自测通过，可标记本考点已掌握');
+          RK.toast('自测通过，作答已记入学习进度，可继续重答');
         } else if (res) {
           res.textContent = String(ans || '').trim()
             ? ('命中 ' + r.hit.length + '/' + (r.hit.length + r.miss.length) + '；还缺：' + r.miss.join('、'))

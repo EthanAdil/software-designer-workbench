@@ -258,8 +258,8 @@
 
   function ensureSession(params) {
     var sig = signature(params);
-    if (session && session.sig === sig && !(params.q && session.done)) return session;
-    /* 本次练习内每题固定一套乱序选项，重绘/回看不会变 */
+    /* 每次进入练习页都重新组队并重排选项，同一入口再次进入顺序也会变；
+       会话内作答/翻页/收藏只重绘 qbox，不会走到这里，进行中的进度不受影响 */
     var built = buildList(params);
     var list = (built.list || built).map(RK.variant);
     var mode = params.q ? 'q' : (params.b ? 'b' : (params.w ? 'w' : (params.m ? 'm' : (params.c ? 'c' : 'r'))));

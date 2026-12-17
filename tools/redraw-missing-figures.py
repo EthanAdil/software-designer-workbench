@@ -10,6 +10,7 @@ redraw-missing-figures.py —— 为无原图可用的缺图题按答案口径�
       python tools/redraw-missing-figures.py --only q48 # 只生成某个
 """
 import argparse
+import math
 import os
 import sys
 from pathlib import Path
@@ -93,6 +94,76 @@ def draw_q2024_dir():
     im.save(out, "WEBP", quality=90)
     print("saved", out)
 
+def draw_q2024_flow():
+    """2024-11 第40/41题：路径覆盖 4 条、McCabe 环路复杂度 4 的程序图"""
+    im, d = canvas(900, 520)
+    fs = font(16); fnum = font(18); fsmall = font(13)
+    d.text((25, 10), "程序控制流图（按公开解析的路径与结点口径重绘，非原卷图）", font=font(20), fill=(0, 0, 0))
+
+    pos = {
+        1: (70, 270), 2: (170, 270), 3: (280, 270), 4: (390, 270), 5: (500, 270),
+        6: (610, 170), 7: (610, 370), 8: (730, 430), 9: (730, 370), 10: (730, 170),
+        11: (830, 270),
+    }
+    r = 22
+
+    def unit(a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        n = math.hypot(dx, dy) or 1
+        return dx / n, dy / n
+
+    def arrow(a, b, lab=None, lab_pos=None):
+        ux, uy = unit(a, b)
+        p1 = (a[0] + ux * (r + 2), a[1] + uy * (r + 2))
+        p2 = (b[0] - ux * (r + 3), b[1] - uy * (r + 3))
+        d.line((p1[0], p1[1], p2[0], p2[1]), fill="black", width=2)
+        ang = math.atan2(uy, ux)
+        wing = 9
+        a1, a2 = ang + math.pi * 0.82, ang - math.pi * 0.82
+        d.polygon([
+            p2,
+            (p2[0] + wing * math.cos(a1), p2[1] + wing * math.sin(a1)),
+            (p2[0] + wing * math.cos(a2), p2[1] + wing * math.sin(a2)),
+        ], fill="black")
+        if lab and lab_pos:
+            d.text(lab_pos, lab, font=fsmall, fill=(0, 0, 0))
+
+    # 先画边，结点后画以遮住线端
+    arrow(pos[1], pos[2])
+    arrow(pos[2], pos[3])
+    arrow(pos[3], pos[4], "Y", (330, 240))
+    arrow(pos[4], pos[5])
+    arrow(pos[5], pos[6], "Y", (545, 205))
+    arrow(pos[5], pos[7], "N", (545, 335))
+    arrow(pos[6], pos[10])
+    arrow(pos[7], pos[9], "Y", (658, 345))
+    arrow(pos[7], pos[8], "N", (652, 410))
+    arrow(pos[8], pos[9])
+    arrow(pos[9], pos[10])
+    arrow(pos[10], pos[11])
+
+    # 判定结点 3 直接到出口 11（折线走上方，避免穿过图中间）
+    d.line((280, 270 - r - 2, 280, 80), fill="black", width=2)
+    d.line((280, 80, 830, 80), fill="black", width=2)
+    arrow((830, 80), pos[11], "直接结束", (505, 60))
+
+    for n, (x, y) in pos.items():
+        col = (230, 240, 250) if n in (3, 5, 7) else (255, 255, 255)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=col, outline="black", width=2)
+        b = d.textbbox((0, 0), str(n), font=fnum)
+        d.text((x - (b[2] - b[0]) / 2 - b[0], y - (b[3] - b[1]) / 2 - b[1]), str(n), font=fnum, fill="black")
+        if n in (3, 5, 7):
+            b2 = d.textbbox((0, 0), "判定", font=fsmall)
+            d.text((x - (b2[2] - b2[0]) / 2, y + r + 4), "判定", font=fsmall, fill=(0, 0, 0))
+
+    d.text((25, 468), "11 个结点、13 条有向边；路径 4 条；V(G)=13-11+2=4", font=fs, fill=(0, 0, 0))
+    d.text((25, 494), "浅蓝结点为判定点；该图按公开解析口径重绘，仅用于核对路径覆盖与环路复杂度。", font=fsmall, fill=(0, 0, 0))
+    out = OUT / "2024-11" / "q40-41-flow.webp"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out, "WEBP", quality=90)
+    print("saved", out)
+
+
 def draw_q2025_observer():
     """2025-11 试题五：观察者模式类图"""
     im, d = canvas(880, 500)
@@ -120,6 +191,7 @@ def main():
         "q48": draw_q48_answer,
         "strategy": draw_q2023_strategy,
         "dir": draw_q2024_dir,
+        "flow": draw_q2024_flow,
         "observer": draw_q2025_observer,
     }
     for name, fn in jobs.items():

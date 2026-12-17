@@ -356,8 +356,8 @@
 
   function ensureSession(params) {
     var sig = signature(params);
-    /* 已完成的会话不再复用：再次点同一组自选条件时开新局，否则只会看到旧小结且不落新成绩 */
-    if (session && session.sig === sig && !session.done) return session;
+    /* 每次进入真题练习都重新组队并重排选项，同一入口再次进入顺序也会变；
+       会话内作答/翻页/收藏只重绘 qbox，不会走到这里，进行中的进度不受影响 */
     var built = buildList(params);
     var list = (built.list || built).map(RK.variant);
     session = EX.createSession(sig, list,

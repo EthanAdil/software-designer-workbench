@@ -387,24 +387,26 @@
     {
       "id": "ZR-2024-11-040", "paper": "2024-11", "no": 40,
       "module": "software-engineering", "topic": "白盒测试·路径覆盖",
-      "stem": "对某含三个判定的程序流程图进行路径覆盖测试，至少需要____个测试用例。",
+      "stem": "对下图所示程序流程图进行路径覆盖测试，至少需要____个测试用例。（原卷图未入库，下图按公开解析口径重绘）",
+      "figures": [{"src": "assets/img/real/2024-11/q40-41-flow.webp", "alt": "程序控制流图：11 个结点、13 条有向边，判定结点 3/5/7，结点 3 可直接到出口 11", "caption": "程序控制流图（按公开解析口径重绘，非原卷图）"}],
       "options": ["3", "4", "5", "6"],
       "answer": 1, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
       "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
       "answerSource": "CSDN 考生回忆版标红答案（icode.best/srcrs 核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
       "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
-      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；残缺点：原题流程图缺失，该页以历年真题图代替；答案另据 https://icode.best/i/303406392392077「路径覆盖 4」与 https://srcrs.github.io/posts/2024/11/10/ruankao-sd-by-2024「4、4」核对；题号按题面内容对齐，不提升 verified。"
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；原题流程图缺失，现按公开解析给出的 11 结点/13 边/4 条路径重绘示意图（非原卷图）；答案另据 https://icode.best/i/303406392392077「路径覆盖 4」与 https://srcrs.github.io/posts/2024/11/10/ruankao-sd-by-2024「4、4」核对；题号按题面内容对齐，不提升 verified。"
     },
     {
       "id": "ZR-2024-11-041", "paper": "2024-11", "no": 41,
       "module": "software-engineering", "topic": "McCabe 环路复杂度",
-      "stem": "采用 McCabe 方法计算上述程序图的环路复杂度为____。",
+      "stem": "采用 McCabe 方法计算下图所示程序图的环路复杂度为____。（原卷图未入库，下图按公开解析口径重绘）",
+      "figures": [{"src": "assets/img/real/2024-11/q40-41-flow.webp", "alt": "程序控制流图：11 个结点、13 条有向边，判定结点 3/5/7，结点 3 可直接到出口 11", "caption": "程序控制流图（按公开解析口径重绘，非原卷图）"}],
       "options": ["3", "4", "5", "6"],
       "answer": 1, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
       "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
       "answerSource": "CSDN 考生回忆版标红答案（icode.best/srcrs 核对）", "answerSourceUrl": "https://icode.best/i/303406392392077",
       "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
-      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；残缺点：原题流程图缺失；答案另据 https://icode.best/i/303406392392077「环路复杂度 4」与 https://srcrs.github.io/posts/2024/11/10/ruankao-sd-by-2024 核对；题号按题面内容对齐，不提升 verified。"
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；原题流程图缺失，现按公开解析给出的 11 结点/13 边/4 条路径重绘示意图（非原卷图），据此 V(G)=13-11+2=4；答案另据 https://icode.best/i/303406392392077「环路复杂度 4」与 https://srcrs.github.io/posts/2024/11/10/ruankao-sd-by-2024 核对；题号按题面内容对齐，不提升 verified。"
     },
     {
       "id": "ZR-2024-11-042", "paper": "2024-11", "no": 42,
