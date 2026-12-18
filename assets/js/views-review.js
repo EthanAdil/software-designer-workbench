@@ -89,7 +89,18 @@
   var reviewTab = 'real';
 
   /* ---------------- 真题错题：错因整理、三态复习、统计 ---------------- */
-  var realFilter = { stage: 'all', cause: 'all' };
+  var realFilter = { stage: 'all', cause: 'all', countTier: 'all' };
+  /* 答错次数分档：与错题统计卡「错误次数分层」同口径（1 / 2-3 / 4+） */
+  var REAL_COUNT_TIERS = [
+    { key: 'all', label: '全部' },
+    { key: '1', label: '1 次' },
+    { key: '2-3', label: '2-3 次' },
+    { key: '4+', label: '4+ 次' }
+  ];
+  function realCountTierOf(count) {
+    var n = Math.max(1, Number(count) || 1);
+    return n === 1 ? '1' : n <= 3 ? '2-3' : '4+';
+  }
 
   /* ---------------- 错题列表分页：状态仅本次会话，随切页 / 切条数即时重渲染 ---------------- */
   var PAGE_SIZES = [10, 20, 40, 100];
@@ -703,8 +714,14 @@
         h += '<button type="button" class="seg-btn' + (realFilter.stage === pair[0] ? ' is-on' : '') +
           '" data-filter-stage="' + pair[0] + '">' + pair[1] + '</button>';
       });
+      h += '</div><span class="dim" style="font-size:12.5px">答错次数</span>' +
+        '<div class="seg" id="real-count-filter">';
+      REAL_COUNT_TIERS.forEach(function (tier) {
+        h += '<button type="button" class="seg-btn' + (realFilter.countTier === tier.key ? ' is-on' : '') +
+          '" data-filter-count="' + tier.key + '">' + tier.label + '</button>';
+      });
       h += '</div>' + causeSelectHtml(realStats);
-      if (realFilter.stage !== 'all' || realFilter.cause !== 'all') {
+      if (realFilter.stage !== 'all' || realFilter.countTier !== 'all' || realFilter.cause !== 'all') {
         h += '<button type="button" class="btn btn-sm btn-ghost" data-filter-reset>清空筛选</button>';
       }
       h += '</div>';
@@ -716,6 +733,7 @@
         if (!q) return;
         var st = RK.real.stageOf(realWrong[id]);
         if (realFilter.stage !== 'all' && st !== realFilter.stage) return;
+        if (realFilter.countTier !== 'all' && realCountTierOf(realWrong[id].count) !== realFilter.countTier) return;
         if (realFilter.cause !== 'all' && (realWrong[id].cause || '未归因') !== realFilter.cause) return;
         realList.push({ q: q, info: realWrong[id], stage: st });
         realTotals[q.module] = (realTotals[q.module] || 0) + 1;
@@ -991,8 +1009,17 @@
           RK.router.render();
           return;
         }
+        /* 真题筛选：答错次数分档 */
+        var fc = e.target.closest('[data-filter-count]');
+        if (fc) {
+          realFilter.countTier = fc.getAttribute('data-filter-count') || 'all';
+          pageState.real.page = 1;
+          RK.router.render();
+          return;
+        }
         if (e.target.closest('[data-filter-reset]')) {
           realFilter.stage = 'all';
+          realFilter.countTier = 'all';
           realFilter.cause = 'all';
           pageState.real.page = 1;
           RK.router.render();

@@ -37,7 +37,7 @@ python -m http.server 8731
 
 > **文档编码**：`docs/` 下 `.md` 是源文件，`.html` 是生成物（改完执行 `node tools/build-docs.js` 刷新）。HTML 已声明 UTF-8，浏览器直接打开 `.html` 不会乱码；直接打开 `.md` 时个别浏览器会按系统 GBK 猜测编码，可能显示乱码。
 >
-> **版本同步**：改任意代码 / 文档 / 配图后，统一执行 `node tools/sync-version.js`——一键升戳、写入源码指纹、重建全部文档、并校验一致性；不要手动逐个改 `?v=`。
+> **版本同步**：改入口代码 / 样式 / 配图后执行 `node tools/sync-version.js` 升入口戳并写入指纹，不触碰文档；文档戳由 `node tools/build-docs.js` 单独维护，改过 `docs/*.md` 时手动重建。不要手动逐个改 `?v=`。
 
 ## 内容现状
 
@@ -164,7 +164,7 @@ python -m http.server 8731
     ├── check-content.js            全库逐题展示检查（题干 / 选项 / 配图 / 脏值）
     ├── check-media.js              图片路径 / 体积与下午案例配图
     ├── check-render.js             视图渲染冒烟测试
-    ├── check-version.js            ?v= 全站同戳 / 文档禁缓存 meta 一致性
+    ├── check-version.js            入口 ?v= 同戳 / 文档内容戳 + 禁缓存 meta 一致性
     ├── archive-progress.js         备份 JSON 归档到 progress/YYYY/MM/
     ├── vm-sandbox.js               校验脚本共用的沙箱与报告模块
     └── build-favicon.ps1           生成 favicon（仅首次使用）
@@ -301,11 +301,11 @@ node tools/check-content.js
 node tools/check-media.js
 node tools/check-render.js
 node tools/check-version.js
-node tools/build-docs.js   # 单独改过 docs/*.md 时可用；常规改动用下面的 sync-version.js 一步到位
-node tools/sync-version.js # 改代码/文档/配图后：升戳 + 写指纹 + 重建文档 + 校验（可加 --stamp=YYYYMMDDa）
+node tools/build-docs.js   # 单独改过 docs/*.md 时可用；文档戳由内容决定，重复构建无 diff
+node tools/sync-version.js # 改入口代码/样式/配图后：升入口戳 + 写指纹 + 校验，不碰文档（可加 --stamp=YYYYMMDDa）
 ```
 
-`check-data.js` 校验 id 重复、答案越界、组卷题数、计划完整性与模块—要点—文档口径；`check-coverage.js` 校验要点覆盖、题量是否够权重 ×3/×5 与模拟考试重复率；`check-real.js` 校验真题题量、来源分级、模块覆盖、四段解析与自编题库隔离；`check-content.js` 逐题检查题干 / 选项 / 配图引用 / 占位脏值；`check-media.js` 校验图片路径、体积与下午案例配图；`check-version.js` 校验入口与文档生成物 `?v=` 同戳、文档含禁缓存 meta、源码指纹与入口一致（能发现“改了源码但忘 bump”）。版本维护以 `index.html` 的 `core.js?v=` 为唯一来源：日常改动跑 `node tools/sync-version.js` 一键同步，无需手动逐个改 `?v=`。线上入口由 GitHub Pages 从 `master` 根目录发布，推送后 1~2 分钟更新。
+`check-data.js` 校验 id 重复、答案越界、组卷题数、计划完整性与模块—要点—文档口径；`check-coverage.js` 校验要点覆盖、题量是否够权重 ×3/×5 与模拟考试重复率；`check-real.js` 校验真题题量、来源分级、模块覆盖、四段解析与自编题库隔离；`check-content.js` 逐题检查题干 / 选项 / 配图引用 / 占位脏值；`check-media.js` 校验图片路径、体积与下午案例配图；`check-version.js` 校验入口 `?v=` 同戳、文档生成物同戳且含禁缓存 meta、入口指纹一致（能发现“改了入口源码但忘 bump”）。入口资源版本以 `index.html` 的 `core.js?v=` 为唯一来源，文档戳由 `tools/build-docs.js` 单独维护，二者互不牵连；改 JS 跑 `node tools/sync-version.js` 只同步入口，改过 `docs/*.md` 再跑 `node tools/build-docs.js` 重建文档。线上入口由 GitHub Pages 从 `master` 根目录发布，推送后 1~2 分钟更新。
 
 ## 术语与口径
 

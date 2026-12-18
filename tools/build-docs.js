@@ -17,13 +17,10 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const DOCS = path.join(ROOT, 'docs');
 
-/* 资源版本：以 index.html 中 core.js 的 ?v= 为全站单一来源，避免维护第二份版本号 */
-const ASSET_VERSION = (function () {
-  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const m = /core\.js\?v=([^"']+)/.exec(html);
-  return m ? m[1] : '';
-})();
-const Q = ASSET_VERSION ? '?v=' + ASSET_VERSION : '';
+/* 文档版本：由文档源内容（md + 本模板 + 文档引用的样式/图标）决定，与入口版本互不牵连；
+ * 内容不变则戳不变，重复构建不产生 HTML diff。 */
+const ASSET_VERSION = require('./sync-version.js').computeDocsHash();
+const Q = '?v=' + ASSET_VERSION;
 
 /* ------------------------------ 行内渲染 ------------------------------ */
 
@@ -337,7 +334,8 @@ function main() {
 
     const outFile = file.replace(/\.md$/i, '.html');
     const outHtml = page(title, html, prefix, crumb);
-    fs.writeFileSync(outFile, outHtml, 'utf8');
+    const unchanged = fs.existsSync(outFile) && fs.readFileSync(outFile, 'utf8') === outHtml;
+    if (!unchanged) fs.writeFileSync(outFile, outHtml, 'utf8');
 
     const s = stats(md, html);
     const problems = [];

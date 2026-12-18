@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 /**
- * 版本同步：全站 ?v= 一键升级 + 源码指纹留痕 + 重建文档 + 一致性校验。
+ * 版本同步：入口 ?v= 一键升级 + 入口源码指纹 + 文档按需重建 + 一致性校验。
  * 用法：node tools/sync-version.js [--stamp=YYYYMMDDa]
  *
- * 设计：index.html 的 core.js?v= 仍是全站唯一版本来源，不新增配置文件、不依赖 mtime。
+ * 设计：index.html 的 core.js?v= 是入口资源唯一版本来源；文档使用独立内容戳，
+ * 二者互不牵连。不新增配置文件、不依赖 mtime。
  *   ① 全量替换 index.html 中的 ?v= 戳；
- *   ② 写入 <!-- src-hash: ... --> 源码指纹（受管源文件的内容哈希）；
- *   ③ 依次调用 build-docs.js / check-version.js。
- * check-version.js 复用本文件的 computeSourceHash()，据此发现“改了源码但忘 bump”。
+ *   ② 写入 <!-- src-hash: ... --> 入口源码指纹（受管源文件的内容哈希）；
+ *   ③ 文档戳由 build-docs.js 单独维护，本脚本不触碰；改过 docs/*.md 时手动重建；
+ *   ④ 调用 check-version.js 校验两组戳。
+ * check-version.js 复用本文件的 computeSourceHash / computeDocsHash，发现“改了源码但忘 bump”。
  */
 'use strict';
 
@@ -21,32 +23,64 @@ const INDEX = path.join(ROOT, 'index.html');
 const VERSION_RE = /core\.js\?v=([^"']+)/;
 const STAMP_RE = /^<!-- src-hash: [0-9a-f]{64} -->\r?\n?/m;
 
-/* 受管源文件：影响浏览器缓存的内容 + 文档源文件。
- * 不含生成的 HTML、工具脚本与 .codebuddy 工作记忆——改它们不需要刷缓存。 */
+/* 入口源文件：影响 index.html 浏览器缓存的内容。docs 源 md 不在其列——
+ * 改文档不应升入口版本戳，文档有独立的内容戳。 */
 function managedFiles() {
   const out = [];
-  function walkDir(abs, rel, mdOnly) {
+  function walkDir(abs, rel) {
     fs.readdirSync(abs, { withFileTypes: true }).forEach(function (e) {
       const a = path.join(abs, e.name), r = rel + '/' + e.name;
-      if (e.isDirectory()) walkDir(a, r, mdOnly);
-      else if (!mdOnly || /\.md$/i.test(e.name)) out.push(r);
+      if (e.isDirectory()) walkDir(a, r);
+      else out.push(r);
     });
   }
   ['assets/js', 'assets/css', 'assets/img'].forEach(function (d) {
     const abs = path.join(ROOT, d);
-    if (fs.existsSync(abs)) walkDir(abs, d, false);
+    if (fs.existsSync(abs)) walkDir(abs, d);
   });
-  const docs = path.join(ROOT, 'docs');
-  if (fs.existsSync(docs)) walkDir(docs, 'docs', true);
   if (fs.existsSync(path.join(ROOT, 'favicon.ico'))) out.push('favicon.ico');
   out.push('index.html');
   return out.sort();
 }
 
+/* 文档源文件：docs 的 md、生成模板，以及文档页直接引用的样式/图标。
+ * 这些决定文档的 ?v= 内容戳；与入口版本互不牵连。 */
+function docsManagedFiles() {
+  const out = [
+    'tools/build-docs.js',
+    'assets/css/main.css',
+    'assets/css/doc.css',
+    'assets/img/favicon.svg',
+    'assets/img/favicon-32x32.png',
+    'assets/img/apple-touch-icon.png',
+    'favicon.ico'
+  ];
+  const docs = path.join(ROOT, 'docs');
+  function walk(abs, rel) {
+    fs.readdirSync(abs, { withFileTypes: true }).forEach(function (e) {
+      const a = path.join(abs, e.name), r = rel + '/' + e.name;
+      if (e.isDirectory()) walk(a, r);
+      else if (/\.md$/i.test(e.name)) out.push(r);
+    });
+  }
+  if (fs.existsSync(docs)) walk(docs, 'docs');
+  return out.sort();
+}
+
+/* 当前已生成文档的版本戳：取首篇 HTML 中的任一 ?v= 即可（全篇同戳）。 */
+function currentDocsVersion() {
+  const dir = path.join(ROOT, 'docs');
+  const list = fs.readdirSync(dir).filter(function (f) { return /\.html$/i.test(f); }).sort();
+  if (!list.length) return '';
+  const h = fs.readFileSync(path.join(dir, list[0]), 'utf8');
+  const m = /[?&]v=([^"'\s&]+)/.exec(h);
+  return m ? m[1] : '';
+}
+
 /* 内容哈希：文本统一换行后按 UTF-8 计入，图片按原始字节；index.html 先剔除指纹行避免自引用。 */
-function computeSourceHash(indexText) {
+function hashFiles(files, indexText) {
   const h = crypto.createHash('sha256');
-  managedFiles().forEach(function (rel) {
+  files.forEach(function (rel) {
     let data;
     if (rel === 'index.html') {
       const s = (indexText === undefined ? fs.readFileSync(INDEX, 'utf8') : indexText).replace(STAMP_RE, '');
@@ -63,6 +97,9 @@ function computeSourceHash(indexText) {
   });
   return h.digest('hex');
 }
+function computeSourceHash(indexText) { return hashFiles(managedFiles(), indexText); }
+/* 文档戳：内容决定，内容不变则戳不变，重复构建不会产生 HTML diff。 */
+function computeDocsHash() { return hashFiles(docsManagedFiles()); }
 
 function todayStamp() {
   const d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
@@ -111,9 +148,8 @@ function main() {
   const next = nextVersion(cur, todayStamp(), forced);
   const r = apply(next);
   console.log('版本 ' + r.old + ' → ' + r.next + '；源码指纹 ' + r.hash.slice(0, 12) +
-    '…（' + r.files + ' 个受管文件）');
-  console.log('重建文档…');
-  cp.execFileSync(process.execPath, [path.join(__dirname, 'build-docs.js')], { cwd: ROOT, stdio: 'inherit' });
+    '…（' + r.files + ' 个入口受管文件）');
+  console.log('文档戳由 build-docs.js 单独维护，本次不改动文档；改过 docs/*.md 时请手动运行 node tools/build-docs.js');
   console.log('校验…');
   cp.execFileSync(process.execPath, [path.join(__dirname, 'check-version.js')], { cwd: ROOT, stdio: 'inherit' });
 }
@@ -123,5 +159,7 @@ if (require.main === module) main();
 module.exports = {
   ROOT: ROOT, INDEX: INDEX, VERSION_RE: VERSION_RE, STAMP_RE: STAMP_RE,
   managedFiles: managedFiles, computeSourceHash: computeSourceHash,
+  docsManagedFiles: docsManagedFiles, computeDocsHash: computeDocsHash,
+  currentDocsVersion: currentDocsVersion,
   nextVersion: nextVersion, todayStamp: todayStamp
 };

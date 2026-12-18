@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 版本一致性校验：入口 ?v= 全站同戳 + 文档生成物禁缓存 meta/同戳 + 运行时与构建脚本共用单一来源。
+ * 版本一致性校验：入口 ?v= 同戳 + 文档生成物禁缓存 meta/内容戳 + 入口指纹新鲜度 + 构建脚本复用统一来源。
  * 用法：node tools/check-version.js
  */
 'use strict';
@@ -10,6 +10,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const problems = [];
+const sv = require('./sync-version.js');
 
 function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -36,7 +37,7 @@ else if (coreM[1] !== version) problems.push('core.js?v=' + coreM[1] + ' 与全�
   if (tag.indexOf('?v=' + version) < 0) problems.push('入口资源引用缺版本戳：' + tag.slice(0, 100));
 });
 
-/* 2. 文档生成物：19 篇均含禁缓存 meta，且所有版本戳与入口一致 */
+/* 2. 文档生成物：19 篇均含禁缓存 meta，且所有版本戳与「文档内容戳」一致，不再与入口同戳 */
 function walk(dir, acc) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
     const p = path.join(dir, e.name);
@@ -49,6 +50,8 @@ function walk(dir, acc) {
 }
 const htmls = walk(path.join(ROOT, 'docs'), []);
 if (!htmls.length) problems.push('docs/ 下未找到生成 HTML');
+/* 文档戳基准取首篇已生成 HTML，不再与内容哈希强绑定：回退 / 手动重建都允许 */
+const docsVersion = sv.currentDocsVersion();
 htmls.forEach(function (file) {
   const h = fs.readFileSync(file, 'utf8');
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
@@ -60,7 +63,7 @@ htmls.forEach(function (file) {
   const hv = versions(h);
   if (!hv.length) problems.push(rel + ' 未带版本戳');
   hv.forEach(function (v) {
-    if (v !== version) problems.push(rel + ' 版本戳 ' + v + ' ≠ 入口 ' + version);
+    if (v !== docsVersion) problems.push(rel + ' 版本戳 ' + v + ' ≠ 文档首篇戳 ' + docsVersion);
   });
 });
 
@@ -72,7 +75,7 @@ const sourceChecks = [
   ['assets/js/views-docs.js', 'U.assetUrl(encodeURI(', 'views-docs.js 文档链接未走统一 URL 工具'],
   ['assets/js/views-afternoon.js', 'U.assetUrl(encodeURI(', 'views-afternoon.js 文档链接未走统一 URL 工具'],
   ['assets/js/views-knowledge.js', 'U.assetUrl(encodeURI(', 'views-knowledge.js 文档链接未走统一 URL 工具'],
-  ['tools/build-docs.js', 'core\\.js\\?v=', 'build-docs.js 未从入口读取版本'],
+  ['tools/build-docs.js', 'computeDocsHash', 'build-docs.js 未复用文档内容戳'],
   ['tools/check-version.js', "require('./sync-version.js')", 'check-version.js 未复用统一源码指纹'],
   ['tools/sync-version.js', '<!-- src-hash: ', 'sync-version.js 未写入源码指纹']
 ];
@@ -81,7 +84,6 @@ sourceChecks.forEach(function (c) {
 });
 
 /* 4. 新鲜度：入口记录的源码指纹与当前受管源文件一致（改了源码但忘 bump 会在此拦截） */
-const sv = require('./sync-version.js');
 const stampM = sv.STAMP_RE.exec(index);
 if (!stampM) {
   problems.push('index.html 缺少 <!-- src-hash: ... --> 源码指纹，请运行 node tools/sync-version.js');
@@ -98,7 +100,7 @@ if (problems.length) {
   problems.forEach(function (p) { console.error('  - ' + p); });
   process.exitCode = 1;
 } else {
-  console.log('√ 版本一致性校验通过：入口 ' + version + '；' + htmls.length +
-    ' 篇文档同戳且含禁缓存 meta；运行时与构建脚本共用单一来源；源码指纹一致（' +
+  console.log('√ 版本一致性校验通过：入口 ' + version + '；文档戳 ' + docsVersion.slice(0, 10) + '…（' +
+    htmls.length + ' 篇同戳且含禁缓存 meta）；入口资源走入口戳、文档走独立戳；入口指纹一致（' +
     sv.managedFiles().length + ' 个受管文件）');
 }
