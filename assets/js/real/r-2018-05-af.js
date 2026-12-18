@@ -77,33 +77,20 @@
       "explanation": "自顶向下直接递归会重复计算子问题，指数复杂度；自底向上双重循环得 O(n^2)。",
       "group": 1, "blank": 0, "verified": "single-source", "note": "OCR 将 2^n 识别为 0(2)，按算法含义还原。"
     },
+
     {
       "id": "ZR-2018-05-AF-05", "paper": "2018-05-af", "no": 5,
-      "module": "programming-language", "topic": "生成器模式 · C++", "kind": "case",
-      "figures": [
-        { "src": "assets/img/real/2018-05-af/q5-fig5-1.webp", "alt": "图 5-1 生成器模式类图（C++），含 Director、Builder、ConcreteBuilder、Product", "caption": "图 5-1 生成器模式类图" }
-      ],
-      "stem": "试题五：用 C++ 实现生成器（Builder）模式，类图见原卷；填充（1）~（5）。",
-      "blanks": [
-        { "id": "q5-1", "label": "(1)~(5)", "answerText": "(1) virtual void buildPartA() = 0；(2) virtual Product* getResult() = 0；(3) product->setPartA；(4) product->setPartB；(5) builder->buildPartA() 或 builder->buildPartB()" }
-      ],
-      "answerText": "两个纯虚接口、两处 setPart、一处 buildPart 调用。",
-      "explanation": "Builder 抽象接口声明构建步骤与取结果；ConcreteBuilder 调用 Product 的 setPartA/B 装配；Director 通过 builder 指针调用构建步骤。",
-      "group": 1, "blank": 0, "verified": "single-source", "note": "答案来自扫描版官方解析 OCR。"
-    },
-    {
-      "id": "ZR-2018-05-AF-06", "paper": "2018-05-af", "no": 6,
       "module": "programming-language", "topic": "生成器模式 · Java", "kind": "case",
       "figures": [
-        { "src": "assets/img/real/2018-05-af/q6-fig6-1.webp", "alt": "图 6-1 生成器模式类图（Java），含 Director、Builder、ConcreteBuilder、Product", "caption": "图 6-1 生成器模式类图" }
+        { "src": "assets/img/real/2018-05-af/q6-fig6-1.webp", "alt": "原卷图 6-1 生成器模式类图（Java），含 Director、Builder、ConcreteBuilder、Product", "caption": "原卷图 6-1 生成器模式类图" }
       ],
-      "stem": "试题六：用 Java 实现生成器（Builder）模式，类图见原卷；填充（1）~（5）。",
+      "stem": "试题五：用 Java 实现生成器（Builder）模式，类图见原卷；填充（1）~（5）。",
       "blanks": [
-        { "id": "q6-1", "label": "(1)~(5)", "answerText": "(1) void buildPartA()；(2) Product getResult()；(3) product.setPartA；(4) product.setPartB；(5) builder.buildPartA() 或 builder.buildPartB()" }
+        { "id": "q5-1", "label": "(1)~(5)", "answerText": "(1) void buildPartA()；(2) Product getResult()；(3) product.setPartA；(4) product.setPartB；(5) builder.buildPartA() 或 builder.buildPartB()" }
       ],
       "answerText": "两个接口方法声明、两处 setPart、一处 buildPart 调用。",
       "explanation": "Java 版接口只声明签名；具体构建器调用 Product 的 setPart 装配；Director.construct 通过接口调用构建步骤。",
-      "group": 1, "blank": 0, "verified": "single-source", "note": "官方解析第（4）空印为 product.setPartA，按代码上下文与 C++ 版对应为 setPartB；标注待核。"
+      "group": 1, "blank": 0, "verified": "single-source", "note": "官方解析第（4）空印为 product.setPartA，按代码上下文推定为 setPartB；标注待核。"
     }
   ]);
 })(window.RK);

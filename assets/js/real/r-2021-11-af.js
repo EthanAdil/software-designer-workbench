@@ -97,26 +97,26 @@
       "note": "答案取自本地 PDF。"
     },
     {
-      "id": "ZR-2021-11-AF-06",
+      "id": "ZR-2021-11-AF-05",
       "paper": "2021-11-af",
-      "no": 6,
+      "no": 5,
       "module": "programming-language",
       "topic": "享元模式 · Java",
       "kind": "case",
       "figures": [
-        { "src": "assets/img/real/2021-11-af/q6-fig6-1.webp", "alt": "图 6-1 享元模式类图，含 PieceBoard、Piece、PiecePos、BlackPiece、WhitePiece", "caption": "图 6-1 类图" }
+        { "src": "assets/img/real/2021-11-af/q6-fig6-1.webp", "alt": "原卷图 6-1 享元模式类图，含 PieceBoard、Piece、PiecePos、BlackPiece、WhitePiece", "caption": "原卷图 6-1 类图" }
       ],
-      "stem": "试题六（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】网络围棋用享元模式节省内存，棋子颜色与位置分离。\n【Java 代码节选】abstract class Piece{ protected PieceColor m_color; protected PiecePos m_pos; public Piece(...); （1）; } class PieceBoard{ private static final ArrayList<（2）> m_arrayPiece = new ArrayList(); public void SetPiece(PieceColor color, PiecePos pos){ （3） piece=null; if(color==BLACK){ piece=new BlackPiece(color,pos); （4）; } else { piece=new WhitePiece(color,pos); （5）; } m_arrayPiece.add(piece); } }\n【问题】填（1）~（5）。",
+      "stem": "试题五（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】网络围棋用享元模式节省内存，棋子颜色与位置分离。\n【Java 代码节选】abstract class Piece{ protected PieceColor m_color; protected PiecePos m_pos; public Piece(...); （1）; } class PieceBoard{ private static final ArrayList<（2）> m_arrayPiece = new ArrayList(); public void SetPiece(PieceColor color, PiecePos pos){ （3） piece=null; if(color==BLACK){ piece=new BlackPiece(color,pos); （4）; } else { piece=new WhitePiece(color,pos); （5）; } m_arrayPiece.add(piece); } }\n【问题】填（1）~（5）。",
       "blanks": [
-        { "id": "q6-1", "label": "(1)~(3)", "answerText": "(1) public abstract void draw()；(2) Piece；(3) Piece" },
-        { "id": "q6-2", "label": "(4)~(5)", "answerText": "(4) piece.draw()；(5) piece.draw()" }
+        { "id": "q5-1", "label": "(1)~(3)", "answerText": "(1) public abstract void draw()；(2) Piece；(3) Piece" },
+        { "id": "q5-2", "label": "(4)~(5)", "answerText": "(4) piece.draw()；(5) piece.draw()" }
       ],
       "answerText": "public abstract void draw()；Piece；Piece；两处 piece.draw()。",
       "explanation": "享元模式中 Piece 为抽象享元，声明 draw；棋盘用 List<Piece> 保存具体棋子，落子后调用 draw 显示。",
       "group": 1,
       "blank": 0,
       "verified": "single-source",
-      "note": "原卷无试题五，照实登记；图 6-1 已裁切挂载。"
+      "note": "原卷无试题五，照实登记；原卷图 6-1 已裁切挂载。"
     }
   ]);
 })(window.RK);

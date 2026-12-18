@@ -83,17 +83,6 @@
       "group": 1, "blank": 0, "verified": "single-source",
       "note": "2026-12-10 联网检索名校题库 https://m.kaowang.cn/shijuan/11372.html 与希赛 https://www.educity.cn/rk/1976379.html 核对补齐；标注待核对。"
     },
-    {
-      "id": "ZR-2019-05-AF-06", "paper": "2019-05-af", "no": 6,
-      "module": "programming-language", "topic": "策略模式 · C++", "kind": "case",
-      "stem": "试题六（共 15 分）\n同试题五，用 C++ 实现策略模式。\n【C++ 代码节选】class BrakeBehavior{ public: （1）; }; class LongWheelBrake/ShortWheelBrake : public BrakeBehavior{ void stop(){...} }; class Car{ protected: （2） wheel; public: void brake(){ （3）; } }; class ShortWheelCar : public Car{ ShortWheelCar(BrakeBehavior* behavior){ （4）; } }; main 中 BrakeBehavior* brake=new ShortWheelBrake(); ShortWheelCar car1(brake); car1.（5）;\n【问题】填（1）~（5）。",
-      "blanks": [
-        { "id": "q6-1", "label": "(1)~(5)", "answerText": "(1) virtual void stop() = 0；(2) BrakeBehavior*；(3) wheel->stop()；(4) wheel = behavior；(5) brake()" }
-      ],
-      "answerText": "virtual void stop()=0、BrakeBehavior*、wheel->stop()、wheel=behavior、brake()。",
-      "explanation": "C++ 版策略接口用纯虚函数，Car 持有策略指针并通过指针调用 stop；构造器注入具体策略。",
-      "group": 1, "blank": 0, "verified": "single-source",
-      "note": "2026-12-10 联网检索名校题库 https://m.kaowang.cn/shijuan/11372.html 核对补齐；标注待核对。"
-    }
+
   ]);
 })(window.RK);

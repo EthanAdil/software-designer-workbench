@@ -115,26 +115,26 @@
       "note": "答案取自本地 PDF 卷内附答案；问题 2 题干为比较级填空（小于/等于/大于）。"
     },
     {
-      "id": "ZR-2020-11-AF-06",
+      "id": "ZR-2020-11-AF-05",
       "paper": "2020-11-af",
-      "no": 6,
+      "no": 5,
       "module": "programming-language",
       "topic": "中介者模式 · Java",
       "kind": "case",
       "figures": [
-        { "src": "assets/img/real/2020-11-af/q6-fig6-1.webp", "alt": "图 6-1 中介者模式类图，含 WebServiceMediator、WebService、Amazon、Ebay", "caption": "图 6-1 类图" }
+        { "src": "assets/img/real/2020-11-af/q6-fig6-1.webp", "alt": "原卷图 6-1 中介者模式类图，含 WebServiceMediator、WebService、Amazon、Ebay", "caption": "原卷图 6-1 类图" }
       ],
-      "stem": "试题六（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】整合不同电商平台的支付接口，采用中介者（Mediator）模式使客户无需关心具体支付接口，类图见图 6-1。\n【Java 代码节选】interface WebServiceMediator{ public （1）; public void SetAmazon(WebService amazon); public void SetEbay(WebService ebay); } abstract class WebService{ protected （2） mediator; public abstract void SetMediator(WebServiceMediator mediator); public （3）; public abstract void search(double money); } class ConcreteServiceMediator ... buy(double money, WebService service){ if(service==amazon) amazon.search(money); else ebay.search(money); } class Amazon/Ebuy extends WebService{ buyService(double money){ （4）/（5）; } }\n【问题】填充（1）~（5）。",
+      "stem": "试题五（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】整合不同电商平台的支付接口，采用中介者（Mediator）模式使客户无需关心具体支付接口，类图见原卷图 6-1。\n【Java 代码节选】interface WebServiceMediator{ public （1）; public void SetAmazon(WebService amazon); public void SetEbay(WebService ebay); } abstract class WebService{ protected （2） mediator; public abstract void SetMediator(WebServiceMediator mediator); public （3）; public abstract void search(double money); } class ConcreteServiceMediator ... buy(double money, WebService service){ if(service==amazon) amazon.search(money); else ebay.search(money); } class Amazon/Ebuy extends WebService{ buyService(double money){ （4）/（5）; } }\n【问题】填充（1）~（5）。",
       "blanks": [
-        { "id": "q6-1", "label": "(1)~(3)", "answerText": "(1) void buy(double money, WebService service)；(2) WebServiceMediator；(3) abstract void buyService(double money)" },
-        { "id": "q6-2", "label": "(4)~(5)", "answerText": "(4) mediator.buy(money, this)；(5) mediator.buy(money, this)" }
+        { "id": "q5-1", "label": "(1)~(3)", "answerText": "(1) void buy(double money, WebService service)；(2) WebServiceMediator；(3) abstract void buyService(double money)" },
+        { "id": "q5-2", "label": "(4)~(5)", "answerText": "(4) mediator.buy(money, this)；(5) mediator.buy(money, this)" }
       ],
       "answerText": "void buy(double money, WebService service)；WebServiceMediator；abstract void buyService(double money)；两处 mediator.buy(money, this)。",
       "explanation": "中介者接口声明 buy 与两个 setter；抽象同事类持有中介者引用并声明抽象 buyService；具体同事把购买请求转发给中介者，由中介者决定调用哪个服务。",
       "group": 1,
       "blank": 0,
       "verified": "single-source",
-      "note": "本地原卷仅提供试题六（无试题五），照实登记，不补造。"
+      "note": "按只选 Java 题口径，原试题五顺延为试题五。"
     }
   ]);
 })(window.RK);

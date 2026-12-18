@@ -10,14 +10,13 @@ window.RK_AFTERNOON = {
     total: 75,
     pass: 45,
     minutes: 120,
-    desc: '6 道大题中完成 5 道（前 4 道必答，第 5、6 道为 Java / C++ 二选一），每题 15 分。',
+    desc: '5 道大题（前 4 道必答，第 5 道为 Java 代码题），每题 15 分。',
     paper: [
       { no: '1', type: 'dfd', title: '数据流图 DFD', score: 15, note: '必答：补外部实体、数据存储、数据流，保持父子图平衡' },
       { no: '2', type: 'db', title: '数据库设计', score: 15, note: '必答：补 ER 图、转关系模式、写 SQL' },
       { no: '3', type: 'uml', title: 'UML 建模', score: 15, note: '必答：补类图关系 / 多重度、用例、顺序图、状态图、活动图' },
       { no: '4', type: 'algo', title: '算法设计', score: 15, note: '必答：补代码、写复杂度、说明算法思想' },
-      { no: '5', type: 'code', title: 'Java 设计模式', score: 15, note: '二选一：代码填空 + 设计原则说明' },
-      { no: '6', type: 'code', title: 'C++ 设计模式', score: 15, note: '二选一：与第 5 题同型，固定选一门作答' }
+      { no: '5', type: 'code', title: 'Java 设计模式', score: 15, note: '代码填空 + 设计原则说明' }
     ]
   },
 
@@ -50,10 +49,10 @@ window.RK_AFTERNOON = {
     {
       name: '阶段三 · 拿代码分',
       weeks: '约 1 周',
-      goal: '固定 Java 或 C++ 其中一门，掌握 6 个高频设计模式的空位特征',
+      goal: '固定 Java，掌握 6 个高频设计模式的空位特征',
       focus: ['code'],
       tasks: [
-        '确定二选一语言后不再换，避免两门都只学一半',
+        '已选定 Java，按高频模式逐一过空位特征，不再分心其它语言',
         '按策略、观察者、模板方法、单例、工厂、装饰依次过一遍空位特征',
         '完成 2 道代码题，设计原则题按“原则名 + 一句说明”作答'
       ],
@@ -288,11 +287,11 @@ window.RK_AFTERNOON = {
     /* ----------------------------------------------------------- 代码填空 */
     {
       key: 'code',
-      name: '代码填空（Java / C++）',
+      name: '代码填空（Java）',
       short: '代码',
       color: '#d946ef',
-      slot: '第 5 / 6 题 · 二选一 · 15 分',
-      bankTypes: ['java', 'cpp'],
+      slot: '第 5 题 · 15 分',
+      bankTypes: ['java'],
       summary: '模式名通常直接给，按“接口方法 → 成员 / 构造 → 调用处”找空位。',
       examHint: '高频模式：策略、观察者、模板方法、单例、工厂方法、装饰器、适配器；常追问设计原则与扩展方式。',
       guide: {
@@ -322,7 +321,7 @@ window.RK_AFTERNOON = {
         checklist: [
           '空位填的是接口类型还是具体类？',
           '方法调用是否带对象名与括号？',
-          'Java 泛型、C++ 指针 / 引用是否写对？',
+          'Java 接口、泛型、增强 for 是否写对？',
           '设计原则是否只写了名字？',
           '括号、分号、访问修饰符是否漏写？'
         ]
@@ -331,10 +330,10 @@ window.RK_AFTERNOON = {
         '成员声明空填具体类，导致无法注入其它实现。',
         '调用空只写方法名 discount，漏掉 strategy.。',
         '设计原则只写“开闭原则”，没有本题说明。',
-        'Java / C++ 两道都写一半，最后两题都拿不到完整分。'
+        '空位只写方法名漏掉对象名，或把接口类型写成具体类。'
       ],
       doc: 'docs/03-下午题专项攻略.html',
-      docSection: '七、Java / C++ 设计模式题'
+      docSection: '七、Java 设计模式题'
     },
     /* --------------------------------------------------------------- 填空专项 */
     {
@@ -377,11 +376,10 @@ window.RK_AFTERNOON = {
 
   /* ======================================================================
    * 按题号作答指引（2026-12-14）
-   * 目的：在学习路线与题型讲解之外，补上“每道题具体怎么答、怎样答到得分点”。
-   * 组织方式：subtypes 按题型/子题型给一套通用 5 类内容（覆盖全部 24 道案例题），
-   *           byQuestion 给重点题号追加专属补充；两者在练习页“提交后随答案揭晓”。
-   * 五类固定字段：knowledge 知识点清单 / examPoints 常见考点 /
-   *               steps 标准答题步骤 / keywords 得分关键词 / exampleThinking 示例作答思路。
+   * 目的：把 20 道案例题按题型/子题型分组，供作答指引按组取用。
+   * 现状：只有 subtypes（key / label / types / topics）作分组元数据；
+   *       knowledge / examPoints / steps / keywords / exampleThinking 与 byQuestion
+   *       均未落库，知识内容统一来自 studyPoints，逐题给分点来自 scoreKeys。
    * 与 docs/03 的题型讲解口径对齐，不新增题目、不改题库判分。
    * ====================================================================== */
   /* 题号分组元数据（只保留分组规则与标签；知识内容统一来自 studyPoints 单一来源）。 */
@@ -393,7 +391,7 @@ window.RK_AFTERNOON = {
       { key: 'uml-model', label: 'UML 建模（顺序图 / 用例图 / 约束）', types: ['uml'], topics: [] },
       { key: 'db', label: '数据库设计', types: ['db'], topics: [] },
       { key: 'algo', label: '算法设计', types: ['algo'], topics: [] },
-      { key: 'code', label: '代码填空（Java / C++ 设计模式）', types: ['java', 'cpp'], topics: [] }
+      { key: 'code', label: '代码填空（Java 设计模式）', types: ['java'], topics: [] }
     ]
   },
 
@@ -447,7 +445,7 @@ window.RK_AFTERNOON = {
         method: ['① 写出父图该加工的输入流集合、输出流集合。', '② 逐条核对子图的对应两组流。', '③ 分两句给出结论：输入流集合一致、输出流集合一致。'],
         tips: ['必须分写“输入流集合一致、输出流集合一致”两句，只写“数据流一致”扣分。', '子图新增的局部流要说明“不跨边界”。'],
         example: { q: '子图应满足什么平衡要求？', key: '输入流集合一致、输出流集合一致；局部流不跨边界' },
-        quiz: { q: "父子图平衡的两句结论是什么？", keys: ["输入流集合一致","输出流集合一致"], a: "子图输入流集合与父图一致；输出流集合与父图一致；内部局部流不跨边界。" },
+        quiz: { q: "父子图平衡的两句结论是什么？", keys: ["输入流集合与父图一致","输出流集合与父图一致"], a: "子图输入流集合与父图一致；输出流集合与父图一致；内部局部流不跨边界。" },
         questions: ['AF-DFD-01', 'AF-DFD-04']
       },
       {
@@ -476,7 +474,7 @@ window.RK_AFTERNOON = {
         method: ['① 圈出名词定类。', '② 圈出动词定方法。', '③ 把明确给出的数量、状态词作为属性。'],
         tips: ['不要自行添加题干未给出的属性。', '“房间”“预订单”是类，“查询可用”“创建预订”是方法。'],
         example: { q: '从描述中识别类与主要方法。', key: '类：读者、图书、借阅记录；方法：借书、还书' },
-        quiz: { q: "在类图建模中，名词和动词分别通常对应什么？", keys: ["类","方法"], a: "名词多为类，动词多为方法；属性只写题干明确给出的。" },
+        quiz: { q: "在类图建模中，名词和动词分别通常对应什么？", keys: ["名词多为类","动词多为方法"], a: "名词多为类，动词多为方法；属性只写题干明确给出的。" },
         questions: ['AF-UML-01', 'AF-UML-03']
       },
       {
@@ -494,7 +492,7 @@ window.RK_AFTERNOON = {
         method: ['① 找数量词：一个、多个、至少一个、必须且只能。', '② 确定两端各自的上限与下限。', '③ 写成“X 1 : 0..* Y”并说明理由。'],
         tips: ['多重度不要标到泛化关系上。', '“必须且只能”对应 1，不是 0..1。'],
         example: { q: '读者与借阅记录的多重度？', key: '读者 1 : 0..* 借阅记录；记录端对读者为 1' },
-        quiz: { q: "“一个读者可有多条借阅记录，每条记录必须且只能属于一个读者”，多重度怎么标？", keys: ["1","0..*"], a: "读者 1 : 0..* 借阅记录；记录端对读者为 1。" },
+        quiz: { q: "“一个读者可有多条借阅记录，每条记录必须且只能属于一个读者”，多重度怎么标？", keys: ["读者 1 : 0..*","记录端对读者为 1"], a: "读者 1 : 0..* 借阅记录；记录端对读者为 1。" },
         questions: ['AF-UML-01', 'AF-UML-03', 'AF-UML-04']
       },
       {
@@ -530,7 +528,7 @@ window.RK_AFTERNOON = {
         method: ['① 从“可扩展点”反推模式。', '② 写出模式名与对应原则。', '③ 用题干类名说明如何落地。'],
         tips: ['“模式名 + 原则 + 本题类名”三件套缺一不可。', '“未来可能新增”是开闭原则的信号词。'],
         example: { q: '不同读者类型规则不同且可扩展，用什么模式？', key: '策略模式 + 开闭原则 + 本题类名落地' },
-        quiz: { q: "“不同读者类型有不同规则且未来可扩展”用什么模式？答题要写哪三件套？", keys: ["策略模式","开闭原则","类名"], a: "策略模式；模式名 + 设计原则 + 本题类名落地。" },
+        quiz: { q: "“不同读者类型有不同规则且未来可扩展”用什么模式？答题要写哪三件套？", keys: ["策略模式","设计原则","类名"], a: "策略模式；模式名 + 设计原则 + 本题类名落地。" },
         questions: ['AF-UML-01', 'AF-JAVA-01']
       },
       {
@@ -568,7 +566,7 @@ window.RK_AFTERNOON = {
         method: ['① 判定为 m:n。', '② 建联系表，写入两端主键与联系属性。', '③ 标组合主键，两端主键同时标 FK。'],
         tips: ['组合主键写成“(学号, 课程号)”，不要写单主键。', '理由题要写“1NF / 更新异常”，不能只写“不方便”。'],
         example: { q: '学生选课（m:n，含成绩）如何建表？', key: '选课(学号 PK+FK, 课程号 PK+FK, 成绩)' },
-        quiz: { q: "m:n 联系的主键如何确定？", keys: ["组合主键","两端主键"], a: "独立成表，主键为两端主键的组合。" },
+        quiz: { q: "m:n 联系的主键如何确定？", keys: ["独立成表","两端主键的组合"], a: "独立成表，主键为两端主键的组合。" },
         questions: ['AF-DB-01', 'AF-DB-03', 'AF-DB-04']
       },
       {
@@ -703,12 +701,12 @@ window.RK_AFTERNOON = {
       /* ---------------- 代码填空（大纲5/6） ---------------- */
       {
         id: 'SP-CODE-01', group: 'code', chapters: ['大纲5 系统实施'], title: '五步定位空位与语法细节',
-        knowledge: ['五步：认模式名 → 看接口 / 抽象方法 → 看成员与构造 → 看调用处 → 落到原则。', 'Java 注意接口、List 泛型、增强 for；C++ 注意虚函数、指针 / 引用、构造析构。', '括号、分号、访问修饰符漏写直接扣分。'],
+        knowledge: ['五步：认模式名 → 看接口 / 抽象方法 → 看成员与构造 → 看调用处 → 落到原则。', 'Java 注意接口、List 泛型、增强 for、构造方法与访问修饰符。', '括号、分号、访问修饰符漏写直接扣分。'],
         method: ['① 确认题干给出的模式名。', '② 看接口方法决定实现类要写什么。', '③ 看成员 / 构造 / 调用处逐空填写并检查语法。'],
         tips: ['方法调用必须带对象名与括号，如 strategy.discount()。', '成员声明空填接口类型，不要填具体类。'],
         example: { q: '补全策略模式的成员与调用。', key: 'private DiscountStrategy strategy; return amount*strategy.discount();' },
         quiz: { q: "代码填空五步定位法是什么？", keys: ["模式名","接口","调用"], a: "认模式名→看接口→看成员与构造→看调用处→落到原则。" },
-        questions: ['AF-JAVA-01', 'AF-CPP-01']
+        questions: ['AF-JAVA-01']
       },
       {
         id: 'SP-CODE-02', group: 'code', chapters: ['大纲5 系统实施', '大纲6 软件工程应用'], title: '策略模式空位特征',
@@ -717,7 +715,7 @@ window.RK_AFTERNOON = {
         tips: ['只写方法名 discount 不得分，必须写 strategy.discount()。', '体现开闭原则，要用本题类名说明。'],
         example: { q: '补全 Checkout 的策略调用。', key: 'amount * strategy.discount()' },
         quiz: { q: "策略模式的成员类型应填什么？调用怎么写？", keys: ["接口","strategy."], a: "成员填接口类型；调用写 strategy.method()（对象名 + 括号）。" },
-        questions: ['AF-JAVA-01', 'AF-JAVA-03', 'AF-CPP-02']
+        questions: ['AF-JAVA-01', 'AF-JAVA-03']
       },
       {
         id: 'SP-CODE-03', group: 'code', chapters: ['大纲5 系统实施'], title: '观察者与模板方法空位',
@@ -726,7 +724,7 @@ window.RK_AFTERNOON = {
         tips: ['遍历观察者要写 for (Observer o : list) 的形式。', '模板方法中子类用 extends 继承基类。'],
         example: { q: '补全观察者通知代码。', key: 'for (Observer o : list) o.update();' },
         quiz: { q: "观察者模式遍历通知怎么写？模板方法的子类怎么写？", keys: ["for","update","extends"], a: "for (Observer o : list) o.update(); 子类 extends 基类实现钩子。" },
-        questions: ['AF-JAVA-02', 'AF-CPP-01']
+        questions: ['AF-JAVA-02']
       },
       {
         id: 'SP-CODE-04', group: 'code', chapters: ['大纲5 系统实施'], title: '单例与工厂方法空位',
@@ -734,8 +732,8 @@ window.RK_AFTERNOON = {
         method: ['① 判定是单例还是工厂。', '② 补访问控制符与 static 修饰。', '③ 补返回类型与 new 的具体类。'],
         tips: ['构造函数漏写 private 会破坏单例。', '工厂方法返回类型写接口 / 抽象产品，不写具体产品。'],
         example: { q: '补全单例的获取方法。', key: 'private static Singleton instance; public static Singleton getInstance()' },
-        quiz: { q: "单例的构造方法和实例怎么声明？工厂方法返回类型是什么？", keys: ["private","static","接口"], a: "私有构造、static 实例、getInstance；工厂方法返回抽象产品 / 接口。" },
-        questions: ['AF-JAVA-04', 'AF-CPP-03']
+        quiz: { q: "单例的构造方法和实例怎么声明？工厂方法返回类型是什么？", keys: ["私有构造","static","接口"], a: "私有构造、static 实例、getInstance；工厂方法返回抽象产品 / 接口。" },
+        questions: ['AF-JAVA-04']
       },
       {
         id: 'SP-CODE-05', group: 'code', chapters: ['大纲5 系统实施', '大纲6 软件工程应用'], title: '装饰器空位特征',
@@ -744,7 +742,7 @@ window.RK_AFTERNOON = {
         tips: ['扩展题答“装饰器 / 组合 + 避免类爆炸”。', '引用类型写接口或抽象父类，便于叠加多个装饰。'],
         example: { q: '折扣叠加满减如何扩展？', key: '新增装饰器持有原策略，在 discount() 中组合；避免类爆炸' },
         quiz: { q: "装饰器模式的核心结构与好处？", keys: ["super","组合","类爆炸"], a: "持有父类引用、调用 super.method() 增强；组合优于继承，避免类爆炸。" },
-        questions: ['AF-JAVA-04', 'AF-CPP-04']
+        questions: ['AF-JAVA-04']
       },
       {
         id: 'SP-CODE-06', group: 'code', chapters: ['大纲6 软件工程应用'], title: '设计原则答法',
@@ -753,7 +751,7 @@ window.RK_AFTERNOON = {
         tips: ['固定写“原则名 + 一句说明 + 本题类名”，不要只写原则名。', '“未来可能新增类型”对应开闭原则。'],
         example: { q: '体现了哪两条设计原则？', key: '开闭原则（加实现类不改 Checkout）+ 依赖倒置（依赖接口）' },
         quiz: { q: "设计原则题的三件套答法是什么？", keys: ["原则名","说明","本题类名"], a: "原则名 + 一句对应说明 + 本题类名。" },
-        questions: ['AF-JAVA-01', 'AF-CPP-02']
+        questions: ['AF-JAVA-01']
       },
       {
         id: 'SP-CODE-07', group: 'code', chapters: ['大纲6 软件工程应用'], title: '次高频模式识别（适配器 / 状态 / 命令）',
@@ -762,7 +760,7 @@ window.RK_AFTERNOON = {
         tips: ['状态模式与策略模式区别：状态模式状态间会自动切换，策略模式由客户端选择。', '适配器改变接口不改功能；装饰器不改变接口只增强功能。', '“请求封装成对象 / 支持撤销”是命令模式的信号词。'],
         example: { q: '不同第三方支付接口不统一，如何统一调用？', key: '适配器模式：定义统一 Pay 接口，各支付适配器实现并委托第三方接口' },
         quiz: { q: "接口不兼容用适配器还是装饰器？状态模式与策略模式区别？", keys: ["适配器","状态","策略"], a: "接口不兼容用适配器；状态模式状态间自动切换，策略由客户端选择。" },
-        questions: ['AF-JAVA-02', 'AF-CPP-01']
+        questions: ['AF-JAVA-02']
       }
     ]
   },
@@ -783,71 +781,60 @@ window.RK_AFTERNOON = {
     "AF-ALG-03": { "0": ["A→B→C→D→E→F", "A→C→B→D→E→F", "前驱关系", "合法"], "1": ["总工期10天", "关键路径", "A→C→D→F", "时间余量为0", "vl由后向前推"], "2": ["总工期变为12天", "关键路径", "A→C→D→F", "关键活动", "总时差"] },
     "AF-JAVA-01": { "0": ["DiscountStrategy", "strategy.discount()"], "1": ["开闭原则", "依赖倒置原则", "新增实现类", "抽象接口", "DiscountStrategy"], "2": ["PromotionDecorator", "discount()", "类爆炸", "运行时可动态切换", "组合"] },
     "AF-JAVA-02": { "0": ["attach", "register", "addObserver", "Observer", "update"], "1": ["一对多", "自动通知", "Observer", "依赖倒置", "开闭原则"], "2": ["阻塞主题线程", "异步通知", "消息队列", "批量合并通知", "发布-订阅中间件"] },
-    "AF-CPP-01": { "0": ["writeRow()", "public", "DataExporter"], "1": ["exportData()", "模板方法", "算法骨架", "virtual", "固定流程"], "2": ["消除重复代码", "改基类一处", "开闭原则", "纯虚函数", "编译期"] },
     "AF-DFD-04": { "0": ["读者", "仓库管理员", "管理员", "外部支付平台", "外部实体"], "1": ["订单处理", "支付处理", "发货处理", "库存维护", "报表生成"], "2": ["防止超卖", "数据不一致", "数据流平衡", "DFD内部", "局部数据流"] },
     "AF-UML-04": { "0": ["include", "extend", "被包含用例", "身份认证", "使用优惠券"], "1": ["抽象类", "泛化", "generalization", "多重度", "0..*"], "2": ["多值属性", "独立生命周期", "第一范式", "关联关系", "0..1"] },
     "AF-DB-04": { "0": ["订单明细", "成交单价", "PK+FK", "m:n", "历史价格"], "1": ["SUM(d.数量*d.成交单价)", "合计金额", "GROUPBY", "HAVING", "ORDERBY"], "2": ["同一事务", "丢失更新", "超卖", "排他锁", "唯一约束"] },
     "AF-ALG-04": { "0": ["mid-i+1", "逆序对", "一次累加", "a[i..mid]", "有序"], "1": ["O(nlogn)", "辅助数组", "递归栈", "相等元素", "稳定"], "2": ["(3,1)", "(3,2)", "mid-i+1=1", "有序", "合计1+0+1=2"] },
     "AF-JAVA-03": { "0": ["Logger", "FileLogger", "f.create()", "抽象接口", "返回类型"], "1": ["开闭原则", "延迟到子类", "RemoteLogger", "RemoteLoggerFactory", "简单工厂"], "2": ["开闭原则", "依赖倒置原则", "对扩展开放", "LoggerFactory", "单一职责"] },
     "AF-JAVA-04": { "0": ["DataSource", "wrappee.write(data)", "super(d)", "被包装接口", "接口类型的引用"], "1": ["运行时对象嵌套", "类爆炸", "编译期写死", "开闭原则", "合成复用原则"], "2": ["透明性", "类型一致", "转发", "调用链", "增强逻辑"] },
-    "AF-CPP-02": { "0": ["instance", "Config::instance=NULL", "类外", "静态数据成员", "未定义符号"], "1": ["私有构造函数", "判空与new不是原子操作", "内存泄漏", "局部静态对象", "双重检查锁定"], "2": ["全局状态", "隐藏耦合", "生命周期", "拷贝构造函数", "赋值运算符"] },
-    "AF-CPP-03": { "0": ["NewPrinter", "print", "old->printText(s)", "公有继承", "printText"], "1": ["类适配器", "对象适配器", "多继承", "合成复用原则", "OldPrinter"], "2": ["转换接口", "增加职责", "控制访问", "延迟加载", "远程访问"] },
-    "AF-CPP-04": { "0": ["~SortStrategy()", "public", "strategy->sort(a,n)", "虚析构函数", "动态绑定"], "1": ["基类指针", "资源泄漏", "未定义行为", "虚函数表", "虚析构"], "2": ["继承关系", "函数签名一致", "基类指针或引用", "开闭原则", "依赖倒置原则"] },
     "ZR-2018-05-AF-01": { "q1-1": ["客户", "医生", "主管"], "q1-2": ["通用信息", "预约数据", "医生出诊时间", "药品"], "q1-3": ["更新的出诊时间", "删除的医生出诊安排", "药品库存信息", "治疗信息"], "q1-4": ["安排出诊时间", "预约查询", "创建预约", "预约反馈", "并集等于父图该流"] },
     "ZR-2018-05-AF-02": { "q2-1": ["配送员", "托运公司", "运送", "多对多"], "q2-2": ["顾客编号", "商品条码"], "q2-3": ["顾客地址", "弱实体", "运送ID", "发运时间"] },
     "ZR-2018-05-AF-03": { "q3-1": ["Driver", "驾驶员", "Centralsystem", "Trafficadvicecenter", "Regionalcenter"], "q3-2": ["Underpaidtransaction", "RecordIllegaluse", "Createtransaction", "Recordtrafficevent", "Chargecard"], "q3-3": ["Centralsystem", "Tollgantry", "Trafficlane", "Radarsensor", "DigitalCamera"] },
     "ZR-2018-05-AF-04": { "q4-1": ["i<=n", "i<=j", "temp", "p[i]+r[j-i]", "r[j]=temp"], "q4-2": ["动态规划", "O(2^n)", "O(n^2)"] },
     "ZR-2018-05-AF-05": { "q5-1": ["buildPartA", "buildPartB", "getResult", "setPartA", "setPartB"] },
-    "ZR-2018-05-AF-06": { "q6-1": ["buildPartA", "buildPartB", "getResult", "setPartA", "setPartB"] },
     "ZR-2018-11-AF-01": { "q1-1": ["客户", "经纪人", "财务人员", "外部网站"], "q1-2": ["客户", "潜在房源", "房源", "订单"], "q1-3": ["潜在房源", "客户需求情况", "房源状态", "交易反馈"], "q1-4": ["身份证号", "手机号", "需求情况", "委托方式", "配套设施"] },
     "ZR-2018-11-AF-02": { "q2-1": ["分公司—部门", "分公司—经理", "部门—主管", "部门—员工"], "q2-2": ["员工号", "主管号", "分公司编号", "部门号", "岗位"], "q2-3": ["部门号", "主管号", "分公司编号", "员工号", "外键"], "q2-4": ["历任主管", "独立关系模式", "部门号", "任职时间"] },
     "ZR-2018-11-AF-03": { "q3-1": ["SNSGroup", "SNSUser", "SNSAdmin"], "q3-2": ["观察者", "Observer", "一对多依赖", "自动得到通知并更新", "抽象模型两方面相互依赖"], "q3-3": ["SNSSubject", "SNSObserver", "继承关系", "SNSGroup", "自关联"] },
     "ZR-2018-11-AF-04": { "q4-1": ["max=c[i][j]", "t=i", "isMatch(B[i])", "c[i][n]"], "q4-2": ["动态规划", "O(n^3)"], "q4-3": ["c[1][6]=1", "c[2][7]=0", "c[3][8]=1", "c[4][9]=0", "c[1][9]=2"] },
-    "ZR-2018-11-AF-05": { "q5-1": ["virtualdoubletravel", "travel", "setState", "CSilver", "CBasic"] },
-    "ZR-2018-11-AF-06": { "q6-1": ["abstractdoubletravel", "travel", "setState", "CSilver", "CBasic"] },
+    "ZR-2018-11-AF-05": { "q5-1": ["abstractdoubletravel", "travel", "setState", "CSilver", "CBasic"] },
     "ZR-2019-05-AF-01": { "q1-1": ["学生卡", "管理人员", "班主任", "家长", "医护机构健康服务系统"], "q1-2": ["学生状态", "学生", "校园场所", "课表"], "q1-3": ["课表信息", "场所信息", "家长信息", "家长ID", "家长注册申请"], "q1-4": ["学生卡ID", "心率", "体温", "位置", "家长ID"] },
     "ZR-2019-05-AF-02": { "q2-1": ["孵化公司", "创业公司", "投资方", "孵化", "投资"], "q2-2": ["公司代码", "投资方编号"], "q2-3": ["投资额", "投资时间", "项目编号", "创业公司代码", "投资方编号"] },
     "ZR-2019-05-AF-03": { "q3-1": ["Buyer", "采购人员", "Warehouseman", "Dispatcher", "Registerdetails"], "q3-2": ["浏览书籍信息", "选择书籍及数量", "输入注册码", "生成订单", "库存不足"], "q3-3": ["Customer", "Order", "Books"] },
     "ZR-2019-05-AF-04": { "q4-1": ["queen[i]==queen[j]", "Place(i)", "Nqueen(j+1)"], "q4-2": ["回溯法", "回溯"], "q4-3": ["(2,4,1,3)", "(3,1,4,2)"] },
     "ZR-2019-05-AF-05": { "q5-1": ["voidstop()", "BrakeBehavior", "wheel.stop()", "wheel=behavior", "brake()"] },
-    "ZR-2019-05-AF-06": { "q6-1": ["virtualvoidstop()=0", "BrakeBehavior", "wheel->stop()", "wheel=behavior", "brake()"] },
     "ZR-2019-11-AF-01": { "q1-1": ["帮买顾问", "车辆交易系统", "物流商"], "q1-2": ["交易线索信息表", "订单信息表", "路线信息表", "合约信息表", "物流商信息表"], "q1-3": ["路线信息", "物流信息", "合约信息"] },
     "ZR-2019-11-AF-02": { "q2-1": ["部门负责人", "培训师", "新入职员工", "隶属联系"], "q2-2": ["岗位", "基本工资", "课程号", "课程成绩", "新入职员工工号"], "q2-3": ["员工号", "部门号", "课程号", "培训师", "外键"], "q2-4": ["岗位", "基本工资", "传递依赖", "员工号"] },
     "ZR-2019-11-AF-03": { "q1-1": ["Receptionist", "接待员", "DentalStaff", "OfficeStaff", "Printinvoices"], "q1-2": ["PatientInvoice", "InsuranceInvoice", "Invoice", "Procedure", "OfficeVisit"], "q1-3": ["治疗项目名称", "就诊时间", "支付代码", "医保支付费用", "身份证号"] },
-    "ZR-2019-11-AF-04": { "q4-1": ["c[i][j]", "w[i]<=j", "Calculate_Max_Value", "j-w[i]", "c[i][j]=temp"], "q4-2": ["动态规划", "自顶向下"], "q4-3": ["40", "(7)40"] },
-    "ZR-2019-11-AF-05": { "q5-1": ["virtualvoidupdate()=0", "Observer", "(*iter)->update()", "Subject", "Attach(this)"] },
-    "ZR-2019-11-AF-06": { "q6-1": ["voidupdate()", "Observer", "obs.update()", "Subject", "Attach(this)"] },
+    "ZR-2019-11-AF-04": { "q4-1": ["c[i][j]", "w[i]<=j", "Calculate_Max_Value", "j-w[i]", "c[i][j]=temp"], "q4-2": ["动态规划", "自顶向下"], "q4-3": ["(7)40"] },
+    "ZR-2019-11-AF-05": { "q5-1": ["voidupdate()", "Observer", "obs.update()", "Subject", "Attach(this)"] },
     "ZR-2020-11-AF-01": { "q1-1": ["检测设备", "管理员", "检测业务员", "监控人员"], "q1-2": ["模型信息表", "检测信息表", "基础信息表"], "q1-3": ["产品监测信息", "监控规则", "远程控制命令", "基础信息"], "q1-4": ["产品检测信息", "图像检测不合格", "产品不合格", "产品型号", "不合格类型"] },
     "ZR-2020-11-AF-02": { "q2-1": ["分公司—经理", "分公司—业务部", "业务部—主管", "业务部—职员"], "q2-2": ["经理号", "电话", "分公司编号", "主管号", "所属业务部编号"], "q2-3": ["分公司编号", "经理号", "业务部编号", "主管号", "外键"], "q2-4": ["数据冗余", "修改异常", "插入异常", "删除异常", "职员2"] },
     "ZR-2020-11-AF-03": { "q3-1": ["房产经纪", "系统管理员", "审批授权", "<<include>>", "<<extend>>"], "q3-2": ["Property", "House", "Cando", "Manager", "Agent"], "q3-3": ["起始时间", "结束时间", "AgentList", "房产经纪"] },
-    "ZR-2020-11-AF-04": { "q4-1": ["k/=2", "k>1", "data[k-dk]>data[k]", "data[j+dk]=t"], "q4-2": ["小于", "不稳定", "否"], "q4-3": ["4,9,-1,8,20,7,15", "-1"] },
-    "ZR-2020-11-AF-06": { "q6-1": ["WebServiceMediator", "buyService", "voidbuy", "abstractvoidbuyService(doublemoney)"], "q6-2": ["mediator.buy(money,this)", "mediator.buy", "this"] },
+    "ZR-2020-11-AF-04": { "q4-1": ["k/=2", "k>1", "data[k-dk]>data[k]", "data[j+dk]=t"], "q4-2": ["小于", "不稳定", "否（不稳定）"], "q4-3": ["4,9,-1,8,20,7,15", "(4, 9, -1, 8, 20, 7, 15)"] },
+    "ZR-2020-11-AF-05": { "q5-1": ["WebServiceMediator", "buyService", "voidbuy", "abstractvoidbuyService(doublemoney)"], "q5-2": ["mediator.buy(money,this)", "mediator.buy", "this"] },
     "ZR-2021-05-AF-01": { "q1-1": ["车辆", "车主", "支付系统", "管理人员", "道闸控制系统"], "q1-2": ["停车记录表", "会员信息表", "基础信息表"], "q1-3": ["道闸控制请求", "计费规则", "更新余额", "修改空余车位数"], "q1-4": ["正常放行", "入场车辆", "停车记录", "空余车位数", "异常告警信息"] },
     "ZR-2021-05-AF-02": { "q2-1": ["蔬菜供应商", "社区团购点", "供货", "订单", "客户端"], "q2-2": ["团购点编号", "客户电话", "供货商编号", "订单编号", "外键"], "q2-3": ["快递", "收取", "快递编号", "客户电话", "快递端"] },
     "ZR-2021-05-AF-03": { "q3-1": ["快递人员", "药师", "确认处方", "微信", "支付宝"], "q3-2": ["支付方式", "微信", "支付宝", "处方", "药品"], "q3-3": ["<<include>>", "<<extend>>", "generalize", "虚线箭头", "包含另一个用例"] },
     "ZR-2021-05-AF-04": { "q4-1": ["i<=N", "j=i+r-1", "temp<m[i][j]", "S[i][j]+1,j"], "q4-2": ["动态规划", "O(n^3)", "O(n^2)"] },
-    "ZR-2021-05-AF-06": { "q6-1": ["protected", "addMenuElement", "getElement", "MenuComponent"], "q6-2": ["List<MenuComponent>", "elementsList", "mainMenu.addMenuElement(subMenu)"] },
+    "ZR-2021-05-AF-05": { "q5-1": ["protected", "addMenuElement", "getElement", "MenuComponent"], "q5-2": ["List<MenuComponent>", "elementsList", "mainMenu.addMenuElement(subMenu)"] },
     "ZR-2021-11-AF-01": { "q1-1": ["E1传感器", "农业专家", "农业人员", "E4控制器"], "q1-2": ["监控处理规则表", "监测信息表", "分析结果表", "预测信息表"], "q1-3": ["分析结果P3→P5", "历史监测信息D2→P3", "预测信息P3→P5", "监控处理规则D1→P4", "请求E2→P5"], "q1-4": ["监测分析实时监测信息", "综合统计和预测历史监测信息", "加工有输入但无输出", "加工有输出但无输入", "加工输入不足以产生输出"] },
     "ZR-2021-11-AF-03": { "q3-1": ["编写迷宫文件", "导入迷宫文件", "设置计时器", "泛化关系", "包含关系"], "q3-2": ["机器人", "小精灵", "幽灵", "前向传感器", "近距离传感器"], "q3-3": ["include", "extend", "沿箭头方向", "必然包含下层用例", "不一定执行扩展用例"] },
-    "ZR-2021-11-AF-04": { "q4-1": ["d[0][j]=j", "str1[i-1]==str2[j-1]", "d[i-1][j-1]+1", "d[len1][len2]"], "q4-2": ["动态规划法", "O(mn)", "O(m*n)"], "q4-3": ["(7)4", "4"] },
-    "ZR-2021-11-AF-06": { "q6-1": ["publicabstractvoiddraw()", "Piece"], "q6-2": ["piece.draw()", "(4)piece.draw()", "(5)piece.draw()"] },
+    "ZR-2021-11-AF-04": { "q4-1": ["d[0][j]=j", "str1[i-1]==str2[j-1]", "d[i-1][j-1]+1", "d[len1][len2]"], "q4-2": ["动态规划法", "O(mn)", "O(m*n)"], "q4-3": ["(7)4"] },
+    "ZR-2021-11-AF-05": { "q5-1": ["publicabstractvoiddraw()", "Piece"], "q5-2": ["piece.draw()", "(4)piece.draw()", "(5)piece.draw()"] },
     "ZR-2022-05-AF-01": { "q1-1": ["E1：商户", "E2：外卖平台", "E3：用户", "E4：支付系统"], "q1-2": ["用户/商户信息", "订餐订单信息", "餐品信息", "评价信息"], "q1-3": ["P3（订餐）→E3（用户）", "订餐请求：P3→P4", "更新订单状态：P4→D2", "配送码：P4（或P5）→E3"], "q1-4": ["请求配送", "骑手接单并返回接单状态", "IF接单成功THEN", "IF支付成功THEN", "请求取消配送"] },
     "ZR-2022-05-AF-02": { "q2-1": ["供货联系", "接种联系", "接种日期", "不新增实体"], "q2-2": ["医院名称", "接种日期", "供货主键（供货商名称，医院名称）", "接种主键（接种者身份证号，接种时间）", "供应商名称"], "q2-3": ["被检测者（身份证号，姓名，地址，电话）", "检测（被检测者身份证号，医院名称，检测日期，检测结果）", "检测结果"] },
     "ZR-2022-05-AF-03": { "q3-1": ["按姓氏字典序排序", "按邮政编码排序", "创建地址簿", "修改地址簿", "U5GUI"], "q3-2": ["PersonAddress属性", "姓名、住址、城市、省份、邮政编码、联系电话", "AddressBook属性", "添加、修改、删除地址记录", "创建、打开、修改地址簿"], "q3-3": ["include（包含）", "提取公共行为形成抽象用例", "extend（扩展）", "把异常或可选分支抽象为扩展用例", "扩展用例指向基本用例"] },
     "ZR-2022-05-AF-04": { "q4-1": ["j=i+p", "k<j", "cost[i][k]+cost[k+1][j]+seq[i]*seq[k+1]*seq[j+1]", "trace[i][j]=tempTrace"], "q4-2": ["动态规划", "O(n^3)"], "q4-3": ["A1*((A2*A3)*A4)", "A1*(A2*A3*A4)", "5375次乘法"] },
-    "ZR-2022-05-AF-05": { "q5-1": ["Memento(state)", "Memento(this->state)", "Memento(getState())", "Memento.getState()"], "q5-2": ["voidadd(Mementostate)", "Mementoget(intindex)"], "q5-3": ["originator->saveStateToMemento()", "(5)originator->saveStateToMemento()", "(6)originator->saveStateToMemento()"] },
-    "ZR-2022-05-AF-06": { "q6-1": ["newMemento(state)", "newMemento(this.state)", "newMemento(getState())", "Memento.getState()"], "q6-2": ["voidadd(Mementostate)", "Mementoget(intindex)"], "q6-3": ["originator.saveStateToMemento()", "(5)originator.saveStateToMemento()", "(6)originator.saveStateToMemento()"] },
+    "ZR-2022-05-AF-05": { "q5-1": ["newMemento(state)", "newMemento(this.state)", "newMemento(getState())", "Memento.getState()"], "q5-2": ["voidadd(Mementostate)", "Mementoget(intindex)"], "q5-3": ["originator.saveStateToMemento()", "(5)originator.saveStateToMemento()", "(6)originator.saveStateToMemento()"] },
     "ZR-2022-11-AF-01": { "q1-1": ["E1计量装置", "E2管理员", "E3计量检测人员", "E4第三方服务"], "q1-2": ["充电检测及计量数据文件", "基础信息文件", "计量装置心跳数据", "充电误差信息", "检定计量"], "q1-3": ["E3→P3查询和统计条件", "P4→P5更新检定信息（检定记录）", "D5→P6检定信息（检定记录）", "D4→P3充电误差信息"], "q1-4": ["电压、电流、电能", "充电监测数据", "充电桩监测的数据", "计量装置计量的数据", "以秒为间隔单位"] },
     "ZR-2022-11-AF-02": { "q2-1": ["分公司和专卖店1:*", "专卖店和店长1:1", "专卖店和职员1:*"], "q2-2": ["店长、分公司编号", "专卖店号", "职员号"], "q2-3": ["紧急联系人", "1:*（一对多）", "紧急联系人（紧急联系人号，职员号，紧急联系人姓名，与本人关系，联系电话）"] },
     "ZR-2022-11-AF-03": { "q3-1": ["显示温度", "显示华氏度", "温度计显示", "单位换算"], "q3-2": ["TemperatureCovertorDialog", "FahrenheitEditBox", "TemperatureBar", "FahrenheitRaise", "CelsiusLower"], "q3-3": ["策略模式", "换算规则可写成不同算法策略", "按需选择与灵活切换", "独立封装为算法类", "可相互替换的算法系列"] },
     "ZR-2022-11-AF-04": { "q4-1": ["R[j]>R[i]", "Heapify(R,i,n)", "i>=1", "R[1]=R[0]"], "q4-2": ["O(nlogN)", "(5)O(nlogN)"], "q4-3": ["20,15,19,10,4,13,7,8", "19,15,13,10,4,8,7"] },
-    "ZR-2022-11-AF-05": { "q5-1": ["virtualstringgetName()=0", "virtualvoiddispose(Patient*patient)=0"], "q5-2": ["newConcretePatient(\"name\")", "Facade*"], "q5-3": ["newFacade(patient)", "f->dispose()"] },
-    "ZR-2022-11-AF-06": { "q6-1": ["StringgetName()", "voiddispose(Patientpatient)"], "q6-2": ["newConcretePatient(\"\")", "Facade"], "q6-3": ["newFacade(patient)", "f.dispose()"] },
+    "ZR-2022-11-AF-05": { "q5-1": ["StringgetName()", "voiddispose(Patientpatient)"], "q5-2": ["newConcretePatient(\"\")", "Facade"], "q5-3": ["newFacade(patient)", "f.dispose()"] },
     "ZR-2023-05-AF-01": { "q1-1": ["E1平台管理员", "E2农户", "E3租户", "E4第三方软件"], "q1-2": ["D1人员表", "D2基地及地块数据表", "D3农事过程表", "D4农事活动表"], "q1-3": ["投入品消耗：D4→P4", "农事过程信息：D3→P5", "农事活动信息：D4→P5", "实施计划：D3→P3"], "q1-4": ["账号", "密码", "查询"] },
     "ZR-2023-05-AF-02": { "q2-1": ["零件—采购", "车型—采购", "供应商—采购", "多对多联系"], "q2-2": ["零件编码", "采购数量", "采购主键为（车型编号，供应商名称，零件编码）", "外键车型编号、供应商名称、零件编码"], "q2-3": ["门店", "销售", "门店（编号，地址，电话）", "销售（车型编号，门店编号，销售数量，销售日期）"] },
     "ZR-2023-05-AF-03": { "q3-1": ["Resoure", "ConferencePaper", "JounalArticle", "Thesis", "Staff"], "q3-2": ["题名、作者、发表时间、来源、被引次数、下载次数", "会议名称、召开时间、召开地点", "期刊名称、出版月份、期号、主办单位", "学位类别、毕业学校、专业、指导教师"], "q3-3": ["观察者模式", "状态改变时", "都得到通知并自动更新", "他引次数变化时通知关注用户"] },
     "ZR-2023-05-AF-05": { "q5-1": ["voiddoPrint(Intervalval)", "abstractvoiddoPrint(Intervalval)", "pr.doPrint(this)"], "q5-2": ["st=newPrintIntervalsComma()", "st=newPrintIntervalsDots()", "st=newPrintIntervalsLine()"] },
-    "ZR-2023-05-AF-06": { "q6-1": ["virtualvoiddoPrint(Interval*val)=0", "ptr->doPrint(this)"], "q6-2": ["st=newPrintIntervalsComma()", "st=newPrintIntervalsDots()", "st=newPrintIntervalsLine()"] },
     "ZR-2025-11-AF-05": { "q5-1": ["interfaceSubject", "voidattach(Observero)", "voiddetach(Observero)", "voidnotifyObservers(Stringevent)", "voidupdate(Stringevent)"], "q5-2": ["classEventManagerimplementsSubject", "privateList<Observer>observers=newArrayList<>()", "observers.add(o)", "observers.remove(o)", "o.update(event)"], "q5-3": ["classAirConditionerimplementsObserver", "event.equals(\"离家\")", "打开空调(26)", "classLightControllerimplementsObserver", "调为暖光()"], "q5-4": ["主题与观察者解耦", "新增设备无需修改EventManager", "一次事件可通知多个设备", "联动规则集中且易扩展"] },
     "ZR-2026-11-AF-01": { "q1-1": ["顾客", "收银员", "后厨", "第三方支付平台", "店长"], "q1-2": ["加工“点餐系统”", "顾客点餐信息", "收银员代点信息", "支付平台返回的支付结果", "发给店长的销售报表"], "q1-3": ["订单处理", "支付处理", "后厨调度", "报表生成", "支付结果/支付回执"], "q1-4": ["不适合", "按日/月统计汇总", "由“报表统计”加工处理订单记录后生成", "存储直接到外部实体违反数据流须经加工变换的原则"] }
   }

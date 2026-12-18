@@ -34,13 +34,6 @@
       pitfalls: '原卷图 5-1 标「更新中」，未入库配图；别把格式逻辑写回上下文类。',
       source: '依据本地卷面与富国参考答案整理'
     },
-    'ZR-2023-05-AF-06': {
-      answer: '(1) virtual void doPrint(Interval *val) = 0；(2) ptr->doPrint(this)；(3) st = new PrintIntervalsComma()；(4) st = new PrintIntervalsDots()；(5) st = new PrintIntervalsLine()。',
-      idea: 'C++ 策略接口用纯虚函数，上下文通过指针调用并传入自身指针。',
-      derivation: '抽象策略声明纯虚 doPrint；具体策略实现不同输出格式；工厂按类型 new 出具体策略，上下文以 ptr->doPrint(this) 委托。',
-      points: '策略模式、C++ 纯虚函数、指针调用',
-      pitfalls: '原卷仅给答案，代码题干未完整提供；照录答案，不补造代码。',
-      source: '依据本地卷面与富国参考答案整理'
-    }
+
   });
 })(window.RK);

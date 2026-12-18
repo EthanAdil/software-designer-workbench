@@ -120,25 +120,6 @@
       "verified": "single-source",
       "note": "原卷图 5-1 标「更新中」，未裁图；题干未写图号。"
     },
-    {
-      "id": "ZR-2023-05-AF-06",
-      "paper": "2023-05-af",
-      "no": 6,
-      "module": "programming-language",
-      "topic": "策略模式 · C++",
-      "kind": "case",
-      "stem": "试题六（共 15 分）\n阅读下列说明和 C++ 代码，将应填入（n）处的字句写出。\n【说明】同试题五，用策略模式实现区间不同格式显示，类图如下（原卷标注“更新中”，按代码结构重绘）。\n【问题】填（1）~（5）。",
-      "figures": [{"src": "assets/img/real/2023-05-af/q5-strategy-class.webp", "alt": "策略模式类图：Intervals 持有 PrintStrategy 接口，三个 PrintIntervalsXxx 实现类", "caption": "图 5-1 类图（与试题五共用，原卷标注更新中，按代码结构重绘）"}],
-      "blanks": [
-        { "id": "q6-1", "label": "(1)~(2)", "answerText": "(1) virtual void doPrint(Interval *val) = 0；(2) ptr->doPrint(this)" },
-        { "id": "q6-2", "label": "(3)~(5)", "answerText": "(3) st = new PrintIntervalsComma()；(4) st = new PrintIntervalsDots()；(5) st = new PrintIntervalsLine()" }
-      ],
-      "answerText": "纯虚 doPrint、ptr->doPrint(this) 与三个具体策略构造。",
-      "explanation": "C++ 版策略接口用纯虚函数，上下文通过指针调用策略并传入 this。",
-      "group": 1,
-      "blank": 0,
-      "verified": "single-source",
-      "note": "原卷未给出试题六完整代码，仅答案可核对；照录答案。"
-    }
+
   ]);
 })(window.RK);

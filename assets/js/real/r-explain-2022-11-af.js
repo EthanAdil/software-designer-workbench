@@ -34,20 +34,13 @@
       pitfalls: '数组下标从 1 开始、R[0] 是暂存哨兵；第 (4) 空是 R[1]=R[0] 而非 R[i]=R[0]。',
       source: '依据本地卷面与扫描件参考答案整理'
     },
+
     'ZR-2022-11-AF-05': {
-      answer: '(1) virtual string getName() = 0；(2) virtual void dispose(Patient * patient) = 0；(3) new ConcretePatient("name")；(4) Facade *；(5) new Facade(patient)；(6) f -> dispose()。',
-      idea: '外观模式用统一接口屏蔽子系统，抽象角色声明纯虚函数，客户端只与 Facade 交互。',
-      derivation: 'Patient 与 Disposer 在类图中为抽象接口，C++ 中用纯虚函数声明 getName/dispose；ConcretePatient 为具体实现；Facade 持有 Patient 指针，main 中创建具体患者与外观对象后调用 dispose 完成挂号、门诊、取药。',
-      points: '外观模式、C++ 纯虚函数、抽象与具体类',
-      pitfalls: '卷面把试题五标为 C++、试题六标为 Java，解析 PDF 正好相反；本条按解析照录，不裁决语言顺序。',
-      source: '依据本地卷面与扫描件参考答案整理'
-    },
-    'ZR-2022-11-AF-06': {
       answer: '(1) String getName()；(2) void dispose(Patient patient)；(3) new ConcretePatient("")；(4) Facade；(5) new Facade(patient)；(6) f.dispose()。',
       idea: 'Java 版接口只声明方法签名，外观对象封装子系统调用序列。',
       derivation: 'interface Patient/Disposer 中的方法无实现体，直接写签名；main 中 new ConcretePatient 得具体患者，new Facade(patient) 得外观，调用 f.dispose() 即完成全部就医步骤。',
       points: '外观模式、Java 接口、对象构造与方法调用',
-      pitfalls: 'Java 用点号调用、无需指针；与试题五语言顺序冲突见上一题 note。',
+      pitfalls: 'Java 用点号调用、无需指针；',
       source: '依据本地卷面与扫描件参考答案整理'
     }
   });

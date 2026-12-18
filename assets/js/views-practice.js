@@ -539,13 +539,64 @@
       }
 
       var start = e.target.closest ? e.target.closest('[data-act="combo-start"]') : null;
-      if (!start) return;
-      var keys = pickedKeys(el);
-      if (!keys.length) { RK.toast('请至少勾选 1 个模块'); return; }
-      var scale = pickedScale(el);
-      saveSelection(keys, scale);
-      RK.router.go('/practice?c=' + keys.join(',') + '&n=' + scale);
+      if (start) {
+        var keys = pickedKeys(el);
+        if (!keys.length) { RK.toast('请至少勾选 1 个模块'); return; }
+        var scale = pickedScale(el);
+        saveSelection(keys, scale);
+        RK.router.go('/practice?c=' + keys.join(',') + '&n=' + scale);
+        return;
+      }
+
+      var fillBtn = e.target.closest ? e.target.closest('[data-fill-export]') : null;
+      if (fillBtn) {
+        var F = RK.afternoonFill;
+        if (!F) return;
+        var rows = F.exportRows();
+        if (!rows.length) { RK.toast('还没有填空作答记录，先完成一组填空练习'); return; }
+        var fmt = fillBtn.getAttribute('data-fill-export');
+        var text = F.build(fmt, rows, F.scopeText(rows.length, rows.length), '填空专项作答导出');
+        var mime = fmt === 'json' ? 'application/json' : 'text/plain;charset=utf-8';
+        var blob = new Blob([text], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = F.filename(fmt);
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
     });
+  }
+
+  /* ---------------- 填空专项（独立区域，非上午选择题 / 非下午案例题） ---------------- */
+  function renderFillZone() {
+    var F = RK.afternoonFill;
+    if (!F) return '';
+    var st = F.stats();
+    var h = '<section class="card mt-16 practice-fill-zone" id="practice-fill-zone">' +
+      '<div class="card-head"><h2>填空专项 · 独立练习</h2>' +
+      '<span class="hint">独立于上午选择题与下午案例题 · 逐空自动判分 · 独立错题与导出</span></div>' +
+      '<p class="dim" style="font-size:13px;line-height:1.8;margin:0 0 12px">' +
+      '这里是把上午卷考点改写的多空题，用于训练从表格 / 代码 / 规则中逐空推导。作答、错题、导出都与上午 / 下午模块分开，互不混淆。' +
+      '</p>';
+    h += '<div class="grid grid-3">' +
+      '<div class="kpi"><span class="kpi-label">专项题量</span><span class="kpi-value">' + st.total + ' <small>道</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">已练过</span><span class="kpi-value">' + st.attempted + ' <small>道</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">待攻克错题</span><span class="kpi-value">' + st.wrong + ' <small>道</small></span></div>' +
+      '</div>';
+    h += '<div class="row-wrap mt-16">' +
+      '<a class="btn" href="' + F.practiceUrl + '">开始填空练习</a>' +
+      '<a class="btn btn-ghost' + (st.wrong ? '' : ' is-disabled') + '" href="' + F.wrongUrl + '"' +
+      (st.wrong ? '' : ' aria-disabled="true" style="opacity:.5;pointer-events:none"') + '>重做填空错题（' + st.wrong + '）</a>' +
+      '<span class="spacer"></span>' +
+      '<button type="button" class="btn btn-sm btn-soft" data-fill-export="md">导出 Markdown</button>' +
+      '<button type="button" class="btn btn-sm btn-ghost" data-fill-export="txt">导出 TXT</button>' +
+      '<button type="button" class="btn btn-sm btn-ghost" data-fill-export="json">导出 JSON</button>' +
+      '</div>';
+    h += '</section>';
+    return h;
   }
 
   /* ---------------- 视图 ---------------- */
@@ -600,6 +651,7 @@
             '</div>';
         });
         h += '</div></div>';
+        h += renderFillZone();
         return h;
       }
 

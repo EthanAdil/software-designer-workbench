@@ -72,23 +72,13 @@
       "explanation": "记忆化递归先查 c[i][j] 是否算过，再比较装/不装当前物品的最优值。",
       "group": 1, "blank": 0, "verified": "single-source", "note": "答案来自扫描件 OCR。"
     },
+
     {
       "id": "ZR-2019-11-AF-05", "paper": "2019-11-af", "no": 5,
-      "module": "programming-language", "topic": "观察者模式 · C++", "kind": "case",
-      "stem": "试题五：C++ 实现观察者模式，OfficeDoc 变化时通知 DocExplorer。填充（1）~（5）。",
-      "blanks": [
-        { "id": "q5-1", "label": "(1)~(5)", "answerText": "(1) virtual void update() = 0；(2) Observer *；(3) (*iter)->update()；(4) Subject *；(5) Attach(this)" }
-      ],
-      "answerText": "纯虚 update、Observer 指针、迭代调用 update、Subject 指针与 Attach(this)。",
-      "explanation": "抽象观察者声明 update；具体观察者构造时向 Subject 注册自身。",
-      "group": 1, "blank": 0, "verified": "single-source", "note": "答案来自扫描件 OCR。"
-    },
-    {
-      "id": "ZR-2019-11-AF-06", "paper": "2019-11-af", "no": 6,
       "module": "programming-language", "topic": "观察者模式 · Java", "kind": "case",
-      "stem": "试题六：Java 实现观察者模式，OfficeDoc 变化时通知 DocExplorer。填充（1）~（5）。",
+      "stem": "试题五：Java 实现观察者模式，OfficeDoc 变化时通知 DocExplorer。填充（1）~（5）。",
       "blanks": [
-        { "id": "q6-1", "label": "(1)~(5)", "answerText": "(1) void update()；(2) Observer；(3) obs.update()；(4) Subject；(5) Attach(this)" }
+        { "id": "q5-1", "label": "(1)~(5)", "answerText": "(1) void update()；(2) Observer；(3) obs.update()；(4) Subject；(5) Attach(this)" }
       ],
       "answerText": "接口 update、Observer 引用、obs.update()、Subject 引用与 Attach(this)。",
       "explanation": "Java 版观察者接口声明 update，具体观察者持有 Subject 引用并在构造时注册。",

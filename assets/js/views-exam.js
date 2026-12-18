@@ -16,11 +16,7 @@
     var out = [];
     paper.rules.forEach(function (rule, ri) {
       var pool;
-      if (rule.type === 'code') {
-        pool = (pools.java || []).concat(pools.cpp || []);
-      } else {
-        pool = pools[rule.type] || [];
-      }
+      pool = pools[rule.type] || [];
       if (!pool.length) return;
       for (var k = 0; k < rule.count; k++) {
         out.push(pool[(seq + ri + k) % pool.length]);

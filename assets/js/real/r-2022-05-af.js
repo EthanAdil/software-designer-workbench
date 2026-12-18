@@ -121,41 +121,22 @@
       "verified": "single-source",
       "note": "富国解析第 (3) 空将 seq 误写为 sep，按本地卷面 C 代码变量 seq 记录。"
     },
+
     {
       "id": "ZR-2022-05-AF-05",
       "paper": "2022-05-af",
       "no": 5,
       "module": "programming-language",
-      "topic": "备忘录模式 · C++",
-      "kind": "case",
-      "stem": "试题五（共 15 分）\n阅读下列说明和 C++ 代码，将应填入（n）处的字句写出。\n【说明】用备忘录（Memento）模式实现操作回退：Memento 保存状态，Originator 创建并存储状态到 Memento，CareTaker 从 Memento 恢复状态。\n【C++ 代码（节选）】Memento saveStateToMemento() { return (1); } void getStateFromMemento(Memento Memento) { state = (2); } class CareTaker { vector<Memento> mementoList; void (3) { mementoList.push_back(state); } (4) { return mementoList[index]; } }; main 中 careTaker->add((5)); careTaker->add((6));\n【问题】填充（1）~（6）。",
-      "blanks": [
-        { "id": "q5-1", "label": "(1)~(2)", "answerText": "(1) Memento(state)（或 Memento(this->state) / Memento(getState())）；(2) Memento.getState()" },
-        { "id": "q5-2", "label": "(3)~(4)", "answerText": "(3) void add(Memento state)；(4) Memento get(int index)" },
-        { "id": "q5-3", "label": "(5)~(6)", "answerText": "(5) originator->saveStateToMemento()；(6) originator->saveStateToMemento()" }
-      ],
-      "answerText": "Memento(state)；Memento.getState()；void add(Memento state)；Memento get(int index)；两次 saveStateToMemento()。",
-      "explanation": "Originator 用当前状态构造 Memento，恢复时取回 getState；CareTaker 只负责按索引增删备忘录，不解析状态内容。",
-      "group": 1,
-      "blank": 0,
-      "verified": "single-source",
-      "note": "本地卷面按值传递（Memento state），富国解析按指针（Memento *state），两版签名冲突，保留本地卷面口径并标注。"
-    },
-    {
-      "id": "ZR-2022-05-AF-06",
-      "paper": "2022-05-af",
-      "no": 6,
-      "module": "programming-language",
       "topic": "备忘录模式 · Java",
       "kind": "case",
-      "stem": "试题六（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】同试题五，使用备忘录模式实现操作回退。\n【Java 代码（节选）】public Memento saveStateToMemento() { return (1); } public void getStateFromMemento(Memento Memento) { state = (2); } class CareTaker { private List<Memento> mementoList = new ArrayList<Memento>(); public (3) { mementoList.add(state); } public (4) { return mementoList.get(index); } }; main 中 careTaker.add((5)); careTaker.add((6));\n【问题】填充（1）~（6）。",
+      "stem": "试题五（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】使用备忘录模式实现操作回退。\n【Java 代码（节选）】public Memento saveStateToMemento() { return (1); } public void getStateFromMemento(Memento Memento) { state = (2); } class CareTaker { private List<Memento> mementoList = new ArrayList<Memento>(); public (3) { mementoList.add(state); } public (4) { return mementoList.get(index); } }; main 中 careTaker.add((5)); careTaker.add((6));\n【问题】填充（1）~（6）。",
       "blanks": [
-        { "id": "q6-1", "label": "(1)~(2)", "answerText": "(1) new Memento(state)（或 new Memento(this.state) / new Memento(getState())）；(2) Memento.getState()" },
-        { "id": "q6-2", "label": "(3)~(4)", "answerText": "(3) void add(Memento state)；(4) Memento get(int index)" },
-        { "id": "q6-3", "label": "(5)~(6)", "answerText": "(5) originator.saveStateToMemento()；(6) originator.saveStateToMemento()" }
+        { "id": "q5-1", "label": "(1)~(2)", "answerText": "(1) new Memento(state)（或 new Memento(this.state) / new Memento(getState())）；(2) Memento.getState()" },
+        { "id": "q5-2", "label": "(3)~(4)", "answerText": "(3) void add(Memento state)；(4) Memento get(int index)" },
+        { "id": "q5-3", "label": "(5)~(6)", "answerText": "(5) originator.saveStateToMemento()；(6) originator.saveStateToMemento()" }
       ],
       "answerText": "new Memento(state)；Memento.getState()；void add(Memento state)；Memento get(int index)；两次 saveStateToMemento()。",
-      "explanation": "Java 版与 C++ 版结构一致：构造 Memento 保存状态、getState 恢复、CareTaker 用 List 按索引管理；注意 new 与点号调用。",
+      "explanation": "Java 版构造 Memento 保存状态、getState 恢复、CareTaker 用 List 按索引管理；注意 new 与点号调用。",
       "group": 1,
       "blank": 0,
       "verified": "single-source",

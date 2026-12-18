@@ -102,7 +102,7 @@ window.RK_EXAMS = {
     { id: 'mock-08', kind: 'mock', name: '模拟考试 八', desc: '考前最后一套完整模拟考试，目标是稳定在 60 分以上。', difficulty: '冲刺' }
   ],
 
-  /* ---------------- 下午案例卷（4 套，代码题 Java / C++ 交替） ---------------- */
+  /* ---------------- 下午案例卷（4 套，代码题统一 Java） ---------------- */
   cases: [
     {
       id: 'case-01',
@@ -126,7 +126,7 @@ window.RK_EXAMS = {
       kind: 'case',
       paper: 'afternoon',
       name: '下午卷 模拟考试 B',
-      desc: '第二套完整下午卷，题目与 A 卷不重复，代码题为 C++，用于检验答题模板是否真的掌握。',
+      desc: '第二套完整下午卷，题目与 A 卷不重复，代码题为 Java，用于检验答题模板是否真的掌握。',
       duration: 120,
       passScore: 45,
       targetScore: 58,
@@ -135,7 +135,7 @@ window.RK_EXAMS = {
         { type: 'uml', count: 1 },
         { type: 'db', count: 1 },
         { type: 'algo', count: 1 },
-        { type: 'cpp', count: 1 }
+        { type: 'java', count: 1 }
       ]
     },
     {
@@ -160,7 +160,7 @@ window.RK_EXAMS = {
       kind: 'case',
       paper: 'afternoon',
       name: '下午卷 模拟考试 C',
-      desc: '第四套完整下午卷，代码题为 C++，与 A/B 卷题目不重复，用于考前完整计时演练。',
+      desc: '第四套完整下午卷，代码题为 Java，与 A/B 卷题目不重复，用于考前完整计时演练。',
       duration: 120,
       passScore: 45,
       targetScore: 60,
@@ -169,7 +169,7 @@ window.RK_EXAMS = {
         { type: 'uml', count: 1 },
         { type: 'db', count: 1 },
         { type: 'algo', count: 1 },
-        { type: 'cpp', count: 1 }
+        { type: 'java', count: 1 }
       ]
     }
   ]

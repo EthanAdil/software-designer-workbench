@@ -115,16 +115,16 @@
       "note": "解析代码印刷有 k<=N-r+1 等笔误，答案按卷内批注照录。"
     },
     {
-      "id": "ZR-2021-05-AF-06",
+      "id": "ZR-2021-05-AF-05",
       "paper": "2021-05-af",
-      "no": 6,
+      "no": 5,
       "module": "programming-language",
       "topic": "组合模式 · Java",
       "kind": "case",
-      "stem": "试题六（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】用组合（Composite）模式实现层叠菜单，菜单项 MenuItem 与子菜单 Menu 统一继承 MenuComponent。\n【代码节选】abstract class MenuComponent{ (1) String name; public void printName(){...} public (2); public abstract boolean removeMenuElement(MenuComponent element); public (3); } class Menu extends MenuComponent{ private (4); public Menu(String name){ this.elementList = new ArrayList<MenuComponent>(); } ... } main 中 MenuComponent mainMenu=new Menu(\"Insert\"); MenuComponent subMenu=new Menu(\"Chart\"); MenuComponent element=new MenuItem(\"On This Sheet\"); (5); subMenu.addMenuElement(element);\n【问题】填（1）~（5）。",
+      "stem": "试题五（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】用组合（Composite）模式实现层叠菜单，菜单项 MenuItem 与子菜单 Menu 统一继承 MenuComponent。\n【代码节选】abstract class MenuComponent{ (1) String name; public void printName(){...} public (2); public abstract boolean removeMenuElement(MenuComponent element); public (3); } class Menu extends MenuComponent{ private (4); public Menu(String name){ this.elementList = new ArrayList<MenuComponent>(); } ... } main 中 MenuComponent mainMenu=new Menu(\"Insert\"); MenuComponent subMenu=new Menu(\"Chart\"); MenuComponent element=new MenuItem(\"On This Sheet\"); (5); subMenu.addMenuElement(element);\n【问题】填（1）~（5）。",
       "blanks": [
-        { "id": "q6-1", "label": "(1)~(3)", "answerText": "(1) protected；(2) abstract boolean addMenuElement(MenuComponent element)；(3) abstract List<MenuComponent> getElement()" },
-        { "id": "q6-2", "label": "(4)~(5)", "answerText": "(4) List<MenuComponent> elementsList；(5) mainMenu.addMenuElement(subMenu)" }
+        { "id": "q5-1", "label": "(1)~(3)", "answerText": "(1) protected；(2) abstract boolean addMenuElement(MenuComponent element)；(3) abstract List<MenuComponent> getElement()" },
+        { "id": "q5-2", "label": "(4)~(5)", "answerText": "(4) List<MenuComponent> elementsList；(5) mainMenu.addMenuElement(subMenu)" }
       ],
       "answerText": "protected；两个抽象方法声明；List<MenuComponent> elementsList；mainMenu.addMenuElement(subMenu)。",
       "explanation": "组合模式把叶子与容器统一到抽象构件；抽象方法声明增删与取子元素，容器实现时持有 List；main 把子菜单挂到主菜单。",

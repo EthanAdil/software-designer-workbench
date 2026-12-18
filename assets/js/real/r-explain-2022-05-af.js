@@ -34,20 +34,13 @@
       pitfalls: '递推式别写成 sep（富国解析笔误），原代码变量为 seq；复杂度不是 O(n^2)；最优顺序可不唯一。',
       source: '依据本地卷面与参考答案整理'
     },
+
     'ZR-2022-05-AF-05': {
-      answer: '(1) Memento(state)；(2) Memento.getState()；(3) void add(Memento state)；(4) Memento get(int index)；(5)(6) originator->saveStateToMemento()。',
-      idea: '备忘录模式中 Originator 负责生成与恢复状态，CareTaker 只按索引保存/取回备忘录。',
-      derivation: 'saveStateToMemento 用当前 state 构造 Memento；恢复时 getState 取回；CareTaker 的 vector<Memento> 决定 add 的形参是 Memento、get 的返回是 Memento；main 中两次保存即两次调用 saveStateToMemento。',
-      points: '备忘录模式、Originator/CareTaker 职责、C++ 类声明补全',
-      pitfalls: '本地卷面按值传递（Memento state），富国解析按指针（Memento *state），签名冲突需按原卷；别把状态字段暴露给 CareTaker。',
-      source: '依据本地卷面与参考答案整理'
-    },
-    'ZR-2022-05-AF-06': {
       answer: '(1) new Memento(state)；(2) Memento.getState()；(3) void add(Memento state)；(4) Memento get(int index)；(5)(6) originator.saveStateToMemento()。',
-      idea: 'Java 版与 C++ 版同构，注意 new 构造与对象点号调用。',
+      idea: 'Java 版按对象构造与点号调用作答。',
       derivation: 'Originator 返回 new Memento(state)；恢复用 Memento.getState()；CareTaker 的 List<Memento> 决定 add/get 签名；main 中每次状态变更后保存一次。',
       points: '备忘录模式、Java List 容器、对象构造与方法签名',
-      pitfalls: '与试题五为二选一题，别把 C++ 的 -> 或指针写法带进 Java；调用主体是 originator 而非 careTaker。',
+      pitfalls: 'Java 用点号调用；调用主体是 originator 而非 careTaker。',
       source: '依据本地卷面与参考答案整理'
     }
   });

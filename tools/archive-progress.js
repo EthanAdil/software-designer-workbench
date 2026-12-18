@@ -9,7 +9,7 @@
  *
  * 规则：
  * - 日期取 exportedAt 的本地日期；缺失时取文件名里的 YYYY-MM-DD
- * - 目标 progress/YYYY/YYYY-MM-DD[-后缀].json，已存在则不覆盖（只增不改）
+ * - 目标 progress/YYYY/MM/YYYY-MM-DD[-后缀].json（按月份分层），已存在则不覆盖（只增不改）
  * - 只落盘，不自动提交
  */
 'use strict';
@@ -71,7 +71,7 @@ function main() {
   const date = dateFromExportedAt(data.exportedAt) || dateFromName(src);
   if (!date) fail('无法确定导出日期：exportedAt 无效且文件名不含 YYYY-MM-DD');
 
-  const dir = path.join(PROGRESS, date.slice(0, 4));
+  const dir = path.join(PROGRESS, date.slice(0, 4), date.slice(5, 7));
   const dest = path.join(dir, date + suffix + '.json');
   const rel = path.relative(ROOT, dest).split(path.sep).join('/');
 

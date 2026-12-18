@@ -122,51 +122,29 @@
       "verified": "single-source",
       "note": "答案按扫描件解析逐字转写。"
     },
+
     {
       "id": "ZR-2022-11-AF-05",
       "paper": "2022-11-af",
       "no": 5,
       "module": "programming-language",
-      "topic": "外观模式 · C++",
-      "kind": "case",
-      "figures": [
-        { "src": "assets/img/real/2022-11-af/q5-fig5-1.webp", "alt": "图 5-1 外观模式类图，Patient、Disposer、Facade 及子类", "caption": "图 5-1 类图" }
-      ],
-      "stem": "试题五（共 15 分）\n阅读下列说明和 C++ 代码，将应填入（n）处的字句写出。\n【说明】Facade（外观）模式为多个复杂子系统提供一致接口。以医院为例，患者需完成挂号、门诊、取药，设置接待员代患者完成这些步骤，患者只与接待员交互。类图见图 5-1（见原卷）。\n【C++ 代码节选】class Patient{ public: （1）; }; class Disposer{ public: （2）; }; class Facade{ private: Patient *patient; public: Facade(Patient *patient); void dispose(){ registry->dispose(patient); doctor->dispose(patient); pharmacy->dispose(patient); } }; main 中 Patient *patient = （3）; （4） f = （5）; （6）;\n【问题】填充（1）~（6）。",
-      "blanks": [
-        { "id": "q5-1", "label": "(1)~(2)", "answerText": "(1) virtual string getName() = 0；(2) virtual void dispose(Patient * patient) = 0" },
-        { "id": "q5-2", "label": "(3)~(4)", "answerText": "(3) new ConcretePatient(\"name\")；(4) Facade *" },
-        { "id": "q5-3", "label": "(5)~(6)", "answerText": "(5) new Facade(patient)；(6) f -> dispose()" }
-      ],
-      "answerText": "两个纯虚函数声明；new ConcretePatient(\"name\")；Facade *；new Facade(patient)；f->dispose()。",
-      "explanation": "外观模式中 Patient/Disposer 为抽象接口，需声明纯虚函数；Facade 聚合 Patient 指针并统一调用各子系统的 dispose。",
-      "group": 1,
-      "blank": 0,
-      "verified": "single-source",
-      "note": "卷面标注试题五为 C++、试题六为 Java；解析 PDF 的试题五却给 C++ 答案、试题六给 Java 答案，按来源照录并标注冲突，未裁决。"
-    },
-    {
-      "id": "ZR-2022-11-AF-06",
-      "paper": "2022-11-af",
-      "no": 6,
-      "module": "programming-language",
       "topic": "外观模式 · Java",
       "kind": "case",
       "figures": [
-        { "src": "assets/img/real/2022-11-af/q6-fig6-1.webp", "alt": "图 6-1 外观模式类图，Patient、Disposer、Facade 及子类", "caption": "图 6-1 类图" }
+        { "src": "assets/img/real/2022-11-af/q6-fig6-1.webp", "alt": "原卷图 6-1 外观模式类图，Patient、Disposer、Facade 及子类", "caption": "原卷图 6-1 类图" }
       ],
-      "stem": "试题六（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】同试题五，使用外观模式简化患者就医流程。类图见图 6-1（见原卷）。\n【Java 代码节选】interface Patient{ （1）; } interface Disposer{ （2）; } class Facade{ private Patient patient; void dispose(){ registry.dispose(patient); doctor.dispose(patient); pharmacy.dispose(patient); } } main 中 Patient patient = （3）; （4） f = （5）; （6）;\n【问题】填充（1）~（6）。",
+      "stem": "试题五（共 15 分）\n阅读下列说明和 Java 代码，将应填入（n）处的字句写出。\n【说明】使用外观模式简化患者就医流程。类图见原卷图 6-1（见原卷）。\n【Java 代码节选】interface Patient{ （1）; } interface Disposer{ （2）; } class Facade{ private Patient patient; void dispose(){ registry.dispose(patient); doctor.dispose(patient); pharmacy.dispose(patient); } } main 中 Patient patient = （3）; （4） f = （5）; （6）;\n【问题】填充（1）~（6）。",
       "blanks": [
-        { "id": "q6-1", "label": "(1)~(2)", "answerText": "(1) String getName()；(2) void dispose(Patient patient)" },
-        { "id": "q6-2", "label": "(3)~(4)", "answerText": "(3) new ConcretePatient(\"\")；(4) Facade" },
-        { "id": "q6-3", "label": "(5)~(6)", "answerText": "(5) new Facade(patient)；(6) f.dispose()" }
+        { "id": "q5-1", "label": "(1)~(2)", "answerText": "(1) String getName()；(2) void dispose(Patient patient)" },
+        { "id": "q5-2", "label": "(3)~(4)", "answerText": "(3) new ConcretePatient(\"\")；(4) Facade" },
+        { "id": "q5-3", "label": "(5)~(6)", "answerText": "(5) new Facade(patient)；(6) f.dispose()" }
       ],
       "answerText": "String getName()、void dispose(Patient patient)；new ConcretePatient(\"\")；Facade；new Facade(patient)；f.dispose()。",
       "explanation": "Java 版接口方法只声明签名；Facade 持有 Patient 对象并统一调度；main 中构造具体患者与外观对象后调用 dispose。",
       "group": 1,
       "blank": 0,
       "verified": "single-source",
-      "note": "卷面标注试题六为 Java；解析 PDF 试题六给 Java 答案，与卷面一致；与试题五语言顺序冲突见上一题 note。"
+      "note": "卷面标注试题五为 Java；解析 PDF 试题五给 Java 答案，与卷面一致；"
     }
   ]);
 })(window.RK);

@@ -35,7 +35,7 @@ window.RK = window.RK || {};
       count: 5,
       score: 75,
       minutes: 120,
-      desc: '6 道大题中完成 5 道（4 必答 + Java/C++ 二选一），45 分合格'
+      desc: '5 道大题（4 必答 + Java 代码题），45 分合格'
     }
   };
 

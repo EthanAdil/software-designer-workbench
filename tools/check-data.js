@@ -84,7 +84,7 @@ RK_EXAMS.stages.forEach(p => {
 /* 4. 下午卷可组题 */
 const typeCount = {};
 RK.bank.afternoon.forEach(q => { typeCount[q.type] = (typeCount[q.type] || 0) + 1; });
-['dfd', 'uml', 'db', 'algo', 'java', 'cpp'].forEach(t => {
+['dfd', 'uml', 'db', 'algo', 'java'].forEach(t => {
   if (!typeCount[t]) errors.push('缺少题型: ' + t);
 });
 console.log('下午题型分布：', JSON.stringify(typeCount));

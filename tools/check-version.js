@@ -72,11 +72,26 @@ const sourceChecks = [
   ['assets/js/views-docs.js', 'U.assetUrl(encodeURI(', 'views-docs.js 文档链接未走统一 URL 工具'],
   ['assets/js/views-afternoon.js', 'U.assetUrl(encodeURI(', 'views-afternoon.js 文档链接未走统一 URL 工具'],
   ['assets/js/views-knowledge.js', 'U.assetUrl(encodeURI(', 'views-knowledge.js 文档链接未走统一 URL 工具'],
-  ['tools/build-docs.js', 'core\\.js\\?v=', 'build-docs.js 未从入口读取版本']
+  ['tools/build-docs.js', 'core\\.js\\?v=', 'build-docs.js 未从入口读取版本'],
+  ['tools/check-version.js', "require('./sync-version.js')", 'check-version.js 未复用统一源码指纹'],
+  ['tools/sync-version.js', '<!-- src-hash: ', 'sync-version.js 未写入源码指纹']
 ];
 sourceChecks.forEach(function (c) {
   if (read(c[0]).indexOf(c[1]) < 0) problems.push(c[2]);
 });
+
+/* 4. 新鲜度：入口记录的源码指纹与当前受管源文件一致（改了源码但忘 bump 会在此拦截） */
+const sv = require('./sync-version.js');
+const stampM = sv.STAMP_RE.exec(index);
+if (!stampM) {
+  problems.push('index.html 缺少 <!-- src-hash: ... --> 源码指纹，请运行 node tools/sync-version.js');
+} else {
+  const recorded = /src-hash: ([0-9a-f]{64})/.exec(stampM[0])[1];
+  const actual = sv.computeSourceHash(index);
+  if (actual !== recorded) {
+    problems.push('源码已变更但版本戳未同步：请运行 node tools/sync-version.js');
+  }
+}
 
 if (problems.length) {
   console.error('× 版本一致性校验失败（' + problems.length + ' 项）：');
@@ -84,5 +99,6 @@ if (problems.length) {
   process.exitCode = 1;
 } else {
   console.log('√ 版本一致性校验通过：入口 ' + version + '；' + htmls.length +
-    ' 篇文档同戳且含禁缓存 meta；运行时与构建脚本共用单一来源');
+    ' 篇文档同戳且含禁缓存 meta；运行时与构建脚本共用单一来源；源码指纹一致（' +
+    sv.managedFiles().length + ' 个受管文件）');
 }

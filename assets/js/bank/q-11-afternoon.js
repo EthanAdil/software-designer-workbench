@@ -1,6 +1,6 @@
 /* ==========================================================================
- * 下午卷（应用技术）案例题库 —— 本文件 15 道；另见 q-13-afternoon-more.js 9 道，合计 24 道，每题 15 分，自评模式
- * type: dfd | uml | db | algo | java | cpp
+ * 下午卷（应用技术）案例题库 —— 本文件 14 道；另见 q-13-afternoon-more.js 6 道，合计 20 道，每题 15 分，自评模式
+ * type: dfd | uml | db | algo | java
  * ========================================================================== */
 (function (RK) {
   RK.registerAfternoon([
@@ -266,40 +266,6 @@
       tips: ['Java 中 List 遍历要用增强 for 或迭代器，注意变量声明类型写 Observer。', '扩展问题答"异步/消息队列"即可得分。']
     },
 
-    /* ------------------------------ C++ ------------------------------ */
-    {
-      id: 'AF-CPP-01', module: 'oo-uml', type: 'cpp', topic: '设计模式代码', difficulty: 2,
-      title: '模板方法模式：数据导出流程', points: 15,
-      background:
-        '某系统需要把数据导出为 CSV 与 XML 两种格式。两种格式的流程相同：' +
-        '打开文件 → 写表头 → 逐行写数据 → 关闭文件；仅"写表头"与"写一行数据"的实现不同。' +
-        '采用模板方法模式实现（C++）：\n\n' +
-        'class DataExporter {\n' +
-        'public:\n' +
-        '    void exportData() {\n' +
-        '        openFile();\n' +
-        '        writeHeader();\n' +
-        '        while (hasNext()) { writeRow(); }\n' +
-        '        closeFile();\n' +
-        '    }\n' +
-        '    virtual ~DataExporter() {}\n' +
-        'protected:\n' +
-        '    virtual void writeHeader() = 0;\n' +
-        '    virtual void ______(1)______ = 0;\n' +
-        '    void openFile()  { /* 公共实现 */ }\n' +
-        '    void closeFile() { /* 公共实现 */ }\n' +
-        '};\n\n' +
-        'class CsvExporter : ______(2)______ {\n' +
-        'protected:\n' +
-        '    void writeHeader() { /* 写 CSV 表头 */ }\n' +
-        '    void writeRow()    { /* 写一行 CSV */ }\n' +
-        '};',
-      questions: [
-        { q: '（1）写出 (1)、(2) 处的代码。（6 分）', score: 6, answer: '(1) writeRow()\n(2) public DataExporter' },
-        { q: '（2）模板方法模式中，哪个方法是"模板方法"？为什么它通常不声明为 virtual？（5 分）', score: 5, answer: 'exportData() 是模板方法，它定义了算法骨架并调用各步骤。不声明为 virtual 是为了固定流程，防止子类改变算法结构（在 Java 中常声明为 final）；子类只能重写变化的具体步骤。' },
-        { q: '（3）与"复制粘贴两份导出流程"相比，该模式的优势是什么？（4 分）', score: 4, answer: '公共流程只写一次，消除重复代码；流程变更只需改基类一处，所有子类同步生效；新增格式只需新增子类，满足开闭原则；同时通过纯虚函数强制子类实现必要步骤，编译期即可发现遗漏。' }
-      ],
-      tips: ['C++ 继承要写 public 继承，缺省 private 继承语义不同。', '纯虚函数 = 0 表示子类必须实现，这是"强制扩展点"的关键设计。']
-    }
+
   ]);
 })(window.RK);

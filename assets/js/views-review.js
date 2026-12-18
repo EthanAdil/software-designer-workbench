@@ -96,7 +96,13 @@
   var pageState = {
     real: { size: 20, page: 1 },
     mockTodo: { size: 20, page: 1 },
-    mockDone: { size: 20, page: 1 }
+    mockDone: { size: 20, page: 1 },
+    /* 成绩分析各记录表与错题本共用分页状态结构，仅会话内保留 */
+    statsReal: { size: 20, page: 1 },
+    statsMock: { size: 20, page: 1 },
+    statsPractice: { size: 20, page: 1 },
+    statsAfternoonReal: { size: 20, page: 1 },
+    statsUnified: { size: 20, page: 1 }
   };
 
   /* 校正页码：数据变少或条数变大后落到最后一页，空数据时回到第 1 页 */
@@ -1412,9 +1418,12 @@
     if (!list.length) {
       h += RK.ui.empty(scores.length ? '当前筛选条件下没有记录' : '还没有真题成绩记录，完成一次真题练习后自动生成');
     } else {
+      var recordOrder = list.slice().reverse();
+      var recordPage = pageSlice('statsReal', recordOrder.length);
+      h += pagerHtml('statsReal', recordOrder.length, '真题成绩');
       h += '<table class="table"><thead><tr><th>日期</th><th>模式</th><th>年份 / 卷型</th><th>题量</th>' +
         '<th>答对</th><th>得分率</th><th>折算分</th><th>用时</th></tr></thead><tbody>';
-      list.slice().reverse().forEach(function (r) {
+      recordOrder.slice(recordPage.start, recordPage.end).forEach(function (r) {
         var f = r.filter || {};
         var src;
         if (r.paperKey) {
@@ -1443,6 +1452,7 @@
           '<td class="dim">' + (r.usedSec === undefined || r.usedSec === null ? '—' : U.fmtDuration(r.usedSec)) + '</td></tr>';
       });
       h += '</tbody></table>';
+      h += pagerHtml('statsReal', recordOrder.length, '真题成绩');
     }
     h += '</div>';
     return h;
@@ -1506,6 +1516,7 @@
             var field = key === 'year' ? 'years' : key === 'type' ? 'types' : 'modules';
             rsFilter[field] = val ? [field === 'years' ? Number(val) : val] : [];
           }
+          pageState.statsReal.page = 1;
           RK.router.render();
         });
       });
@@ -1513,6 +1524,7 @@
       if (clearBtn) {
         clearBtn.addEventListener('click', function () {
           rsFilter = { years: [], types: [], modules: [], mode: '', range: 'all' };
+          pageState.statsReal.page = 1;
           RK.router.render();
         });
       }
@@ -1799,9 +1811,12 @@
     if (!list.length) {
       h += RK.ui.empty(all.length ? '当前筛选条件下没有记录' : '还没有测评 / 模考成绩，完成一次考试后自动生成');
     } else {
+      var recordOrder = list.slice().reverse();
+      var recordPage = pageSlice('statsMock', recordOrder.length);
+      h += pagerHtml('statsMock', recordOrder.length, '模考成绩');
       h += '<table class="table"><thead><tr><th>日期</th><th>类型</th><th>试卷</th><th>得分</th>' +
         '<th>得分率</th><th>折算分</th><th>用时</th><th>结果</th></tr></thead><tbody>';
-      list.slice().reverse().forEach(function (e) {
+      recordOrder.slice(recordPage.start, recordPage.end).forEach(function (e) {
         var rate = msRate(e);
         h += '<tr><td class="dim nowrap">' + U.fmtDateTime(e.ts) + '</td>' +
           '<td class="dim">' + msKindLabel(e.kind) + '</td>' +
@@ -1813,6 +1828,7 @@
           '<td>' + (msPass(e) ? RK.ui.badge('达标', 'badge-ok') : RK.ui.badge('未达标', 'badge-bad')) + '</td></tr>';
       });
       h += '</tbody></table>';
+      h += pagerHtml('statsMock', recordOrder.length, '模考成绩');
     }
     h += '</div>';
     return h;
@@ -1870,6 +1886,7 @@
           if (key === 'range') msFilter.range = val || 'all';
           else if (key === 'result') msFilter.result = val;
           else msFilter.kinds = val ? [val] : [];
+          pageState.statsMock.page = 1;
           RK.router.render();
         });
       });
@@ -1878,6 +1895,7 @@
         clearBtn.addEventListener('click', function () {
           msFilter = { kinds: [], range: 'all', result: '' };
           msDrill = null;
+          pageState.statsMock.page = 1;
           RK.router.render();
         });
       }
@@ -2158,9 +2176,12 @@
     if (!list.length) {
       h += RK.ui.empty(all.length ? '当前筛选条件下没有记录' : '还没有练习记录，完成一次刷题后自动生成');
     } else {
+      var recordOrder = list.slice().reverse();
+      var recordPage = pageSlice('statsPractice', recordOrder.length);
+      h += pagerHtml('statsPractice', recordOrder.length, '练习记录');
       h += '<table class="table"><thead><tr><th>日期</th><th>模式</th><th>题量</th><th>答对</th>' +
         '<th>正确率</th><th>用时</th><th>覆盖模块</th></tr></thead><tbody>';
-      list.slice().reverse().forEach(function (r) {
+      recordOrder.slice(recordPage.start, recordPage.end).forEach(function (r) {
         var rItems = psFilteredItems([r]);
         var mods = [];
         rItems.forEach(function (it) {
@@ -2179,6 +2200,7 @@
           '<td>' + U.esc(modText || '—') + '</td></tr>';
       });
       h += '</tbody></table>';
+      h += pagerHtml('statsPractice', recordOrder.length, '练习记录');
     }
     h += '</div>';
     return h;
@@ -2248,6 +2270,7 @@
             psFilter[field] = val ? [val] : [];
           }
           psDrill = null;
+          pageState.statsPractice.page = 1;
           RK.router.render();
         });
       });
@@ -2255,6 +2278,7 @@
       if (clearBtn) clearBtn.addEventListener('click', function () {
         psFilter = { kinds: [], modules: [], modes: [], range: 'all' };
         psDrill = null;
+        pageState.statsPractice.page = 1;
         RK.router.render();
       });
     }
@@ -2514,9 +2538,12 @@
       list.length + ' / ' + all.length + '</span></h3>';
     if (!list.length) h += RK.ui.empty('当前筛选条件下没有记录');
     else {
+      var recordOrder = list.slice().reverse();
+      var recordPage = pageSlice('statsUnified', recordOrder.length);
+      h += pagerHtml('statsUnified', recordOrder.length, '综合记录');
       h += '<table class="table"><thead><tr><th>日期</th><th>来源</th><th>内容</th><th>题量</th>' +
         '<th>答对</th><th>正确率</th><th>折算分</th><th>用时</th></tr></thead><tbody>';
-      list.slice().reverse().slice(0, 30).forEach(function (r) {
+      recordOrder.slice(recordPage.start, recordPage.end).forEach(function (r) {
         var src = UN_SOURCES.filter(function (s) { return s.key === r.source; })[0];
         h += '<tr><td class="dim nowrap">' + U.fmtDateTime(r.ts) + '</td>' +
           '<td>' + (src ? '<i class="dot" style="background:' + src.color + '"></i> ' + src.label : r.source) + '</td>' +
@@ -2528,7 +2555,7 @@
           '<td class="dim">' + (r.usedSec ? U.fmtDuration(r.usedSec) : '—') + '</td></tr>';
       });
       h += '</tbody></table>';
-      if (list.length > 30) h += '<div class="dim mt-8" style="font-size:12px">仅显示最近 30 条，共 ' + list.length + ' 条。</div>';
+      h += pagerHtml('statsUnified', recordOrder.length, '综合记录');
     }
     h += '</div>';
     return h;
@@ -2557,12 +2584,14 @@
             var field = key === 'kind' ? 'kinds' : 'modules';
             unFilter[field] = val ? [val] : [];
           }
+          pageState.statsUnified.page = 1;
           RK.router.render();
         });
       });
       var clearBtn = box.querySelector('[data-act="un-clear"]');
       if (clearBtn) clearBtn.addEventListener('click', function () {
         unFilter = { sources: UN_SOURCES.map(function (s) { return s.key; }), kinds: [], modules: [], range: 'all' };
+        pageState.statsUnified.page = 1;
         RK.router.render();
       });
     }
@@ -2594,8 +2623,10 @@
       h += '<div class="empty">还没有下午真题作答记录。到「真题题库 → 下午卷」按考试方式完成一套后，会在此生成记录。</div></div>';
       return h;
     }
+    var rowPage = pageSlice('statsAfternoonReal', rows.length);
+    h += pagerHtml('statsAfternoonReal', rows.length, '下午真题记录');
     h += '<table class="table"><thead><tr><th>记录 ID</th><th>套卷</th><th>作答时间</th><th>大题 / 已作答</th><th>分数</th><th>录入</th></tr></thead><tbody>';
-    rows.forEach(function (r) {
+    rows.slice(rowPage.start, rowPage.end).forEach(function (r) {
       h += '<tr><td class="mono" style="font-size:11.5px">' + U.esc(r.id) + '</td>' +
         '<td>' + U.esc(r.paperLabel || r.paperKey || '—') + '</td>' +
         '<td class="mono">' + U.fmtDateTime(r.ts) + '</td>' +
@@ -2606,7 +2637,9 @@
         'data-af-real-score="' + U.esc(r.id) + '" style="width:88px" />' +
         '<button type="button" class="btn btn-sm" data-act="af-real-score-save" data-id="' + U.esc(r.id) + '">保存</button></div></td></tr>';
     });
-    h += '</tbody></table></div>';
+    h += '</tbody></table>';
+    h += pagerHtml('statsAfternoonReal', rows.length, '下午真题记录');
+    h += '</div>';
     return h;
   }
 
@@ -2758,6 +2791,24 @@
             '完整导出：将包含全部 ' + BACKUP_CATEGORIES.length + ' 类数据' :
             '选择性导出：仅包含勾选的数据类别');
         });
+      });
+
+      /* 分页：与错题本同一套 data-pg-* 委托与状态处理，切条数回到第 1 页 */
+      el.addEventListener('click', function (e) {
+        var pg = e.target.closest('[data-pg-size], [data-pg-page], [data-pg-step]');
+        if (!pg) return;
+        var key = pg.getAttribute('data-pg-key');
+        var ps = pageState[key];
+        if (!ps) return;
+        if (pg.hasAttribute('data-pg-size')) {
+          ps.size = Number(pg.getAttribute('data-pg-size')) || 20;
+          ps.page = 1;
+        } else if (pg.hasAttribute('data-pg-page')) {
+          ps.page = Number(pg.getAttribute('data-pg-page')) || 1;
+        } else {
+          ps.page += Number(pg.getAttribute('data-pg-step')) || 0;
+        }
+        RK.router.render();
       });
 
       el.addEventListener('click', function (e) {

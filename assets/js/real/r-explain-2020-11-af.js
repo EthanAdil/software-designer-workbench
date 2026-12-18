@@ -34,7 +34,7 @@
       pitfalls: '第 (2) 空是 k>1 而非 k>=1；第 (4) 空回填位置是 j+dk。',
       source: '依据本地卷面与卷内参考答案整理'
     },
-    'ZR-2020-11-AF-06': {
+    'ZR-2020-11-AF-05': {
       answer: '(1) void buy(double money, WebService service)；(2) WebServiceMediator；(3) abstract void buyService(double money)；(4)(5) mediator.buy(money, this)。',
       idea: '中介者模式用中介对象封装同事间的交互，同事只依赖中介者接口。',
       derivation: 'WebServiceMediator 声明 buy 与两个 setter；抽象 WebService 持有中介者引用并声明抽象 buyService；Amazon/Ebay 的 buyService 把请求转发给 mediator.buy(money, this)，由具体中介者选择调用哪个平台的 search。',

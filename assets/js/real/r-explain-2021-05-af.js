@@ -34,7 +34,7 @@
       pitfalls: '解析代码印刷有笔误（k<=N-r+1、for(k=j+1;k<j)），按批注答案记录。',
       source: '依据本地卷面与卷内批注整理'
     },
-    'ZR-2021-05-AF-06': {
+    'ZR-2021-05-AF-05': {
       answer: '(1) protected；(2) abstract boolean addMenuElement(MenuComponent element)；(3) abstract List<MenuComponent> getElement()；(4) List<MenuComponent> elementsList；(5) mainMenu.addMenuElement(subMenu)。',
       idea: '组合模式用抽象构件统一叶子与容器，容器持有子组件集合。',
       derivation: 'name 需被子类访问故 protected；抽象构件声明增删和获取子元素；Menu 用 List 保存子菜单或菜单项；main 中先构造主菜单与子菜单，再把子菜单加入主菜单。',

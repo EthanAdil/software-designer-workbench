@@ -435,5 +435,45 @@ if (sandbox.localStorage.getItem('rk_sd_favorites') !== null ||
   problems.push('清空全部记录未删除收藏 / 重点键');
 }
 
+/* 下午题：参考答案—关键词匹配。
+ * 口径：关键词必须是对应参考答案（去空白后）的字面子串，否则用户写出答案仍判不中。
+ * 同时拦截长度 <2、纯数字/单字等弱关键词（子串匹配下会大面积误命中）。 */
+const afCfg = sandbox.window.RK_AFTERNOON || {};
+const normKey = s => String(s == null ? '' : s).replace(/\s+/g, '');
+function checkKeys(qid, subKey, keys, answer, where) {
+  const a = normKey(answer);
+  if (!a.trim()) {
+    problems.push(where + ' 参考答案为空但配置了关键词（' + qid + '#' + subKey + '）');
+    return;
+  }
+  (keys || []).forEach(k => {
+    const s = normKey(k);
+    if (!s) { problems.push(where + ' 存在空关键词（' + qid + '#' + subKey + '）'); return; }
+    if (s.length < 2 || /^\d+$/.test(s)) {
+      problems.push(where + ' 关键词过短/纯数字 "' + k + '"（' + qid + '#' + subKey + '）');
+    }
+    if (a.indexOf(s) < 0) {
+      problems.push(where + ' 关键词 "' + k + '" 不是参考答案的字面子串（' + qid + '#' + subKey + '）');
+    }
+  });
+}
+/* 给分点：练习题按小问序号、真题按 blankId 索引 */
+Object.keys(afCfg.scoreKeys || {}).forEach(qid => {
+  const q = RK.getQuestion(qid) || (RK.real.qIndex && RK.real.qIndex[qid]);
+  if (!q) { problems.push('给分点配置了不存在的题号 ' + qid); return; }
+  const map = afCfg.scoreKeys[qid] || {};
+  Object.keys(map).forEach(sub => {
+    const isAf = !!(q.questions && q.questions[Number(sub)]);
+    const blank = !isAf && (q.blanks || []).find(b => b.id === sub);
+    if (!isAf && !blank) { problems.push('给分点 blank 不存在（' + qid + '#' + sub + '）'); return; }
+    checkKeys(qid, sub, map[sub], isAf ? q.questions[Number(sub)].answer : blank.answerText, '给分点');
+  });
+});
+/* 考点自测：关键词必须落在自测参考答案里，否则照抄参考答案也判不过 */
+(afCfg.studyPoints ? afCfg.studyPoints.points : []).forEach(p => {
+  if (!p.quiz) return;
+  checkKeys(p.id, 'quiz', p.quiz.keys, p.quiz.a, '考点自测');
+});
+
 console.log('');
 report(problems, [], '全部视图渲染通过', { errTitle: '' });

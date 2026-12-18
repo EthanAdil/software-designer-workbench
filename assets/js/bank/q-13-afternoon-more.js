@@ -1,6 +1,6 @@
 /* ==========================================================================
  * 下午卷（应用技术）案例题库 · 扩充包 —— 9 道，每题 15 分，自评模式
- * 与 q-11-afternoon.js 合计 24 道：dfd / uml / db / algo / java / cpp 各 4 道
+ * 与 q-11-afternoon.js 合计 20 道：dfd / uml / db / algo / java 各 4 道
  * ========================================================================== */
 (function (RK) {
   RK.registerAfternoon([
@@ -140,89 +140,8 @@
       tips: ['填空 (2) 必须是转发调用 wrappee.write(data)，不是递归调用 this.write(data)。', '答"类爆炸 + 运行时组合 + 顺序可调"三点。', '装饰器与适配器区别：装饰器不改变接口、只加职责；适配器是转换接口。']
     },
 
-    /* ------------------------------ C++ ------------------------------ */
-    {
-      id: 'AF-CPP-02', module: 'oo-uml', type: 'cpp', topic: '设计模式代码', difficulty: 1,
-      title: '单例模式：全局配置对象', points: 15,
-      background:
-        '系统需要一个全局唯一的配置对象。采用单例模式实现（C++）：\n\n' +
-        'class Config {\n' +
-        'private:\n' +
-        '    Config() {}\n' +
-        '    static Config* instance;\n' +
-        'public:\n' +
-        '    static Config* getInstance() {\n' +
-        '        if (______(1)______ == NULL) instance = new Config();\n' +
-        '        return ______(2)______;\n' +
-        '    }\n' +
-        '    void set(const std::string& k, const std::string& v) { /* 保存配置 */ }\n' +
-        '};\n' +
-        '______(3)______;',
-      questions: [
-        { q: '（1）写出 (1)、(2)、(3) 处的代码。（6 分）', score: 6, answer: '(1) instance\n(2) instance\n(3) Config* Config::instance = NULL;\n静态数据成员在类内只是声明，必须在类外（.cpp 中）定义并初始化一次，否则链接时报未定义符号。' },
-        { q: '（2）构造函数为什么要私有？上述懒汉式实现在多线程下有什么问题，如何改进？（5 分）', score: 5, answer: '私有构造函数禁止外部 new，保证全局只有一个实例，创建入口统一由 getInstance 控制。问题：if 判空与 new 不是原子操作，两个线程可能同时进入，创建出多个实例或产生内存泄漏。改进：① C++11 起用函数内局部静态对象（static Config inst; return &inst;），语言保证初始化线程安全；② 双重检查锁定并配 mutex/atomic；③ 饿汉式在程序启动时即初始化。' },
-        { q: '（3）说明单例模式的两个主要缺点，并指出还应禁用哪些成员函数。（4 分）', score: 4, answer: '缺点：① 引入全局状态，模块间产生隐藏耦合，单元测试难以替换与隔离；② 生命周期与销毁顺序不受控，多线程/动态库场景易出问题；此外单例职责容易膨胀。还应把拷贝构造函数与赋值运算符声明为私有或 = delete，防止通过拷贝产生第二个实例。' }
-      ],
-      tips: ['(3) 是静态成员的"类外定义"，写成 static Config* ... 或漏写 Config:: 都不得分。', '多线程题要点出"判空与创建非原子"，改进写 C++11 局部静态最简。', '别忘拷贝构造与赋值也要禁用，这是单例真题的高频追问。']
-    },
-    {
-      id: 'AF-CPP-03', module: 'oo-uml', type: 'cpp', topic: '设计模式代码', difficulty: 2,
-      title: '适配器模式：复用旧打印接口', points: 15,
-      background:
-        '新系统统一通过抽象接口 NewPrinter 打印，但已有旧类 OldPrinter 只提供 printText 方法，' +
-        '且旧类源码不可修改。采用适配器模式复用旧类（C++）：\n\n' +
-        'class OldPrinter {\n' +
-        'public:\n' +
-        '    void printText(const std::string& s) { /* 旧接口 */ }\n' +
-        '};\n\n' +
-        'class NewPrinter {\n' +
-        'public:\n' +
-        '    virtual void print(const std::string& s) = 0;\n' +
-        '    virtual ~NewPrinter() {}\n' +
-        '};\n\n' +
-        'class PrinterAdapter : ______(1)______ {\n' +
-        'private:\n' +
-        '    OldPrinter* old;\n' +
-        'public:\n' +
-        '    PrinterAdapter(OldPrinter* p) : old(p) {}\n' +
-        '    void ______(2)______(const std::string& s) {\n' +
-        '        ______(3)______;\n' +
-        '    }\n' +
-        '};',
-      questions: [
-        { q: '（1）写出 (1)、(2)、(3) 处的代码。（6 分）', score: 6, answer: '(1) public NewPrinter\n(2) print\n(3) old->printText(s);\n适配器必须公有继承目标接口，才能被当作 NewPrinter* 使用；重写纯虚函数 print 后把调用转换为旧接口 printText。' },
-        { q: '（2）类适配器与对象适配器有何区别？本题属于哪一种，优势是什么？（5 分）', score: 5, answer: '类适配器用多继承同时继承目标接口与被适配类，编译期静态绑定，要求被适配类可继承且不能适配其子类；对象适配器用组合持有被适配对象，运行期转发。本题属于对象适配器：只需一个 OldPrinter 指针，不依赖其继承体系，可适配 OldPrinter 及其派生类，耦合更低，也更符合合成复用原则。' },
-        { q: '（3）简述适配器与装饰器、代理模式在意图上的区别。（4 分）', score: 4, answer: '适配器是"转换接口"，让原本接口不兼容的类能协同工作，接口会变；装饰器是"增加职责"，接口不变、可多层嵌套；代理是"控制访问"，接口不变，用于延迟加载、权限校验、远程访问等。三者结构相似（都持有引用并转发），判题看意图而不是类图。' }
-      ],
-      tips: ['(1) 必须写 public 继承，C++ 缺省是 private 继承，会导致无法向上转型。', '对象适配器 = 组合，类适配器 = 多继承，答题先定性再给理由。', '三者结构像，区别只在"换接口 / 加职责 / 控访问"。']
-    },
-    {
-      id: 'AF-CPP-04', module: 'oo-uml', type: 'cpp', topic: '设计模式代码', difficulty: 3,
-      title: '虚函数与运行时多态：排序策略', points: 15,
-      background:
-        '某系统运行时切换快速排序与归并排序，把排序算法抽象为策略（C++）：\n\n' +
-        'class SortStrategy {\n' +
-        'public:\n' +
-        '    virtual void sort(int* a, int n) = 0;\n' +
-        '    virtual ______(1)______ {}\n' +
-        '};\n\n' +
-        'class QuickSort : ______(2)______ SortStrategy {\n' +
-        'public:\n' +
-        '    void sort(int* a, int n) { /* 快速排序 */ }\n' +
-        '};\n\n' +
-        'class Sorter {\n' +
-        'private:\n' +
-        '    SortStrategy* strategy;\n' +
-        'public:\n' +
-        '    Sorter(SortStrategy* s) : strategy(s) {}\n' +
-        '    void doSort(int* a, int n) { ______(3)______; }\n' +
-        '};',
-      questions: [
-        { q: '（1）写出 (1)、(2)、(3) 处的代码。（6 分）', score: 6, answer: '(1) ~SortStrategy()\n(2) public\n(3) strategy->sort(a, n);\n(1) 是虚析构函数；(2) 必须是 public 继承才能通过基类指针使用派生类；(3) 通过基类指针调用虚函数，触发动态绑定。' },
-        { q: '（2）为什么含有虚函数的基类必须把析构函数声明为 virtual？不这样做会有什么后果？（5 分）', score: 5, answer: '当通过基类指针删除派生类对象（delete SortStrategy* 实际指向 QuickSort）时，若析构非虚，则只调用基类析构函数，派生类部分不被析构，其持有的内存、句柄等资源泄漏，C++ 标准中还属于未定义行为。虚析构保证析构调用沿虚函数表从派生类到基类逐级完成。' },
-        { q: '（3）写出实现运行时多态的三个必要条件，并指出该设计体现的设计原则。（4 分）', score: 4, answer: '条件：① 存在继承关系；② 派生类重写基类的虚函数（函数签名一致）；③ 通过基类指针或引用调用该虚函数。该设计体现开闭原则（新增算法只需新增策略类）与依赖倒置原则（Sorter 依赖抽象 SortStrategy，不依赖具体算法），即策略模式。' }
-      ],
-      tips: ['(1) 填的是虚析构 ~SortStrategy()，不是普通析构，也不是纯虚。', '"通过基类指针 delete 派生对象"是虚析构题的标准答题场景。', '多态三条件缺一不可，尤其别漏"基类指针/引用调用"。']
-    }
+
+
+
   ]);
 })(window.RK);

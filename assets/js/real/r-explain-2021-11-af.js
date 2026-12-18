@@ -26,7 +26,7 @@
       pitfalls: '第 (3) 空是替换代价 d[i-1][j-1]+1，别写成 d[i][j]+1。',
       source: '依据本地卷面与卷内答案整理'
     },
-    'ZR-2021-11-AF-06': {
+    'ZR-2021-11-AF-05': {
       answer: '(1) public abstract void draw()；(2) Piece；(3) Piece；(4)(5) piece.draw()。',
       idea: '享元模式把可共享状态放享元类，棋盘容器持有享元对象统一调度。',
       derivation: 'Piece 是抽象享元，声明 draw；BlackPiece/WhitePiece 为具体享元；PieceBoard 用 ArrayList<Piece> 保存棋子，SetPiece 中构造具体棋子后调用 draw 完成绘制。',

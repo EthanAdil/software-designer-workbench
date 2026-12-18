@@ -78,30 +78,16 @@
       "explanation": "三重循环枚举区间与断点，自底向上填表；OCR 中上标丢失，按代码结构还原。",
       "group": 1, "blank": 0, "verified": "single-source", "note": "OCR 将 n^3 识别为 n3，按算法含义还原。"
     },
+
     {
       "id": "ZR-2018-11-AF-05", "paper": "2018-11-af", "no": 5,
-      "module": "programming-language", "topic": "状态模式 · C++", "kind": "case",
-      "figures": [
-        { "src": "assets/img/real/2018-11-af/q5-fig5-1.webp", "alt": "图 5-1 航空公司会员等级状态图与状态模式类图", "caption": "图 5-1 状态图与类图" }
-      ],
-      "stem": "试题五（共 15 分）\n阅读下列说明和 C++ 代码，将应填入（n）处的字句写出。\n【说明】航空公司会员积分系统将会员分为普卡（Basic）、银卡（Silver）、金卡（Gold）；会员等级按一年内累计里程调整，采用状态（State）模式实现，状态图与类图见原卷。\n【C++ 代码节选】class CState{ public: （1）; }; class CBasic : public CState{ void travel(int miles, CFrequentFlyer *context){ if(miles>=25000 && miles<50000) （2）; else if(miles>=50000) （3）; } }; class CSilver/CGold 类似，分别通过 context.setState(new CSilver()/new CGold()/new CBasic()) 迁移。\n【问题】填（1）~（5）。",
-      "blanks": [
-        { "id": "q5-1", "label": "(1)~(5)", "answerText": "(1) virtual double travel(int miles, CFrequentFlyer *context) = 0；(2) context.setState(new CSilver())；(3) context.setState(new CGold())；(4) context.setState(new CSilver())；(5) context.setState(new CBasic())" }
-      ],
-      "answerText": "抽象 travel 方法与四处状态迁移 setState 调用。",
-      "explanation": "状态模式用 CState 子类封装状态，CFrequentFlyer 通过 setState 切换具体状态，travel 按里程触发迁移。",
-      "group": 1, "blank": 0, "verified": "single-source",
-      "note": "官方解析 OCR 未取得本题答案；2026-12-10 联网检索名校题库 http://m.kaowang.cn/shijuan/11371.html 与 CSDN https://blog.csdn.net/qq_43271844/article/details/121669326 交叉核对补齐，题号与答案对应，标注 single-source·待核对。"
-    },
-    {
-      "id": "ZR-2018-11-AF-06", "paper": "2018-11-af", "no": 6,
       "module": "programming-language", "topic": "状态模式 · Java", "kind": "case",
       "figures": [
-        { "src": "assets/img/real/2018-11-af/q6-fig6-1.webp", "alt": "图 6-1 状态模式类图，含 CFrequentFlyer、CState、CBasic、CSilver、CGold", "caption": "图 6-1 状态模式类图" }
+        { "src": "assets/img/real/2018-11-af/q6-fig6-1.webp", "alt": "原卷图 6-1 状态模式类图，含 CFrequentFlyer、CState、CBasic、CSilver、CGold", "caption": "原卷图 6-1 状态模式类图" }
       ],
-      "stem": "试题六：用 Java 实现状态模式，航空公司常客卡按里程在基本/银卡/金卡状态间转换。填充（1）~（5）。",
+      "stem": "试题五：用 Java 实现状态模式，航空公司常客卡按里程在基本/银卡/金卡状态间转换。填充（1）~（5）。",
       "blanks": [
-        { "id": "q6-1", "label": "(1)~(5)", "answerText": "(1) abstract double travel(int miles, CFrequentFlyer context)；(2) context.setState(new CSilver())；(3) context.setState(new CGold())；(4) context.setState(new CSilver())；(5) context.setState(new CBasic())" }
+        { "id": "q5-1", "label": "(1)~(5)", "answerText": "(1) abstract double travel(int miles, CFrequentFlyer context)；(2) context.setState(new CSilver())；(3) context.setState(new CGold())；(4) context.setState(new CSilver())；(5) context.setState(new CBasic())" }
       ],
       "answerText": "抽象 travel 方法与四处状态切换 setState 调用。",
       "explanation": "状态模式把状态封装为 CState 子类，上下文 CFrequentFlyer 通过 setState 切换，travel 按里程触发迁移。",
