@@ -45,8 +45,8 @@ function managedFiles() {
 
 /* 文档源文件：docs 的 md、生成模板，以及文档页直接引用的样式/图标。
  * 这些决定文档的 ?v= 内容戳；与入口版本互不牵连。 */
-function docsManagedFiles() {
-  const out = [
+function docsSharedFiles() {
+  return [
     'tools/build-docs.js',
     'assets/css/main.css',
     'assets/css/doc.css',
@@ -55,6 +55,9 @@ function docsManagedFiles() {
     'assets/img/apple-touch-icon.png',
     'favicon.ico'
   ];
+}
+function docsManagedFiles() {
+  const out = docsSharedFiles();
   const docs = path.join(ROOT, 'docs');
   function walk(abs, rel) {
     fs.readdirSync(abs, { withFileTypes: true }).forEach(function (e) {
@@ -100,6 +103,8 @@ function hashFiles(files, indexText) {
 function computeSourceHash(indexText) { return hashFiles(managedFiles(), indexText); }
 /* 文档戳：内容决定，内容不变则戳不变，重复构建不会产生 HTML diff。 */
 function computeDocsHash() { return hashFiles(docsManagedFiles()); }
+/* 单篇文档戳：共享资源 + 该篇 md，用于逐篇增量重建与校验 */
+function computeDocHash(relMd) { return hashFiles(docsSharedFiles().concat(relMd ? [relMd] : []).sort()); }
 
 function todayStamp() {
   const d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
@@ -160,6 +165,7 @@ module.exports = {
   ROOT: ROOT, INDEX: INDEX, VERSION_RE: VERSION_RE, STAMP_RE: STAMP_RE,
   managedFiles: managedFiles, computeSourceHash: computeSourceHash,
   docsManagedFiles: docsManagedFiles, computeDocsHash: computeDocsHash,
+  computeDocHash: computeDocHash, docsSharedFiles: docsSharedFiles,
   currentDocsVersion: currentDocsVersion,
   nextVersion: nextVersion, todayStamp: todayStamp
 };

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 版本一致性校验：入口 ?v= 同戳 + 文档生成物禁缓存 meta/内容戳 + 入口指纹新鲜度 + 构建脚本复用统一来源。
+ * 版本一致性校验：入口 ?v= 同戳 + 文档生成物禁缓存 meta/逐篇戳 + 入口指纹新鲜度 + 构建脚本复用统一来源。
  * 用法：node tools/check-version.js
  */
 'use strict';
@@ -11,6 +11,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const problems = [];
 const sv = require('./sync-version.js');
+const docsBuild = require('./build-docs.js');
 
 function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -37,7 +38,7 @@ else if (coreM[1] !== version) problems.push('core.js?v=' + coreM[1] + ' 与全�
   if (tag.indexOf('?v=' + version) < 0) problems.push('入口资源引用缺版本戳：' + tag.slice(0, 100));
 });
 
-/* 2. 文档生成物：19 篇均含禁缓存 meta，且所有版本戳与「文档内容戳」一致，不再与入口同戳 */
+/* 2. 文档生成物：19 篇均含禁缓存 meta，戳按篇核对，旧戳仅在正文与 md 一致时放行，不再与入口同戳 */
 function walk(dir, acc) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
     const p = path.join(dir, e.name);
@@ -50,8 +51,7 @@ function walk(dir, acc) {
 }
 const htmls = walk(path.join(ROOT, 'docs'), []);
 if (!htmls.length) problems.push('docs/ 下未找到生成 HTML');
-/* 文档戳基准取首篇已生成 HTML，不再与内容哈希强绑定：回退 / 手动重建都允许 */
-const docsVersion = sv.currentDocsVersion();
+/* 逐篇按源文件计算期望戳，允许回退 / 手工重建后重新生成 */
 htmls.forEach(function (file) {
   const h = fs.readFileSync(file, 'utf8');
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
@@ -60,11 +60,21 @@ htmls.forEach(function (file) {
       !/<meta http-equiv="Expires" content="0" \/>/.test(h)) {
     problems.push(rel + ' 缺少禁缓存 meta');
   }
+  const mdRel = rel.replace(/\.html$/i, '.md');
+  if (!fs.existsSync(path.join(ROOT, mdRel))) {
+    problems.push(rel + ' 没有对应的 md 源文件');
+    return;
+  }
+  const expected = sv.computeDocHash(mdRel);
   const hv = versions(h);
   if (!hv.length) problems.push(rel + ' 未带版本戳');
-  hv.forEach(function (v) {
-    if (v !== docsVersion) problems.push(rel + ' 版本戳 ' + v + ' ≠ 文档首篇戳 ' + docsVersion);
-  });
+  /* 旧戳允许存在：只要去掉 ?v= 后的正文与该 md 生成结果一致，说明 HTML 未过期；
+   * md 改了但 HTML 未重建时正文不一致，仍会拦截。 */
+  const bodyOk = docsBuild.stripStamp(h) ===
+    docsBuild.stripStamp(docsBuild.renderDoc(path.join(ROOT, mdRel)).outHtml);
+  if (!bodyOk && hv.some(function (v) { return v !== expected; })) {
+    problems.push(rel + ' 版本戳与按源文件计算的戳 ' + expected + ' 不一致，且正文与 md 不一致');
+  }
 });
 
 /* 3. 运行时与构建脚本均复用入口版本，不维护第二份常量 */
@@ -75,7 +85,7 @@ const sourceChecks = [
   ['assets/js/views-docs.js', 'U.assetUrl(encodeURI(', 'views-docs.js 文档链接未走统一 URL 工具'],
   ['assets/js/views-afternoon.js', 'U.assetUrl(encodeURI(', 'views-afternoon.js 文档链接未走统一 URL 工具'],
   ['assets/js/views-knowledge.js', 'U.assetUrl(encodeURI(', 'views-knowledge.js 文档链接未走统一 URL 工具'],
-  ['tools/build-docs.js', 'computeDocsHash', 'build-docs.js 未复用文档内容戳'],
+  ['tools/build-docs.js', 'computeDocHash', 'build-docs.js 未复用逐篇文档戳'],
   ['tools/check-version.js', "require('./sync-version.js')", 'check-version.js 未复用统一源码指纹'],
   ['tools/sync-version.js', '<!-- src-hash: ', 'sync-version.js 未写入源码指纹']
 ];
@@ -100,7 +110,7 @@ if (problems.length) {
   problems.forEach(function (p) { console.error('  - ' + p); });
   process.exitCode = 1;
 } else {
-  console.log('√ 版本一致性校验通过：入口 ' + version + '；文档戳 ' + docsVersion.slice(0, 10) + '…（' +
-    htmls.length + ' 篇同戳且含禁缓存 meta）；入口资源走入口戳、文档走独立戳；入口指纹一致（' +
+  console.log('√ 版本一致性校验通过：入口 ' + version + '；文档戳逐篇匹配（' +
+    htmls.length + ' 篇按各自 md 校验且含禁缓存 meta）；入口资源走入口戳、文档走独立戳；入口指纹一致（' +
     sv.managedFiles().length + ' 个受管文件）');
 }

@@ -45,7 +45,7 @@ python -m http.server 8731
 | --- | --- |
 | 学习计划 | 4 阶段 / 29 周 / 131 项任务 / 约 440 小时 |
 | 知识体系 | 13 模块 / 57 个要点 / 11 篇精讲 |
-| 下午题学习 | 5 类题型 / 4 阶段路径 / 20 道案例按 1~3 级难度分级（DFD、UML、数据库、算法、Java） |
+| 下午题学习 | 5 类题型 / 4 阶段路径 / 30 道案例按 1~3 级难度分级（DFD、UML、数据库、算法、Java） |
 | 自编题库 | 上午 1490 道客观选择题（首轮 522 + 补充 76 + P1 补题 42 + P2 补题 49 + P3 补题 339 + 缺口/看图补题 23 + 长尾考点 234 + 题型拓展 14 + 按比例加深 164 + 新增真题考点 42 + 编号空洞填充 11），含 53 道专业英语、140 道看图、16 道表格、4 道代码；下午案例 20 道；填空专项 65 道（2~5 空，逐空自动判分，位于刷题练习页最下方独立区域） |
 | 历年真题 | 30 套 / 1256 题（上午卷记录 1199 题＝17 套正式上午卷 1169 + 2025 上希赛 1–30 核对版 30；下午卷 12 套 57 题；四段解析 1256 / 1256） |
 | 阶段测评 | 4 套（前 3 套 40~45 题 / 45~50 分钟，第 4 套 75 题 / 120 分钟） |
@@ -164,7 +164,7 @@ python -m http.server 8731
     ├── check-content.js            全库逐题展示检查（题干 / 选项 / 配图 / 脏值）
     ├── check-media.js              图片路径 / 体积与下午案例配图
     ├── check-render.js             视图渲染冒烟测试
-    ├── check-version.js            入口 ?v= 同戳 / 文档内容戳 + 禁缓存 meta 一致性
+    ├── check-version.js            入口 ?v= 同戳 / 文档逐篇戳 + 禁缓存 meta 一致性
     ├── archive-progress.js         备份 JSON 归档到 progress/YYYY/MM/
     ├── vm-sandbox.js               校验脚本共用的沙箱与报告模块
     └── build-favicon.ps1           生成 favicon（仅首次使用）
@@ -301,11 +301,11 @@ node tools/check-content.js
 node tools/check-media.js
 node tools/check-render.js
 node tools/check-version.js
-node tools/build-docs.js   # 单独改过 docs/*.md 时可用；文档戳由内容决定，重复构建无 diff
+node tools/build-docs.js   # 全量重建（未变篇不写）；--only=docs/a.md,docs/b.md 只重建指定篇
 node tools/sync-version.js # 改入口代码/样式/配图后：升入口戳 + 写指纹 + 校验，不碰文档（可加 --stamp=YYYYMMDDa）
 ```
 
-`check-data.js` 校验 id 重复、答案越界、组卷题数、计划完整性与模块—要点—文档口径；`check-coverage.js` 校验要点覆盖、题量是否够权重 ×3/×5 与模拟考试重复率；`check-real.js` 校验真题题量、来源分级、模块覆盖、四段解析与自编题库隔离；`check-content.js` 逐题检查题干 / 选项 / 配图引用 / 占位脏值；`check-media.js` 校验图片路径、体积与下午案例配图；`check-version.js` 校验入口 `?v=` 同戳、文档生成物同戳且含禁缓存 meta、入口指纹一致（能发现“改了入口源码但忘 bump”）。入口资源版本以 `index.html` 的 `core.js?v=` 为唯一来源，文档戳由 `tools/build-docs.js` 单独维护，二者互不牵连；改 JS 跑 `node tools/sync-version.js` 只同步入口，改过 `docs/*.md` 再跑 `node tools/build-docs.js` 重建文档。线上入口由 GitHub Pages 从 `master` 根目录发布，推送后 1~2 分钟更新。
+`check-data.js` 校验 id 重复、答案越界、组卷题数、计划完整性与模块—要点—文档口径；`check-coverage.js` 校验要点覆盖、题量是否够权重 ×3/×5 与模拟考试重复率；`check-real.js` 校验真题题量、来源分级、模块覆盖、四段解析与自编题库隔离；`check-content.js` 逐题检查题干 / 选项 / 配图引用 / 占位脏值；`check-media.js` 校验图片路径、体积与下午案例配图；`check-version.js` 校验入口 `?v=` 同戳、文档生成物逐篇戳且含禁缓存 meta、入口指纹一致（旧戳在去掉 `?v=` 后正文与 md 一致时放行）（能发现“改了入口源码但忘 bump”）。入口资源版本以 `index.html` 的 `core.js?v=` 为唯一来源，文档戳由 `tools/build-docs.js` 单独维护，二者互不牵连；改 JS 跑 `node tools/sync-version.js` 只同步入口，改过 `docs/*.md` 再跑 `node tools/build-docs.js` 重建文档。线上入口由 GitHub Pages 从 `master` 根目录发布，推送后 1~2 分钟更新。
 
 ## 术语与口径
 
@@ -324,7 +324,7 @@ node tools/sync-version.js # 改入口代码/样式/配图后：升入口戳 + �
 | 掌握状态 | 自编：待攻克 / 已掌握（`resolved`）；真题：待复习 / 复习中 / 已掌握（`stage`） | 文档中的「未掌握」统一写「待攻克」 |
 | 模块 | 知识模块（`RK.MODULES`，13 个） | 别名见 `core.js` 的 `aliases` |
 | 错因 | `RK.CAUSES` 八类 | 不写六类 / 四类 |
-| 数字 | 30 套 1256 题（上午卷记录 1199 题＝17 套上午卷 1169 题 / 1275 基线、缺 106 + 2025 上希赛 1–30 核对版 30 题；12 套下午卷 57 题；2019 下已补满 75/75）、自编上午 1490 题、下午 20 案例 + 填空专项 65 道、440 小时、2027-05-22 | 与 `check-real.js` / `data-plan.js` / `RK.EXAM` 一致 |
+| 数字 | 30 套 1256 题（上午卷记录 1199 题＝17 套上午卷 1169 题 / 1275 基线、缺 106 + 2025 上希赛 1–30 核对版 30 题；12 套下午卷 57 题；2019 下已补满 75/75）、自编上午 1490 题、下午 30 案例 + 填空专项 65 道、440 小时、2027-05-22 | 与 `check-real.js` / `data-plan.js` / `RK.EXAM` 一致 |
 
 ## 说明
 

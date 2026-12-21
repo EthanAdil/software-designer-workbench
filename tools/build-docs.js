@@ -7,6 +7,7 @@
  *
  * 用法：node tools/build-docs.js
  *
+ * 文档戳按篇计算（共享资源 + 该篇 md），内容未变则跳过写入，实现增量重建。
  * 行内高亮：@@文本@@ → <mark class="doc-key">（加粗 + 主题色，样式见 assets/css/doc.css）
  */
 'use strict';
@@ -17,10 +18,9 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const DOCS = path.join(ROOT, 'docs');
 
-/* 文档版本：由文档源内容（md + 本模板 + 文档引用的样式/图标）决定，与入口版本互不牵连；
- * 内容不变则戳不变，重复构建不产生 HTML diff。 */
-const ASSET_VERSION = require('./sync-version.js').computeDocsHash();
-const Q = '?v=' + ASSET_VERSION;
+/* 文档戳统一由 sync-version.js 计算：共享资源 + 该篇 md，与入口版本互不牵连；
+ * 每篇独立，改一篇只重写该篇 HTML（main() 中按内容比对跳过未变文件）。 */
+const sv = require('./sync-version.js');
 
 /* ------------------------------ 行内渲染 ------------------------------ */
 
@@ -237,7 +237,7 @@ function convert(md) {
 }
 
 /* 把正文里 `xx-yy.md` 形式的同目录引用指向生成的 HTML（文本不变） */
-function linkDocs(html, dir) {
+function linkDocs(html, dir, Q) {
   return html.replace(/(?<!<pre>)<code>([^<]*?\.md)<\/code>/g, function (m, name) {
     const href = path.basename(name, '.md') + '.html';
     if (!fs.existsSync(path.join(dir, href))) return m;
@@ -247,7 +247,7 @@ function linkDocs(html, dir) {
 
 /* ------------------------------ 页面模板 ------------------------------ */
 
-function page(title, body, prefix, crumb) {
+function page(title, body, prefix, crumb, Q) {
   return '<!DOCTYPE html>\n' +
     '<html lang="zh-CN">\n' +
     '<head>\n' +
@@ -317,43 +317,64 @@ function stats(md, html) {
   };
 }
 
+function renderDoc(file) {
+  const md = fs.readFileSync(file, 'utf8');
+  const dir = path.dirname(file);
+  const relDoc = path.relative(ROOT, file).split(path.sep).join('/');
+  const Q = '?v=' + sv.computeDocHash(relDoc);
+  const html = linkDocs(convert(md), dir, Q);
+  const relFromRoot = path.relative(dir, ROOT).split(path.sep).join('/');
+  const prefix = relFromRoot ? relFromRoot + '/' : '';
+  const relDir = path.dirname(path.relative(DOCS, file));
+  const crumb = relDir === '.' ? 'docs' : 'docs / ' + relDir.split(path.sep).join(' / ');
+  const h1 = (md.match(/^#\s+(.*)$/m) || [null, path.basename(file, '.md')])[1];
+  const title = plain(h1).trim() + ' · 软件设计师';
+  return { md: md, body: html, Q: Q, outHtml: page(title, html, prefix, crumb, Q) };
+}
+
+/* 去掉 ?v= 的具体值后比对正文，供校验脚本判定“旧戳但正文一致” */
+function stripStamp(s) { return String(s).replace(/\r\n?/g, '\n').replace(/\?v=[^"'\s&]+/g, '?v='); }
+
 function main() {
-  const files = walk(DOCS, []);
+  const onlyArg = process.argv.findIndex(function (a) { return a === '--only' || a.indexOf('--only=') === 0; });
+  const onlyRaw = onlyArg < 0 ? '' : (process.argv[onlyArg].indexOf('=') >= 0
+    ? process.argv[onlyArg].slice('--only='.length)
+    : (process.argv[onlyArg + 1] || ''));
+  const only = onlyRaw
+    ? new Set(onlyRaw.split(',').map(function (s) { return s.trim().replace(/\\/g, '/'); }))
+    : null;
+  const files = walk(DOCS, []).filter(function (file) {
+    if (!only) return true;
+    const rootRel = path.relative(ROOT, file).split(path.sep).join('/');
+    const docsRel = path.relative(DOCS, file).split(path.sep).join('/');
+    return only.has(rootRel) || only.has(docsRel);
+  });
   let ok = true;
 
   files.forEach(function (file) {
-    const md = fs.readFileSync(file, 'utf8');
-    const dir = path.dirname(file);
-    const html = linkDocs(convert(md), dir);
-    const relFromRoot = path.relative(dir, ROOT).split(path.sep).join('/');
-    const prefix = relFromRoot ? relFromRoot + '/' : '';
-    const relDir = path.dirname(path.relative(DOCS, file));
-    const crumb = relDir === '.' ? 'docs' : 'docs / ' + relDir.split(path.sep).join(' / ');
-    const h1 = (md.match(/^#\s+(.*)$/m) || [null, path.basename(file, '.md')])[1];
-    const title = plain(h1).trim() + ' · 软件设计师';
-
+    const r = renderDoc(file);
     const outFile = file.replace(/\.md$/i, '.html');
-    const outHtml = page(title, html, prefix, crumb);
-    const unchanged = fs.existsSync(outFile) && fs.readFileSync(outFile, 'utf8') === outHtml;
-    if (!unchanged) fs.writeFileSync(outFile, outHtml, 'utf8');
+    const unchanged = fs.existsSync(outFile) && fs.readFileSync(outFile, 'utf8') === r.outHtml;
+    if (!unchanged) fs.writeFileSync(outFile, r.outHtml, 'utf8');
 
-    const s = stats(md, html);
+    const s = stats(r.md, r.body);
     const problems = [];
-    if (!/<meta charset="utf-8" \/>/.test(outHtml)) problems.push('缺少 charset 声明');
-    if (!/<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" \/>/.test(outHtml)) problems.push('缺少禁缓存 meta');
-    if (ASSET_VERSION && outHtml.indexOf('?v=' + ASSET_VERSION) < 0) problems.push('资源链接未带版本戳 ' + ASSET_VERSION);
+    if (!/<meta charset="utf-8" \/>/.test(r.outHtml)) problems.push('缺少 charset 声明');
+    if (!/<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" \/>/.test(r.outHtml)) problems.push('缺少禁缓存 meta');
+    if (r.outHtml.indexOf(r.Q) < 0) problems.push('资源链接未带本篇版本戳 ' + r.Q);
     if (s.tr !== s.trExpect) problems.push('表格行数不符 ' + s.tr + '/' + s.trExpect);
     if (s.pre !== s.f) problems.push('代码块数量不符 ' + s.pre + '/' + s.f);
-    if (/\uFFFD/.test(outHtml)) problems.push('含替换字符');
-    if (/\*\*[^*\n]+\*\*/.test(html)) problems.push('残留 ** 标记');
-    if (/\|\s*-{3,}\s*\|/.test(html)) problems.push('残留表格分隔行');
+    if (/\uFFFD/.test(r.outHtml)) problems.push('含替换字符');
+    if (/\*\*[^*\n]+\*\*/.test(r.body)) problems.push('残留 ** 标记');
+    if (/\|\s*-{3,}\s*\|/.test(r.body)) problems.push('残留表格分隔行');
     if (problems.length) ok = false;
 
     console.log(
       (problems.length ? '× ' : '√ ') +
       path.relative(ROOT, outFile).padEnd(46, ' ') +
       ' 表' + s.rows + '行  块' + s.pre + '  标题' + s.h +
-      (problems.length ? '  → ' + problems.join('；') : '')
+      (problems.length ? '  → ' + problems.join('；') : '') +
+      (unchanged ? ' （未变）' : '')
     );
   });
 
@@ -361,4 +382,5 @@ function main() {
   if (!ok) process.exitCode = 1;
 }
 
-main();
+if (require.main === module) main();
+module.exports = { renderDoc: renderDoc, stripStamp: stripStamp };
