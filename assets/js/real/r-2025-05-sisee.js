@@ -223,7 +223,7 @@
       "module": "software-engineering", "topic": "项目团队能力建设",
       "stem": "在软件项目团队中，成员的技能水平和协作能力差异较大，导致项目进度受阻。为提高团队整体效率，项目经理应优先考虑____。",
       "options": ["重新分配团队成员任务", "引入外部专家指导", "增加项目奖励机制", "开展内部技能分享与培训"],
-      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0
+      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0
     },
     {
       "id": "ZR-2025S-028", "paper": "2025-05-sisee", "no": 28,

@@ -13,8 +13,8 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 56,
-    "absent": "第 57~75 题（共 19 题）：公开来源仅有考点清单、缺图题面、错卷或按知识点重排且无题号，维持缺口。rkpass 916 为旧题拼装（71~75 为 2014 年 11 月原题），原由其补入的第 60~62、64、66~75 题已移除；恢复缺口待可核对原卷。2026-12-08 复核 916 逐题页：第 57/58/59/65 题对应页为旧题或空号不符、第 63 题页缺失；新查来源亦未补齐，仍维持 57~75 缺口。",
+    "included": 54,
+    "absent": "可作答 54 题；另第 34、55 题因原图未公开、无法唯一作答暂隐藏（figurePending，见 docs/平台开发/当前任务计划.md 待补图台账），补图后恢复。原缺口：第 57~75 题（共 19 题）：公开来源仅有考点清单、缺图题面、错卷或按知识点重排且无题号，维持缺口。rkpass 916 为旧题拼装（71~75 为 2014 年 11 月原题），原由其补入的第 60~62、64、66~75 题已移除；恢复缺口待可核对原卷。2026-12-08 复核 916 逐题页：第 57/58/59/65 题对应页为旧题或空号不符、第 63 题页缺失；新查来源亦未补齐，仍维持 57~75 缺口。",
     "excluded": "第 1 题按单源即补口径以文字题面补入（依赖目录结构图，未新增配图资源，题型记为 choice）；第 18 题按单源即补口径采信 51CTO 回忆版答案「冗余」，希赛网「约束」矛盾写入题级 note。与现有题重复的来源题号不重复入库。rkpass 916 为旧题拼装（71~75 为 2014 年 11 月原题），已移除 60~75 共 14 题；恢复缺口待可核对原卷。本轮新查的 B站动态、CSDN 143660654/143673144/143712354、srcrs GitHub、rkpass PDF、攻克要塞公众号与人人文库/原创力文档多为考点清单、无答案、无四选项或串卷，未入库。",
     "source": "https://www.educity.cn/zq/5444515.html",
     "sourceLabel": "希赛网（2024 下真题汇总/真题及答案）",
@@ -321,6 +321,7 @@
     {
       "id": "ZR-2024-11-034", "paper": "2024-11", "no": 34,
       "module": "software-engineering", "topic": "项目进度·松弛时间",
+      "figurePending": true,
       "stem": "某项目活动图给出各活动的持续时间，某任务的松弛时间为____。",
       "options": ["11", "9", "16", "7"],
       "answer": 3, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
@@ -554,6 +555,7 @@
     {
       "id": "ZR-2024-11-055", "paper": "2024-11", "no": 55,
       "module": "ds-algorithm", "topic": "二叉树算术表达式",
+      "figurePending": true,
       "stem": "某二叉树表示算术表达式，该表达式为____。",
       "options": ["a/((b-c)*d)", "a/b-c*d", "a/(b-c)*d", "a/(b-c*d)"],
       "answer": 0, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
@@ -565,13 +567,15 @@
     {
       "id": "ZR-2024-11-056", "paper": "2024-11", "no": 56,
       "module": "os", "topic": "页式存储地址转换",
-      "stem": "某页式存储系统中，进程逻辑地址十进制为 5844，其对应的物理地址为____。",
+      "kind": "figure-choice",
+      "figures": [{"src": "assets/img/real/2024-11/q56-pagetable.webp", "alt": "页表：页面大小 4KB，页号 0 对应物理块 2，页号 1 对应物理块 3；逻辑地址 5844", "caption": "页表结构（按公开解析口径重绘，非原卷图）"}],
+      "stem": "某页式存储系统中，页表如下图所示，进程逻辑地址十进制为 5844，其对应的物理地址为____。（原卷图未入库，下图按公开解析口径重绘）",
       "options": ["5328", "9340", "14036", "3456"],
       "answer": 2, "explanation": "单源·待核对；四段解析见解析文件。", "group": 1, "blank": 0,
       "source": "CSDN 考生回忆版（按知识点重排）", "sourceUrl": "https://blog.csdn.net/scx_yatoy/article/details/144409718",
       "answerSource": "CSDN 考生回忆版标红答案（CSDN 143660654 核对）", "answerSourceUrl": "https://blog.csdn.net/qq_31066637/article/details/143660654",
       "explanationSource": "https://blog.csdn.net/scx_yatoy/article/details/144409718", "verified": "single-source",
-      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；残缺点：原题页表图示缺失；答案另据 https://blog.csdn.net/qq_31066637/article/details/143660654「页式存储 14036」核对；题号按题面内容对齐，不提升 verified。"
+      "note": "单源·待核对；来源 https://blog.csdn.net/scx_yatoy/article/details/144409718；残缺点：原题页表图示缺失，2026-12-22 按公开解析 https://rk.51cto.com/article/605544 给出的页面大小 4KB、页号 0→物理块 2、页号 1→物理块 3 重绘页表（非原卷图），5844÷4096=1 余 1748，物理地址 3×4096+1748=14036；答案另据 https://blog.csdn.net/qq_31066637/article/details/143660654「页式存储 14036」核对；题号按题面内容对齐，不提升 verified。"
     }
   ]);
 })(window.RK);

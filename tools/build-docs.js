@@ -7,7 +7,7 @@
  *
  * 用法：node tools/build-docs.js
  *
- * 文档戳按篇计算（共享资源 + 该篇 md），内容未变则跳过写入，实现增量重建。
+ * 文档戳按篇计算（仅该篇 md 内容），正文未变则跳过写入并保留现有戳，实现增量重建。
  * 行内高亮：@@文本@@ → <mark class="doc-key">（加粗 + 主题色，样式见 assets/css/doc.css）
  */
 'use strict';
@@ -18,8 +18,8 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const DOCS = path.join(ROOT, 'docs');
 
-/* 文档戳统一由 sync-version.js 计算：共享资源 + 该篇 md，与入口版本互不牵连；
- * 每篇独立，改一篇只重写该篇 HTML（main() 中按内容比对跳过未变文件）。 */
+/* 文档戳统一由 sync-version.js 计算：仅该篇 md 内容，与入口版本互不牵连；
+ * 每篇独立，改一篇只重写该篇 HTML（main() 中按去戳正文比对跳过未变文件）。 */
 const sv = require('./sync-version.js');
 
 /* ------------------------------ 行内渲染 ------------------------------ */
@@ -354,7 +354,10 @@ function main() {
   files.forEach(function (file) {
     const r = renderDoc(file);
     const outFile = file.replace(/\.md$/i, '.html');
-    const unchanged = fs.existsSync(outFile) && fs.readFileSync(outFile, 'utf8') === r.outHtml;
+    /* 仅按去戳后的正文判定是否变化：正文一致就保留现有戳、不写文件（戳不动）；
+     * 正文变了才用新戳整篇重写。这样改样式/图标/脚本或重跑构建都不会动戳。 */
+    const unchanged = fs.existsSync(outFile) &&
+      stripStamp(fs.readFileSync(outFile, 'utf8')) === stripStamp(r.outHtml);
     if (!unchanged) fs.writeFileSync(outFile, r.outHtml, 'utf8');
 
     const s = stats(r.md, r.body);

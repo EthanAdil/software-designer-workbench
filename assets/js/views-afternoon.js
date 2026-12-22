@@ -375,8 +375,10 @@
     var all = answersAll();
     var type = groupOf(q);
     var answers = {};
-    Object.keys(st.answers).forEach(function (i) {
-      if (String(st.answers[i] || '').trim()) answers[i] = st.answers[i];
+    /* 只保存提交时的答案快照；提交后为巩固而修改的草稿不写入作答记录 */
+    var savedAnswers = st.lockedAnswers || st.answers;
+    Object.keys(savedAnswers).forEach(function (i) {
+      if (String(savedAnswers[i] || '').trim()) answers[i] = savedAnswers[i];
     });
     all[q.id] = {
       id: 'AFA-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
@@ -1121,7 +1123,7 @@
 
   function stateOf(q) {
     if (!sess.states[q.id]) {
-      var st = { answers: {}, picked: null, revealed: false, scores: {}, saved: false, total: null, rate: null };
+      var st = { answers: {}, lockedAnswers: null, picked: null, revealed: false, scores: {}, saved: false, total: null, rate: null };
       if (isFillQ(q)) {
         var rec = answersAll()[q.id];
         if (rec && rec.picked && rec.picked.t === 'fill') {
@@ -1135,6 +1137,12 @@
       sess.states[q.id] = st;
     }
     return sess.states[q.id];
+  }
+
+  /* 离开本题时丢弃“提交后练习草稿”，恢复为提交时的答案快照 */
+  function discardDraft(q) {
+    var st = sess.states[q.id];
+    if (st && st.lockedAnswers) st.answers = Object.assign({}, st.lockedAnswers);
   }
 
   function isFillSession() {
@@ -1224,13 +1232,18 @@
         }
       }
     } else {
+      if (st.revealed) {
+        h += '<div class="dim" style="font-size:12.5px;line-height:1.7;margin:0 0 10px">' +
+          '提交后可对照参考答案反复修改上方作答进行巩固；这些修改只在本页生效，不会写入作答记录，' +
+          '离开本题后恢复为提交时的内容。</div>';
+      }
       q.questions.forEach(function (sub, i) {
         var val = st.answers[i] || '';
         h += '<div class="af-sub">';
         h += '<div class="af-sub-head"><span class="af-sub-q">' + U.esc(sub.q) + '</span>' +
           '<span class="badge badge-plain">' + sub.score + ' 分</span></div>';
-        h += '<textarea class="af-ans" data-af-ans="' + i + '" placeholder="先独立写出答案，再对照参考答案自评"' +
-          (st.revealed ? ' disabled' : '') + '>' + U.esc(val) + '</textarea>';
+        h += '<textarea class="af-ans" data-af-ans="' + i + '" placeholder="先独立写出答案，再对照参考答案自评">' +
+          U.esc(val) + '</textarea>';
         if (st.revealed) {
           h += '<div class="explain" style="margin:10px 0 0"><div class="ex-title ok">参考答案</div>' +
             '<div class="af-ref">' + U.esc(sub.answer) + '</div>' +
@@ -2062,6 +2075,8 @@
           st.answers[i] = String(areas[i].value || '');
           if (st.answers[i].trim()) any = true;
         }
+        /* 提交瞬间快照：后续练习修改只改 st.answers，不改动待保存答案 */
+        st.lockedAnswers = Object.assign({}, st.answers);
         st.revealed = true;
         if (!any) RK.toast('建议先写下答案，再对照解析；本次仍可直接自评');
         qbox.innerHTML = renderSessionBox();
@@ -2099,6 +2114,7 @@
       }
 
       if (act === 'next' && sess.idx < sess.list.length - 1) {
+        discardDraft(q);
         sess.idx += 1;
         qbox.innerHTML = renderSessionBox();
         if (counters) counters.innerHTML = renderCounters();
@@ -2106,6 +2122,7 @@
       }
 
       if (act === 'prev' && sess.idx > 0) {
+        discardDraft(q);
         sess.idx -= 1;
         qbox.innerHTML = renderSessionBox();
         if (counters) counters.innerHTML = renderCounters();
@@ -2113,14 +2130,24 @@
       }
 
       if (act === 'finish') {
+        discardDraft(q);
         sess.done = true;
         qbox.innerHTML = renderSessionBox();
         if (counters) counters.innerHTML = renderCounters();
       }
     });
 
-    /* 自评分实时合计 */
+    /* 作答草稿实时同步（不落库）与自评分实时合计 */
     el.addEventListener('input', function (e) {
+      if (!sess || sess.done) return;
+      var ans = e.target.closest ? e.target.closest('[data-af-ans]') : null;
+      if (ans) {
+        var aq = sess.list[sess.idx];
+        if (!aq || isFillQ(aq)) return;
+        /* 只改草稿；提交后的快照 lockedAnswers 与作答记录均不受影响 */
+        stateOf(aq).answers[ans.getAttribute('data-af-ans')] = String(ans.value || '');
+        return;
+      }
       var input = e.target.closest ? e.target.closest('[data-af-score]') : null;
       if (!input || !sess || sess.done) return;
       var q = sess.list[sess.idx];

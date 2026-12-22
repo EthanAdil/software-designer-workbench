@@ -38,7 +38,7 @@ else if (coreM[1] !== version) problems.push('core.js?v=' + coreM[1] + ' 与全�
   if (tag.indexOf('?v=' + version) < 0) problems.push('入口资源引用缺版本戳：' + tag.slice(0, 100));
 });
 
-/* 2. 文档生成物：19 篇均含禁缓存 meta，戳按篇核对，旧戳仅在正文与 md 一致时放行，不再与入口同戳 */
+/* 2. 文档生成物：每篇含禁缓存 meta，戳仅由该篇 md 决定；正文一致时旧戳放行（保留不动），正文变了才要求换戳 */
 function walk(dir, acc) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
     const p = path.join(dir, e.name);
@@ -68,8 +68,8 @@ htmls.forEach(function (file) {
   const expected = sv.computeDocHash(mdRel);
   const hv = versions(h);
   if (!hv.length) problems.push(rel + ' 未带版本戳');
-  /* 旧戳允许存在：只要去掉 ?v= 后的正文与该 md 生成结果一致，说明 HTML 未过期；
-   * md 改了但 HTML 未重建时正文不一致，仍会拦截。 */
+  /* 旧戳（含历史日期戳）一律保留不动：只要去掉 ?v= 后的正文与该 md 生成结果一致，
+   * 说明内容未变、戳无需更新；md 改了但 HTML 未重建时正文不一致，才要求换戳。 */
   const bodyOk = docsBuild.stripStamp(h) ===
     docsBuild.stripStamp(docsBuild.renderDoc(path.join(ROOT, mdRel)).outHtml);
   if (!bodyOk && hv.some(function (v) { return v !== expected; })) {

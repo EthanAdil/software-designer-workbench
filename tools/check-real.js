@@ -152,8 +152,8 @@ RK.real.papers.forEach(p => {
 if (RK.bank.morning.length !== 1490) {
   fail('自编上午题库题量应为 1490，实际 ' + RK.bank.morning.length);
 }
-if (Object.keys(RK.qIndex).length !== 1575) {
-  fail('RK.qIndex 应只含 1490 道上午题 + 85 道下午题（20 案例 + 65 填空），实际 ' + Object.keys(RK.qIndex).length);
+if (Object.keys(RK.qIndex).length !== 1585) {
+  fail('RK.qIndex 应只含 1490 道上午题 + 95 道下午题（30 案例 + 65 填空），实际 ' + Object.keys(RK.qIndex).length);
 }
 questions.forEach(q => {
   if (RK.qIndex[q.id]) fail('真题 id 混入自编题库索引：' + q.id);

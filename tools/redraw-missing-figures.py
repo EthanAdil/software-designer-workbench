@@ -164,6 +164,36 @@ def draw_q2024_flow():
     print("saved", out)
 
 
+def draw_q2024_pagetable():
+    """2024-11 第56题：页表（公开解析给出 4KB 页、0→2、1→3，原卷图未公开）"""
+    im, d = canvas(780, 450)
+    f = font(22); fs = font(18); ft = font(20)
+    d.text((25, 14), "页表结构（按公开解析口径重绘，非原卷图）", font=ft, fill=(0, 0, 0))
+    d.text((40, 62), "页面大小：4KB = 4096 字节；逻辑地址 5844（十进制）", font=fs, fill=(0, 0, 0))
+    # 页表：表头两列 + 两行映射
+    x0, y0 = 150, 120
+    cw, ch = 220, 70
+    d.rectangle((x0, y0, x0 + cw, y0 + ch), outline="black", width=2)
+    d.rectangle((x0 + cw, y0, x0 + 2 * cw, y0 + ch), outline="black", width=2)
+    d.text((x0 + 70, y0 + 20), "页号", font=f, fill=(0, 0, 0))
+    d.text((x0 + cw + 75, y0 + 20), "物理块号", font=f, fill=(0, 0, 0))
+    for i, (pg, blk) in enumerate([("0", "2"), ("1", "3")]):
+        yy = y0 + ch * (i + 1)
+        d.rectangle((x0, yy, x0 + cw, yy + ch), outline="black", width=2)
+        d.rectangle((x0 + cw, yy, x0 + 2 * cw, yy + ch), outline="black", width=2)
+        b = d.textbbox((0, 0), pg, font=f)
+        d.text((x0 + (cw - (b[2] - b[0])) / 2 - b[0], yy + 18), pg, font=f, fill=(0, 0, 0))
+        b = d.textbbox((0, 0), blk, font=f)
+        d.text((x0 + cw + (cw - (b[2] - b[0])) / 2 - b[0], yy + 18), blk, font=f, fill=(0, 0, 0))
+    d.text((40, 355), "5844 ÷ 4096 = 1 余 1748：页号 1 → 物理块 3，页内偏移 1748", font=fs, fill=(0, 0, 0))
+    d.text((40, 395), "公开解析来源：rk.51cto.com/article/605544；本图仅还原页表口径，非原卷图。",
+           font=font(15), fill=(90, 90, 90))
+    out = OUT / "2024-11" / "q56-pagetable.webp"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out, "WEBP", quality=90)
+    print("saved", out)
+
+
 def draw_q2025_observer():
     """2025-11 试题五：观察者模式类图"""
     im, d = canvas(880, 500)
@@ -192,6 +222,7 @@ def main():
         "strategy": draw_q2023_strategy,
         "dir": draw_q2024_dir,
         "flow": draw_q2024_flow,
+        "pagetable": draw_q2024_pagetable,
         "observer": draw_q2025_observer,
     }
     for name, fn in jobs.items():

@@ -12,7 +12,9 @@
     qIndex: {},
     byModule: {},
     byPaper: {},
-    explanations: {}
+    explanations: {},
+    /* 缺图待补题：注册时跳过，只进本台账，不进入任何可作答池；补图后去掉题级 figurePending 标记即可回归 */
+    pendingFigures: []
   };
   RK.real = R;
 
@@ -76,9 +78,11 @@
    * 注册真题。字段：
    * id / paper / no / module / topic / stem / options / answer / explanation / group / blank
    * 可选：year / paperType / kind / source / sourceUrl / answerSource / answerSourceUrl
-   *       explanationSource / explanationUrl / verified
+   *       explanationSource / explanationUrl / verified / figurePending
    * group > 1 表示同一题干的多空题，blank 为第几空（1 起）。
    * 未显式给出的来源/年份/卷型/核对状态从套卷 meta 继承，保持旧数据字段兼容。
+   * figurePending=true 表示题干依赖原图但原图未公开、无法唯一作答：注册时只进 R.pendingFigures，
+   * 不进 questions/qIndex/byModule/byPaper，也不计入 paper.count；补图后删该标记即回归题池。
    */
   /* 题干展示优化：把填空占位里的题号数字去掉，只保留横线。
      全角 （数字） 是中文卷的填空占位；半角 ______(数字) 是专业英语填空。
@@ -92,6 +96,10 @@
   R.register = function (list) {
     (list || []).forEach(function (q) {
       if (!q || !q.id || R.qIndex[q.id]) return;
+      if (q.figurePending) {
+        if (!R.pendingFigures.some(function (p) { return p.id === q.id; })) R.pendingFigures.push(q);
+        return;
+      }
       /* 下午案例题的题干含「（1）功能点」等编号，不能当填空占位改写 */
       if (q.kind !== 'case') q.stem = cleanStem(q.stem);
       var p = R.paperMap[q.paper] || {};

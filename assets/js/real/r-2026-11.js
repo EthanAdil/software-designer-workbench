@@ -194,11 +194,11 @@
       "module": "computer-system", "topic": "主存地址区间容量",
       "stem": "按字节编址，地址区间 0000A000～0000DFFF 的容量为____KB。",
       "options": ["8", "64", "16", "32"],
-      "answer": 3, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
+      "answer": 2, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
       "source": "课课家考生回忆版（单源·待核对）", "sourceUrl": KK,
-      "answerSource": "课课家考生回忆版答案（单源·待核对）", "answerSourceUrl": KK,
+      "answerSource": "用户给定答案（2026-12-22 按解析核算订正；原课课家所列答案 32 与解析矛盾）", "answerSourceUrl": KK,
       "explanationSource": "https://m.blog.kokojia.com/ruank/b-4563.html", "verified": "single-source",
-      "note": "单源·待核对；另 1 源（课课家自身解析）给 16，矛盾点：解析写明 DFFF 减 A000 加一等于 0x4000 即 16384 字节、折算 16KB，与所列答案 32 不一致；本源取 32，不提升 verified。"
+      "note": "单源·待核对；2026-12-22 按用户给定答案与解析核算订正为 16：DFFF − A000 + 1 = 0x4000 = 16384 字节 = 16 KB；原所列答案 32 与解析矛盾，已按解析订正；题面仍为回忆版，不提升 verified。"
     },
     item(40, 'database', '左外连接',
       '保留左表所有记录、右表无匹配时填空值的连接方式是____。',

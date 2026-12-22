@@ -43,11 +43,10 @@ function managedFiles() {
   return out.sort();
 }
 
-/* 文档源文件：docs 的 md、生成模板，以及文档页直接引用的样式/图标。
- * 这些决定文档的 ?v= 内容戳；与入口版本互不牵连。 */
+/* 文档共享资源：生成模板与文档页直接引用的样式/图标（供全量指纹 computeDocsHash 使用）。
+ * 单篇 ?v= 戳仅由该篇 md 决定，样式/图标/脚本变化都不动戳，与入口版本互不牵连。 */
 function docsSharedFiles() {
   return [
-    'tools/build-docs.js',
     'assets/css/main.css',
     'assets/css/doc.css',
     'assets/img/favicon.svg',
@@ -103,8 +102,8 @@ function hashFiles(files, indexText) {
 function computeSourceHash(indexText) { return hashFiles(managedFiles(), indexText); }
 /* 文档戳：内容决定，内容不变则戳不变，重复构建不会产生 HTML diff。 */
 function computeDocsHash() { return hashFiles(docsManagedFiles()); }
-/* 单篇文档戳：共享资源 + 该篇 md，用于逐篇增量重建与校验 */
-function computeDocHash(relMd) { return hashFiles(docsSharedFiles().concat(relMd ? [relMd] : []).sort()); }
+/* 单篇文档戳：仅该篇 md 内容，样式/图标/脚本变化不动戳；正文未变即保留旧戳 */
+function computeDocHash(relMd) { return hashFiles(relMd ? [relMd] : []); }
 
 function todayStamp() {
   const d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
