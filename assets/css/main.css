@@ -656,7 +656,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 650; letter-spacing: -.01em; }
 .point-block ul { margin: 0; padding-left: 20px; }
 .point-block li { margin: 5px 0; line-height: 1.75; font-size: 13.8px; }
 
-/* ---------- 考点精讲：分组 / 考点两级折叠 ---------- */
+/* ---------- 考点精讲：题型组 / 考点 / 内容块三级折叠 ---------- */
 .af-fold {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -705,6 +705,17 @@ h1, h2, h3, h4 { margin: 0; font-weight: 650; letter-spacing: -.01em; }
 }
 .af-kp > .af-fold-body > .af-fold-inner { padding: 0 12px 12px; }
 .af-group > .af-fold-body > .af-fold-inner { padding: 10px; }
+.af-section { margin-top: 8px; background: var(--surface); }
+.af-section > .af-fold-head { padding: 7px 10px; font-size: 12.8px; }
+.af-section-head { border-left: 2px solid var(--primary-weak); }
+.af-section.is-open > .af-fold-head { color: var(--primary); font-weight: 600; }
+.af-section > .af-fold-body > .af-fold-inner { padding: 0 10px 10px; }
+.af-shortcut {
+  position: sticky; top: 0; z-index: 5;
+  margin: 10px 0; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
 @media (prefers-reduced-motion: reduce) {
   .af-fold-body, .af-fold-head .af-chevron { transition: none; }
 }
@@ -1127,6 +1138,13 @@ a.stats-tab { display: inline-block; text-decoration: none; line-height: 1.4; }
 .af-ask:first-of-type { border-top: 0; padding-top: 0; }
 .af-ask-q { font-size: 13.2px; line-height: 1.7; font-weight: 550; }
 .af-ref { white-space: pre-wrap; word-break: break-word; font-size: 13px; line-height: 1.75; }
+/* 答案与解析独立成块：答案用绿色左边框，解析用蓝色左边框，禁止混排 */
+.af-panel { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); border-left-width: 4px; }
+.af-panel-title { font-weight: 650; font-size: 13px; margin-bottom: 6px; }
+.af-answer-panel { border-left-color: var(--success); background: var(--surface-2); }
+.af-answer-panel .af-panel-title { color: var(--success); }
+.af-analysis-panel { border-left-color: var(--primary); }
+.af-analysis-panel .af-panel-title { color: var(--primary); }
 .af-takeaway {
   margin-top: 12px; padding: 8px 10px;
   border-radius: 8px;

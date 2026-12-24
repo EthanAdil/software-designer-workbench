@@ -109,6 +109,19 @@
     return s.length > 28 ? s.slice(0, 28) + '…' : (s || q.id);
   }
   function passNeed(max) { return Math.ceil((Number(max) || 0) * 0.6); }
+  /* 自评分校验：超过满分给出明确提示并重置为 0；负数 / 空值归 0 */
+  function checkScoreInput(input, max) {
+    var raw = String(input.value === undefined ? '' : input.value).trim();
+    if (raw === '') return 0;
+    var v = Number(raw);
+    if (!isNaN(v) && v > max) {
+      input.value = '0';
+      RK.toast('自评分不能超过本题满分 ' + max + ' 分，已重置为 0');
+      return 0;
+    }
+    if (isNaN(v) || v < 0) { input.value = '0'; return 0; }
+    return Math.min(max, Math.round(v));
+  }
 
   function learnedAll() { return RK.store.get(KEYS.learned, {}); }
   function isLearned(key) { return !!learnedAll()[key]; }
@@ -125,21 +138,47 @@
 
   /* ---------------- 考点精讲：掌握状态与练习门禁 ---------------- */
   function studyCfg() { return (window.RK_AFTERNOON && window.RK_AFTERNOON.studyPoints) || null; }
-  /* 考点精讲折叠状态：未记录即折叠；切模块 / 刷新后从 localStorage 恢复 */
+  /* 考点精讲折叠状态：三级（题型组 / 考点 / 内容块），切模块与刷新后从 localStorage 恢复 */
+  var STUDY_GROUPS = ['dfd', 'uml', 'db', 'algo', 'code'];
+  var STUDY_SECTIONS = ['knowledge', 'method', 'align', 'example', 'quiz'];
   function foldAll() {
     var all = RK.store.get(KEYS.fold, {});
     all.groups = all.groups || {};
     all.points = all.points || {};
     all.phase2Groups = all.phase2Groups || {};
+    all.sections = all.sections || {};
+    /* 首次进入：默认展开首个题型与首个考点，其余收起，避免整页平铺 */
+    if (!Object.keys(all.groups).length && !Object.keys(all.points).length &&
+        !Object.keys(all.phase2Groups).length && !Object.keys(all.sections).length) {
+      all.groups.dfd = true;
+      all.points['SP-DFD-01'] = true;
+      RK.store.set(KEYS.fold, all);
+    }
     return all;
   }
   function isGroupOpen(g) { return !!foldAll().groups[g]; }
   function isPhase2GroupOpen(g) { return !!foldAll().phase2Groups[g]; }
   function isPointOpen(id) { return !!foldAll().points[id]; }
+  function isSectionOpen(pid, sec) {
+    var v = foldAll().sections[pid + '|' + sec];
+    return v === undefined ? sec === 'knowledge' : !!v;
+  }
   function setFold(kind, key, open) {
     var all = foldAll();
-    var bucket = kind === 'group' ? all.groups : (kind === 'phase2group' ? all.phase2Groups : all.points);
+    var bucket = kind === 'group' ? all.groups : (kind === 'phase2group' ? all.phase2Groups :
+      (kind === 'section' ? all.sections : all.points));
     bucket[key] = !!open;
+    RK.store.set(KEYS.fold, all);
+  }
+  function setAllFold(open) {
+    var all = foldAll();
+    STUDY_GROUPS.forEach(function (g) { all.groups[g] = !!open; all.phase2Groups[g] = !!open; });
+    var cfg = studyCfg();
+    (cfg ? (cfg.points || []) : []).forEach(function (p) {
+      all.points[p.id] = !!open;
+      STUDY_SECTIONS.forEach(function (s) { all.sections[p.id + '|' + s] = !!open; });
+    });
+    all.onlyUnmastered = false;
     RK.store.set(KEYS.fold, all);
   }
   function masteredAll() { return RK.store.get(KEYS.points, {}); }
@@ -239,6 +278,108 @@
     h += '</div></div>';
     return h;
   }
+  /* 答案与解析分离：答案仅最终结果，解析仅推理 / 知识点 / 步骤。
+   * 少量题干的 answer 原文把结论与理由写在一起，这里给出人工拆分；其余取原文为答案、考点提示为解析。 */
+  var SPLIT_OVERRIDES = {
+    'AF-DFD-01#0': { result: '学生、教务管理员', analysis: '外部实体是系统之外与系统交互的人/组织/外部系统，必须位于 DFD 边界之外。' },
+    'AF-DFD-02#1': { result: '运单库、费率表、路由表', analysis: '凡系统要查询的静态表都是数据存储；不能只答运单库。' },
+    'AF-DFD-03#2': { result: '应作为数据存储', analysis: '库存是系统内部维护、被加工读写的数据集合；外部实体必须是系统之外、主动与系统交互的角色或外部系统。' },
+    'AF-UML-01#2': { result: '策略模式（Strategy）', analysis: '把借阅规则抽象为接口，各读者类型实现该接口，借阅服务持有接口引用并运行时注入，满足开闭原则，新增类型无需修改原有代码。' },
+    'AF-UML-02#2': { result: '应通过“退货”独立流程处理，不能直接迁移到“已取消”', analysis: '货已出库，资金与物流已实际发生，直接取消无法回滚库存与款项；状态图须与业务规则一致，非法迁移应在建模阶段排除。' },
+    'AF-UML-03#0': { result: '关联关系；房间 1 : 0..* 预订单，预订单 1 : 1 房间', analysis: '一个房间在不同时间段可被多次预订；若强调时间段不重叠，可用关联类或 UML 约束 {overlap-free} 表达。' },
+    'AF-DB-01#2': { result: 'SELECT 课程号, 课程名 FROM 课程 WHERE 课程号 NOT IN (SELECT 课程号 FROM 选课);', analysis: '也可用左外连接：SELECT c.课程号, c.课程名 FROM 课程 c LEFT JOIN 选课 s ON c.课程号 = s.课程号 WHERE s.学号 IS NULL; 两种写法都找出未被选修的课程。' },
+    'AF-DB-03#1': { result: '必须独立成表，主键为（工号，项目号）组合', analysis: '员工与项目是 m:n 联系且带属性（角色、工时）；合并到员工表会出现多值属性而违反 1NF，拆成两张表则数据重复、更新异常。' },
+    'AF-ALG-01#0': { result: '(1) *max2 = *max1; *max1 = a[i]; (2) *max2 = a[i];', analysis: '必须先更新 max2 再更新 max1，否则次大值丢失。' },
+    'AF-ALG-01#2': { result: '输出 max1=5、max2=5', analysis: '初始比较取 a[0]、a[1] 分别为 5、5，后续 3 不满足条件，故次大值为 5；若要求次大值严格小于最大值，需加严格大于判定或先去重。' },
+    'AF-ALG-02#1': { result: '逆序保证每件物品最多被选一次（0-1 背包）', analysis: '若正序，dp[j-w[i]] 可能已包含第 i 件物品，相当于允许重复选取，得到完全背包的解。' },
+    'AF-JAVA-01#1': { result: '开闭原则、依赖倒置原则', analysis: '开闭原则：新增会员类型只需新增实现类，不修改 Checkout；依赖倒置原则：Checkout 依赖抽象接口 DiscountStrategy，而非具体会员类。' },
+    'AF-DFD-04#0': { result: '读者、仓库管理员、管理员、外部支付平台', analysis: '外部支付平台是系统之外、与本系统交换数据的外部系统，同样属于外部实体；不能因为它是软件就画成加工。' },
+    'AF-UML-04#0': { result: 'include 由基用例指向被包含用例（必然执行）；extend 由扩展用例指向基用例（条件下可选）', analysis: '本题“下单支付” include “身份认证”（每次支付必须验身份）；“使用优惠券” extend “下单支付”（仅当持有且满足门槛时执行）。' },
+    'AF-UML-04#1': { result: '支付方式建模为抽象类/接口，三种具体支付方式与它是泛化关系', analysis: '接口定义 pay(金额)，各实现重写 pay；泛化不标多重度，因为是 is-a 关系。用户与订单 1 : 0..*，订单与支付记录 1 : 0..1。' },
+    'AF-ALG-04#0': { result: 'mid - i + 1', analysis: '左半已有序，当 a[i] > a[j] 时 a[i..mid] 全部大于 a[j]，且下标都小于 j，故与 a[j] 构成逆序对的元素恰有 mid-i+1 个，可一次累加。' },
+    'AF-JAVA-03#2': { result: '开闭原则、依赖倒置原则', analysis: '开闭原则：对扩展开放、对修改关闭；依赖倒置原则：App 只依赖抽象 Logger 与 LoggerFactory，不依赖具体类。' },
+    'AF-DFD-05#2': { result: '结构化语言：若参保状态正常则计算报销额，否则返回拒付原因', analysis: '判定树适合条件层次少、分支直观、需向业务人员展示的场景；判定表适合条件组合多且需穷举的场景。' },
+    'AF-DFD-06#2': { result: '应画成外部实体', analysis: '财务系统是系统之外、主动读取出库数据并生成报表的外部系统；数据存储是系统内部长期保存、被加工读写的库/表/档案。误画会丢失跨边界数据流。' },
+    'AF-UML-05#2': { result: '活动图描述业务流程，状态图描述单个对象的状态迁移', analysis: '活动图强调做什么、按什么顺序、由谁做；状态图强调对象处于什么状态、什么事件触发改变。改用状态图会丢失泳道职责、并发分叉/汇合与跨部门交接信息。' },
+    'AF-UML-06#1': { result: '多重度只标在关联、聚合、组合两端，泛化与依赖不标；部门 1 : 0..* 员工，员工端为 1', analysis: '一个部门可有多名员工也可暂时没有，一名员工只属于一个部门；若允许兼职则员工端改为 0..*。' },
+    'AF-JAVA-06#1': { result: '状态模式', analysis: '把各状态封装为类，上下文持有当前状态引用，状态改变时行为随之改变且状态间可自动切换。与策略模式区别：状态模式自动切换，策略模式由客户端显式选择。' }
+  };
+  function caseSplit(q, i) {
+    var ov = SPLIT_OVERRIDES[q.id + '#' + i];
+    if (ov) return ov;
+    return { result: String((q.questions[i] || {}).answer || '').trim(), analysis: (q.tips || []).join('；') };
+  }
+  function fillSplit(q) {
+    return {
+      blanks: (q.blanks || []).map(function (b) {
+        return { label: b.label || '', result: (b.expect || []).join(' / ') };
+      }),
+      analysis: String(q.explanation || '')
+    };
+  }
+  function realSplit(q) {
+    var ex = (RK.real && RK.real.explanationFor) ? RK.real.explanationFor(q) : null;
+    return {
+      blanks: (q.blanks || []).map(function (b) { return { label: b.label || '', result: String(b.answerText || '') }; }),
+      analysis: ex ? [ex.idea, ex.derivation, ex.points, ex.pitfalls].filter(Boolean).join(' ') : ''
+    };
+  }
+  function answerPanel(result) {
+    return '<div class="af-panel af-answer-panel"><div class="af-panel-title">答案</div>' +
+      '<div class="af-ref">' + U.esc(result || '（无）') + '</div></div>';
+  }
+  function analysisPanel(analysis) {
+    return '<div class="af-panel af-analysis-panel"><div class="af-panel-title">解析</div>' +
+      '<div class="af-ref">' + U.esc(analysis || '（本题暂无补充解析）') + '</div></div>';
+  }
+
+  /* 结构化示例：思路 / 表述结构 / 步骤 / 得分要点，真题与自编题分块展示 */
+  function renderExampleBlock(ex, label) {
+    if (!ex) return '';
+    var h = '<div class="af-example"><div class="af-example-title">' + U.esc(label) + '</div>';
+    if (ex.stem) {
+      h += '<p class="dim" style="font-size:12.8px;line-height:1.75;margin:0 0 6px">' + U.esc(ex.stem) + '</p>';
+    }
+    if (ex.thinking) {
+      h += '<div class="af-ask"><div class="af-ask-q">解题思路</div><div class="af-ref">' + U.esc(ex.thinking) + '</div></div>';
+    }
+    if (ex.structure) {
+      h += '<div class="af-ask"><div class="af-ask-q">规范表述结构</div><div class="af-ref">' + U.esc(ex.structure) + '</div></div>';
+    }
+    if ((ex.steps || []).length) {
+      h += '<div class="af-ask"><div class="af-ask-q">解题步骤</div><div class="path-list">' +
+        ex.steps.map(function (s, i) {
+          return '<div class="path-step"><span class="step-no">' + (i + 1) + '</span>' +
+            '<span style="font-size:12.8px;line-height:1.75">' + U.esc(s) + '</span></div>';
+        }).join('') + '</div></div>';
+    }
+    if ((ex.scoring || []).length) {
+      h += '<div class="af-ask"><div class="af-ask-q">常见得分要点</div><ul class="af-checklist">' +
+        ex.scoring.map(function (s) { return '<li>' + U.esc(s) + '</li>'; }).join('') + '</ul></div>';
+    }
+    return h + '</div>';
+  }
+  function renderExamAlign(p) {
+    var a = p.examAlign;
+    if (!a) return '';
+    var h = '<div class="af-detail-block"><div class="af-detail-label">考情对齐 · 真题 / 模拟题</div>' +
+      '<div class="row-wrap" style="gap:6px">' +
+      '<span class="badge badge-plain">真题 ' + (a.realCount || 0) + ' 题</span>' +
+      '<span class="badge badge-plain">模拟题 ' + ((a.mockIds || []).length) + ' 道</span>' +
+      (a.realTypes || []).map(function (t) { return '<span class="badge badge-plain">' + U.esc(t) + '</span>'; }).join('') +
+      (a.ability || []).map(function (t) { return '<span class="badge badge-plain">' + U.esc(t) + '</span>'; }).join('') +
+      '</div>';
+    if ((a.commonAsks || []).length) {
+      h += '<div class="dim" style="font-size:12.5px;line-height:1.75;margin-top:6px">真题常问：' +
+        a.commonAsks.map(U.esc).join('；') + '</div>';
+    }
+    if ((a.mockIds || []).length) {
+      h += '<div class="dim" style="font-size:12px;line-height:1.7;margin-top:4px">关联练习：' +
+        a.mockIds.join('、') + '</div>';
+    }
+    return h + '</div>';
+  }
+
   function practicePassedOf(p) {
     var last = {};
     scoresAll().forEach(function (s) {
@@ -314,18 +455,19 @@
         h += '<div class="row mt-8"><button type="button" class="btn btn-sm" data-af-act="rs-reveal" data-id="' +
           U.esc(q.id) + '">提交作答并查看参考答案</button></div>';
       } else {
-        h += '<div class="explain" style="margin-top:10px;border-left-color:var(--success)"><div class="ex-title ok">参考答案</div>';
-        (q.blanks || []).forEach(function (b) {
-          h += '<div class="af-ask"><div class="af-ask-q" style="font-weight:600">' + U.esc(b.label || '') + '</div>' +
-            '<div class="af-ref">' + U.esc(b.answerText || '') + '</div>' +
-            coverageHtml(ans[b.id] || '', scoreKeysFor(q.id, b.id)) + '</div>';
+        var rs = realSplit(q);
+        var rcov = '';
+        rs.blanks.forEach(function (b, bi) {
+          rcov += coverageHtml(ans[(q.blanks[bi] || {}).id] || '', scoreKeysFor(q.id, (q.blanks[bi] || {}).id));
         });
-        var ex = RK.real.explanationFor ? RK.real.explanationFor(q) : null;
-        if (ex) {
-          h += '<div class="dim" style="font-size:12.5px;line-height:1.75;margin-top:6px">思路：' + U.esc(ex.idea || '') + '</div>';
-          if (ex.pitfalls) h += '<div class="dim" style="font-size:12.5px;line-height:1.75">易错点：' + U.esc(ex.pitfalls) + '</div>';
-        }
+        h += '<div class="af-panel af-answer-panel"><div class="af-panel-title">答案</div>';
+        rs.blanks.forEach(function (b) {
+          h += '<div class="af-ask"><div class="af-ask-q" style="font-weight:600">' + U.esc(b.label || '') + '</div>' +
+            '<div class="af-ref">' + U.esc(b.result) + '</div></div>';
+        });
         h += '</div>';
+        h += '<div class="af-panel af-analysis-panel"><div class="af-panel-title">解析</div>' +
+          '<div class="af-ref">' + U.esc(rs.analysis || '（本题暂无补充解析）') + '</div>' + rcov + '</div>';
         h += '<div class="af-score-row">本题自评：<input type="number" min="0" max="15" step="1" data-af-rs-score="' +
           U.esc(q.id) + '" value="' + (typeof sc === 'number' ? sc : '') + '" placeholder="0~15" /> / 15 分 ' +
           '<span class="dim" style="font-size:12px">对照参考答案按点自评</span></div>';
@@ -808,6 +950,18 @@
   }
 
   /* ---------------- 考点精讲：两阶段（先知识+方法，后练习） ---------------- */
+  /* 第三级折叠：考点内的内容块，默认仅“知识点讲解”展开 */
+  function renderStudySection(pid, key, label, inner) {
+    var open = isSectionOpen(pid, key);
+    var skey = pid + '|' + key;
+    return '<div class="af-fold af-section' + (open ? ' is-open' : '') +
+      '" data-af-fold="section" data-key="' + U.esc(skey) + '">' +
+      '<button type="button" class="af-fold-head af-section-head" data-af-fold-toggle="section" data-key="' +
+      U.esc(skey) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      '<span class="af-chevron"></span><span class="af-fold-title">' + U.esc(label) + '</span>' +
+      '<span class="af-fold-hint">' + (open ? '收起' : '展开') + '</span></button>' +
+      '<div class="af-fold-body"><div class="af-fold-inner">' + inner + '</div></div></div>';
+  }
   function renderStudyPoint(p, openId) {
     var done = isMastered(p.id);
     var open = isPointOpen(p.id) || openId === p.id;
@@ -824,27 +978,28 @@
     h += '<div class="row-wrap">' + (p.chapters || []).map(function (c) {
       return '<span class="badge badge-plain">' + U.esc(c) + '</span>';
     }).join('') + '</div>';
-    h += '<div class="af-detail-block"><div class="af-detail-label">知识点讲解</div>' +
+    h += renderStudySection(p.id, 'knowledge', '知识点讲解（大纲口径）',
       '<ul class="af-checklist">' + (p.knowledge || []).map(function (k) {
         return '<li>' + U.esc(k) + '</li>';
-      }).join('') + '</ul></div>';
-    h += '<div class="af-detail-block"><div class="af-detail-label">作答方法</div><div class="path-list">' +
-      (p.method || []).map(function (m, i) {
+      }).join('') + '</ul>');
+    h += renderStudySection(p.id, 'method', '作答方法与得分技巧',
+      '<div class="path-list">' + (p.method || []).map(function (m, i) {
         return '<div class="path-step"><span class="step-no">' + (i + 1) + '</span>' +
           '<span style="font-size:12.8px;line-height:1.75">' + U.esc(m) + '</span></div>';
-      }).join('') + '</div></div>';
-    h += '<div class="af-detail-block"><div class="af-detail-label">答题技巧 / 得分关键词</div><div class="row-wrap">' +
-      (p.tips || []).map(function (tip) {
+      }).join('') + '</div>' +
+      '<div class="row-wrap mt-8">' + (p.tips || []).map(function (tip) {
         return '<span class="badge badge-plain">' + U.esc(tip) + '</span>';
-      }).join('') + '</div></div>';
+      }).join('') + '</div>');
+    h += renderStudySection(p.id, 'align', '考情对齐 · 真题 / 模拟题', renderExamAlign(p));
     if (p.example) {
-      h += '<div class="af-detail-block"><div class="af-detail-label">示例作答</div>' +
-        '<div class="af-ask"><div class="af-ask-q">' + U.esc(p.example.q) + '</div>' +
-        '<div class="af-takeaway">踩分关键词：' + U.esc(p.example.key) + '</div></div></div>';
+      var exHtml = renderExampleBlock(p.example, '通用示例 · ' + p.example.q);
+      if (p.example.real) exHtml += renderExampleBlock(p.example.real, p.example.real.label);
+      if (p.example.self) exHtml += renderExampleBlock(p.example.self, p.example.self.label);
+      h += renderStudySection(p.id, 'example', '标准作答示例（真题 + 自编）', exHtml);
     }
     if (p.quiz) {
       var qp = isQuizPassed(p.id);
-      h += '<div class="af-detail-block"><div class="af-detail-label">考点自测（写出关键词即通过，可重复作答）</div>' +
+      h += renderStudySection(p.id, 'quiz', '考点自测（写出关键词即通过）',
         '<div class="af-ask"><div class="af-ask-q">' + U.esc(p.quiz.q) + '</div>' +
         '<textarea class="af-ans" data-af-quiz="' + U.esc(p.id) + '"' +
         ' placeholder="先默写作答，再点检查；写出关键词即可，不必逐字一致"></textarea>' +
@@ -857,7 +1012,7 @@
         '<div class="row-wrap mt-8">' + (p.quiz.keys || []).map(function (k) {
           return '<span class="badge badge-plain">' + U.esc(k) + '</span>';
         }).join(' ') + '</div></div></details>' +
-        '</div></div>';
+        '</div>');
     }
     h += '<div class="row mt-8" style="gap:8px;flex-wrap:wrap">' +
       '<button type="button" class="btn btn-sm' + (done ? ' btn-ghost' : '') +
@@ -890,18 +1045,34 @@
     h += '<div class="dim mt-8" style="font-size:12px;line-height:1.7">本页按考点学知识点讲解、作答方法与答题技巧；' +
       '整题特征、示例分析与交卷检查清单见 <a href="#/afternoon?tab=docs">题型讲解</a>。</div>';
 
-    /* 第一阶段：逐考点讲解 + 作答方法 + 技巧 + 示例 */
+    /* 快捷操作条：题型直达 + 全部展开/收起 + 只看未掌握 */
+    var onlyUn = !!foldAll().onlyUnmastered;
+    h += '<div class="af-shortcut"><div class="row-wrap" style="gap:6px">' +
+      STUDY_GROUPS.map(function (g) {
+        var t = typeByKey(g);
+        return '<button type="button" class="btn btn-sm btn-ghost" data-af-act="jump-group" data-key="' + g + '">' +
+          U.esc(t ? t.short : g) + '</button>';
+      }).join('') +
+      '<span class="spacer"></span>' +
+      '<button type="button" class="btn btn-sm btn-ghost" data-af-act="fold-all" data-open="1">全部展开</button>' +
+      '<button type="button" class="btn btn-sm btn-ghost" data-af-act="fold-all" data-open="0">全部收起</button>' +
+      '<button type="button" class="btn btn-sm' + (onlyUn ? ' btn-soft' : ' btn-ghost') +
+      '" data-af-act="toggle-unmastered">' + (onlyUn ? '显示全部' : '只看未掌握') + '</button>' +
+      '</div></div>';
+
+    /* 第一阶段：三级折叠（题型组 → 考点 → 内容块） */
     h += '<div class="card"><div class="card-head"><h2>第一阶段 · 考点精讲</h2>' +
-      '<span class="hint">点分组标题展开/收起，再点考点看讲解 / 作答方法 / 答题技巧 / 示例，读完再标记“已掌握”</span></div>';
-    var groupOrder = ['dfd', 'uml', 'db', 'algo', 'code'];
-    groupOrder.forEach(function (g) {
-      var list = (cfg.points || []).filter(function (p) { return p.group === g; });
+      '<span class="hint">三级折叠：题型组 → 考点 → 内容块；默认只展开首个题型与首个考点，读完再标记“已掌握”</span></div>';
+    STUDY_GROUPS.forEach(function (g) {
+      var list = (cfg.points || []).filter(function (p) {
+        return p.group === g && (!onlyUn || !isMastered(p.id));
+      });
       if (!list.length) return;
       var t = typeByKey(g);
       var gopen = isGroupOpen(g) || (openId && list.some(function (p) { return p.id === openId; }));
       var masteredN = list.filter(function (p) { return isMastered(p.id); }).length;
       h += '<div class="af-fold af-group point-block' + (gopen ? ' is-open' : '') +
-        '" data-af-fold="group" data-key="' + g + '">';
+        '" data-af-fold="group" data-key="' + g + '" data-af-group="' + g + '">';
       h += '<button type="button" class="af-fold-head af-group-head" data-af-fold-toggle="group" data-key="' + g + '"' +
         ' aria-expanded="' + (gopen ? 'true' : 'false') + '">' +
         '<span class="af-chevron"></span>' +
@@ -1227,9 +1398,14 @@
       h += RK.answer.renderInputs(q, st.picked);
       if (st.picked) {
         h += RK.answer.renderFeedback(q, st.picked);
-        if (q.explanation) {
-          h += '<div class="explain" style="margin-top:10px"><div class="ex-title">解析</div>' + U.esc(q.explanation) + '</div>';
-        }
+        var fs = fillSplit(q);
+        h += '<div class="af-panel af-answer-panel"><div class="af-panel-title">答案</div>';
+        fs.blanks.forEach(function (b) {
+          h += '<div class="af-ask"><div class="af-ask-q" style="font-weight:600">' + U.esc(b.label) + '</div>' +
+            '<div class="af-ref">' + U.esc(b.result) + '</div></div>';
+        });
+        h += '</div>';
+        h += analysisPanel(fs.analysis);
       }
     } else {
       if (st.revealed) {
@@ -1245,8 +1421,10 @@
         h += '<textarea class="af-ans" data-af-ans="' + i + '" placeholder="先独立写出答案，再对照参考答案自评">' +
           U.esc(val) + '</textarea>';
         if (st.revealed) {
-          h += '<div class="explain" style="margin:10px 0 0"><div class="ex-title ok">参考答案</div>' +
-            '<div class="af-ref">' + U.esc(sub.answer) + '</div>' +
+          var sp = caseSplit(q, i);
+          h += answerPanel(sp.result);
+          h += '<div class="af-panel af-analysis-panel"><div class="af-panel-title">解析</div>' +
+            '<div class="af-ref">' + U.esc(sp.analysis || '（本题暂无补充解析）') + '</div>' +
             coverageHtml(st.answers[i], scoreKeysFor(q.id, i)) + '</div>';
           if (!st.saved) {
             var sv = st.scores[i] === undefined ? 0 : st.scores[i];
@@ -1887,6 +2065,34 @@
         return;
       }
 
+      var jumpBtn = e.target.closest('[data-af-act="jump-group"]');
+      if (jumpBtn) {
+        var jg = jumpBtn.getAttribute('data-key');
+        setFold('group', jg, true);
+        RK.router.render();
+        setTimeout(function () {
+          var gEl = el.querySelector('[data-af-group="' + jg + '"]');
+          if (gEl) { try { gEl.scrollIntoView({ block: 'start' }); } catch (err) {} }
+        }, 0);
+        return;
+      }
+
+      var foldAllBtn = e.target.closest('[data-af-act="fold-all"]');
+      if (foldAllBtn) {
+        setAllFold(foldAllBtn.getAttribute('data-open') === '1');
+        RK.router.render();
+        return;
+      }
+
+      var unBtn = e.target.closest('[data-af-act="toggle-unmastered"]');
+      if (unBtn) {
+        var all = foldAll();
+        all.onlyUnmastered = !all.onlyUnmastered;
+        RK.store.set(KEYS.fold, all);
+        RK.router.render();
+        return;
+      }
+
       var learnBtn = e.target.closest('[data-af-act="learn"]');
       if (learnBtn) {
         var key = learnBtn.getAttribute('data-key');
@@ -2093,9 +2299,7 @@
           for (var k = 0; k < inputs.length; k++) {
             if (inputs[k].getAttribute('data-af-score') === String(j)) { input = inputs[k]; break; }
           }
-          var v = input ? Number(input.value) : 0;
-          if (isNaN(v)) v = 0;
-          v = Math.max(0, Math.min(sub.score, Math.round(v)));
+          var v = input ? checkScoreInput(input, sub.score) : 0;
           st.scores[j] = v;
           total += v;
         }
@@ -2156,9 +2360,8 @@
       var total = 0;
       q.questions.forEach(function (sub, i) {
         var box = el.querySelector('[data-af-score="' + i + '"]');
-        var v = box ? Number(box.value) : (st.scores[i] || 0);
-        if (isNaN(v)) v = 0;
-        total += Math.max(0, Math.min(sub.score, Math.round(v)));
+        var v = box ? checkScoreInput(box, sub.score) : (st.scores[i] || 0);
+        total += v;
       });
       var label = el.querySelector('#af-total');
       if (label) label.textContent = String(total);
@@ -2174,9 +2377,7 @@
       }
       var inp = e.target.closest ? e.target.closest('[data-af-rs-score]') : null;
       if (!inp || !rpKey) return;
-      var v = Number(inp.value);
-      if (isNaN(v)) v = 0;
-      v = Math.max(0, Math.min(15, Math.round(v)));
+      var v = checkScoreInput(inp, 15);
       inp.value = String(v);
       var rrec = realSelfOf(rpKey);
       rrec.scores = rrec.scores || {};
