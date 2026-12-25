@@ -112,6 +112,7 @@
     statsReal: { size: 20, page: 1 },
     statsMock: { size: 20, page: 1 },
     statsPractice: { size: 20, page: 1 },
+    statsBrush: { size: 20, page: 1 },
     statsAfternoonReal: { size: 20, page: 1 },
     statsUnified: { size: 20, page: 1 }
   };
@@ -239,15 +240,15 @@
     var rule = st.rule;
     var progress = st.mastered ? (st.mastered - st.due) / st.mastered : 0;
     var h = '<div class="card mt-16" id="brush-card"><div class="card-head"><h2>已掌握题目回刷</h2>' +
-      '<span class="hint">规则：rk_sd_review_brush · 回刷记录随错题一起备份</span></div>' +
-      '<p class="dim" style="font-size:12.5px;line-height:1.75">已掌握不等于永久记住。按规则把已掌握题重新放回复习队列：答错立即退回未掌握，答对恢复已掌握并顺延下次回刷；遗忘曲线阶梯为 1 / 2 / 4 / 7 / 15 / 30 天。</p>' +
+      '<span class="hint">规则：rk_sd_review_brush · 回刷记录随错题一起备份 · 统计独立于真题 / 练习分析</span></div>' +
+      '<p class="dim" style="font-size:12.5px;line-height:1.75">已掌握不等于永久记住。按规则把已掌握题重新放回复习队列：答错立即退回未掌握，答对恢复已掌握并顺延下次回刷；遗忘曲线阶梯为 1 / 2 / 4 / 7 / 15 / 30 天。回刷作答独立统计，不进入真题成绩、练习成绩与公共模块掌握度。</p>' +
       '<details class="mt-8" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px">' +
       '<summary style="cursor:pointer;font-size:13px;font-weight:600">回刷规则说明（触发 / 频率 / 筛选排序 / 完成 / 状态）</summary>' +
       '<div class="dim" style="font-size:12.5px;line-height:1.85;margin-top:10px">' +
       '<div><strong>触发条件</strong>：只有进入「已掌握」状态的错题会进入回刷池——真题为三态中的「已掌握」，自编题为「已掌握」标记。手动模式下全部已掌握题随时可回刷；固定间隔与遗忘曲线模式下，只有到期（下次回刷时间 ≤ 当前）或从未排期的旧记录才进入待回刷，未到期的跳过。入口为本卡下方两个回刷按钮，练习首页也显示待回刷数与入口。</div>' +
       '<div><strong>回刷频率</strong>：手动触发不排期，完全由你点按钮发起；固定间隔默认 7 天，可在上方改成 1–365 天，每次答对后按该天数顺延；遗忘曲线按 1 / 2 / 4 / 7 / 15 / 30 天六阶，首次标记已掌握排第 1 阶（1 天），答对逐级升阶至最高 30 天，答错清零重来。</div>' +
       '<div><strong>错题筛选与排序</strong>：先按已掌握过滤，再按到期时间过滤（手动模式跳过到期判断）；真题与自编题分池，分别由「回刷已掌握真题」「回刷已掌握自编题」进入。队列按下次回刷时间升序排列，最早到期的排在最前，无排期旧记录视为 0 同样优先。</div>' +
-      '<div><strong>完成判定</strong>：答完队列最后一题并点「完成」才结算本轮会话；每题作答即时写回错题记录（回刷次数、最近结果、正确率）。会话小结显示已答题数 / 总题数与正确率；巩固进度按 (已掌握 − 待回刷) / 已掌握 计算，手动模式不显示进度条。</div>' +
+      '<div><strong>完成判定</strong>：答完队列最后一题并点「完成」才结算本轮会话；每题作答即时写回错题记录（回刷次数、最近结果）与独立回刷流水（阶梯 / 状态变化），不写累计作答与成绩记录。会话小结显示已答题数 / 总题数与正确率；巩固进度按 (已掌握 − 待回刷) / 已掌握 计算，手动模式不显示进度条。</div>' +
       '<div><strong>状态流转</strong>：答对保留已掌握状态并按规则顺延下次回刷；答错立即退回未掌握（真题回「待复习」、自编取消已掌握），同时清空排期与曲线阶数，下次重新掌握时从第 1 阶开始。错题本内也可手动标记已掌握或重新加入复习，效果与答对 / 答错一致，且保留原错因与一句话结论。</div>' +
       '</div></details>' +
       '<div class="row-wrap mt-8" style="gap:8px"><span class="dim" style="font-size:12.5px">回刷规则</span>' +
@@ -270,7 +271,8 @@
     if (rule.mode !== 'manual') h += RK.ui.bar(progress);
     h += '<div class="row-wrap mt-8">' +
       '<a class="btn btn-sm btn-soft" href="#/real?b=1">回刷已掌握真题（' + st.real.due + '）</a>' +
-      '<a class="btn btn-sm btn-ghost" href="#/practice?b=1">回刷已掌握自编题（' + st.mock.due + '）</a></div>';
+      '<a class="btn btn-sm btn-ghost" href="#/practice?b=1">回刷已掌握自编题（' + st.mock.due + '）</a>' +
+      '<a class="btn btn-sm btn-ghost" href="#/stats?tab=brush">查看错题回刷分析</a></div>';
     return h + '</div>';
   }
 
@@ -364,8 +366,19 @@
       read: function () { return RK.favorites ? RK.favorites.practiceAll() : {}; } },
     { key: 'brushRule', label: '已掌握回刷规则', store: 'review_brush', type: 'object',
       desc: '{ mode, days }：mode 为 manual / interval / curve，days 为固定间隔天数；每题回刷次数与最近结果随两类错题记录一起导出',
-      read: function () { return RK.brush.rule(); } }
+      read: function () { return RK.brush.rule(); } },
+    { key: 'brushLogs', label: '错题回刷流水', store: 'brush_logs', type: 'array',
+      desc: '数组，每次回刷作答一条：{ id, ts, source, qid, label, module, right, levelBefore, levelAfter, masteredBefore, masteredAfter, transition }；transition 为 promoted / kept / regressed，与作答 / 成绩记录完全隔离',
+      read: function () { return RK.brush.logsAll(); } }
   ];
+  /* 对外暴露备份真源，供 tools/verify-backup.js 校验键一一对应与导入回读 */
+  RK.backup = {
+    format: BACKUP_FORMAT,
+    version: BACKUP_VERSION,
+    categories: BACKUP_CATEGORIES,
+    build: buildBackup,
+    parse: parseBackup
+  };
 
   function isPlainObject(v) {
     return !!v && typeof v === 'object' && !Array.isArray(v);
@@ -2318,6 +2331,239 @@
     });
   }
 
+  /* ---------------- 错题回刷分析：独立统计维度，与真题 / 练习分析完全隔离 ----------------
+   * KPI 与错题本回刷卡同源（RK.brush.stats()，含历史错题字段）；
+   * 掌握度变化、趋势、模块分布与逐题明细来自 rk_sd_brush_logs（每次回刷作答一条）。
+   * 回刷作答不写 answers / real_answers，回刷会话不写 practice_scores / real_scores。
+   */
+  var bsFilter = { source: '', module: '', range: 'all' };
+  var BS_SOURCES = [
+    { key: 'real', label: '真题', color: '#4c66f0' },
+    { key: 'mock', label: '自编', color: '#0ea5a4' }
+  ];
+  var BS_TRANSITIONS = [
+    { key: 'promoted', label: '巩固升阶', cls: 'badge-ok' },
+    { key: 'kept', label: '保持已掌握', cls: 'badge-plain' },
+    { key: 'regressed', label: '答错退回', cls: 'badge-bad' }
+  ];
+
+  function bsAgg(list) {
+    var out = { total: list.length, right: 0, promoted: 0, kept: 0, regressed: 0, rate: null };
+    list.forEach(function (l) {
+      if (l.right) out.right += 1;
+      if (l.transition === 'promoted') out.promoted += 1;
+      else if (l.transition === 'regressed') out.regressed += 1;
+      else out.kept += 1;
+    });
+    out.rate = out.total ? out.right / out.total : null;
+    return out;
+  }
+
+  function bsFilteredLogs(logs) {
+    var span = bsFilter.range === '7d' ? 7 * 86400000 : bsFilter.range === '30d' ? 30 * 86400000 : 0;
+    var now = Date.now();
+    return (logs || []).filter(function (l) {
+      if (span && !(l.ts && l.ts >= now - span)) return false;
+      if (bsFilter.source && l.source !== bsFilter.source) return false;
+      if (bsFilter.module && l.module !== bsFilter.module) return false;
+      return true;
+    });
+  }
+
+  function bsSelect(label, attr, options) {
+    var current = attr === 'range' ? bsFilter.range : bsFilter[attr];
+    var allOn = !current || current === 'all';
+    var found = allOn;
+    var h = '<label>' + label + ' <select data-bs="' + attr + '"><option value=""' +
+      (allOn ? ' selected' : '') + '>全部</option>';
+    options.forEach(function (o) {
+      var on = !allOn && String(o.value) === String(current);
+      if (on) found = true;
+      h += '<option value="' + U.esc(o.value) + '"' + (on ? ' selected' : '') + '>' + U.esc(o.label) + '</option>';
+    });
+    if (!found) h += '<option value="' + U.esc(current) + '" selected>' + U.esc(current) + '</option>';
+    return h + '</select></label>';
+  }
+
+  function renderBrushStats() {
+    var a = RK.brush.analysis();
+    var st = a.stats;
+    var logs = bsFilteredLogs(a.logs);
+    var agg = bsAgg(logs);
+    var h = '<div class="card mt-16" id="brush-stats">';
+    h += '<div class="card-head"><h2>错题回刷分析</h2>' +
+      '<span class="hint">独立统计维度 · 不计入真题成绩、练习成绩与公共模块掌握度</span></div>';
+    h += '<div class="dim" style="font-size:12px;line-height:1.8">口径：累计回刷次数与正确率与「错题本 → 已掌握题目回刷」同源（含历史错题字段）；' +
+      '掌握度变化、趋势、模块分布与逐题明细取独立流水 <span class="mono">rk_sd_brush_logs</span>（本版起记录）。' +
+      '回刷作答只更新错题状态与本流水，不写累计作答 <span class="mono">answers / real_answers</span>，也不写成绩记录；历史已混入的旧记录保留不回填。</div>';
+
+    h += '<div class="grid grid-4 mt-16">' +
+      '<div class="kpi"><span class="kpi-label">累计回刷</span><span class="kpi-value">' + st.count + ' <small>次</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">回刷正确率</span><span class="kpi-value">' + U.pct(st.rate) + '</span></div>' +
+      '<div class="kpi"><span class="kpi-label">已掌握 / 待回刷</span><span class="kpi-value" style="font-size:18px">' +
+        st.mastered + ' <small>/ ' + st.due + ' 题</small></span></div>' +
+      '<div class="kpi"><span class="kpi-label">掌握度变化（流水）</span><span class="kpi-value" style="font-size:18px">' +
+        agg.promoted + ' <small>升阶 / ' + agg.regressed + ' 退回</small></span></div>' +
+      '</div>';
+
+    h += '<div class="divider"></div><h3 style="font-size:14px;margin-bottom:8px">来源分池对照</h3>';
+    h += '<table class="table"><thead><tr><th>来源</th><th>已掌握</th><th>待回刷</th><th>累计回刷</th>' +
+      '<th>回刷正确率</th><th>巩固升阶</th><th>答错退回</th></tr></thead><tbody>';
+    BS_SOURCES.forEach(function (s) {
+      var row = st[s.key];
+      var lrows = bsAgg(logs.filter(function (l) { return l.source === s.key; }));
+      h += '<tr><td><i class="dot" style="background:' + s.color + '"></i> ' + s.label + '</td>' +
+        '<td class="mono">' + row.mastered + '</td><td class="mono">' + row.due + '</td>' +
+        '<td class="mono">' + row.count + '</td><td>' + RK.ui.bar(row.rate) +
+        '<span class="dim" style="font-size:12px">' + U.pct(row.rate) + '</span></td>' +
+        '<td class="mono">' + lrows.promoted + '</td><td class="mono">' + lrows.regressed + '</td></tr>';
+    });
+    h += '</tbody></table>';
+
+    h += '<div class="rs-filter mt-16" id="bs-filter">' +
+      bsSelect('来源', 'source', BS_SOURCES.map(function (s) { return { value: s.key, label: s.label }; })) +
+      bsSelect('模块', 'module', RK.MODULES.map(function (m) { return { value: m.key, label: m.short }; })) +
+      bsSelect('时间', 'range', [{ value: '7d', label: '近 7 天' }, { value: '30d', label: '近 30 天' }]) +
+      '<button type="button" class="btn btn-sm btn-ghost" data-act="bs-clear">清空筛选</button></div>';
+    h += '<div class="dim mt-8" style="font-size:12px">共 ' + a.logs.length + ' 条回刷流水，当前 ' + logs.length +
+      ' 条 · ' + agg.right + ' 题次答对 · ' + U.pct(agg.rate) +
+      '。筛选作用于下方图表与逐题明细，不落盘；上方 KPI 与来源分池按全量统计。</div>';
+
+    h += '<div class="grid grid-2 stats-chart-grid mt-16">';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>回刷正确率趋势</h2><span class="hint">按日 · 虚线 60%</span></div>' +
+      (bsDayRows(logs).length >= 2 ? '<div class="chart-wrap"><canvas class="chart" id="bs-line"></canvas></div>' :
+        RK.ui.empty('至少两天有回刷流水后显示趋势')) +
+      '<div class="dim mt-8" style="font-size:12px">仅统计当前筛选下的回刷流水；按日期升序等距铺开。</div></div>';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>掌握度变化构成</h2><span class="hint">逐题阶梯与状态流转</span></div>' +
+      (logs.length ? '<div class="chart-wrap"><canvas class="chart" id="bs-change-bars"></canvas></div>' :
+        RK.ui.empty('暂无回刷流水')) +
+      '<div class="dim mt-8" style="font-size:12px">巩固升阶＝曲线模式阶梯上升；保持已掌握＝答对未升阶；答错退回＝退回未掌握并清零阶梯。</div></div>';
+    h += '</div>';
+
+    h += '<div class="grid grid-2 stats-chart-grid mt-16">';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>按模块回刷正确率</h2><span class="hint">按当前筛选</span></div>' +
+      (logs.length ? '<div class="chart-wrap"><canvas class="chart" id="bs-module-bars"></canvas></div>' :
+        RK.ui.empty('当前筛选条件下没有回刷流水')) + '</div>';
+    h += '<div class="card" style="box-shadow:none;background:var(--surface-2)">' +
+      '<div class="card-head"><h2>当前掌握阶梯分布</h2><span class="hint">遗忘曲线 0~5 阶 · 已掌握题数</span></div>' +
+      '<div class="chart-wrap"><canvas class="chart" id="bs-level-bars"></canvas></div>' +
+      '<div class="dim mt-8" style="font-size:12px">取两类有效错题中的已掌握题，按每题 <span class="mono">brushLevel</span> 计数；手动 / 固定间隔模式停在 0 阶。</div></div>';
+    h += '</div>';
+
+    h += '<div class="divider"></div><h3 style="font-size:14px;margin-bottom:8px">逐题回刷明细 <span class="dim mono">' +
+      logs.length + ' / ' + a.logs.length + '</span></h3>';
+    var rows = logs.slice().reverse();
+    if (!rows.length) {
+      h += RK.ui.empty(a.logs.length ? '当前筛选条件下没有回刷记录' :
+        '暂无回刷流水，完成一次「回刷已掌握真题 / 自编题」后自动生成');
+    } else {
+      var pg = pageSlice('statsBrush', rows.length);
+      h += pagerHtml('statsBrush', rows.length, '回刷明细');
+      h += '<table class="table"><thead><tr><th>时间</th><th>来源</th><th>模块</th><th>题目</th>' +
+        '<th>结果</th><th>阶梯变化</th><th>掌握度变化</th></tr></thead><tbody>';
+      rows.slice(pg.start, pg.end).forEach(function (l) {
+        var tr = BS_TRANSITIONS.filter(function (x) { return x.key === l.transition; })[0] || BS_TRANSITIONS[1];
+        var modName = l.module && RK.MODULE_MAP[l.module] ? RK.moduleName(l.module) : '—';
+        var src = BS_SOURCES.filter(function (s) { return s.key === l.source; })[0];
+        h += '<tr><td class="dim nowrap">' + U.fmtDateTime(l.ts) + '</td>' +
+          '<td>' + (src ? '<i class="dot" style="background:' + src.color + '"></i> ' + src.label : U.esc(l.source || '—')) + '</td>' +
+          '<td>' + U.esc(modName) + '</td>' +
+          '<td class="mono" style="font-size:12px">' + U.esc(l.label || l.qid) + '</td>' +
+          '<td>' + (l.right ? RK.ui.badge('答对', 'badge-ok') : RK.ui.badge('答错', 'badge-bad')) + '</td>' +
+          '<td class="mono">' + (Number(l.levelBefore) || 0) + ' → ' + (Number(l.levelAfter) || 0) + ' 阶</td>' +
+          '<td>' + RK.ui.badge(tr.label, tr.cls) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      h += pagerHtml('statsBrush', rows.length, '回刷明细');
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function bsDayRows(logs) {
+    var byDay = {};
+    logs.forEach(function (l) {
+      var d = U.fmtDate(l.ts || Date.now());
+      var row = byDay[d] || (byDay[d] = { date: d, total: 0, right: 0 });
+      row.total += 1;
+      if (l.right) row.right += 1;
+    });
+    return Object.keys(byDay).sort().map(function (k) {
+      var d = byDay[k];
+      d.rate = Math.round(d.right / d.total * 100);
+      return d;
+    });
+  }
+
+  function mountBrushStats(el) {
+    var a = RK.brush.analysis();
+    var logs = bsFilteredLogs(a.logs);
+    var agg = bsAgg(logs);
+
+    var line = el.querySelector('#bs-line');
+    if (line) {
+      var days = bsDayRows(logs);
+      if (days.length >= 2) RK.drawLine(line, [days.slice(-12).map(function (d) { return d.rate; })],
+        { max: 100, passLine: 60, height: 220, colors: ['#8b5cf6'] });
+    }
+    var change = el.querySelector('#bs-change-bars');
+    if (change) {
+      RK.drawBars(change, BS_TRANSITIONS.map(function (t) {
+        return { label: t.label, value: agg[t.key] };
+      }), { height: 200 });
+    }
+    var modBars = el.querySelector('#bs-module-bars');
+    if (modBars) {
+      var byMod = {};
+      logs.forEach(function (l) {
+        var row = byMod[l.module] || (byMod[l.module] = { total: 0, right: 0 });
+        row.total += 1;
+        if (l.right) row.right += 1;
+      });
+      var keys = Object.keys(byMod).filter(function (k) { return !!RK.MODULE_MAP[k]; })
+        .sort(function (x, y) { return byMod[y].total - byMod[x].total; }).slice(0, 8);
+      RK.drawBars(modBars, keys.map(function (k) {
+        return { label: RK.MODULE_MAP[k].short + ' · ' + byMod[k].total, value: byMod[k].right / byMod[k].total };
+      }), { max: 1, height: 200 });
+    }
+    var levelBars = el.querySelector('#bs-level-bars');
+    if (levelBars) {
+      var levels = [0, 0, 0, 0, 0, 0];
+      [['real', RK.realRecord.validWrongAll(), true], ['mock', RK.record.validWrongAll(), false]].forEach(function (row) {
+        Object.keys(row[1]).forEach(function (id) {
+          var w = row[1][id];
+          if (!RK.brush.isMastered(w, row[2])) return;
+          var lv = Math.min(Math.max(0, Number(w.brushLevel) || 0), 5);
+          levels[lv] += 1;
+        });
+      });
+      RK.drawBars(levelBars, levels.map(function (n, i) {
+        return { label: i + ' 阶', value: n };
+      }), { height: 200 });
+    }
+
+    var box = el.querySelector('#bs-filter');
+    if (box) {
+      Array.prototype.forEach.call(box.querySelectorAll('[data-bs]'), function (input) {
+        input.addEventListener('change', function () {
+          var key = input.getAttribute('data-bs');
+          bsFilter[key] = key === 'range' ? (input.value || 'all') : input.value;
+          pageState.statsBrush.page = 1;
+          RK.router.render();
+        });
+      });
+      var clearBtn = box.querySelector('[data-act="bs-clear"]');
+      if (clearBtn) clearBtn.addEventListener('click', function () {
+        bsFilter = { source: '', module: '', range: 'all' };
+        pageState.statsBrush.page = 1;
+        RK.router.render();
+      });
+    }
+  }
+
   /* ---------------- 综合视图：真题 + 练习 + 测评/模考同屏对照 ----------------
    * 所有来源归一为 { source, ts, answered, correct, rate, score, byModule, detail }。
    * 只有练习记录带逐题明细，因此题型筛选只对练习生效（界面明示）。
@@ -2627,7 +2873,7 @@
   /* URL 参数 tab 可指定页签，便于从其他页面直达；无参数时沿用页内状态 */
   function resolveTab(params) {
     var tab = params && params.tab;
-    return (tab === 'real' || tab === 'afternoonReal' || tab === 'practice' || tab === 'mock' || tab === 'unified') ? tab : statsTab;
+    return (tab === 'real' || tab === 'afternoonReal' || tab === 'practice' || tab === 'mock' || tab === 'brush' || tab === 'unified') ? tab : statsTab;
   }
 
   /* 下午真题成绩：作答记录与分数按 recordId 关联，独立统计，不混入其他成绩来源 */
@@ -2676,6 +2922,7 @@
       { key: 'afternoonReal', label: '下午真题分析' },
       { key: 'practice', label: '练习分析' },
       { key: 'mock', label: '模拟题分析' },
+      { key: 'brush', label: '错题回刷分析' },
       { key: 'unified', label: '综合视图' }
     ];
     return '<div class="stats-tabs" role="tablist" aria-label="成绩分析分类">' +
@@ -2689,15 +2936,17 @@
   /* ============================ 成绩分析 ============================ */
   RK.router.add('stats', {
     title: '成绩分析',
-    sub: '真题 / 练习 / 测评模考与综合视图、模块掌握度、复习建议、数据备份',
+    sub: '真题 / 练习 / 测评模考 / 错题回刷与综合视图、模块掌握度、复习建议、数据备份',
     render: function (params) {
       var mastery = RK.mastery();
       var tab = resolveTab(params);
       var h = renderStatsTabs(tab);
+      h += '<div class="dim mt-8" style="font-size:12px;line-height:1.8">口径分界线：2026-12-24 起回刷作答只写独立流水 <span class="mono">rk_sd_brush_logs</span>，不再进入真题/练习成绩与公共模块掌握度；此前已混入的旧记录保留不回填，跨该日期的折线趋势与正确率不可直接连比。计划配额 531 为首轮精做口径，不是题库上限。</div>';
       h += tab === 'real' ? renderRealStats() :
         tab === 'afternoonReal' ? renderAfternoonRealStats() :
           tab === 'practice' ? renderPracticeStats() :
-          tab === 'mock' ? renderMockStats() : renderUnifiedStats();
+            tab === 'mock' ? renderMockStats() :
+              tab === 'brush' ? renderBrushStats() : renderUnifiedStats();
 
       h += '<section class="stats-common">' +
         '<div class="stats-common-head"><div><h2>公共统计 · 模块掌握度</h2>' +
@@ -2790,6 +3039,7 @@
       else if (tab === 'afternoonReal') { /* 分数录入在下方统一 click 委托处理，无图表 */ }
       else if (tab === 'practice') mountPracticeStats(el);
       else if (tab === 'mock') mountMockStats(el);
+      else if (tab === 'brush') mountBrushStats(el);
       else mountUnifiedStats(el);
 
       var radar = el.querySelector('#radar-chart');

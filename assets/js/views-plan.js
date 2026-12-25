@@ -73,6 +73,11 @@
       html += kpi('计划完成度', U.pct(p.rate), p.rate);
       html += '</div>';
 
+      html += '<div class="dim mt-8" style="font-size:12px;line-height:1.8">配额口径：29 周任务按 2026-11-06 的 <span class="mono">531</span> 道首轮精做自编题排定（阶段一 182 / 阶段二 196 / 阶段三 153），用于阶段推进与打卡，不是题库上限；当前上午自编 ' +
+        (RK.bank.morning ? RK.bank.morning.length : 0) + ' 题、历年上午真题 ' +
+        ((RK.real && RK.real.questions ? RK.real.questions.filter(function (q) { return q.paperType === 'morning'; }).length : 0)) +
+        ' 题，拓展训练请用「刷题练习」与「真题题库」。</div>';
+
       html += '<div class="card mt-16"><div class="card-head"><h2>总体进度</h2>' +
         '<span class="hint">已完成 ' + p.done + ' / ' + p.total + ' 项任务</span></div>' +
         RK.ui.bar(p.rate) + '</div>';

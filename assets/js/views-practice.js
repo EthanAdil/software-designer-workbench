@@ -200,6 +200,8 @@
 
   /* 完成练习落一条会话记录；逐题 id + 对错 + 来源，题型/模块/考点在统计时按来源索引派生 */
   function recordScore(s) {
+    /* 源头隔离：回刷会话只写 rk_sd_brush_logs 与错题状态，不写练习成绩记录 */
+    if (s.mode === 'b') return;
     var items = [];
     s.list.forEach(function (q, i) {
       if (s.picked[i] === undefined || !q || !q.id) return;
@@ -372,6 +374,9 @@
   function renderSummary() {
     var s = session;
     var h = EX.summaryHead(s);
+    if (s.mode === 'b') {
+      h += '<div class="dim mt-8" style="font-size:12.5px">本次为已掌握题目回刷：逐题结果写入独立回刷流水，不进入练习成绩、模块掌握度与复习建议。可在「错题本 → 已掌握题目回刷」或「成绩分析 → 错题回刷分析」查看。</div>';
+    }
     h += EX.wrongList(s, '本次错题（已自动进入错题本）', function (q) {
       return '<div class="task"><span class="task-text">' + U.esc(q.stem.slice(0, 46)) + '… <span class="dim">（' + q.id + '）</span></span></div>';
     });

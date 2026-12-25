@@ -217,13 +217,20 @@ window.RK = window.RK || {};
     realWrong: 'real_wrong',
     realScores: 'real_scores',
     realSel: 'real_sel',
+    practiceSel: 'practice_sel',
+    afternoonAnswers: 'afternoon_answers',
     afternoonRealAnswers: 'afternoon_real_answers',
     afternoonRealScores: 'afternoon_real_scores',
+    afternoonMastered: 'afternoon_mastered_points',
+    afternoonQuizPassed: 'afternoon_quiz_passed',
+    afternoonQuizRecords: 'afternoon_quiz_records',
+    afternoonRealSelf: 'afternoon_real_self',
     favorites: 'favorites',
     stars: 'stars',
     favPractice: 'fav_practice',
     theme: 'theme',
-    brushRule: 'review_brush'
+    brushRule: 'review_brush',
+    brushLogs: 'brush_logs'
   };
   RK.KEYS = KEYS;
 
@@ -276,18 +283,20 @@ window.RK = window.RK || {};
       w.brushDueTs = 0;
       w.brushLevel = 0;
     },
-    /* 回刷作答：累计次数与最近结果；答对顺延到期，答错清排期由原状态逻辑退回未掌握 */
+    /* 回刷作答：累计次数与最近结果；答对顺延到期，答错清排期由原状态逻辑退回未掌握。
+     * 返回阶梯前后值，供独立回刷流水记录掌握度变化 */
     applyAnswer: function (w, isRight) {
-      if (!w) return;
+      if (!w) return null;
       var now = Date.now();
       var r = RK.brush.rule();
+      var levelBefore = Number(w.brushLevel) || 0;
       w.brushCount = (Number(w.brushCount) || 0) + 1;
       if (isRight) w.brushRight = (Number(w.brushRight) || 0) + 1;
       w.lastBrush = isRight ? 'right' : 'wrong';
       w.lastBrushTs = now;
-      if (!isRight) { RK.brush.onUnmaster(w); return; }
+      if (!isRight) { RK.brush.onUnmaster(w); return { levelBefore: levelBefore, levelAfter: 0 }; }
       if (r.mode === 'curve') {
-        var lv = Math.min((Number(w.brushLevel) || 0) + 1, CURVE_DAYS.length - 1);
+        var lv = Math.min(levelBefore + 1, CURVE_DAYS.length - 1);
         w.brushLevel = lv;
         w.brushDueTs = now + CURVE_DAYS[lv] * DAY_MS;
       } else if (r.mode === 'interval') {
@@ -295,6 +304,7 @@ window.RK = window.RK || {};
       } else {
         w.brushDueTs = 0;
       }
+      return { levelBefore: levelBefore, levelAfter: Number(w.brushLevel) || 0 };
     },
     /* 手动模式取全部已掌握题；自动模式取已到期题，旧记录未排期按到期处理；
      * 只取题库中仍存在的题，题库删改后遗留的孤儿记录不进入回刷队列 */
@@ -319,15 +329,20 @@ window.RK = window.RK || {};
       var now = Date.now();
       var out = {
         rule: rule, mastered: 0, due: 0, count: 0, right: 0,
-        real: { mastered: 0, due: 0 }, mock: { mastered: 0, due: 0 }
+        real: { mastered: 0, due: 0, count: 0, right: 0, rate: null },
+        mock: { mastered: 0, due: 0, count: 0, right: 0, rate: null }
       };
       [['real', RK.realRecord.validWrongAll(), true], ['mock', RK.record.validWrongAll(), false]].forEach(function (row) {
         var key = row[0];
         var isReal = row[2];
         Object.keys(row[1]).forEach(function (id) {
           var w = row[1][id];
-          out.count += Number(w.brushCount) || 0;
-          out.right += Number(w.brushRight) || 0;
+          var n = Number(w.brushCount) || 0;
+          var r = Number(w.brushRight) || 0;
+          out.count += n;
+          out.right += r;
+          out[key].count += n;
+          out[key].right += r;
           if (!RK.brush.isMastered(w, isReal)) return;
           out.mastered += 1;
           out[key].mastered += 1;
@@ -339,7 +354,94 @@ window.RK = window.RK || {};
         });
       });
       out.rate = out.count ? out.right / out.count : null;
+      ['real', 'mock'].forEach(function (k) {
+        out[k].rate = out[k].count ? out[k].right / out[k].count : null;
+      });
       return out;
+    },
+    /* 独立回刷流水：每次回刷作答一条，与 answers / real_answers / *_scores 完全隔离 */
+    logsAll: function () {
+      var list = RK.store.get(KEYS.brushLogs, []);
+      return Array.isArray(list) ? list : [];
+    },
+    addLog: function (row) {
+      var list = RK.brush.logsAll();
+      var ts = Date.now();
+      var seq = list.filter(function (r) { return r.ts === ts; }).length + 1;
+      row.id = row.id || ('BL-' + ts + '-' + seq);
+      row.ts = ts;
+      list.push(row);
+      RK.store.set(KEYS.brushLogs, list);
+      return row;
+    },
+    /* transition：答错退回未掌握=regressed；曲线模式阶梯上升=promoted；其余=kept */
+    logAnswer: function (info) {
+      var q = info.source === 'real'
+        ? (RK.real && RK.real.qIndex && RK.real.qIndex[info.id])
+        : RK.qIndex[info.id];
+      var label = info.id;
+      if (q && q.paper && q.no !== undefined) label = q.paper + ' 第 ' + q.no + ' 题';
+      else if (q && q.topic) label = info.id + ' · ' + q.topic;
+      return RK.brush.addLog({
+        source: info.source,
+        qid: info.id,
+        label: label,
+        module: (q && q.module) || '',
+        right: !!info.right,
+        levelBefore: Number(info.levelBefore) || 0,
+        levelAfter: Number(info.levelAfter) || 0,
+        masteredBefore: !!info.masteredBefore,
+        masteredAfter: !!info.masteredAfter,
+        transition: !info.right ? 'regressed' : (info.levelAfter > info.levelBefore ? 'promoted' : 'kept')
+      });
+    },
+    /* 回刷分析取数：KPI 与 stats() 同源（含历史错题字段）；
+     * 掌握度变化、趋势、模块分布与逐题明细取独立流水（自本版起记录） */
+    analysis: function () {
+      var st = RK.brush.stats();
+      var logs = RK.brush.logsAll().slice().sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+      function agg(list) {
+        var out = { total: list.length, right: 0, promoted: 0, kept: 0, regressed: 0, rate: null };
+        list.forEach(function (l) {
+          if (l.right) out.right += 1;
+          if (l.transition === 'promoted') out.promoted += 1;
+          else if (l.transition === 'regressed') out.regressed += 1;
+          else out.kept += 1;
+        });
+        out.rate = out.total ? out.right / out.total : null;
+        return out;
+      }
+      var byDay = {};
+      var byModule = {};
+      logs.forEach(function (l) {
+        var day = U.fmtDate(l.ts || Date.now());
+        var d = byDay[day] || (byDay[day] = { date: day, total: 0, right: 0, rate: null });
+        d.total += 1;
+        if (l.right) d.right += 1;
+        if (l.module) {
+          var m = byModule[l.module] || (byModule[l.module] = {
+            key: l.module, total: 0, right: 0, promoted: 0, kept: 0, regressed: 0, rate: null
+          });
+          m.total += 1;
+          if (l.right) m.right += 1;
+          if (l.transition === 'promoted') m.promoted += 1;
+          else if (l.transition === 'regressed') m.regressed += 1;
+          else m.kept += 1;
+        }
+      });
+      return {
+        stats: st,
+        logs: logs,
+        overall: agg(logs),
+        realLogs: agg(logs.filter(function (l) { return l.source === 'real'; })),
+        mockLogs: agg(logs.filter(function (l) { return l.source === 'mock'; })),
+        byDay: Object.keys(byDay).sort().map(function (k) {
+          var d = byDay[k]; d.rate = d.right / d.total; return d;
+        }),
+        byModule: Object.keys(byModule).map(function (k) {
+          var m = byModule[k]; m.rate = m.right / m.total; return m;
+        }).sort(function (a, b) { return b.total - a.total; })
+      };
     }
   };
 
@@ -353,18 +455,23 @@ window.RK = window.RK || {};
     return (RK.media && typeof text === 'object') ? RK.media.optionText(text) : text;
   };
 
-  /* 自编与真题共用作答累计；真题通过 cfg 指定 id、选项文本与复习三态的额外字段 */
+  /* 自编与真题共用作答累计；真题通过 cfg 指定 id、选项文本与复习三态的额外字段。
+   * 源头隔离：brush=true 的回刷作答只更新错题状态与 rk_sd_brush_logs 流水，
+   * 不写 answers / real_answers，也不由会话完成回调写 practice_scores / real_scores。 */
   RK.createAnswerRecorder = function (keys, cfg) {
     return function (q, isRight, choice, order, brush) {
       if (cfg.validate && !cfg.validate(q)) return;
       var id = cfg.id(q);
-      var all = RK.store.get(keys.answers, {});
-      var item = all[id] || { right: 0, wrong: 0 };
-      if (isRight) item.right += 1; else item.wrong += 1;
-      item.last = !!isRight;
-      item.ts = Date.now();
-      all[id] = item;
-      RK.store.set(keys.answers, all);
+      var source = cfg.source || 'mock';
+      if (!brush) {
+        var all = RK.store.get(keys.answers, {});
+        var item = all[id] || { right: 0, wrong: 0 };
+        if (isRight) item.right += 1; else item.wrong += 1;
+        item.last = !!isRight;
+        item.ts = Date.now();
+        all[id] = item;
+        RK.store.set(keys.answers, all);
+      }
 
       var wrong = RK.store.get(keys.wrong, {});
       if (!isRight) {
@@ -376,16 +483,28 @@ window.RK = window.RK || {};
         /* 另存所选选项文本：选项重排后旧 order 会失效，文本可让“我的答案”继续正确展示 */
         w.choiceText = cfg.choiceText(q, choice, order);
         w.ts = Date.now();
+        var before = brush ? RK.brush.isMastered(w, source === 'real') : false;
         if (cfg.onWrong) cfg.onWrong(w, brush);
         w.resolved = false;
-        if (brush) RK.brush.applyAnswer(w, false);
+        if (brush) {
+          var chg = RK.brush.applyAnswer(w, false);
+          RK.brush.logAnswer({ source: source, id: id, right: false,
+            masteredBefore: before, masteredAfter: RK.brush.isMastered(w, source === 'real'),
+            levelBefore: chg ? chg.levelBefore : 0, levelAfter: chg ? chg.levelAfter : 0 });
+        }
         wrong[id] = w;
         RK.store.set(keys.wrong, wrong);
       } else if (wrong[id]) {
         var w2 = wrong[id];
+        var before2 = brush ? RK.brush.isMastered(w2, source === 'real') : false;
         if (cfg.onRight) cfg.onRight(w2, brush);
         else w2.resolved = true;
-        if (brush) RK.brush.applyAnswer(w2, true);
+        if (brush) {
+          var chg2 = RK.brush.applyAnswer(w2, true);
+          RK.brush.logAnswer({ source: source, id: id, right: true,
+            masteredBefore: before2, masteredAfter: RK.brush.isMastered(w2, source === 'real'),
+            levelBefore: chg2 ? chg2.levelBefore : 0, levelAfter: chg2 ? chg2.levelAfter : 0 });
+        }
         RK.store.set(keys.wrong, wrong);
       }
     };
@@ -394,6 +513,7 @@ window.RK = window.RK || {};
   RK.record = {
     /* 单题作答累计：{ right, wrong, last, ts }；order 为本次展示的选项顺序 */
     answer: RK.createAnswerRecorder(KEYS, {
+      source: 'mock',
       id: function (qid) { return qid; },
       choiceText: function (qid, choice, order) { return RK.pickText(qid, choice, order); }
     }),
@@ -785,14 +905,27 @@ window.RK = window.RK || {};
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
+    /* 可复现伪随机源（mulberry32）：仅包裹 select 调用期间，不影响全局 Math.random */
+    function makeRng(seed) {
+      var a = (Number(seed) || 0) >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
     /* 难度回填：目标 3:5:2；考点内凑不齐时在同模块内调剂，保持模块与可追溯信息一致 */
-    function rebalance(list, trace, target, source, idx, seen) {
+    function rebalance(list, trace, target, source, idx, seen, accept) {
       seen = seen || {};
       var cur = { 1: 0, 2: 0, 3: 0 };
       trace.forEach(function (x) { if (cur[x.difficulty] !== undefined) cur[x.difficulty] += 1; });
       var all = source === 'real'
         ? ((RK.real && RK.real.questions) || []).filter(function (q) { return q.paperType === 'morning'; })
         : RK.bank.morning;
+      if (accept) all = all.filter(accept);
       var used = {};
       list.forEach(function (q) { used[q.id] = true; });
       [1, 2, 3].forEach(function (need) {
@@ -808,16 +941,17 @@ window.RK = window.RK || {};
             if (trace[k].difficulty === donor) { si = k; break; }
           }
           if (si < 0) break;
-          var repl = null;
+          var repls = [];
           for (var n = 0; n < all.length; n++) {
             var cand = all[n];
             if (used[cand.id] || cand.module !== trace[si].module) continue;
             if (metaFor(cand, source, idx).difficulty !== need) continue;
             /* 覆盖优先：本轮已做过的题不参与回填，宁可难度配比不达标也不重复出题 */
             if (seen[cand.id]) continue;
-            repl = cand;
-            break;
+            repls.push(cand);
           }
+          /* 候选先打乱再取，消除数据源顺序偏置；种子抽题时同样可复现 */
+          var repl = repls.length ? U.shuffle(repls)[0] : null;
           if (!repl) break;
           var old = list[si];
           delete used[old.id];
@@ -843,8 +977,19 @@ window.RK = window.RK || {};
 
     /* 按真题规则从任意题库抽题；source 决定元数据代理方向。
      * seen 可选：覆盖优先，先跨要点只抽未做过的题，全池新题不足才回退。 */
-    function select(pool, n, source, seen) {
+    function select(pool, n, source, seen, accept, seed) {
       if (!pool || !pool.length || n <= 0) return { list: [], trace: [] };
+      var hasSeed = seed !== undefined && seed !== null && seed !== '';
+      var origRandom = Math.random;
+      if (hasSeed) Math.random = makeRng(seed);
+      try {
+        return selectInner(pool, n, source, seen, accept);
+      } finally {
+        if (hasSeed) Math.random = origRandom;
+      }
+    }
+
+    function selectInner(pool, n, source, seen, accept) {
       var idx = mockIndex();
       var stats = realStats();
       var groups = {};
@@ -939,7 +1084,7 @@ window.RK = window.RK || {};
         var q2 = pick(groups[slot2.key], used, diffBag[sj], kindBag[sj], source, idx, seen, false);
         if (q2) add(slot2, q2);
       }
-      rebalance(list, trace, diffTarget(list.length), source, idx, seen);
+      rebalance(list, trace, diffTarget(list.length), source, idx, seen, accept);
       return { list: list, trace: trace };
     }
 
@@ -1156,10 +1301,19 @@ window.RK = window.RK || {};
         if (q.paperType !== 'morning') return false;
         if (opts.modules && opts.modules.length && opts.modules.indexOf(q.module) < 0) return false;
         if (opts.years && opts.years.length && opts.years.indexOf(q.year) < 0) return false;
+        if (opts.verified) {
+          var v = q.verified || ((RK.real.paperMap[q.paper] || {}).verified || '');
+          if (v !== opts.verified) return false;
+        }
         return true;
       });
-      var r = select(pool, Number(opts.total) || 0, 'real', opts.seen);
+      var accept = opts.verified ? function (q) {
+        var v = q.verified || ((RK.real.paperMap[q.paper] || {}).verified || '');
+        return v === opts.verified;
+      } : null;
+      var r = select(pool, Number(opts.total) || 0, 'real', opts.seen, accept, opts.seed);
       r.matched = pool.length;
+      r.seed = opts.seed === undefined ? null : Number(opts.seed);
       return r;
     }
 

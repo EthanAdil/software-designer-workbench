@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * 版本同步：入口 ?v= 一键升级 + 入口源码指纹 + 文档按需重建 + 一致性校验。
- * 用法：node tools/sync-version.js [--stamp=YYYYMMDDa]
+ * 用法：node tools/sync-version.js [--stamp=YYYYMMDDa] [--with-docs]
+ * --with-docs：追加重建 19 篇文档 HTML（改过 docs/*.md 时使用），实现全站一步同步
  *
  * 设计：index.html 的 core.js?v= 是入口资源唯一版本来源；文档使用独立内容戳，
  * 二者互不牵连。不新增配置文件、不依赖 mtime。
@@ -153,7 +154,12 @@ function main() {
   const r = apply(next);
   console.log('版本 ' + r.old + ' → ' + r.next + '；源码指纹 ' + r.hash.slice(0, 12) +
     '…（' + r.files + ' 个入口受管文件）');
-  console.log('文档戳由 build-docs.js 单独维护，本次不改动文档；改过 docs/*.md 时请手动运行 node tools/build-docs.js');
+  if (args.indexOf('--with-docs') >= 0) {
+    console.log('重建文档 HTML…');
+    cp.execFileSync(process.execPath, [path.join(__dirname, 'build-docs.js')], { cwd: ROOT, stdio: 'inherit' });
+  } else {
+    console.log('文档戳由 build-docs.js 单独维护，本次不改动文档；改过 docs/*.md 时加 --with-docs 或运行 node tools/build-docs.js');
+  }
   console.log('校验…');
   cp.execFileSync(process.execPath, [path.join(__dirname, 'check-version.js')], { cwd: ROOT, stdio: 'inherit' });
 }

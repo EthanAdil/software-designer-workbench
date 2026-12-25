@@ -434,6 +434,86 @@ if (sandbox.localStorage.getItem('rk_sd_favorites') !== null ||
     sandbox.localStorage.getItem('rk_sd_stars') !== null) {
   problems.push('清空全部记录未删除收藏 / 重点键');
 }
+if (sandbox.localStorage.getItem('rk_sd_brush_logs') !== null) {
+  problems.push('清空全部记录未删除回刷流水键');
+}
+
+/* 错题回刷独立维度：源头隔离 + 独立流水 + 新增页签（2026-12-24） */
+const brushRealId = osRealIds[0];
+const brushMockId = psBank[0].id;
+RK.brush.setRule('curve', 7);
+sandbox.localStorage.setItem('rk_sd_real_wrong', JSON.stringify({
+  [brushRealId]: { count: 1, resolved: true, stage: 'done', brushCount: 0, brushRight: 0, brushLevel: 0, brushDueTs: 0 }
+}));
+sandbox.localStorage.setItem('rk_sd_wrong', JSON.stringify({
+  [brushMockId]: { count: 1, resolved: true, brushCount: 0, brushRight: 0, brushLevel: 0, brushDueTs: 0 }
+}));
+const beforeBrushRealAns = sandbox.__memory['rk_sd_real_answers'] || null;
+const beforeBrushMockAns = sandbox.__memory['rk_sd_answers'] || null;
+const beforeBrushRealScores = sandbox.__memory['rk_sd_real_scores'] || null;
+const beforeBrushPsScores = sandbox.__memory['rk_sd_practice_scores'] || null;
+RK.realRecord.answer(RK.real.qIndex[brushRealId], true, 0, null, true);
+RK.record.answer(brushMockId, false, 0, null, true);
+const brushLogs = JSON.parse(sandbox.__memory['rk_sd_brush_logs'] || '[]');
+if (brushLogs.length !== 2) problems.push('回刷作答未写入两条独立流水：' + brushLogs.length);
+if (brushLogs[0] && (brushLogs[0].source !== 'real' || brushLogs[0].transition !== 'promoted' ||
+    brushLogs[0].levelBefore !== 0 || brushLogs[0].levelAfter !== 1)) {
+  problems.push('回刷流水阶梯/来源记录不符：' + JSON.stringify(brushLogs[0]));
+}
+if (brushLogs[1] && (brushLogs[1].source !== 'mock' || brushLogs[1].transition !== 'regressed' ||
+    brushLogs[1].masteredAfter !== false)) {
+  problems.push('回刷流水答错退回记录不符：' + JSON.stringify(brushLogs[1]));
+}
+if ((sandbox.__memory['rk_sd_real_answers'] || null) !== beforeBrushRealAns ||
+    (sandbox.__memory['rk_sd_answers'] || null) !== beforeBrushMockAns) {
+  problems.push('回刷作答仍污染了累计作答键');
+}
+const ba = RK.brush.analysis();
+if (ba.overall.total !== 2 || ba.overall.right !== 1 || ba.overall.promoted !== 1 ||
+    ba.overall.regressed !== 1 || ba.stats.count !== 2 || ba.stats.rate !== 0.5) {
+  problems.push('回刷分析聚合不符：' + JSON.stringify({ overall: ba.overall, count: ba.stats.count }));
+}
+/* 回刷会话完成不落真题/练习成绩，非回刷会话仍落盘 */
+const origMount = RK.exercise.mount;
+let captured = null;
+RK.exercise.mount = function (el, cfg) { captured = cfg; };
+try {
+  RK.router.routes.real.render({ b: '1' });
+  RK.router.routes.real.mount({ addEventListener() {} }, { b: '1' });
+  if (captured) captured.onFinish({ mode: 'b', list: [], picked: {}, correct: 0, wrong: 0 });
+  else problems.push('真题回刷会话未进入答题引擎');
+  captured = null;
+  RK.router.routes.practice.render({ b: '1' });
+  RK.router.routes.practice.mount({ addEventListener() {} }, { b: '1' });
+  if (captured) captured.onFinish({ mode: 'b', list: [], picked: {}, correct: 0, wrong: 0 });
+  else problems.push('自编回刷会话未进入答题引擎');
+} finally {
+  RK.exercise.mount = origMount;
+}
+if ((sandbox.__memory['rk_sd_real_scores'] || null) !== beforeBrushRealScores ||
+    (sandbox.__memory['rk_sd_practice_scores'] || null) !== beforeBrushPsScores) {
+  problems.push('回刷会话完成仍写入了真题/练习成绩记录');
+}
+/* 将第二条流水放在前一天，以覆盖按日趋势图分支 */
+brushLogs[1].ts = Date.now() - 86400000;
+sandbox.localStorage.setItem('rk_sd_brush_logs', JSON.stringify(brushLogs));
+check('stats', { tab: 'brush' }, 800);
+const brushHtml = RK.router.routes.stats.render({ tab: 'brush' });
+['错题回刷分析', '累计回刷', '回刷正确率', '已掌握 / 待回刷', '掌握度变化', '来源分池对照',
+  'id="bs-filter"', 'data-bs="source"', 'data-bs="module"', 'data-bs="range"',
+  'id="bs-line"', 'id="bs-change-bars"', 'id="bs-module-bars"', 'id="bs-level-bars"',
+  '逐题回刷明细', 'data-backup-key="brushLogs"', 'rk_sd_brush_logs', '答错退回', '巩固升阶'
+].forEach(k => {
+  if (!brushHtml.includes(k)) problems.push('错题回刷分析缺少: ' + k);
+});
+if (/undefined|NaN/.test(brushHtml)) problems.push('错题回刷分析渲染出现 undefined/NaN');
+const reviewBrushHtml = RK.router.routes.review.render({});
+if (!reviewBrushHtml.includes('href="#/stats?tab=brush"')) problems.push('错题本回刷卡缺少回刷分析入口');
+try {
+  RK.router.routes.stats.mount({ querySelector() { return null; }, querySelectorAll() { return []; }, addEventListener() {} }, { tab: 'brush' });
+} catch (e) {
+  problems.push('错题回刷分析挂载异常: ' + e.message);
+}
 
 /* 下午题：参考答案—关键词匹配。
  * 口径：关键词必须是对应参考答案（去空白后）的字面子串，否则用户写出答案仍判不中。

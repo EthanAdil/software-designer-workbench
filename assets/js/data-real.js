@@ -13,6 +13,7 @@
     byModule: {},
     byPaper: {},
     explanations: {},
+    explanationDup: [],
     /* 缺图待补题：注册时跳过，只进本台账，不进入任何可作答池；补图后去掉题级 figurePending 标记即可回归 */
     pendingFigures: []
   };
@@ -20,9 +21,12 @@
 
   /* 结构化解析：按题目 id 注册 { answer, idea, derivation, points, pitfalls, source }，
      points = 关键知识点，pitfalls = 易错点；与题目数据分离，便于集中维护；
-     缺失时由旧 explanation 兜底。 */
+     缺失时由旧 explanation 兜底；重复 id 覆盖会被记录到 explanationDup 供 check-intake 拦截。 */
   R.registerExplanations = function (map) {
-    Object.keys(map || {}).forEach(function (id) { R.explanations[id] = map[id]; });
+    Object.keys(map || {}).forEach(function (id) {
+      if (R.explanations[id]) R.explanationDup.push(id);
+      R.explanations[id] = map[id];
+    });
   };
 
   /* 选项文本：图片选项（{img,text}）只取文字部分，避免解析里出现 [object Object] */
@@ -259,6 +263,7 @@
   RK.realRecord = {
     /* choice 为本次展示选项下标，order 为乱序映射；choiceText 直接存展示文本 */
     answer: RK.createAnswerRecorder(KEYS, {
+      source: 'real',
       validate: function (q) { return !!q && !!q.id; },
       id: function (q) { return q.id; },
       choiceText: function (q, choice) {

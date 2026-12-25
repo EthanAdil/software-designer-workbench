@@ -194,4 +194,37 @@ if (!realIds.length) {
 console.log('');
 console.log('自选真题练习（上午真题）抽题覆盖：');
 notes.forEach(function (n) { console.log('  · ' + n); });
-report(problems, [], '抽题覆盖校验达标：模拟题与真题均可完整覆盖且单轮无重复');
+
+/* ---------- 抽题矩阵：不同模块组合 × 题量档 × 种子复现 × verified 过滤 ---------- */
+const allYears = RK.real.years();
+const allMods = RK.MODULES.map(function (m) { return m.key; });
+const MATRIX = [
+  { mods: ['computer-system'], total: 20 },
+  { mods: ['software-engineering', 'database', 'network'], total: 30 },
+  { mods: allMods, total: 75 }
+];
+console.log('');
+console.log('抽题矩阵（模块组合 × 题量档 × 种子复现）：');
+MATRIX.forEach(function (cfg) {
+  const a = RK.paperEngine.real({ years: allYears, modules: cfg.mods, total: cfg.total, seed: 20261225 });
+  const b = RK.paperEngine.real({ years: allYears, modules: cfg.mods, total: cfg.total, seed: 20261225 });
+  const idA = a.list.map(function (q) { return q.id; }).join(',');
+  const idB = b.list.map(function (q) { return q.id; }).join(',');
+  const dup = new Set(idA.split(',')).size !== a.list.length;
+  if (idA !== idB) problems.push('种子复现失败：' + cfg.mods.join('/') + ' ' + cfg.total);
+  if (a.list.length !== Math.min(cfg.total, RK.real.filterQuestions({ years: allYears, paperTypes: ['morning'], modules: cfg.mods }).length)) {
+    problems.push('题量不足或超额：' + cfg.mods.join('/') + ' ' + cfg.total);
+  }
+  if (dup) problems.push('单次会话内重复：' + cfg.mods.join('/') + ' ' + cfg.total);
+  console.log('  · ' + cfg.mods.join('/') + ' · ' + cfg.total + ' 档 → 实抽 ' + a.list.length +
+    ' 题 · 同种子一致 ' + (idA === idB) + ' · 单轮无重复 ' + !dup);
+});
+const vOf = function (q) { return q.verified || (RK.real.paperMap[q.paper] || {}).verified || ''; };
+for (let i = 0; i < 3; i++) {
+  const vr = RK.paperEngine.real({ years: allYears, modules: allMods, total: 20, verified: 'crosschecked', seed: 1000 + i });
+  if (!vr.list.every(function (q) { return vOf(q) === 'crosschecked'; })) {
+    problems.push('仅已核对过滤被 rebalance 突破（seed ' + (1000 + i) + '）');
+  }
+}
+console.log('  · 仅已核对（crosschecked）过滤 × 3 种子均通过');
+report(problems, [], '抽题覆盖校验达标：模拟题与真题均可完整覆盖、单轮无重复、种子可复现、筛选不被回填突破');

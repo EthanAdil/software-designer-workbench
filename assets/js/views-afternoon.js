@@ -333,51 +333,99 @@
       '<div class="af-ref">' + U.esc(analysis || '（本题暂无补充解析）') + '</div></div>';
   }
 
-  /* 结构化示例：思路 / 表述结构 / 步骤 / 得分要点，真题与自编题分块展示 */
-  function renderExampleBlock(ex, label) {
+  /* 统一模板：规范表述结构 → 规范问法 → 规范答案 → 规范解析 → 真题 / 自编示例（完整题+答案+解析） */
+  function exampleQuestion(ref) {
+    if (!ref || !ref.qid) return null;
+    if (ref.qid.indexOf('ZR-') === 0) return (RK.real && RK.real.qIndex && RK.real.qIndex[ref.qid]) || null;
+    return RK.getQuestion ? RK.getQuestion(ref.qid) : null;
+  }
+  function mediaInto(q) {
+    return (RK.media && RK.media.renderBlocks) ? RK.media.renderBlocks(q) : '';
+  }
+  function renderRealExample(q) {
+    var h = '<div class="af-ref" style="white-space:pre-wrap">' + U.esc(q.stem || '') + '</div>' + mediaInto(q);
+    var blanks = q.blanks || [];
+    if (blanks.length) {
+      h += '<div class="af-ask"><div class="af-ask-q">各问参考答案</div>';
+      blanks.forEach(function (b, i) {
+        h += '<div class="af-ref" style="margin-top:4px"><strong>' + U.esc(b.label || ('问题 ' + (i + 1))) + '</strong>：' +
+          U.esc(b.answerText || '') + '</div>';
+      });
+      h += '</div>';
+    }
+    var ex = (RK.real && RK.real.explanationFor) ? RK.real.explanationFor(q) : null;
+    if (ex && (ex.idea || ex.derivation)) {
+      h += '<div class="af-ask"><div class="af-ask-q">详细解析</div><div class="af-ref">';
+      if (ex.idea) h += '<div style="margin-top:3px"><strong>解题思路</strong>：' + U.esc(ex.idea) + '</div>';
+      if (ex.derivation) h += '<div style="margin-top:3px"><strong>推导过程</strong>：' + U.esc(ex.derivation) + '</div>';
+      if (ex.points) h += '<div style="margin-top:3px"><strong>关键知识点</strong>：' + U.esc(ex.points) + '</div>';
+      if (ex.pitfalls) h += '<div style="margin-top:3px"><strong>易错点</strong>：' + U.esc(ex.pitfalls) + '</div>';
+      h += '</div></div>';
+    }
+    return h;
+  }
+  function renderSelfExample(q) {
+    var h = '<div class="af-ref" style="white-space:pre-wrap">' + U.esc(q.background || '') + '</div>' + mediaInto(q);
+    var qs = q.questions || [];
+    if (qs.length) {
+      h += '<div class="af-ask"><div class="af-ask-q">问题与参考答案 · 逐问解析</div>';
+      qs.forEach(function (item, i) {
+        h += '<div class="af-ref" style="margin-top:7px">' +
+          '<div><strong>问题 ' + (i + 1) + '</strong>：' + U.esc(item.q || '') + '</div>' +
+          '<div><strong>参考答案</strong>：' + U.esc(item.answer || '') + '</div>' +
+          (item.analysis ? '<div><strong>解析</strong>：' + U.esc(item.analysis) + '</div>' : '') +
+          '</div>';
+      });
+      h += '</div>';
+    }
+    if ((q.tips || []).length) {
+      h += '<div class="af-ask"><div class="af-ask-q">作答提示</div><ul class="af-checklist">' +
+        q.tips.map(function (t) { return '<li>' + U.esc(t) + '</li>'; }).join('') + '</ul></div>';
+    }
+    return h;
+  }
+  function renderExampleBlock(ex) {
     if (!ex) return '';
-    var h = '<div class="af-example"><div class="af-example-title">' + U.esc(label) + '</div>';
-    if (ex.stem) {
-      h += '<p class="dim" style="font-size:12.8px;line-height:1.75;margin:0 0 6px">' + U.esc(ex.stem) + '</p>';
-    }
-    if (ex.thinking) {
-      h += '<div class="af-ask"><div class="af-ask-q">解题思路</div><div class="af-ref">' + U.esc(ex.thinking) + '</div></div>';
-    }
+    var h = '<div class="af-example">';
     if (ex.structure) {
       h += '<div class="af-ask"><div class="af-ask-q">规范表述结构</div><div class="af-ref">' + U.esc(ex.structure) + '</div></div>';
     }
-    if ((ex.steps || []).length) {
-      h += '<div class="af-ask"><div class="af-ask-q">解题步骤</div><div class="path-list">' +
-        ex.steps.map(function (s, i) {
-          return '<div class="path-step"><span class="step-no">' + (i + 1) + '</span>' +
-            '<span style="font-size:12.8px;line-height:1.75">' + U.esc(s) + '</span></div>';
-        }).join('') + '</div></div>';
+    h += '<div class="af-ask"><div class="af-ask-q">规范问法</div><div class="af-ref">' + U.esc(ex.q) + '</div></div>';
+    h += '<div class="af-ask"><div class="af-ask-q">规范答案</div><div class="af-ref">' +
+      '<span class="af-takeaway" style="display:inline-block;margin-top:0">' + U.esc(ex.key) + '</span></div></div>';
+    if (ex.note) {
+      h += '<div class="af-ask"><div class="af-ask-q">规范答案解析</div><div class="af-ref">' + U.esc(ex.note) + '</div></div>';
     }
-    if ((ex.scoring || []).length) {
-      h += '<div class="af-ask"><div class="af-ask-q">常见得分要点</div><ul class="af-checklist">' +
-        ex.scoring.map(function (s) { return '<li>' + U.esc(s) + '</li>'; }).join('') + '</ul></div>';
-    }
+    [['真题对照', ex.real, renderRealExample], ['自编对照', ex.self, renderSelfExample]].forEach(function (row) {
+      var ref = row[1];
+      if (!ref || !ref.label) return;
+      var q = exampleQuestion(ref);
+      h += '<details class="af-rec" style="margin-top:10px"><summary>' +
+        '<span class="af-chevron"></span><span class="af-rec-title">' + row[0] + ' · ' + U.esc(ref.label) + '</span></summary>' +
+        '<div class="af-rec-detail">';
+      if (q) h += row[2](q);
+      else h += '<div class="dim" style="font-size:12.5px">题库中未找到该题</div>';
+      if (ref.qid && ref.qid.indexOf('AF-') === 0) {
+        h += '<div style="margin-top:6px"><a class="badge badge-plain" href="#/afternoon?tab=practice&qid=' +
+          encodeURIComponent(ref.qid) + '&start=1">直达作答 →</a></div>';
+      }
+      h += '</div></details>';
+    });
     return h + '</div>';
   }
   function renderExamAlign(p) {
     var a = p.examAlign;
     if (!a) return '';
-    var h = '<div class="af-detail-block"><div class="af-detail-label">考情对齐 · 真题 / 模拟题</div>' +
-      '<div class="row-wrap" style="gap:6px">' +
+    var h = '<div class="row-wrap" style="gap:6px">' +
       '<span class="badge badge-plain">真题 ' + (a.realCount || 0) + ' 题</span>' +
       '<span class="badge badge-plain">模拟题 ' + ((a.mockIds || []).length) + ' 道</span>' +
       (a.realTypes || []).map(function (t) { return '<span class="badge badge-plain">' + U.esc(t) + '</span>'; }).join('') +
-      (a.ability || []).map(function (t) { return '<span class="badge badge-plain">' + U.esc(t) + '</span>'; }).join('') +
       '</div>';
     if ((a.commonAsks || []).length) {
       h += '<div class="dim" style="font-size:12.5px;line-height:1.75;margin-top:6px">真题常问：' +
         a.commonAsks.map(U.esc).join('；') + '</div>';
     }
-    if ((a.mockIds || []).length) {
-      h += '<div class="dim" style="font-size:12px;line-height:1.7;margin-top:4px">关联练习：' +
-        a.mockIds.join('、') + '</div>';
-    }
-    return h + '</div>';
+    return h;
   }
 
   function practicePassedOf(p) {
@@ -962,6 +1010,46 @@
       '<span class="af-fold-hint">' + (open ? '收起' : '展开') + '</span></button>' +
       '<div class="af-fold-body"><div class="af-fold-inner">' + inner + '</div></div></div>';
   }
+  /* 知识点讲解：两句速览（核心/判据） + 结构化详细讲解五段（核心概念/关键要点/常见考法/典型例题/标准作答思路） */
+  function renderLecture(p) {
+    var h = '';
+    if ((p.knowledge || []).length) {
+      h += '<ul class="af-checklist">' + (p.knowledge || []).map(function (k) {
+        var m = /^(核心|判据|易错)：/.exec(k);
+        return '<li>' + (m ? '<strong>' + U.esc(m[1]) + '：</strong>' + U.esc(k.slice(m[0].length)) : U.esc(k)) + '</li>';
+      }).join('') + '</ul>';
+    }
+    var L = p.lecture;
+    if (!L) return h;
+    if (L.concept) {
+      h += '<div class="af-ask"><div class="af-ask-q">核心概念</div>' +
+        '<div class="af-ref">' + U.esc(L.concept) + '</div></div>';
+    }
+    if ((L.keyPoints || []).length) {
+      h += '<div class="af-ask"><div class="af-ask-q">关键要点</div><ul class="af-checklist">' +
+        L.keyPoints.map(function (x) { return '<li>' + U.esc(x) + '</li>'; }).join('') + '</ul></div>';
+    }
+    if ((L.examWays || []).length) {
+      h += '<div class="af-ask"><div class="af-ask-q">常见考法</div><ul class="af-checklist">' +
+        L.examWays.map(function (x) { return '<li>' + U.esc(x) + '</li>'; }).join('') + '</ul></div>';
+    }
+    if (L.example && (L.example.q || L.example.ask)) {
+      h += '<div class="af-ask"><div class="af-ask-q">典型例题</div><div class="af-ref">' +
+        (L.example.q ? '<div>' + U.esc(L.example.q) + '</div>' : '') +
+        (L.example.ask ? '<div style="margin-top:3px"><strong>问题</strong>：' + U.esc(L.example.ask) + '</div>' : '') +
+        (L.example.answer ? '<div style="margin-top:3px"><strong>参考答案</strong>：' + U.esc(L.example.answer) + '</div>' : '') +
+        '</div></div>';
+    }
+    if ((L.approach || []).length) {
+      h += '<div class="af-ask"><div class="af-ask-q">标准作答思路</div><div class="path-list">' +
+        L.approach.map(function (s, i) {
+          return '<div class="path-step"><span class="step-no">' + (i + 1) + '</span>' +
+            '<span style="font-size:12.8px;line-height:1.75">' + U.esc(s) + '</span></div>';
+        }).join('') + '</div></div>';
+    }
+    return h;
+  }
+
   function renderStudyPoint(p, openId) {
     var done = isMastered(p.id);
     var open = isPointOpen(p.id) || openId === p.id;
@@ -978,24 +1066,21 @@
     h += '<div class="row-wrap">' + (p.chapters || []).map(function (c) {
       return '<span class="badge badge-plain">' + U.esc(c) + '</span>';
     }).join('') + '</div>';
-    h += renderStudySection(p.id, 'knowledge', '知识点讲解（大纲口径）',
-      '<ul class="af-checklist">' + (p.knowledge || []).map(function (k) {
-        return '<li>' + U.esc(k) + '</li>';
-      }).join('') + '</ul>');
-    h += renderStudySection(p.id, 'method', '作答方法与得分技巧',
+    h += renderStudySection(p.id, 'knowledge', '知识点讲解', renderLecture(p));
+    h += renderStudySection(p.id, 'method', '作答步骤',
       '<div class="path-list">' + (p.method || []).map(function (m, i) {
         return '<div class="path-step"><span class="step-no">' + (i + 1) + '</span>' +
           '<span style="font-size:12.8px;line-height:1.75">' + U.esc(m) + '</span></div>';
-      }).join('') + '</div>' +
-      '<div class="row-wrap mt-8">' + (p.tips || []).map(function (tip) {
-        return '<span class="badge badge-plain">' + U.esc(tip) + '</span>';
       }).join('') + '</div>');
-    h += renderStudySection(p.id, 'align', '考情对齐 · 真题 / 模拟题', renderExamAlign(p));
+    if ((p.tips || []).length) {
+      h += renderStudySection(p.id, 'tips', '易错提醒 · 必写术语',
+        '<ul class="af-checklist">' + p.tips.map(function (tip) {
+          return '<li>' + U.esc(tip) + '</li>';
+        }).join('') + '</ul>');
+    }
+    h += renderStudySection(p.id, 'align', '考情对齐', renderExamAlign(p));
     if (p.example) {
-      var exHtml = renderExampleBlock(p.example, '通用示例 · ' + p.example.q);
-      if (p.example.real) exHtml += renderExampleBlock(p.example.real, p.example.real.label);
-      if (p.example.self) exHtml += renderExampleBlock(p.example.self, p.example.self.label);
-      h += renderStudySection(p.id, 'example', '标准作答示例（真题 + 自编）', exHtml);
+      h += renderStudySection(p.id, 'example', '模板与示例', renderExampleBlock(p.example));
     }
     if (p.quiz) {
       var qp = isQuizPassed(p.id);
@@ -1042,8 +1127,8 @@
         '<div class="dim" style="font-size:12.8px;line-height:1.75;margin-top:2px">' + U.esc(ph.desc) + '</div></div></div>';
     });
     h += '</div></div>';
-    h += '<div class="dim mt-8" style="font-size:12px;line-height:1.7">本页按考点学知识点讲解、作答方法与答题技巧；' +
-      '整题特征、示例分析与交卷检查清单见 <a href="#/afternoon?tab=docs">题型讲解</a>。</div>';
+    h += '<div class="dim mt-8" style="font-size:12px;line-height:1.7">本页按考点学核心概念、作答步骤、易错提醒与规范模板；' +
+      '整题特征与交卷检查清单见 <a href="#/afternoon?tab=docs">题型讲解</a>。</div>';
 
     /* 快捷操作条：题型直达 + 全部展开/收起 + 只看未掌握 */
     var onlyUn = !!foldAll().onlyUnmastered;
@@ -1170,7 +1255,9 @@
     h += '<div class="divider"></div>';
     h += '<div class="row-wrap">';
     if (pool.length) {
-      h += '<a class="btn" href="' + practiceHomeLink(key, diff) + '&start=1">开始练习（' + Math.min(pool.length, key === 'all' ? 5 : 6) + ' 道）</a>';
+      h += '<a class="btn" href="' + practiceHomeLink(key, diff) + '&start=1"' +
+        (key === 'all' ? ' title="五类题型各抽 1 道，某类无题时从其他题型补足到 5 道"' : '') +
+        '>开始练习（' + Math.min(pool.length, key === 'all' ? 5 : 6) + ' 道）</a>';
     } else {
       h += '<span class="dim" style="font-size:12.5px">当前筛选下没有题目，换一个题型或难度。</span>';
     }
@@ -1278,9 +1365,27 @@
       list = unresolvedWrong();
     } else {
       var key = params.k || 'all';
-      list = filteredPool(key, params.d || 'all');
+      var diff = params.d || 'all';
+      list = filteredPool(key, diff);
       var cap = key === 'all' ? 5 : 6;
-      list = U.shuffle(list).slice(0, cap);
+      if (key === 'all') {
+        /* 全部题型：五类各抽 1 道，某类在当前难度下无题时从其余题补足到 5 道 */
+        var chosen = [];
+        var used = {};
+        caseTypes().forEach(function (t) {
+          var bag = U.shuffle(filteredPool(t.key, diff));
+          if (bag.length) { chosen.push(bag[0]); used[bag[0].id] = true; }
+        });
+        if (chosen.length < cap) {
+          var rest = U.shuffle(list.filter(function (q) { return !used[q.id]; }));
+          for (var i = 0; i < rest.length && chosen.length < cap; i++) {
+            chosen.push(rest[i]); used[rest[i].id] = true;
+          }
+        }
+        list = U.shuffle(chosen);
+      } else {
+        list = U.shuffle(list).slice(0, cap);
+      }
     }
     return { sig: sessionSig(params), list: list, idx: 0, states: {}, done: false };
   }
@@ -2071,8 +2176,12 @@
         setFold('group', jg, true);
         RK.router.render();
         setTimeout(function () {
-          var gEl = el.querySelector('[data-af-group="' + jg + '"]');
-          if (gEl) { try { gEl.scrollIntoView({ block: 'start' }); } catch (err) {} }
+          var gEl = document.querySelector('[data-af-group="' + jg + '"]');
+          if (!gEl) return;
+          /* router.render 会替换 #view 并滚回顶部：定位新节点，并让出顶部 sticky 快捷条 */
+          var y = gEl.getBoundingClientRect().top +
+            (window.pageYOffset || document.documentElement.scrollTop || 0) - 56;
+          try { window.scrollTo(0, Math.max(0, y)); } catch (err) { gEl.scrollIntoView({ block: 'start' }); }
         }, 0);
         return;
       }

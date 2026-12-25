@@ -102,9 +102,10 @@
   function savedSelection() {
     var years = dataYears();
     var modules = loadedModules().map(function (m) { return m.key; });
-    var sel = { years: years, types: ['morning'], modules: modules, n: 0 };
+    var sel = { years: years, types: ['morning'], modules: modules, n: 0, verifiedOnly: false };
     var saved = RK.store.get(SEL_KEY, null);
     if (saved) {
+      sel.verifiedOnly = !!saved.v;
       if (Object.prototype.toString.call(saved.y) === '[object Array]') {
         sel.years = saved.y.map(Number).filter(function (y) { return dataYears().indexOf(y) >= 0; });
       }
@@ -121,7 +122,15 @@
   }
 
   function saveSelection(sel) {
-    RK.store.set(SEL_KEY, { y: sel.years || [], t: sel.types || ['morning'], m: sel.modules || [], n: Number(sel.n) || 0 });
+    RK.store.set(SEL_KEY, { y: sel.years || [], t: sel.types || ['morning'], m: sel.modules || [], n: Number(sel.n) || 0, v: sel.verifiedOnly ? 1 : 0 });
+  }
+
+  function verifiedOf(q) {
+    return q.verified || (RK.real.paperMap[q.paper] || {}).verified || '';
+  }
+
+  function filterVerified(list, only) {
+    return only ? list.filter(function (q) { return verifiedOf(q) === 'crosschecked'; }) : list;
   }
 
   function checkedSelection(el) {
@@ -137,19 +146,21 @@
     }
     var seg = el.querySelector('#real-scale .seg-btn.is-on');
     var typeEl = el.querySelector('#real-type .seg-btn.is-on');
+    var vEl = el.querySelector('#real-verified input[data-verified]');
     var types = typeEl ? [typeEl.getAttribute('data-type')] : ['morning'];
-    return { years: years, types: types, modules: modules, n: seg ? Number(seg.getAttribute('data-scale')) : 0 };
+    return { years: years, types: types, modules: modules,
+      n: seg ? Number(seg.getAttribute('data-scale')) : 0, verifiedOnly: !!(vEl && vEl.checked) };
   }
 
   function customPool(params) {
     var years = splitParam(params.y).map(Number);
     var types = splitParam(params.t);
     var modules = splitParam(params.m);
-    return RK.real.filterQuestions({
+    return filterVerified(RK.real.filterQuestions({
       years: years,
       paperTypes: types.length ? types : ['morning'],
       modules: modules
-    });
+    }), params.v === '1');
   }
 
   function isAfternoon(types) {
@@ -157,8 +168,8 @@
   }
 
   /* 下午题型由大纲固定，模块筛选不参与；范围只由年份决定 */
-  function afternoonPlanByYears(years) {
-    var pool = RK.real.filterQuestions({ years: years, paperTypes: ['afternoon'] });
+  function afternoonPlanByYears(years, verifiedOnly) {
+    var pool = filterVerified(RK.real.filterQuestions({ years: years, paperTypes: ['afternoon'] }), verifiedOnly);
     var slots = AF_SLOTS.map(function (slot) {
       return {
         slot: slot,
@@ -184,7 +195,7 @@
   }
 
   function buildAfternoonCustom(params) {
-    var plan = afternoonPlanByYears(splitParam(params.y).map(Number));
+    var plan = afternoonPlanByYears(splitParam(params.y).map(Number), params.v === '1');
     if (!plan.ok) return { list: [], trace: [], traceKind: 'afternoon', error: afternoonHint(plan) };
     var used = {};
     var list = [];
@@ -212,10 +223,20 @@
 
   function coverWrite(v) { RK.store.set(COVER_KEY, v); }
 
-  function coverSeen(keys) {
+  function coverSeen(keys, years) {
     var data = coverRead();
     var out = {};
-    keys.forEach(function (k) { (data[k] || []).forEach(function (id) { out[id] = true; }); });
+    var poolIds = null;
+    if (years && years.length) {
+      poolIds = {};
+      RK.real.filterQuestions({ years: years, paperTypes: ['morning'], modules: keys })
+        .forEach(function (q) { poolIds[q.id] = true; });
+    }
+    keys.forEach(function (k) {
+      (data[k] || []).forEach(function (id) {
+        if (!poolIds || poolIds[id]) out[id] = true;
+      });
+    });
     return out;
   }
 
@@ -235,11 +256,11 @@
     coverWrite(data);
   }
 
-  function coverDoneInPool(keys, years) {
-    var seen = coverSeen(keys);
+  function coverDoneInPool(keys, years, verifiedOnly) {
+    var seen = coverSeen(keys, years);
     var done = 0;
     var total = 0;
-    RK.real.filterQuestions({ years: years, paperTypes: ['morning'], modules: keys }).forEach(function (q) {
+    filterVerified(RK.real.filterQuestions({ years: years, paperTypes: ['morning'], modules: keys }), verifiedOnly).forEach(function (q) {
       total++;
       if (seen[q.id]) done++;
     });
@@ -259,11 +280,19 @@
     if (isAfternoon(types)) return buildAfternoonCustom(params);
     if (types.length === 1 && types[0] === 'morning') {
       var mods = splitParam(params.m);
+      var years = splitParam(params.y).map(Number);
+      var seed = params.seed ? Number(params.seed) : Math.floor(Math.random() * 1e9);
+      /* 档位 0 = 全部匹配题；按与预览一致的口径补出实际题量，避免 n=0 时抽成空卷 */
+      var matched = n > 0 ? n : RK.real.filterQuestions({
+        years: years, paperTypes: ['morning'], modules: mods
+      }).length;
       var built = RK.paperEngine.real({
-        years: splitParam(params.y).map(Number),
+        years: years,
         modules: mods,
-        total: n,
-        seen: coverSeen(mods)
+        total: matched,
+        verified: params.v === '1' ? 'crosschecked' : '',
+        seen: coverSeen(mods, years),
+        seed: seed
       });
       coverMark(mods, built.list);
       return built;
@@ -335,7 +364,7 @@
 
   function signature(params) {
     return [params.q || '', params.p || '', params.m || '', params.w || '', params.b || '',
-      params.s || '', params.y || '', params.t || '', params.n || ''].join('|');
+      params.s || '', params.y || '', params.t || '', params.n || '', params.v || '', params.seed || ''].join('|');
   }
 
   /* 成绩记录的来源快照：整卷记套卷 key，其余记自选条件（单题/错题重做条件为空） */
@@ -349,7 +378,9 @@
         years: splitParam(params.y).map(Number),
         paperTypes: splitParam(params.t),
         modules: aft ? [] : splitParam(params.m),
-        n: aft ? 5 : (Number(params.n) || 0)
+        n: aft ? 5 : (Number(params.n) || 0),
+        verifiedOnly: params.v === '1',
+        seed: params.seed ? Number(params.seed) : null
       }
     };
   }
@@ -366,6 +397,10 @@
     session.scoreMeta = scoreMetaOf(params);
     session.trace = built.trace || [];
     session.traceKind = built.traceKind || '';
+    session.seed = built.seed || (params.seed ? Number(params.seed) : null);
+    session.replayUrl = params.s ? '#/real?s=1&y=' + (params.y || '') + '&t=' + (params.t || 'morning') +
+      '&m=' + (params.m || '') + '&n=' + (params.n || '') + '&v=' + (params.v === '1' ? 1 : 0) +
+      '&seed=' + (session.seed || '') : '';
     session.afternoonHint = built.error || '';
     /* 下午案例题的考试式作答：逐问文本 + 是否已提交；不写 picked，不参与自动判分 */
     session.caseAnswers = {};
@@ -511,6 +546,9 @@
   function renderSummary() {
     var s = session;
     var h = EX.summaryHead(s);
+    if (s.mode === 'b') {
+      h += '<div class="dim mt-8" style="font-size:12.5px">本次为已掌握真题回刷：逐题结果写入独立回刷流水，不进入真题成绩、真题掌握度与复习建议。可在「错题本 → 已掌握题目回刷」或「成绩分析 → 错题回刷分析」查看。</div>';
+    }
 
     /* 按模块拆本次正确率，便于查漏补缺 */
     var byMod = {};
@@ -552,6 +590,11 @@
         h += '本次抽题结构：考点 ' + Object.keys(topics).length + ' 个 · 难度 易 ' + diff[1] + ' / 中 ' + diff[2] + ' / 难 ' + diff[3] +
           '（目标 3:5:2）· 题型按上午真题分布。真题未带难度字段，' + proxyCount +
           ' 题按同考点自编题代理映射。';
+      }
+      if (s.seed !== null && s.seed !== undefined) {
+        h += '<br>随机种子 <span class="mono">' + s.seed + '</span>' +
+          (s.replayUrl ? ' · <a href="' + U.esc(s.replayUrl) + '">按同种子复现本卷</a>' : '') +
+          '（覆盖进度继续推进，故复现仅在同轮覆盖状态不变时保证同题）。';
       }
       h += '</div>';
     }
@@ -635,6 +678,12 @@
         '<span>' + U.esc(m.short) + '</span><span class="mod-pick-meta">' + n + ' 题</span></label>';
     });
     h += '</div></div>';
+
+    h += '<div class="real-filter-row" id="real-verified" style="display:' + (sel.types.indexOf('afternoon') >= 0 ? 'none' : '') + '">' +
+      '<span class="real-filter-label">来源</span><label class="mod-pick-item' + (sel.verifiedOnly ? ' is-on' : '') + '" style="display:inline-flex;align-items:center;gap:6px">' +
+      '<input type="checkbox" data-verified="1"' + (sel.verifiedOnly ? ' checked' : '') + '>' +
+      '<span>仅已核对（crosschecked）</span></label>' +
+      '<span class="dim" style="font-size:12px">默认包含单源 / 回忆版「待核对」题；钩选后只练双源已核对题</span></div>';
 
     h += '<div class="row mt-8" style="gap:8px;flex-wrap:wrap">' +
       '<button type="button" class="btn btn-sm btn-ghost" data-act="year-all">全选年份</button>' +
@@ -902,7 +951,7 @@
       if (!sel.years.length || !sel.modules.length || isAfternoon(sel.types)) {
         coverBox.innerHTML = '';
       } else {
-        var cov = coverDoneInPool(sel.modules, sel.years);
+        var cov = coverDoneInPool(sel.modules, sel.years, sel.verifiedOnly);
         coverBox.innerHTML = '当前轮已覆盖 <strong>' + cov.done + '</strong> / ' + cov.total + ' 题' +
           ' <button type="button" class="btn btn-sm btn-ghost" data-act="real-cover-reset">重置覆盖进度</button>';
       }
@@ -911,15 +960,17 @@
     var modRow = el.querySelector('#real-mod-row');
     var modBulk = el.querySelector('#real-mod-bulk');
     var scaleWrap = el.querySelector('#real-scale-wrap');
+    var verifiedRow = el.querySelector('#real-verified');
     if (modRow) modRow.style.display = aft ? 'none' : '';
     if (modBulk) modBulk.style.display = aft ? 'none' : '';
     if (scaleWrap) scaleWrap.style.display = aft ? 'none' : '';
+    if (verifiedRow) verifiedRow.style.display = aft ? 'none' : '';
     if (!sel.years.length) {
       box.innerHTML = '请至少选择 1 个年份。';
       return;
     }
     if (aft) {
-      var plan = afternoonPlanByYears(sel.years);
+      var plan = afternoonPlanByYears(sel.years, sel.verifiedOnly);
       var head = '下午题按考试规则固定抽 5 题：' + U.esc(afternoonSummary(plan)) +
         '（可用题数 / 应抽题数），仅按年份限定范围。';
       if (!plan.ok) {
@@ -934,9 +985,9 @@
       box.innerHTML = '请至少选择 1 个模块。';
       return;
     }
-    var pool = RK.real.filterQuestions({ years: sel.years, paperTypes: sel.types, modules: sel.modules });
+    var pool = filterVerified(RK.real.filterQuestions({ years: sel.years, paperTypes: sel.types, modules: sel.modules }), sel.verifiedOnly);
     if (!pool.length) {
-      box.innerHTML = '当前组合没有匹配题目，请放宽年份或模块。';
+      box.innerHTML = sel.verifiedOnly ? '当前筛选范围内没有「已核对」真题，请放宽年份/模块或取消仅已核对。' : '当前组合没有匹配题目，请放宽年份或模块。';
       return;
     }
     var mods = {};
@@ -948,7 +999,8 @@
     var head = '匹配 <strong>' + pool.length + '</strong> 题，本次抽 <strong>' + take + '</strong> 题：' +
       U.esc(parts.join(' · '));
     if (sel.types.length === 1 && sel.types[0] === 'morning') {
-      var mp = RK.paperEngine.real({ years: sel.years, modules: sel.modules, total: take });
+      var mp = RK.paperEngine.real({ years: sel.years, modules: sel.modules, total: take,
+        verified: sel.verifiedOnly ? 'crosschecked' : '', seen: coverSeen(sel.modules, sel.years) });
       var diff = { 1: 0, 2: 0, 3: 0 };
       var topics = {};
       mp.trace.forEach(function (t) {
@@ -980,7 +1032,7 @@
     });
 
     el.addEventListener('change', function (e) {
-      var input = e.target.closest ? e.target.closest('.real-year input[data-year],.real-mod input[data-mod]') : null;
+      var input = e.target.closest ? e.target.closest('.real-year input[data-year],.real-mod input[data-mod],#real-verified input[data-verified]') : null;
       if (!input) return;
       if (input.parentNode && input.parentNode.classList) {
         input.parentNode.classList.toggle('is-on', input.checked);
@@ -1054,7 +1106,8 @@
       if (!pool.length) { RK.toast('当前组合没有匹配题目'); return; }
       saveSelection(sel);
       RK.router.go('/real?s=1&y=' + sel.years.join(',') + '&t=' + sel.types.join(',') +
-        '&m=' + (aft ? '' : sel.modules.join(',')) + '&n=' + (aft ? 0 : sel.n));
+        '&m=' + (aft ? '' : sel.modules.join(',')) + '&n=' + (aft ? 0 : sel.n) +
+        '&v=' + (sel.verifiedOnly ? 1 : 0) + '&seed=' + Math.floor(Math.random() * 1e9));
     });
   }
 
@@ -1129,6 +1182,8 @@
           RK.realRecord.answer(q, ok, i, order, !!(session && session.mode === 'b'));
         },
         onFinish: function (s) {
+          /* 源头隔离：回刷会话只写 rk_sd_brush_logs 与真题错题状态，不写真题成绩记录 */
+          if (s.mode === 'b') return;
           var hasCase = s.list.some(function (q) { return q.paperType === 'afternoon' && q.kind === 'case'; });
           if (hasCase) return;
           RK.realRecord.finishScore(s.scoreMeta, s);
