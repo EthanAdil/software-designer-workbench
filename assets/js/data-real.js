@@ -80,9 +80,11 @@
 
   /**
    * 注册真题。字段：
-   * id / paper / no / module / topic / stem / options / answer / explanation / group / blank
+   * id / paper / no / module / topic / stem / options / answer / explanation / group / blank / difficulty
    * 可选：year / paperType / kind / source / sourceUrl / answerSource / answerSourceUrl
    *       explanationSource / explanationUrl / verified / figurePending
+   * difficulty：1 易 / 2 中 / 3 难，按题面实际认知负荷逐题标注（tools/annotate-difficulty.js），
+   *             3:5:2 仅作分布软目标，不按配额机械调档
    * group > 1 表示同一题干的多空题，blank 为第几空（1 起）。
    * 未显式给出的来源/年份/卷型/核对状态从套卷 meta 继承，保持旧数据字段兼容。
    * figurePending=true 表示题干依赖原图但原图未公开、无法唯一作答：注册时只进 R.pendingFigures，

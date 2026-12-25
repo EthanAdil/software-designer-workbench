@@ -39,6 +39,7 @@ function runGates(RK) {
     if (!paper) { errors.push(tag + ' 未注册套卷 ' + q.paper); return; }
     if (q.year !== paper.year) errors.push(tag + ' year 与套卷不一致');
     if (q.paperType !== paper.paperType) errors.push(tag + ' paperType 与套卷不一致');
+    if ([1, 2, 3].indexOf(q.difficulty) < 0) errors.push(tag + ' 缺少合法 difficulty（1/2/3）');
     const m = /^ZR-(.+?)(?:-(?:RK|S))?-(\d+[A-Z]?)$/.exec(String(q.id || ''));
     if (!m) { errors.push(tag + ' id 格式无法解析'); return; }
     const code = m[1];

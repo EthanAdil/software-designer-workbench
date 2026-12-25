@@ -16,6 +16,7 @@
   RK.real.register([
     {
       "id": "ZR-2018-05-AF-01", "paper": "2018-05-af", "no": 1,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "数据流图", "kind": "case",
       "figures": [
         { "src": "assets/img/real/2018-05-af/q1-fig1-1.webp", "alt": "图 1-1 医疗管理系统上下文数据流图，含 E1~E3", "caption": "图 1-1 上下文数据流图" },
@@ -34,6 +35,7 @@
     },
     {
       "id": "ZR-2018-05-AF-02", "paper": "2018-05-af", "no": 2,
+      "difficulty": 3,
       "module": "database", "topic": "数据库设计", "kind": "case",
       "figures": [
         { "src": "assets/img/real/2018-05-af/q2-fig2-1.webp", "alt": "图 2-1 海外代购系统实体联系图，含代购员、订单、顾客、配送员、托运公司", "caption": "图 2-1 实体联系图" }
@@ -50,6 +52,7 @@
     },
     {
       "id": "ZR-2018-05-AF-03", "paper": "2018-05-af", "no": 3,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "UML 建模 · ETC", "kind": "case",
       "figures": [
         { "src": "assets/img/real/2018-05-af/q3-fig3-1.webp", "alt": "图 3-1 ETC 系统用例图，含 A1~A4 与 U1~U5", "caption": "图 3-1 用例图" },
@@ -67,6 +70,7 @@
     },
     {
       "id": "ZR-2018-05-AF-04", "paper": "2018-05-af", "no": 4,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "动态规划 · 钢条切割", "kind": "case",
       "stem": "试题四：钢条切割收益最大化，给出递归式 rn=max(pi+rn-i)。问题1 填 C 代码（1）~（4）；问题2 设计策略（5）及自顶向下（6）、自底向上（7）时间复杂度。",
       "blanks": [
@@ -80,6 +84,7 @@
 
     {
       "id": "ZR-2018-05-AF-05", "paper": "2018-05-af", "no": 5,
+      "difficulty": 3,
       "module": "programming-language", "topic": "生成器模式 · Java", "kind": "case",
       "figures": [
         { "src": "assets/img/real/2018-05-af/q6-fig6-1.webp", "alt": "原卷图 6-1 生成器模式类图（Java），含 Director、Builder、ConcreteBuilder、Product", "caption": "原卷图 6-1 生成器模式类图" }

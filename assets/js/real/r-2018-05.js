@@ -34,6 +34,7 @@
   RK.real.register([
     {
       "id": "ZR-2018-05-001", "paper": "2018-05", "no": 1,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "图的存储与遍历",
       "stem": "对有 n 个结点、e 条边且采用数组表示法(即邻接矩阵存储)的无向图进行深度优先遍历,时间复杂度为（）。",
       "options": ["O(n2)", "O(e2)", "O(n+e)", "O(n*e)"],
@@ -42,6 +43,7 @@
     },
     {
       "id": "ZR-2018-05-002", "paper": "2018-05", "no": 2,
+      "difficulty": 1,
       "module": "computer-system", "topic": "浮点数·对阶",
       "stem": "浮点数的表示分为阶和尾数两部分。两个浮点数相加时，需要先对阶，即（）（n 为阶差的绝对值）。",
       "options": ["将大阶向小阶对齐，同时将尾数左移 n 位", "将大阶向小阶对齐，同时将尾数右移 n 位", "将小阶向大阶对齐，同时将尾数左移 n 位", "将小阶向大阶对齐，同时将尾数右移 n 位"],
@@ -50,6 +52,7 @@
     },
     {
       "id": "ZR-2018-05-003", "paper": "2018-05", "no": 3,
+      "difficulty": 3,
       "module": "computer-system", "topic": "中断",
       "stem": "计算机运行过程中，遇到突发事件，要求 CPU 暂时停止正在运行的程序，转去为突发事件服务，服务完毕，再自动返回原程序继续执行，这个过程称为（），其处理过程中保存现场的目的是（）。",
       "options": ["阻塞", "中断", "动态绑定", "静态绑定"],
@@ -58,6 +61,7 @@
     },
     {
       "id": "ZR-2018-05-004", "paper": "2018-05", "no": 4,
+      "difficulty": 3,
       "module": "computer-system", "topic": "中断·保存现场",
       "stem": "计算机运行过程中，遇到突发事件，要求 CPU 暂时停止正在运行的程序，转去为突发事件服务，服务完毕，再自动返回原程序继续执行，这个过程称为（），其处理过程中保存现场的目的是（）。",
       "options": ["防止丢失数据", "防止对其他部件造成影响", "返回去继续执行原程序", "为中断处理程序提供数据"],
@@ -66,6 +70,7 @@
     },
     {
       "id": "ZR-2018-05-005", "paper": "2018-05", "no": 5,
+      "difficulty": 3,
       "module": "computer-system", "topic": "校验码·海明码",
       "stem": "海明码是一种纠错码，其方法是为需要校验的数据位增加若干校验位，使得校验位的值决定于某些被校位的数据，当被校数据出错时，可根据校验位的值的变化找到出错位，从而纠正错误。对于 32 位的数据，至少需要加（）个校验位才能构成海明码。以 10 位数据为例，其海明码表示为 D9D8D7D6D5D4P4D3D2D1P3D0P2P1 中，其中 Di（0≤i≤9）表示数据位，Pj（1 ≤j≤4）表示校验位，数据位 D9 由 P4、P3 和 P2 进行校验（从右至左 D9 的位序为 14，即等于 8＋4＋2，因此用第 8 位的 P4、第 4 位的 P3 和第 2 位的 P2 校验），数据位 D5由（）进行校验",
       "options": ["3", "4", "5", "6"],
@@ -74,6 +79,7 @@
     },
     {
       "id": "ZR-2018-05-006", "paper": "2018-05", "no": 6,
+      "difficulty": 3,
       "module": "computer-system", "topic": "校验码·海明码",
       "stem": "海明码是一种纠错码，其方法是为需要校验的数据位增加若干校验位，使得校验位的值决定于某些被校位的数据，当被校数据出错时，可根据校验位的值的变化找到出错位，从而纠正错误。对于 32 位的数据，至少需要加（）个校验位才能构成海明码。以 10 位数据为例，其海明码表示为 D9D8D7D6D5D4P4D3D2D1P3D0P2P1 中，其中 Di（0≤i≤9）表示数据位，Pj（1 ≤j≤4）表示校验位，数据位 D9 由 P4、P3 和 P2 进行校验（从右至左 D9 的位序为 14，即等于 8＋4＋2，因此用第 8 位的 P4、第 4 位的 P3 和第 2 位的 P2 校验），数据位 D5由（）进行校验",
       "options": ["P4P1", "P4P2", "P4P3P1", "P3P2P1"],
@@ -82,6 +88,7 @@
     },
     {
       "id": "ZR-2018-05-007", "paper": "2018-05", "no": 7,
+      "difficulty": 2,
       "module": "computer-system", "topic": "流水线",
       "stem": "流水线的吞吐率是指单位时间流水线处理的任务数，如果各段流水的操作时间不同，则流水线的吞吐率是（）的倒数。",
       "options": ["最短流水段操作时间间", "各段流水的操作时间总和", "最长流水段操作时间", "流水段数乘以最长流水段操作时间"],
@@ -90,6 +97,7 @@
     },
     {
       "id": "ZR-2018-05-008", "paper": "2018-05", "no": 8,
+      "difficulty": 2,
       "module": "security", "topic": "远程管理·SSH",
       "stem": "网络管理员通过命令行方式对路由器进行管理，要确保 ID，口令和会话话内存的保密性，应采取的访问方式是（）。",
       "options": ["控制台", "AUX", "TELNET", "SSH"],
@@ -98,6 +106,7 @@
     },
     {
       "id": "ZR-2018-05-009", "paper": "2018-05", "no": 9,
+      "difficulty": 1,
       "module": "security", "topic": "数字签名",
       "stem": "在安全通信中，S 将所发送的信息使用（）进行数字签名，T 收到该消息后可利用（）验证该消息的真实性。",
       "options": ["S 的公钥", "S 的私钥", "T 的公钥", "T 的私钥"],
@@ -106,6 +115,7 @@
     },
     {
       "id": "ZR-2018-05-010", "paper": "2018-05", "no": 10,
+      "difficulty": 1,
       "module": "security", "topic": "数字签名",
       "stem": "在安全通信中，S 将所发送的信息使用（）进行数字签名，T 收到该消息后可利用（）验证该消息的真实性。",
       "options": ["S 的公钥", "S 的私钥", "T 的公钥", "T 的私钥"],
@@ -114,6 +124,7 @@
     },
     {
       "id": "ZR-2018-05-011", "paper": "2018-05", "no": 11,
+      "difficulty": 1,
       "module": "security", "topic": "内网安全管理",
       "stem": "在网络安全管理中,加强内防内控可采取的策略有（）。①控制终端接入数量②终端访问授权，防止合法终端越权访问③加强终端的安全检查与策略管理④加强员工上网行为管理与违规审计",
       "options": ["②③", "②④", "①②③④", "②③④"],
@@ -122,6 +133,7 @@
     },
     {
       "id": "ZR-2018-05-012", "paper": "2018-05", "no": 12,
+      "difficulty": 1,
       "module": "security", "topic": "重放攻击",
       "stem": "攻击者通过发送一个目的主机已经接收过的报文来达到攻击目的，这种攻击方式属于（）攻击。",
       "options": ["重放", "拒绝服务", "数据截获", "数据流分析"],
@@ -130,6 +142,7 @@
     },
     {
       "id": "ZR-2018-05-013", "paper": "2018-05", "no": 13,
+      "difficulty": 2,
       "module": "standard-law", "topic": "软件著作权",
       "stem": "以下有关计算机软件著作权的叙述中，正确的是（）。",
       "options": ["非法进行拷贝、发布或更改软件的人被称为软件盗版者", "《计算机软件保护条例》是国家知识产权局颁布的,用来保护软件著作权人的权益", "软件著作权属于软件开发者，软件著作权自软件开发完成之日起产生", "用户购买了具有版权的软件，则具有对该软件的使用权和复制权"],
@@ -138,6 +151,7 @@
     },
     {
       "id": "ZR-2018-05-014", "paper": "2018-05", "no": 14,
+      "difficulty": 1,
       "module": "standard-law", "topic": "著作权归属",
       "stem": "王某是某公司的软件设计师，完成某项软件开发后按公司规定进行软件归档。以下有关该软件的著作权的叙述中，正确的是（）。",
       "options": ["著作权应由公司和王某共同享有", "著作权应由公司享有", "著作权应由王某享有", "除署名权以外，著作权的其它权利由王某享有"],
@@ -146,6 +160,7 @@
     },
     {
       "id": "ZR-2018-05-015", "paper": "2018-05", "no": 15,
+      "difficulty": 1,
       "module": "standard-law", "topic": "著作权保护期",
       "stem": "著作权中，（）的保护期不受限制。",
       "options": ["发表权", "发行权", "署名权", "展览权"],
@@ -154,6 +169,7 @@
     },
     {
       "id": "ZR-2018-05-016", "paper": "2018-05", "no": 16,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "结构化分析·数据字典",
       "stem": "数据字典是结构化分析的一个重要输出。数据字典的条目不包括（）。",
       "options": ["外部实体", "数据流", "数据项", "基本加工"],
@@ -162,6 +178,7 @@
     },
     {
       "id": "ZR-2018-05-017", "paper": "2018-05", "no": 17,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "结构化分析·加工描述",
       "stem": "某商店业务处理系统中，基本加工“检查订货单”的描述为:若订货单金额大于 5000 元，且欠款时间超过 60 天，则不予批准；若订货单金额大于 5000 元,且欠款时间不超过 60 天，则发出批准书和发货单；若订货单金额小于或等于 500 元，则发出批准书和发货单，若欠款时间超过 60 天，则还要发催款通知书。现采用决策表表示该基本加工，则条件取值的组合数最少是（）。",
       "options": ["2", "3", "4", "5"],
@@ -170,6 +187,7 @@
     },
     {
       "id": "ZR-2018-05-018", "paper": "2018-05", "no": 18,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "进度管理·活动图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q18-activity.webp", "alt": "活动图：A 起始，经 B、C、D、E、F、G、H、I、J、K 到 L 结束，边上标注持续天数", "caption": "图 18-1 项目活动图"}],
@@ -180,6 +198,7 @@
     },
     {
       "id": "ZR-2018-05-019", "paper": "2018-05", "no": 19,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "进度管理·活动图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q18-activity.webp", "alt": "活动图：A 起始，经 B、C、D、E、F、G、H、I、J、K 到 L 结束，边上标注持续天数", "caption": "图 18-1 项目活动图"}],
@@ -190,6 +209,7 @@
     },
     {
       "id": "ZR-2018-05-020", "paper": "2018-05", "no": 20,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "成本估算·COCOMOII",
       "stem": "工作量估算模型 COCOMO II 的层次结构中,估算选择不包括（）。",
       "options": ["对象点", "功能点", "用例数", "源代码行"],
@@ -198,6 +218,7 @@
     },
     {
       "id": "ZR-2018-05-021", "paper": "2018-05", "no": 21,
+      "difficulty": 2,
       "module": "programming-language", "topic": "编程语言范式·函数式",
       "stem": "（）是一种函数式编程语言。",
       "options": ["Lisp", "Prolog", "Python", "Java/C++"],
@@ -206,6 +227,7 @@
     },
     {
       "id": "ZR-2018-05-022", "paper": "2018-05", "no": 22,
+      "difficulty": 3,
       "module": "programming-language", "topic": "程序翻译·编译与解释",
       "stem": "将高级语言源程序翻译为可在计算机上执行的形式有多种不同的方式，其中（）。",
       "options": ["编译方式和解释方式都生成逻辑上与源程序等价的目标程序", "编译方式和解释方式都不生成逻辑上与源程序等价的目标程序", "编译方式生成逻辑上与源程序等价的目标程序,解释方式不生成", "解释方式生成逻辑上与源程序等价的目标程序,编译方式不生成"],
@@ -214,6 +236,7 @@
     },
     {
       "id": "ZR-2018-05-023", "paper": "2018-05", "no": 23,
+      "difficulty": 3,
       "module": "programming-language", "topic": "表达式·后缀式与语法树",
       "kind": "figure-choice",
       "stem": "对于后缀表达式 a b c - + d *(其中,-、+、*表示二元算术运算减、加、乘),与该后缀式等价的语法树为（）。",
@@ -223,6 +246,7 @@
     },
     {
       "id": "ZR-2018-05-024", "paper": "2018-05", "no": 24,
+      "difficulty": 3,
       "module": "os", "topic": "进程同步·PV 操作",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q24-pv.webp", "alt": "进程 Pi 购票工作流程：找到单元 Tj、P 操作、判断 Temp≥x、P/V 操作等步骤，(a)(b)(c) 为待填空位", "caption": "图 24-1 进程同步流程"}],
@@ -233,6 +257,7 @@
     },
     {
       "id": "ZR-2018-05-025", "paper": "2018-05", "no": 25,
+      "difficulty": 3,
       "module": "os", "topic": "进程同步·PV 操作",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q24-pv.webp", "alt": "进程 Pi 购票工作流程：找到单元 Tj、P 操作、判断 Temp≥x、P/V 操作等步骤，(a)(b)(c) 为待填空位", "caption": "图 24-1 进程同步流程"}],
@@ -243,6 +268,7 @@
     },
     {
       "id": "ZR-2018-05-026", "paper": "2018-05", "no": 26,
+      "difficulty": 1,
       "module": "os", "topic": "文件系统·崩溃一致性",
       "stem": "若系统在将（）文件修改的结果写回磁盘时发生崩溃,则对系统的影响相对较大。",
       "options": ["目录", "空闲块", "用户程序", "用户数据"],
@@ -251,6 +277,7 @@
     },
     {
       "id": "ZR-2018-05-027", "paper": "2018-05", "no": 27,
+      "difficulty": 2,
       "module": "os", "topic": "设备管理·I/O 软件层次",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q27-io.webp", "alt": "I/O 软件层次：用户进程 → ①②③ → 硬件，左侧 I/O 请求、右侧 I/O 应答", "caption": "图 27-1 I/O 设备管理软件层次"}],
@@ -261,6 +288,7 @@
     },
     {
       "id": "ZR-2018-05-028", "paper": "2018-05", "no": 28,
+      "difficulty": 2,
       "module": "os", "topic": "文件系统·目录与路径",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q28-dir.webp", "alt": "文件系统目录树：根目录下 Programe file、swtools、iebk.dll 等", "caption": "图 28-1 文件系统目录结构"}],
@@ -271,6 +299,7 @@
     },
     {
       "id": "ZR-2018-05-029", "paper": "2018-05", "no": 29,
+      "difficulty": 2,
       "module": "os", "topic": "文件系统·目录与路径",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q28-dir.webp", "alt": "文件系统目录树：根目录下 Programe file、swtools、iebk.dll 等", "caption": "图 28-1 文件系统目录结构"}],
@@ -281,6 +310,7 @@
     },
     {
       "id": "ZR-2018-05-030", "paper": "2018-05", "no": 30,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "开发模型·增量模型",
       "stem": "以下关于增量模型的叙述中,不正确的是（）。",
       "options": ["容易理解,管理成本低", "核心的产品往往首先开发,因此经历最充分的“测试”", "第一个可交付版本所需要的成本低,时间少", "即使一开始用户需求不清晰,对开发进度和质量也没有影响"],
@@ -289,6 +319,7 @@
     },
     {
       "id": "ZR-2018-05-031", "paper": "2018-05", "no": 31,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "过程改进·CMMI",
       "stem": "能力成熟度模型集成(CMMI)是若干过程模型的综合和改进。连续式模型和阶段式模型是CMMI 提供的两种表示方法。连续式模型包括 6 个过程域能力等级( Capability Level,CL),其中（）的共性目标是过程将可标识的输入工作产品转换成可标识的输出工作产品,以实现支持过程域的特定目标。",
       "options": ["CL1(已执行的) )工具。", "CL2(已管理的)", "CL3(已定义的)", "CL4(定量管理的)"],
@@ -297,6 +328,7 @@
     },
     {
       "id": "ZR-2018-05-032", "paper": "2018-05", "no": 32,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "维护工具",
       "stem": "软件维护工具不包括（）",
       "options": ["版本控制", "配置管理", "文档分析", "逆向工程"],
@@ -305,6 +337,7 @@
     },
     {
       "id": "ZR-2018-05-033", "paper": "2018-05", "no": 33,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "概要设计",
       "stem": "概要设计文档的内容不包括（）。",
       "options": ["体系结构设计", "数据库设计", "模块内算法设计", "逻辑数据结构设计"],
@@ -313,6 +346,7 @@
     },
     {
       "id": "ZR-2018-05-034", "paper": "2018-05", "no": 34,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "模块设计·耦合",
       "stem": "耦合是模块之间的相对独立性(互相连接的紧密程度)的度量。耦合程度不取决（）。",
       "options": ["调用模块的方式", "各个模块之间接口的复杂程度", "通过接口的信息类型", "模块提供的功能数"],
@@ -321,6 +355,7 @@
     },
     {
       "id": "ZR-2018-05-035", "paper": "2018-05", "no": 35,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "白盒测试·McCabe",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q35-flow.webp", "alt": "程序流程图：开始 → 输入 X、Y、Z → 判定 X>0 或 Y>0（Y 走语句1，N 走语句2）→ 语句3 → 判定 Z>5 → 语句4 → 输出 Z → 结束", "caption": "图 35-1 程序流程图"}],
@@ -331,6 +366,7 @@
     },
     {
       "id": "ZR-2018-05-036", "paper": "2018-05", "no": 36,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "白盒测试·McCabe",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q35-flow.webp", "alt": "程序流程图：开始 → 输入 X、Y、Z → 判定 X>0 或 Y>0（Y 走语句1，N 走语句2）→ 语句3 → 判定 Z>5 → 语句4 → 输出 Z → 结束", "caption": "图 35-1 程序流程图"}],
@@ -341,6 +377,7 @@
     },
     {
       "id": "ZR-2018-05-037", "paper": "2018-05", "no": 37,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "软件调试",
       "stem": "软件调试的任务就是根据测试时所发现的错误,找出原因和具体的位置,进行改正。其常用的方法中,（）是指从测试所暴露的问题出发,收集所有正确或不正确的数据,分析它们之间的关系,提出假想的错误原因,用这些数据来证明或反驳,从而查出错误所在。",
       "options": ["试探法", "回溯法", "归纳法", "演绎法"],
@@ -349,6 +386,7 @@
     },
     {
       "id": "ZR-2018-05-038", "paper": "2018-05", "no": 38,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "对象状态",
       "stem": "对象的（）标识了该对象的所有属性(通常是静态的)以及每个属性的当前值(通常是动态的)。",
       "options": ["状态", "唯一 ID", "行为", "语义"],
@@ -357,6 +395,7 @@
     },
     {
       "id": "ZR-2018-05-039", "paper": "2018-05", "no": 39,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "绑定",
       "stem": "在下列机制中,（）是指过程调用和响应调用所需执行的代码在运行时加以结合；而（）是过程调用和响应调用所需执行的代码在编译时加以结合。",
       "options": ["消息传递", "类型检查", "静态绑定", "动态绑定"],
@@ -365,6 +404,7 @@
     },
     {
       "id": "ZR-2018-05-040", "paper": "2018-05", "no": 40,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "绑定",
       "stem": "在下列机制中,（）是指过程调用和响应调用所需执行的代码在运行时加以结合；而（）是过程调用和响应调用所需执行的代码在编译时加以结合。",
       "options": ["消息传递", "类型检查", "静态绑定", "动态绑定"],
@@ -373,6 +413,7 @@
     },
     {
       "id": "ZR-2018-05-041", "paper": "2018-05", "no": 41,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "多态",
       "stem": "同一消息可以调用多种不同类的对象的方法,这些类有某个相同的超类,这种现象是（）。",
       "options": ["类型转换", "映射", "单态", "多态"],
@@ -381,6 +422,7 @@
     },
     {
       "id": "ZR-2018-05-042", "paper": "2018-05", "no": 42,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "UML 协作图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q42-uml.webp", "alt": "UML 协作图：UI、Mapping、BD map、JourneyCalculations、GPS location、Destination details 之间的编号消息", "caption": "图 42-1 系统协作图"}],
@@ -391,6 +433,7 @@
     },
     {
       "id": "ZR-2018-05-043", "paper": "2018-05", "no": 43,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "UML 协作图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q42-uml.webp", "alt": "UML 协作图：UI、Mapping、BD map、JourneyCalculations、GPS location、Destination details 之间的编号消息", "caption": "图 42-1 系统协作图"}],
@@ -401,6 +444,7 @@
     },
     {
       "id": "ZR-2018-05-044", "paper": "2018-05", "no": 44,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "UML 协作图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q42-uml.webp", "alt": "UML 协作图：UI、Mapping、BD map、JourneyCalculations、GPS location、Destination details 之间的编号消息", "caption": "图 42-1 系统协作图"}],
@@ -411,6 +455,7 @@
     },
     {
       "id": "ZR-2018-05-045", "paper": "2018-05", "no": 45,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·桥接",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q45-class.webp", "alt": "UML 类图：WebApplication 派生 Blog、Store、NewsSite，Theme 派生 Light、Dark", "caption": "图 45-1 应用框架类图"}],
@@ -421,6 +466,7 @@
     },
     {
       "id": "ZR-2018-05-046", "paper": "2018-05", "no": 46,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·桥接",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q45-class.webp", "alt": "UML 类图：WebApplication 派生 Blog、Store、NewsSite，Theme 派生 Light、Dark", "caption": "图 45-1 应用框架类图"}],
@@ -431,6 +477,7 @@
     },
     {
       "id": "ZR-2018-05-047", "paper": "2018-05", "no": 47,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·桥接",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q45-class.webp", "alt": "UML 类图：WebApplication 派生 Blog、Store、NewsSite，Theme 派生 Light、Dark", "caption": "图 45-1 应用框架类图"}],
@@ -441,6 +488,7 @@
     },
     {
       "id": "ZR-2018-05-048", "paper": "2018-05", "no": 48,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·桥接",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q45-class.webp", "alt": "UML 类图：WebApplication 派生 Blog、Store、NewsSite，Theme 派生 Light、Dark", "caption": "图 45-1 应用框架类图"}],
@@ -451,6 +499,7 @@
     },
     {
       "id": "ZR-2018-05-049", "paper": "2018-05", "no": 49,
+      "difficulty": 2,
       "module": "programming-language", "topic": "正规式与 NFA",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-05/q49-nfa.webp", "alt": "NFA 状态转换图：0 经 a 到 1，1 经 ε 到 2，2 经 b 到 3，3 经 ε 到 4，0 经 ε 到 4，4 经 a 到终态 5", "caption": "图 49-1 不确定有限自动机"}],
@@ -461,6 +510,7 @@
     },
     {
       "id": "ZR-2018-05-050", "paper": "2018-05", "no": 50,
+      "difficulty": 2,
       "module": "programming-language", "topic": "上下文无关文法",
       "stem": "简单算术表达式的结构可以用下面的上下文无关文法进行描述(E 为开始符号),（）是符合该文法的句子。E→T|E+T T→F|T*F F→-F|N N→0|1|2|3l4|5|6|7|8|9",
       "options": ["2--3*4 )方法。", "2+-3*4", "(2+3)*4", "2*4-3"],
@@ -469,6 +519,7 @@
     },
     {
       "id": "ZR-2018-05-051", "paper": "2018-05", "no": 51,
+      "difficulty": 2,
       "module": "programming-language", "topic": "语法制导翻译",
       "stem": "语法制导翻译是一种（）",
       "options": ["动态语义分析", "中间代码优化", "静态语义分析", "目标代码优化"],
@@ -477,6 +528,7 @@
     },
     {
       "id": "ZR-2018-05-052", "paper": "2018-05", "no": 52,
+      "difficulty": 2,
       "module": "database", "topic": "关系理论·Armstrong 公理",
       "stem": "给定关系模式 R<U,F>,其中 U 为属性集,F 是 U 上的一组函数依赖,那么 Armstrong 公理系统的伪传递律是指（）。",
       "options": ["若 X→Y,X→Z,则 X→YZ 为 F 所蕴涵", "若 X→Y,WY→Z,则 XW→Z 为 F 所蕴涵", "若 X→Y,Y→Z 为 F 所蕴涵,则 X→Z 为 F 所蕴涵", "若Ⅹ→Y 为 F 所蕴涵,且 Z⊆U,则 XZ→YZ 为 F 所蕴涵"],
@@ -485,6 +537,7 @@
     },
     {
       "id": "ZR-2018-05-053", "paper": "2018-05", "no": 53,
+      "difficulty": 2,
       "module": "database", "topic": "关系代数与 SQL",
       "stem": "给定关系 R(A,B,C,D,E)与 S(B,C,F,G),那么与表 达式 π (Ơ 2,4,6,7 2< 7(R▷◁S))等价的 SQL语句如下:SELECT（） FROM R, S WHERE （）；",
       "options": ["R. B，D，F，G", "R. B,E，S. C,F,G", "R. B，R. D,S. C,F", "R. B，R. C,S. C,F"],
@@ -493,6 +546,7 @@
     },
     {
       "id": "ZR-2018-05-054", "paper": "2018-05", "no": 54,
+      "difficulty": 2,
       "module": "database", "topic": "关系代数与 SQL",
       "stem": "给定关系 R(A,B,C,D,E)与 S(B,C,F,G),那么与表 达式 π (Ơ 2,4,6,7 2< 7(R▷◁S))等价的 SQL语句如下:SELECT（） FROM R, S WHERE （）；",
       "options": ["R. B=S. B OR R. C=S. C OR R. B <S. G", "R. B=S. B OR R. C=S. C OR R. B <S. C", "R. B=S. B AND R. C=S. C AND R. B <S. G", "R. B=S. B AND R. C=S. C AND R. B <S. C"],
@@ -501,6 +555,7 @@
     },
     {
       "id": "ZR-2018-05-055", "paper": "2018-05", "no": 55,
+      "difficulty": 3,
       "module": "database", "topic": "SQL·视图",
       "stem": "给定教师关系 Teacher(T_no, T_name, Dept_name,Tel),其中属性 T_no、 T_name、Dept_name 和 Tel 的含义分别为教师号、教师姓名、学院名和电话号码。用 SQL 创建一个“给定学院名求该学院的教师数”的函数如下:Create function Dept_count(Dept_name varchar(20)) （） begain （） select count(*)into d_count from Teacher where Teacher. Dept_ name= Dept_name retum d_count end",
       "options": ["returns integer", "returns d_count integer", "declare integer", "declare d_count integer"],
@@ -509,6 +564,7 @@
     },
     {
       "id": "ZR-2018-05-056", "paper": "2018-05", "no": 56,
+      "difficulty": 3,
       "module": "database", "topic": "SQL·视图",
       "stem": "给定教师关系 Teacher(T_no, T_name, Dept_name,Tel),其中属性 T_no、 T_name、Dept_name 和 Tel 的含义分别为教师号、教师姓名、学院名和电话号码。用 SQL 创建一个“给定学院名求该学院的教师数”的函数如下:Create function Dept_count(Dept_name varchar(20)) （） begain （） select count(*)into d_count from Teacher where Teacher. Dept_ name= Dept_name retum d_count end",
       "options": ["returns integer", "returns d_count integer", "declare integer", "declare d_count integer"],
@@ -517,6 +573,7 @@
     },
     {
       "id": "ZR-2018-05-057", "paper": "2018-05", "no": 57,
+      "difficulty": 1,
       "module": "database", "topic": "数据仓库·OLAP",
       "stem": "某集团公司下属有多个超市,每个超市的所有销售数据最终要存入公司的数据仓库中。假设该公司高管需要从时间、地区和商品种类三个维度来分析某家电商品的销售数据,那么最适合采用（）来完成。",
       "options": ["Data Extraction", "OLAP", "OLTP", "ETL"],
@@ -525,6 +582,7 @@
     },
     {
       "id": "ZR-2018-05-058", "paper": "2018-05", "no": 58,
+      "difficulty": 1,
       "module": "ds-algorithm", "topic": "栈·单链表",
       "stem": "队列的特点是先进先出,若用循环单链表表示队列,则（）。",
       "options": ["入队列和出队列操作都不需要遍历链表", "入队列和出队列操作都需要遍历链表", "入队列操作需要遍历链表而出队列操作不需要", "入队列操作不需要遍历链表而出队列操作需要"],
@@ -533,6 +591,7 @@
     },
     {
       "id": "ZR-2018-05-059", "paper": "2018-05", "no": 59,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "矩阵压缩存储",
       "stem": "设有 n 阶三对角矩阵 A,即非零元素都位于主对角线以及与主对角线平行且紧邻的两条对角线上,现对该矩阵进行按行压缩存储,若其压储空间用数组 B 表示,A 的元素下标从 0 开始,B 的元素下标从 1 开始。已知 A[0,0]存储在 B[1],A[n-1,n-1]存储在 B[3n-2],那么非零元素 A[i,j](0≤i<n,0≤j<n,|i-j|≤1)存储在 B[（）]。",
       "options": ["2i+j-1", "2i+j", "2i+j+1", "3i-j+1"],
@@ -541,6 +600,7 @@
     },
     {
       "id": "ZR-2018-05-060", "paper": "2018-05", "no": 60,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "二叉树顺序存储",
       "stem": "对下面的二叉树进行顺序存储(用数组 MEM 表示),已知结点 A、B、C 在 MEM 中对应元素的下标分别为 1、2、3,那么结点 D、E、F 对应的数组元素下标为（）。",
       "options": ["4、5、6", "4、7、10", "6、7、8", "6、7、14"],
@@ -550,6 +610,7 @@
     },
     {
       "id": "ZR-2018-05-061", "paper": "2018-05", "no": 61,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "哈希表·冲突",
       "stem": "用哈希表存储元素时,需要进行冲突(碰撞)处理,冲突是指（）。",
       "options": ["关键字被依次映射到地址编号连续的存储位置", "关键字不同的元素被映射到相同的存储位置", "关键字相同的元素被映射到不同的存储位置", "关键字被映射到哈希表之外的位置"],
@@ -558,6 +619,7 @@
     },
     {
       "id": "ZR-2018-05-062", "paper": "2018-05", "no": 62,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "贪心·活动安排",
       "kind": "table-choice",
       "table": {"caption": "表 62-1 活动集合（n=11）", "headerRows": 1, "headerCols": 1, "rows": [["i", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"], ["开始时间 s_i", "0", "1", "2", "3", "3", "5", "5", "6", "8", "8", "12"], ["结束时间 f_i", "6", "4", "13", "5", "8", "7", "9", "10", "11", "12", "14"]]},
@@ -568,6 +630,7 @@
     },
     {
       "id": "ZR-2018-05-063", "paper": "2018-05", "no": 63,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "贪心·活动安排",
       "kind": "table-choice",
       "table": {"caption": "表 62-1 活动集合（n=11）", "headerRows": 1, "headerCols": 1, "rows": [["i", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"], ["开始时间 s_i", "0", "1", "2", "3", "3", "5", "5", "6", "8", "8", "12"], ["结束时间 f_i", "6", "4", "13", "5", "8", "7", "9", "10", "11", "12", "14"]]},
@@ -578,6 +641,7 @@
     },
     {
       "id": "ZR-2018-05-064", "paper": "2018-05", "no": 64,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "算法复杂度",
       "kind": "table-choice",
       "table": {"caption": "表 62-1 活动集合（n=11）", "headerRows": 1, "headerCols": 1, "rows": [["i", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"], ["开始时间 s_i", "0", "1", "2", "3", "3", "5", "5", "6", "8", "8", "12"], ["结束时间 f_i", "6", "4", "13", "5", "8", "7", "9", "10", "11", "12", "14"]]},
@@ -588,6 +652,7 @@
     },
     {
       "id": "ZR-2018-05-065", "paper": "2018-05", "no": 65,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "贪心·活动安排",
       "kind": "table-choice",
       "table": {"caption": "表 62-1 活动集合（n=11）", "headerRows": 1, "headerCols": 1, "rows": [["i", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"], ["开始时间 s_i", "0", "1", "2", "3", "3", "5", "5", "6", "8", "8", "12"], ["结束时间 f_i", "6", "4", "13", "5", "8", "7", "9", "10", "11", "12", "14"]]},
@@ -598,6 +663,7 @@
     },
     {
       "id": "ZR-2018-05-066", "paper": "2018-05", "no": 66,
+      "difficulty": 1,
       "module": "network", "topic": "网络设备·物理层",
       "stem": "下列网络互连设备中,属于物理层的是（）。",
       "options": ["交换机", "中继器", "路由器", "网桥"],
@@ -606,6 +672,7 @@
     },
     {
       "id": "ZR-2018-05-067", "paper": "2018-05", "no": 67,
+      "difficulty": 2,
       "module": "network", "topic": "URL 与域名",
       "stem": "在地址 htp:/ www. dailynews. com. cn/channel/welcome. htm 中,www. dailynews. com. cn表示（）, welcome. htm 表示（）。",
       "options": ["协议类型 )命令。", "主机", "网页文件名", "路径"],
@@ -614,6 +681,7 @@
     },
     {
       "id": "ZR-2018-05-068", "paper": "2018-05", "no": 68,
+      "difficulty": 2,
       "module": "network", "topic": "URL 与域名",
       "stem": "在地址 htp:/ www. dailynews. com. cn/channel/welcome. htm 中,www. dailynews. com. cn表示（）, welcome. htm 表示（）。",
       "options": ["协议类型", "主机域名", "网页文件名", "路径"],
@@ -622,6 +690,7 @@
     },
     {
       "id": "ZR-2018-05-069", "paper": "2018-05", "no": 69,
+      "difficulty": 1,
       "module": "os", "topic": "Linux 文件权限",
       "stem": "在 Linux 中,要更改一个文件的权限设置可使用（）",
       "options": ["attrib", "modify", "chmod", "change"],
@@ -630,6 +699,7 @@
     },
     {
       "id": "ZR-2018-05-070", "paper": "2018-05", "no": 70,
+      "difficulty": 2,
       "module": "network", "topic": "DNS 查询",
       "stem": "主域名服务器在接收到域名请求后,首先查询的是（）。",
       "options": ["本地 hosts 文件", "转发域名服务器", "本地缓存", "授权域名服务器"],
@@ -638,6 +708,7 @@
     },
     {
       "id": "ZR-2018-05-071", "paper": "2018-05", "no": 71,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "Creating a clear map of where the project is going is an important first step. It lets you identify risks, clarify objectives, and determine if the project even makes sense. The only thing more important than the release plan is not to take it too seriously. Pelease planning is creating a game plan for your Web project （） what you think you want your Web site to be. The plan is a guide for the content,design elements, and functionality of a Web site to be released to the public, to partners, or internally. It also（） how long the project will take and how much it will cost. What the plan is not is a functional （）that defines the project in detail or that produces a budget you can take to the bank. Basically you use a release Plan to do an initial sanity check of the project's （） and worthiness. Release Plans are useful road maps, but don't think of them as guides to the interstate road system. Instead, think of them as the（） used by early explorers--half umor and guess and half hope and expectation. It's always a good idea to have a map of where a project is headed",
       "options": ["constructing", "designing", "implementing", "outlining"],
@@ -646,6 +717,7 @@
     },
     {
       "id": "ZR-2018-05-072", "paper": "2018-05", "no": 72,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "Creating a clear map of where the project is going is an important first step. It lets you identify risks, clarify objectives, and determine if the project even makes sense. The only thing more important than the release plan is not to take it too seriously. Pelease planning is creating a game plan for your Web project （） what you think you want your Web site to be. The plan is a guide for the content,design elements, and functionality of a Web site to be released to the public, to partners, or internally. It also（） how long the project will take and how much it will cost. What the plan is not is a functional （）that defines the project in detail or that produces a budget you can take to the bank. Basically you use a release Plan to do an initial sanity check of the project's （） and worthiness. Release Plans are useful road maps, but don't think of them as guides to the interstate road system. Instead, think of them as the（） used by early explorers--half umor and guess and half hope and expectation. It's always a good idea to have a map of where a project is headed",
       "options": ["defines", "calculates", "estimates", "knows"],
@@ -654,6 +726,7 @@
     },
     {
       "id": "ZR-2018-05-073", "paper": "2018-05", "no": 73,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "Creating a clear map of where the project is going is an important first step. It lets you identify risks, clarify objectives, and determine if the project even makes sense. The only thing more important than the release plan is not to take it too seriously. Pelease planning is creating a game plan for your Web project （） what you think you want your Web site to be. The plan is a guide for the content,design elements, and functionality of a Web site to be released to the public, to partners, or internally. It also（） how long the project will take and how much it will cost. What the plan is not is a functional （）that defines the project in detail or that produces a budget you can take to the bank. Basically you use a release Plan to do an initial sanity check of the project's （） and worthiness. Release Plans are useful road maps, but don't think of them as guides to the interstate road system. Instead, think of them as the（） used by early explorers--half umor and guess and half hope and expectation. It's always a good idea to have a map of where a project is headed",
       "options": ["specification", "structure", "requirement", "implementation"],
@@ -662,6 +735,7 @@
     },
     {
       "id": "ZR-2018-05-074", "paper": "2018-05", "no": 74,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "Creating a clear map of where the project is going is an important first step. It lets you identify risks, clarify objectives, and determine if the project even makes sense. The only thing more important than the release plan is not to take it too seriously. Pelease planning is creating a game plan for your Web project （） what you think you want your Web site to be. The plan is a guide for the content,design elements, and functionality of a Web site to be released to the public, to partners, or internally. It also（） how long the project will take and how much it will cost. What the plan is not is a functional （）that defines the project in detail or that produces a budget you can take to the bank. Basically you use a release Plan to do an initial sanity check of the project's （） and worthiness. Release Plans are useful road maps, but don't think of them as guides to the interstate road system. Instead, think of them as the（） used by early explorers--half umor and guess and half hope and expectation. It's always a good idea to have a map of where a project is headed",
       "options": ["correctness", "modifiability", "feasibilit", "traceability"],
@@ -670,6 +744,7 @@
     },
     {
       "id": "ZR-2018-05-075", "paper": "2018-05", "no": 75,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "Creating a clear map of where the project is going is an important first step. It lets you identify risks, clarify objectives, and determine if the project even makes sense. The only thing more important than the release plan is not to take it too seriously. Pelease planning is creating a game plan for your Web project （） what you think you want your Web site to be. The plan is a guide for the content,design elements, and functionality of a Web site to be released to the public, to partners, or internally. It also（） how long the project will take and how much it will cost. What the plan is not is a functional （）that defines the project in detail or that produces a budget you can take to the bank. Basically you use a release Plan to do an initial sanity check of the project's （） and worthiness. Release Plans are useful road maps, but don't think of them as guides to the interstate road system. Instead, think of them as the（） used by early explorers--half umor and guess and half hope and expectation. It's always a good idea to have a map of where a project is headed",
       "options": ["navigators", "maps", "guidant", "goals"],

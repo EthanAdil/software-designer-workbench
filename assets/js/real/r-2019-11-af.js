@@ -16,6 +16,7 @@
   RK.real.register([
     {
       "id": "ZR-2019-11-AF-01", "paper": "2019-11-af", "no": 1,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "数据流图 · 二手车物流", "kind": "case",
       "stem": "试题一（共 15 分）\n二手车物流系统：订单管理、路线管理、合约管理、寻找物流商等。数据流图如下。问题1 给 E1~E3；问题2 给 D1~D5；问题3 补 3 条缺失数据流；问题4 略。",
       "figures": [{"src": "assets/img/real/2019-11-af/q1-dfd.webp", "alt": "二手车物流系统数据流图：图1-1 上下文图（E1~E3 外部实体），图1-2 0层图（P1~P6 加工、D1~D5 数据存储）", "caption": "图 1-1 / 图 1-2 数据流图（2019 年下半年下午试卷原图）"}],
@@ -31,6 +32,7 @@
     },
     {
       "id": "ZR-2019-11-AF-02", "paper": "2019-11-af", "no": 2,
+      "difficulty": 3,
       "module": "database", "topic": "数据库设计 · 技能培训", "kind": "case",
       "stem": "试题二（共 15 分）\n新员工技能培训管理系统：部门、员工、课程、讲授、培训。实体联系图如下。问题1 补（a）~（c）及缺失联系；问题2 补（d）~（f）；问题3 给主键外键；问题4 判断员工关系是否存在传递依赖。",
       "figures": [{"src": "assets/img/real/2019-11-af/q2-er.webp", "alt": "技能培训系统 E-R 图：部门—负责—(a)，员工—讲授(b)—课程，(c)—培训—课程，(a)(b)(c) 为待填空位", "caption": "图 2-1 实体联系图（2019 年下半年下午试卷原图）"}],
@@ -48,6 +50,7 @@
 
     {
       "id": "ZR-2019-11-AF-03", "paper": "2019-11-af", "no": 3,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "UML 建模 · 牙科诊所", "kind": "case",
       "stem": "试题一：牙科诊所信息管理系统（病人、就诊、发票、治疗项目）。问题1 给 A1~A3 参与者与 U1~U3 用例；问题2 给 C1~C5 类名；问题3 给 C4、C5、Patient、DentalStaff 的关键属性。",
       "blanks": [
@@ -61,6 +64,7 @@
     },
     {
       "id": "ZR-2019-11-AF-04", "paper": "2019-11-af", "no": 4,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "动态规划 · 0-1 背包", "kind": "case",
       "stem": "试题四：0-1 背包问题，c[i][j] 为前 i 个物品、容量 j 的最大价值。问题1 填（1）~（4）；问题2 设计策略（5）与求解方式（6）；问题3 v=[0,1,6,18,22,28]、w=[0,1,2,5,6,7]、T=11 的最大价值（7）。",
       "blanks": [
@@ -75,6 +79,7 @@
 
     {
       "id": "ZR-2019-11-AF-05", "paper": "2019-11-af", "no": 5,
+      "difficulty": 3,
       "module": "programming-language", "topic": "观察者模式 · Java", "kind": "case",
       "stem": "试题五：Java 实现观察者模式，OfficeDoc 变化时通知 DocExplorer。填充（1）~（5）。",
       "blanks": [

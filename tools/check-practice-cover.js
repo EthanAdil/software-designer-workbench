@@ -227,4 +227,35 @@ for (let i = 0; i < 3; i++) {
   }
 }
 console.log('  · 仅已核对（crosschecked）过滤 × 3 种子均通过');
-report(problems, [], '抽题覆盖校验达标：模拟题与真题均可完整覆盖、单轮无重复、种子可复现、筛选不被回填突破');
+
+/* ---------- 范围闭环：难度回填不越界 + 覆盖轮次按当前年份范围清零 ---------- */
+const scopeYears = [2025, 2026], scopeMods = ['os'];
+const scopePool = RK.real.filterQuestions({ years: scopeYears, paperTypes: ['morning'], modules: scopeMods });
+const scopeIds = {};
+scopePool.forEach(function (q) { scopeIds[q.id] = true; });
+const scopedDraw = RK.paperEngine.real({ years: scopeYears, modules: scopeMods, total: 75, seed: 20261225 });
+const leak = scopedDraw.list.filter(function (q) { return !scopeIds[q.id]; });
+if (leak.length) problems.push('难度回填突破年份/模块范围：' + leak.map(function (q) { return q.id; }).join(','));
+console.log('  · 年份/模块范围抽题 ' + scopedDraw.list.length + ' 题，回填越界 ' + leak.length + ' 题');
+
+const domSandbox = createSandbox(true);
+load(domSandbox, [
+  'assets/js/core.js', 'assets/js/q-media.js', 'assets/js/q-answer.js',
+  'assets/js/exercise-engine.js', 'assets/js/favorites.js',
+  'assets/js/data-syllabus.js', 'assets/js/data-afternoon.js',
+  'assets/js/data-plan.js', 'assets/js/data-exams.js', 'assets/js/data-real.js'
+].concat(jsFiles('assets/js/bank'), jsFiles('assets/js/real'), ['assets/js/views-real.js']));
+const R2 = domSandbox.window.RK;
+const otherIds = R2.real.filterQuestions({ years: [2018], paperTypes: ['morning'], modules: scopeMods })
+  .map(function (q) { return q.id; });
+domSandbox.__memory['rk_sd_real_cover'] = JSON.stringify({ os: otherIds });
+const params = { s: '1', y: '2025,2026', t: 'morning', m: 'os', n: '75', seed: '20261225' };
+R2.router.routes.real.render(params);
+const after = JSON.parse(domSandbox.__memory['rk_sd_real_cover'] || '{}').os || [];
+const leftScope = after.filter(function (id) { return !!scopeIds[id]; }).length;
+const keptOther = otherIds.filter(function (id) { return after.indexOf(id) >= 0; }).length;
+if (leftScope) problems.push('当前范围抽满后未自动清零：残留 ' + leftScope + ' 题');
+if (keptOther !== otherIds.length) problems.push('范围清零误删其它年份覆盖进度：保留 ' + keptOther + '/' + otherIds.length);
+console.log('  · 当前范围抽满自动清零：残留 ' + leftScope + ' 题，其它年份保留 ' + keptOther + '/' + otherIds.length);
+
+report(problems, [], '抽题覆盖校验达标：完整覆盖、单轮无重复、种子可复现、筛选不被回填突破、范围轮次闭环');

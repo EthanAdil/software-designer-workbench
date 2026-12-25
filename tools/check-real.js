@@ -109,6 +109,9 @@ questions.forEach(q => {
   if (['crosschecked', 'single-source', 'recalled', 'pending'].indexOf(q.verified) < 0) {
     fail(q.id + ' 的 verified 值不合法：' + q.verified);
   }
+  if ([1, 2, 3].indexOf(q.difficulty) < 0) {
+    fail(q.id + ' 缺少合法 difficulty（应为 1/2/3，实际 ' + q.difficulty + '）');
+  }
   if (q.group > 1) {
     if (!Number.isInteger(q.blank) || q.blank < 1 || q.blank > q.group) {
       fail(q.id + ' 多空题的 blank 不合法：' + q.blank + '/' + q.group);
@@ -184,6 +187,17 @@ if (fourPart.papers.length) {
   warn('四段解析覆盖 ' + fourPart.done + ' / ' + fourPart.total + ' 题（' + fourPart.papers.join('；') + '）');
 }
 
+/* 难度覆盖与分布（含 figurePending 隐藏题；3:5:2 仅作软目标提示） */
+const diffDist = [0, 0, 0, 0];
+const morningDiff = [0, 0, 0, 0];
+questions.forEach(q => {
+  if (diffDist[q.difficulty] !== undefined) diffDist[q.difficulty] += 1;
+  if (q.paperType === 'morning' && morningDiff[q.difficulty] !== undefined) morningDiff[q.difficulty] += 1;
+});
+(RK.real.pendingFigures || []).forEach(q => {
+  if ([1, 2, 3].indexOf(q.difficulty) < 0) fail('隐藏题缺少合法 difficulty：' + q.id);
+});
+
 /* 5. 输出 */
 console.log('真题题库：');
 RK.real.papers.forEach(p => {
@@ -199,6 +213,8 @@ modRows.forEach(r => {
 });
 
 console.log('\n答案位置：' + dist.join(' / ') + '（0/1/2/3）');
+console.log('难度分布：' + diffDist.slice(1).join(' / ') + '（易/中/难，全库 ' + questions.length + ' 题）' +
+  '；上午卷 ' + morningDiff.slice(1).join(' / ') + '（目标 3:5:2，软参考）');
 console.log('四段解析：' + fourPart.done + ' / ' + fourPart.total + ' 题');
 console.log('自编题库：' + RK.bank.morning.length + ' 题；真题题库：' + questions.length + ' 题');
 

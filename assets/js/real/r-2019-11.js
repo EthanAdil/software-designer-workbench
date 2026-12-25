@@ -36,6 +36,7 @@
   RK.real.register([
     {
       "id": "ZR-2019-11-001", "paper": "2019-11", "no": 1,
+      "difficulty": 2,
       "module": "computer-system", "topic": "多级 Cache",
       "stem": "在 cpu 内外常需设置多级高速缓存 cache，主要目的是（）。",
       "options": ["扩大主存的存储容量", "提高 cpu 访问主存数据或指令的效率", "扩大存储系统的存量", "提高 cpu 访问内外存储器的速度"],
@@ -44,6 +45,7 @@
     },
     {
       "id": "ZR-2019-11-002", "paper": "2019-11", "no": 2,
+      "difficulty": 3,
       "module": "computer-system", "topic": "系统可靠性",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q2-reliab.webp", "alt": "可靠性结构框图：部件 1 与并联的部件 2、3 串联后再与部件 4 串联", "caption": "图 2-1 可靠性结构"}],
@@ -54,6 +56,7 @@
     },
     {
       "id": "ZR-2019-11-003", "paper": "2019-11", "no": 3,
+      "difficulty": 2,
       "module": "computer-system", "topic": "中断·保存现场",
       "stem": "计算机运行过程中，进行中断处理时需保存现场，其目的是（）。",
       "options": ["防止丢失中断处理程序的数据", "防止对其他程序的数据造成破坏", "能正确返回到被中断的程序继续执行", "能为中断处理程序提供所需的数据"],
@@ -62,6 +65,7 @@
     },
     {
       "id": "ZR-2019-11-004", "paper": "2019-11", "no": 4,
+      "difficulty": 2,
       "module": "computer-system", "topic": "内存编址与芯片数",
       "stem": "内存按字节编址，地址从 A0000H 到 CFFFFH 的内存，共存（）字节，若用存储容量为 64k*8bit 的存储器芯片构成该内存空间，至少需要（）片。",
       "options": ["80k", "96 k", "160 k", "192 k"],
@@ -70,6 +74,7 @@
     },
     {
       "id": "ZR-2019-11-005", "paper": "2019-11", "no": 5,
+      "difficulty": 2,
       "module": "computer-system", "topic": "内存编址与芯片数",
       "stem": "内存按字节编址，地址从 A0000H 到 CFFFFH 的内存，共存（）字节，若用存储容量为 64k*8bit 的存储器芯片构成该内存空间，至少需要（）片。",
       "options": ["2", "3", "5", "8"],
@@ -78,6 +83,7 @@
     },
     {
       "id": "ZR-2019-11-006", "paper": "2019-11", "no": 6,
+      "difficulty": 3,
       "module": "computer-system", "topic": "流水线",
       "stem": "执行指令时，将每一节指令都分解为取指、分析和执行三步，已知取指时间 t取指=5△t，分析时间 t 分析= 2△t.执行时间 t 执行= 3△t 如果按照，、 重叠的流水线方式执行指令，从头到尾执行完 500 条指令需（）△t.",
       "options": ["2500", "2505", "2510", "2515"],
@@ -86,6 +92,7 @@
     },
     {
       "id": "ZR-2019-11-007", "paper": "2019-11", "no": 7,
+      "difficulty": 1,
       "module": "security", "topic": "邮件安全协议",
       "stem": "下列协议中，与电子邮箱服务的安全性无关的是（）",
       "options": ["SSL", "HTTPS", "MIME", "PGP"],
@@ -94,6 +101,7 @@
     },
     {
       "id": "ZR-2019-11-008", "paper": "2019-11", "no": 8,
+      "difficulty": 1,
       "module": "security", "topic": "公开密钥算法",
       "stem": "下列算法中，不属于公开密钥加密算法的是（）。",
       "options": ["ECC", "DSA", "RSA", "DES"],
@@ -102,6 +110,7 @@
     },
     {
       "id": "ZR-2019-11-009", "paper": "2019-11", "no": 9,
+      "difficulty": 1,
       "module": "security", "topic": "Kerberos·重放攻击",
       "stem": "kerberos 系统中可通过在报文中加入（）来防止重放攻击。",
       "options": ["会话密钥", "时间戳", "用户 ID", "私有密钥"],
@@ -110,6 +119,7 @@
     },
     {
       "id": "ZR-2019-11-010", "paper": "2019-11", "no": 10,
+      "difficulty": 1,
       "module": "security", "topic": "数字证书",
       "stem": "某电子商务网站向 CA 申请了数字证书，用户可以通过使用（）验证（）的真伪来确定该网站的合法性。",
       "options": ["CA 的公钥", "CA 的签名", "网站的公钥", "网站的私钥"],
@@ -118,6 +128,7 @@
     },
     {
       "id": "ZR-2019-11-011", "paper": "2019-11", "no": 11,
+      "difficulty": 1,
       "module": "security", "topic": "数字证书",
       "stem": "某电子商务网站向 CA 申请了数字证书，用户可以通过使用（）验证（）的真伪来确定该网站的合法性。",
       "options": ["CA 的公钥", "CA 的签名", "网站的公钥", "网站的私钥"],
@@ -126,6 +137,7 @@
     },
     {
       "id": "ZR-2019-11-012", "paper": "2019-11", "no": 12,
+      "difficulty": 1,
       "module": "standard-law", "topic": "委托开发著作权",
       "stem": "李某受非任职单位委托，利用该单位实验室实验材料和技术资料开发了一项软件产品，对该软件的权利归属，表达正确的是（）。",
       "options": ["该软件属于委托单位", "若该单位与李某对软件的归属有特别的约定，则遵从约定；无约定的原则上 归属于李某", "取决于该软件是否属于单位分派给李某的", "无论李某与该单位有无特别约定，该软件属于李某"],
@@ -134,6 +146,7 @@
     },
     {
       "id": "ZR-2019-11-013", "paper": "2019-11", "no": 13,
+      "difficulty": 1,
       "module": "standard-law", "topic": "软件著作权归属",
       "stem": "李工是某软件公司的软件设计师，每当软件开发完成均按公司规定申请软件著作权，该软件的著作权（）。",
       "options": ["应由李工享有", "应由公司和李工共同享有", "应由公司享有", "除署名权以外，著作权的其他权利由李工享有"],
@@ -142,6 +155,7 @@
     },
     {
       "id": "ZR-2019-11-014", "paper": "2019-11", "no": 14,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "结构化分析",
       "stem": "某考试系统的部分功能描述如下，审核考生报名表，通过审核的考生登录系统，系统自动为其生成一套试题，考试中心提供标准答案，问卷老师问卷，提交考生成绩，考生查看自己的成绩。若用数据流图对该系统进行建模，则（）不是外部实体。.",
       "options": ["考生", "考试中心", "问卷老师", "试题"],
@@ -150,6 +164,7 @@
     },
     {
       "id": "ZR-2019-11-015", "paper": "2019-11", "no": 15,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "软件设计原则",
       "stem": "以下关于软件设计原则的叙述中，不正确的是（）",
       "options": ["系统需要划分多个模块，模块的规模越小越好", "考虑信息隐蔽，模块内部的数据不能让其他模块直接访问模块独立性要好", "尽可能高内聚和低耦合", "采用过程抽象和数据抽象设计"],
@@ -158,6 +173,7 @@
     },
     {
       "id": "ZR-2019-11-016", "paper": "2019-11", "no": 16,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "内聚",
       "stem": "某模块中各个处理元素都密切相关于同一功能且必须顺序执行，前一处理元素的输出就是下一处理元素的输入，则该模块的内聚类型为（）内聚",
       "options": ["过程", "时间", "顺序", "逻辑"],
@@ -166,6 +182,7 @@
     },
     {
       "id": "ZR-2019-11-017", "paper": "2019-11", "no": 17,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "进度管理·活动图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q17-activity.webp", "alt": "活动图：START 经 A、B、C、D、E、F、G、H、I、J、K 到 L 的 FINISH，边标注持续天数", "caption": "图 15-1 项目活动图"}],
@@ -176,6 +193,7 @@
     },
     {
       "id": "ZR-2019-11-018", "paper": "2019-11", "no": 18,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "进度管理·活动图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q17-activity.webp", "alt": "活动图：START 经 A、B、C、D、E、F、G、H、I、J、K 到 L 的 FINISH，边标注持续天数", "caption": "图 15-1 项目活动图"}],
@@ -186,6 +204,7 @@
     },
     {
       "id": "ZR-2019-11-019", "paper": "2019-11", "no": 19,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "项目风险",
       "stem": "以下关于软件风险的叙述中，不正确的是（）",
       "options": ["风险是可能发生的事件", "如果发生风险，风险的本质、范围和时间可能会影响风险所产生的后果", "如果风险可以预测，可以避免其发生", "可以对风险进行控制"],
@@ -194,6 +213,7 @@
     },
     {
       "id": "ZR-2019-11-020", "paper": "2019-11", "no": 20,
+      "difficulty": 2,
       "module": "programming-language", "topic": "编译过程",
       "stem": "将编译器的工作过程划分为词法分析，语义分析，中间代码生成，代码优化和目标代码生成时，语法分析阶段的输入是（）若程序中的括号不配对，则会在（）阶段检查出错误",
       "options": ["记号流", "字符流", "源程序", "分析树"],
@@ -202,6 +222,7 @@
     },
     {
       "id": "ZR-2019-11-021", "paper": "2019-11", "no": 21,
+      "difficulty": 2,
       "module": "programming-language", "topic": "编译过程",
       "stem": "将编译器的工作过程划分为词法分析，语义分析，中间代码生成，代码优化和目标代码生成时，语法分析阶段的输入是（）若程序中的括号不配对，则会在（）阶段检查出错误",
       "options": ["词法分析", "语法分析", "语义分析", "目标代码生成"],
@@ -210,6 +231,7 @@
     },
     {
       "id": "ZR-2019-11-022", "paper": "2019-11", "no": 22,
+      "difficulty": 2,
       "module": "programming-language", "topic": "后缀式",
       "stem": "表达式（a-b）*（c+d）的后缀式（逆波兰式）是（）",
       "options": ["abcd-+*", "ab-c+d*", "abc-d/-*", "ab-cd+*"],
@@ -218,6 +240,7 @@
     },
     {
       "id": "ZR-2019-11-026", "paper": "2019-11", "no": 26,
+      "difficulty": 2,
       "module": "os", "topic": "I/O 软件",
       "stem": "以下关于 I/O 软件的叙述中，正确的是（）",
       "options": ["I/O 软件开放了 I/O 操作实现的细节，方便用户使用 I/O 设备", "I/O 软件隐藏了 I/O 操作实现的细节，向用户提供物理接口", "I/O 软件隐藏了 I/O 操作实现的细节，方便用户使用 I/O 设备", "I/O 软件开放了 I/O 操作实现的细节，用户可以使用逻辑地址访问 I/O 设备"],
@@ -226,6 +249,7 @@
     },
     {
       "id": "ZR-2019-11-027", "paper": "2019-11", "no": 27,
+      "difficulty": 2,
       "module": "os", "topic": "磁盘调度",
       "stem": "在磁盘调度管理中通常（）",
       "options": ["先进行旋转调度，再进行移臂调度", "在访问不同柱面的信息时，只需要进行旋转调度", "先进行移臂调度，再进行旋转调度", "在访问不同磁盘的信息时，只需要进行移臂调度"],
@@ -234,6 +258,7 @@
     },
     {
       "id": "ZR-2019-11-028", "paper": "2019-11", "no": 28,
+      "difficulty": 3,
       "module": "os", "topic": "磁盘调度",
       "kind": "table-choice",
       "table": {"caption": "表 22-1 进程请求序列", "headerRows": 1, "headerCols": 1, "rows": [["请求序列", "柱面号", "磁头号", "扇区号"], ["①", "12", "8", "9"], ["②", "19", "6", "5"], ["③", "23", "9", "6"], ["④", "19", "10", "5"], ["⑤", "12", "8", "4"], ["⑥", "28", "3", "10"]]},
@@ -244,6 +269,7 @@
     },
     {
       "id": "ZR-2019-11-029", "paper": "2019-11", "no": 29,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "敏捷·Scrum",
       "stem": "敏捷开发方法 scrum 的步骤不包括（）",
       "options": ["Product Backlog", "Refactoring", "Sprint Backlog", "Sprint"],
@@ -252,6 +278,7 @@
     },
     {
       "id": "ZR-2019-11-030", "paper": "2019-11", "no": 30,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "CMM",
       "stem": "以下关于 CMM 的叙述中，不正确的是（）",
       "options": ["CMM 是指软件过程能力成熟度模型", "CMM 根据软件过程的不同成熟度划分了 5 个等级，其中，1 级被认为成熟度 最高，5 级被认为成熟度最低", "CMMI 的任务是将已有的几个 CMM 模型结合在一起，使之构成\"集成模型\"", "采用更成熟的 CMM 模型，一般来说可以提高最终产品的质量"],
@@ -260,6 +287,7 @@
     },
     {
       "id": "ZR-2019-11-031", "paper": "2019-11", "no": 31,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "软件质量模型",
       "stem": "ISO/IEC 软件质量模型中，易使用性是指与使用所需的努力由一组规定或隐含的用户对这样使用所作的个别评价有关的一组属性，其易使用性的子特性不包括（）。",
       "options": ["易理解性", "易学性", "易分析性", "易操作性"],
@@ -268,6 +296,7 @@
     },
     {
       "id": "ZR-2019-11-032", "paper": "2019-11", "no": 32,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "MVC",
       "stem": "（）不是采用 MVC（模型-视图-控制器）体系结构进行软件系统开发的优点",
       "options": ["有利于代码重用", "提高系统的运行效率", "提高系统的开发效率", "提高系统的可维护性"],
@@ -276,6 +305,7 @@
     },
     {
       "id": "ZR-2019-11-033", "paper": "2019-11", "no": 33,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "文档撰写阶段",
       "stem": "以下关于各类文档撰写阶段的叙述中，不正确的是（）",
       "options": ["软件需求规格说明书在需求分析阶段撰写", "概要设计规格说明书在设计阶段撰写", "测试设计必须在测试阶段撰写", "测试分析报告在测试阶段撰写"],
@@ -284,6 +314,7 @@
     },
     {
       "id": "ZR-2019-11-034", "paper": "2019-11", "no": 34,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "白盒测试·McCabe",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q28-flow.webp", "alt": "白盒测试程序流程图：语句 1~6，判断 1~3，循环回到语句 1", "caption": "图 28-1 程序流程图"}],
@@ -294,6 +325,7 @@
     },
     {
       "id": "ZR-2019-11-035", "paper": "2019-11", "no": 35,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "白盒测试·McCabe",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q28-flow.webp", "alt": "白盒测试程序流程图：语句 1~6，判断 1~3，循环回到语句 1", "caption": "图 28-1 程序流程图"}],
@@ -304,6 +336,7 @@
     },
     {
       "id": "ZR-2019-11-036", "paper": "2019-11", "no": 36,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "软件维护",
       "stem": "以下关于软件维护的叙述中，不正确的是（）",
       "options": ["软件维护解决软件产品交付用户之后进行中发生的各种问题", "软件维护期通常比开发期长得多，投入也大得多", "软件可维护性是软件开发阶段各个时期的关键目标", "相对于软件开发任务而言，软件维护工作要简单得多"],
@@ -312,6 +345,7 @@
     },
     {
       "id": "ZR-2019-11-037", "paper": "2019-11", "no": 37,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "类的成员",
       "stem": "一个类中成员变量和成员函数有时也可以分别被称为（）",
       "options": ["属性和活动", "值和方法", "数据和活动", "属性和方法"],
@@ -320,6 +354,7 @@
     },
     {
       "id": "ZR-2019-11-038", "paper": "2019-11", "no": 38,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "类之间的关系",
       "stem": "采用面向对象方法进行系统开发时，需要对两者之间关系会建新类的是（）",
       "options": ["汽车和座位", "主人和宠物", "医生和病人", "部门和员工"],
@@ -328,6 +363,7 @@
     },
     {
       "id": "ZR-2019-11-039", "paper": "2019-11", "no": 39,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "开闭原则",
       "stem": "进行面向对象系统设计时，软件实体（类、模块、函数等）应该是可以扩展但不可修改的，这属于（）设计原则。",
       "options": ["共同重用", "开放封闭", "接口分离", "共同封闭"],
@@ -336,6 +372,7 @@
     },
     {
       "id": "ZR-2019-11-040", "paper": "2019-11", "no": 40,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "绑定",
       "stem": "（）绑定是指在运行时把过程调用和响应调用所需要执行的代码加以结合。",
       "options": ["动态", "过载", "静态.", "参数"],
@@ -344,6 +381,7 @@
     },
     {
       "id": "ZR-2019-11-041", "paper": "2019-11", "no": 41,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "UML 状态图",
       "stem": "以下关于 UML 状态图的叙述中，不正确的是（）",
       "options": ["活动可以在状态内执行，也可以在迁移时执行", "若事件触发一个没有特定监护条件的迁移，则对象离开当前状态", "迁移可以包含事件触发器，监护条件和状态", "事件触发迁移"],
@@ -352,6 +390,7 @@
     },
     {
       "id": "ZR-2019-11-042", "paper": "2019-11", "no": 42,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "UML 类图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q42-uml.webp", "alt": "UML 类图：类 A 与类 B 之间为关联关系，A 端多重度 1、B 端 4；类 B 自包含，两端多重度为 1 与 n", "caption": "图 35-1 UML 类图"}],
@@ -362,6 +401,7 @@
     },
     {
       "id": "ZR-2019-11-043", "paper": "2019-11", "no": 43,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "UML 类图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q42-uml.webp", "alt": "UML 类图：类 A 与类 B 之间为关联关系，A 端多重度 1、B 端 4；类 B 自包含，两端多重度为 1 与 n", "caption": "图 35-1 UML 类图"}],
@@ -372,6 +412,7 @@
     },
     {
       "id": "ZR-2019-11-044", "paper": "2019-11", "no": 44,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·桥接",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q36-class.webp", "alt": "绘图软件类图：Shape 派生 Rectangle、Circle，Drawing 派生 V1Drawing、V2Drawing，再派生 DP1、DP2", "caption": "图 36-1 绘图软件类图"}],
@@ -382,6 +423,7 @@
     },
     {
       "id": "ZR-2019-11-045", "paper": "2019-11", "no": 45,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·桥接",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q36-class.webp", "alt": "绘图软件类图：Shape 派生 Rectangle、Circle，Drawing 派生 V1Drawing、V2Drawing，再派生 DP1、DP2", "caption": "图 36-1 绘图软件类图"}],
@@ -392,6 +434,7 @@
     },
     {
       "id": "ZR-2019-11-046", "paper": "2019-11", "no": 46,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·桥接",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q36-class.webp", "alt": "绘图软件类图：Shape 派生 Rectangle、Circle，Drawing 派生 V1Drawing、V2Drawing，再派生 DP1、DP2", "caption": "图 36-1 绘图软件类图"}],
@@ -402,6 +445,7 @@
     },
     {
       "id": "ZR-2019-11-047", "paper": "2019-11", "no": 47,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·桥接",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q36-class.webp", "alt": "绘图软件类图：Shape 派生 Rectangle、Circle，Drawing 派生 V1Drawing、V2Drawing，再派生 DP1、DP2", "caption": "图 36-1 绘图软件类图"}],
@@ -412,6 +456,7 @@
     },
     {
       "id": "ZR-2019-11-048A", "paper": "2019-11", "no": 48,
+      "difficulty": 2,
       "module": "programming-language", "topic": "内存分区·栈区",
       "stem": "计算机执行程序时，内存分为静态数据区、代码区、栈区和堆区。其中（）一般在进行函数调用和返回时由系统进行控制和管理，（）由用户在程序中根据需要申请和释放。",
       "options": ["静态数据域", "代码区", "栈区", "堆区"],
@@ -426,6 +471,7 @@
     },
     {
       "id": "ZR-2019-11-049A", "paper": "2019-11", "no": 49,
+      "difficulty": 2,
       "module": "programming-language", "topic": "内存分区·堆区",
       "stem": "计算机执行程序时，内存分为静态数据区、代码区、栈区和堆区。其中（）一般在进行函数调用和返回时由系统进行控制和管理，（）由用户在程序中根据需要申请和释放。",
       "options": ["静态数据域", "代码区", "栈区", "堆区"],
@@ -440,6 +486,7 @@
     },
     {
       "id": "ZR-2019-11-050A", "paper": "2019-11", "no": 50,
+      "difficulty": 2,
       "module": "programming-language", "topic": "有限自动机·正规式",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q50-nfa.webp", "alt": "有限自动机：q0 自环 0，q0 经 1 到 q1，q1 经 0 回 q0，q0 为初态与终态", "caption": "图 50-1 有限自动机状态转换图（官方原卷）"}],
@@ -456,6 +503,7 @@
     },
     {
       "id": "ZR-2019-11-051A", "paper": "2019-11", "no": 51,
+      "difficulty": 2,
       "module": "database", "topic": "数据库三级模式与两级映像",
       "stem": "以下关于数据库两级映像的叙述中，正确的是（）。",
       "options": ["模式/内模式映像实现了外模式到内模式之间的相互转换", "模式/内模式映像实现了概念模式到内模式之间的相互转换", "外模式/模式的映像实现了概念模式到内模式之间的相互转换", "外模式/内模式的映像实现了外模式到内模式之间的相互转换"],
@@ -470,6 +518,7 @@
     },
     {
       "id": "ZR-2019-11-048", "paper": "2019-11", "no": 52,
+      "difficulty": 3,
       "module": "database", "topic": "关系模式",
       "stem": "给定关系 R（U，Fr）其中属性属 U={A，B，C，D}，函数依赖集 Fr={A→BC，B→D}关系 S（U，Fs），其中属性集 U={ACE}，函数依赖集 Fs={A→C，C→E}R和 S 的主键分别为（），关于 Fr 和 Fs 的叙述，正确的是（）",
       "options": ["A 和 A", "AB 和 A", "A 和 AC", "AB 和 AC"],
@@ -478,6 +527,7 @@
     },
     {
       "id": "ZR-2019-11-049", "paper": "2019-11", "no": 53,
+      "difficulty": 3,
       "module": "database", "topic": "关系模式",
       "stem": "给定关系 R（U，Fr）其中属性属 U={A，B，C，D}，函数依赖集 Fr={A→BC，B→D}关系 S（U，Fs），其中属性集 U={ACE}，函数依赖集 Fs={A→C，C→E}R和 S 的主键分别为（），关于 Fr 和 Fs 的叙述，正确的是（）",
       "options": ["Fr 蕴含 A→B，A→C，但 Fr 不存在传递依赖", "Fs 蕴含 A→E，Fs 存在传递依赖，但 Fr 不存在传递依赖", "Fr，Fs 分别蕴含 A→D，A→E，故 Fr，Fs 都存在传递依赖", "Fr 蕴含 A→D，Fr 存在传递依赖，但是 Fs 不存在传递依赖"],
@@ -486,6 +536,7 @@
     },
     {
       "id": "ZR-2019-11-050", "paper": "2019-11", "no": 54,
+      "difficulty": 2,
       "module": "database", "topic": "关系代数",
       "stem": "给定关系 R（A，B，CD）和 S（B，C，E，F）与关系代数表达式等价的 SQL 语句如下SELECT（）FROM R，S（）；",
       "options": ["R. A，R. B，S. F", "R. A，S. B，S. E", "R. A，S. E，S. F", "R. A，S. B，S. F"],
@@ -494,6 +545,7 @@
     },
     {
       "id": "ZR-2019-11-051", "paper": "2019-11", "no": 55,
+      "difficulty": 3,
       "module": "database", "topic": "关系代数",
       "stem": "给定关系 R（A，B，CD）和 S（B，C，E，F）与关系代数表达式等价的 SQL 语句如下SELECT（）FROM R，S（）；",
       "options": ["WHERE R. B=S. B", "HAVING R. B=S. B", "WHERE R. B=S. E", "HAVING R. B=S. E"],
@@ -502,6 +554,7 @@
     },
     {
       "id": "ZR-2019-11-052", "paper": "2019-11", "no": 56,
+      "difficulty": 2,
       "module": "database", "topic": "事务特性",
       "stem": "事务的（）是指，当某个事务提交（COMMIT）后，对数据库的更新操作可能还停留在服务器磁盘缓冲区而未写入到磁盘时，即使系统发生障碍事务的执行结果仍不会丢失",
       "options": ["原子性", "一致性", "隔离性", "持久性"],
@@ -510,6 +563,7 @@
     },
     {
       "id": "ZR-2019-11-053", "paper": "2019-11", "no": 57,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "矩阵压缩存储",
       "stem": "对于一个 n 阶的对称矩阵 A，将其下三角区域（含主对角线）的元素按行存储在一维数组中，设元素 A[i][y]存放在 S[k]中，且 S[1]=A[0][0]，则 R 与 i，y（i<=y）的对应关系是（）",
       "options": ["K=i（i+1）/2+y-1", "k=i（i+1）/2+y+1", "K=i（i-1）/2+y-1", "k=i（i-1）/2+y-1"],
@@ -518,6 +572,7 @@
     },
     {
       "id": "ZR-2019-11-054", "paper": "2019-11", "no": 58,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "二叉树遍历",
       "stem": "某二叉树的中序，先序遍历序列分别为{20，30，10，50，40}，{10，20，30，40，50}则该二叉树的后序遍历序列为（）",
       "options": ["50，40，30，20，10.", "30，20，10，50，40", "30，20，50，40，10", "20，30，10，40，50"],
@@ -526,6 +581,7 @@
     },
     {
       "id": "ZR-2019-11-055", "paper": "2019-11", "no": 59,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "树的性质",
       "stem": "某树共有 n 个结点，其中所有分支结点的度为 k（即每个非叶子结点的子树数目），则该树中叶子结点的个数为（）",
       "options": ["（n（k+1）-1）/k", "（n（k+1）+1）/k", "（n（k-1）+1）/k", "（n（k-1）-1）/k"],
@@ -534,6 +590,7 @@
     },
     {
       "id": "ZR-2019-11-056", "paper": "2019-11", "no": 60,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "图的存储与遍历",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q43-graph.webp", "alt": "有向图：顶点 1~5，含 1→3、2→1、2→5、4→2、4→5 等有向边", "caption": "图 43-1 有向图"}],
@@ -544,6 +601,7 @@
     },
     {
       "id": "ZR-2019-11-057", "paper": "2019-11", "no": 61,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "图的存储与遍历",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-11/q43-graph.webp", "alt": "有向图：顶点 1~5，含 1→3、2→1、2→5、4→2、4→5 等有向边", "caption": "图 43-1 有向图"}],
@@ -554,6 +612,7 @@
     },
     {
       "id": "ZR-2019-11-058", "paper": "2019-11", "no": 62,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "排序复杂度",
       "stem": "对 N 个数排序，最坏情况下时间复杂度最低的算法是（）排序算法",
       "options": ["插入", "冒泡", "归并", "快速"],
@@ -562,6 +621,7 @@
     },
     {
       "id": "ZR-2019-11-059", "paper": "2019-11", "no": 63,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "贪心算法",
       "stem": "采用贪心算法保证能求得最优解的问题是（）",
       "options": ["0-1 背包", "矩阵链乘", "最长公共子序列", "邻分（分数）背包"],
@@ -570,6 +630,7 @@
     },
     {
       "id": "ZR-2019-11-060", "paper": "2019-11", "no": 64,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "哈夫曼编码",
       "kind": "table-choice",
       "table": {"caption": "表 46-1 字符频率", "headerRows": 1, "headerCols": 1, "rows": [["字符", "a", "b", "c", "d", "e"], ["频率（%）", "40", "10", "20", "16", "14"]]},
@@ -580,6 +641,7 @@
     },
     {
       "id": "ZR-2019-11-061", "paper": "2019-11", "no": 65,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "哈夫曼编码",
       "kind": "table-choice",
       "table": {"caption": "表 46-1 字符频率", "headerRows": 1, "headerCols": 1, "rows": [["字符", "a", "b", "c", "d", "e"], ["频率（%）", "40", "10", "20", "16", "14"]]},
@@ -590,6 +652,7 @@
     },
     {
       "id": "ZR-2019-11-062", "paper": "2019-11", "no": 66,
+      "difficulty": 3,
       "module": "network", "topic": "TCP/IP 与 OSI 分层",
       "stem": "在 TCP/IP 网络中，建立连接进行可靠通信是在（）完成，此功能在 OSI/RM 中是在（）层来实现的。",
       "options": ["网络层", "数据链路层", "应用层", "传输层"],
@@ -598,6 +661,7 @@
     },
     {
       "id": "ZR-2019-11-063", "paper": "2019-11", "no": 67,
+      "difficulty": 3,
       "module": "network", "topic": "TCP/IP 与 OSI 分层",
       "stem": "在 TCP/IP 网络中，建立连接进行可靠通信是在（）完成，此功能在 OSI/RM 中是在（）层来实现的。",
       "options": ["网络层", "数据链路层", "应用层", "传输层"],
@@ -606,6 +670,7 @@
     },
     {
       "id": "ZR-2019-11-064", "paper": "2019-11", "no": 68,
+      "difficulty": 2,
       "module": "network", "topic": "IPv6 地址空间",
       "stem": "IPv6 的地址空间是 IPv4 的（）倍。",
       "options": ["4", "96", "128", "2^96"],
@@ -614,6 +679,7 @@
     },
     {
       "id": "ZR-2019-11-065", "paper": "2019-11", "no": 69,
+      "difficulty": 1,
       "module": "network", "topic": "无线通信",
       "stem": "下列无线通信技术中，通信距离最短的是（）",
       "options": ["蓝牙", "窄带微波", "CDMA", "蜂窝通信"],
@@ -622,6 +688,7 @@
     },
     {
       "id": "ZR-2019-11-066", "paper": "2019-11", "no": 70,
+      "difficulty": 1,
       "module": "network", "topic": "电子邮件·MIME",
       "stem": "在发送电子邮件附加多媒体数据时需采用（）协议来支持邮件传输",
       "options": ["MIME", "SMIP", "POP3", "IMAP4"],
@@ -630,6 +697,7 @@
     },
     {
       "id": "ZR-2019-11-067", "paper": "2019-11", "no": 71,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "You are developing a sevver-side enterprise application. It must support a variety of different clients including desktop browsers ,mobile browsers and native mobile applications. The application might also expose an API for 3rd parties to customer. It might also（）with other applications via either web services or a message broker. The application handles requests（HTTP requests and messages）by executing business logic；accessing a databse；exchanging messages with other systems；and returning a HTML /JSON/XML （） . There are logical components corresponding to different functional areas of the application. What's the application' s deployment architecture?Define an architecture that structures the application as a set of（），collaborating services. This approach corresponds to the Y-axis of the ScaleCube. Each service is；Flighly maintainable and testable-enables rapid and frequent development and deployment. Loosely coupled with other services-enables a team to work independently（the majority of time on their servicers）without being impouted by changes to other services and without affecting other services.（） deployable-enable a team to deploy their services without having to cortdinate with other teams. Capable of being developed by a small team-essential for high productivity by avoiding the high communication head of large teams. Services （） using either synchronous protocols such as HTTP/REST or a synchronous protocols such as AMQP. Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using some particular pattern.",
       "options": ["integrate", "Coordinate", "cooperate", "Communicate"],
@@ -638,6 +706,7 @@
     },
     {
       "id": "ZR-2019-11-068", "paper": "2019-11", "no": 72,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "You are developing a sevver-side enterprise application. It must support a variety of different clients including desktop browsers ,mobile browsers and native mobile applications. The application might also expose an API for 3rd parties to customer. It might also（）with other applications via either web services or a message broker. The application handles requests（HTTP requests and messages）by executing business logic；accessing a databse；exchanging messages with other systems；and returning a HTML /JSON/XML （） . There are logical components corresponding to different functional areas of the application. What's the application' s deployment architecture?Define an architecture that structures the application as a set of（），collaborating services. This approach corresponds to the Y-axis of the ScaleCube. Each service is；Flighly maintainable and testable-enables rapid and frequent development and deployment. Loosely coupled with other services-enables a team to work independently（the majority of time on their servicers）without being impouted by changes to other services and without affecting other services.（） deployable-enable a team to deploy their services without having to cortdinate with other teams. Capable of being developed by a small team-essential for high productivity by avoiding the high communication head of large teams. Services （） using either synchronous protocols such as HTTP/REST or a synchronous protocols such as AMQP. Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using some particular pattern.",
       "options": ["request", "response", "text", "File"],
@@ -646,6 +715,7 @@
     },
     {
       "id": "ZR-2019-11-069", "paper": "2019-11", "no": 73,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "You are developing a sevver-side enterprise application. It must support a variety of different clients including desktop browsers ,mobile browsers and native mobile applications. The application might also expose an API for 3rd parties to customer. It might also（）with other applications via either web services or a message broker. The application handles requests（HTTP requests and messages）by executing business logic；accessing a databse；exchanging messages with other systems；and returning a HTML /JSON/XML （） . There are logical components corresponding to different functional areas of the application. What's the application' s deployment architecture?Define an architecture that structures the application as a set of（），collaborating services. This approach corresponds to the Y-axis of the ScaleCube. Each service is；Flighly maintainable and testable-enables rapid and frequent development and deployment. Loosely coupled with other services-enables a team to work independently（the majority of time on their servicers）without being impouted by changes to other services and without affecting other services.（） deployable-enable a team to deploy their services without having to cortdinate with other teams. Capable of being developed by a small team-essential for high productivity by avoiding the high communication head of large teams. Services （） using either synchronous protocols such as HTTP/REST or a synchronous protocols such as AMQP. Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using some particular pattern.",
       "options": ["loosely coupled", "loosely cohesion", "High coupled", "Highly cohesion"],
@@ -654,6 +724,7 @@
     },
     {
       "id": "ZR-2019-11-070", "paper": "2019-11", "no": 74,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "You are developing a sevver-side enterprise application. It must support a variety of different clients including desktop browsers ,mobile browsers and native mobile applications. The application might also expose an API for 3rd parties to customer. It might also（）with other applications via either web services or a message broker. The application handles requests（HTTP requests and messages）by executing business logic；accessing a databse；exchanging messages with other systems；and returning a HTML /JSON/XML （） . There are logical components corresponding to different functional areas of the application. What's the application' s deployment architecture?Define an architecture that structures the application as a set of（），collaborating services. This approach corresponds to the Y-axis of the ScaleCube. Each service is；Flighly maintainable and testable-enables rapid and frequent development and deployment. Loosely coupled with other services-enables a team to work independently（the majority of time on their servicers）without being impouted by changes to other services and without affecting other services.（） deployable-enable a team to deploy their services without having to cortdinate with other teams. Capable of being developed by a small team-essential for high productivity by avoiding the high communication head of large teams. Services （） using either synchronous protocols such as HTTP/REST or a synchronous protocols such as AMQP. Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using some particular pattern.",
       "options": ["Dependently", "Independently", "Coordinately", "Integratedly"],
@@ -662,6 +733,7 @@
     },
     {
       "id": "ZR-2019-11-071", "paper": "2019-11", "no": 75,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "You are developing a sevver-side enterprise application. It must support a variety of different clients including desktop browsers ,mobile browsers and native mobile applications. The application might also expose an API for 3rd parties to customer. It might also（）with other applications via either web services or a message broker. The application handles requests（HTTP requests and messages）by executing business logic；accessing a databse；exchanging messages with other systems；and returning a HTML /JSON/XML （） . There are logical components corresponding to different functional areas of the application. What's the application' s deployment architecture?Define an architecture that structures the application as a set of（），collaborating services. This approach corresponds to the Y-axis of the ScaleCube. Each service is；Flighly maintainable and testable-enables rapid and frequent development and deployment. Loosely coupled with other services-enables a team to work independently（the majority of time on their servicers）without being impouted by changes to other services and without affecting other services.（） deployable-enable a team to deploy their services without having to cortdinate with other teams. Capable of being developed by a small team-essential for high productivity by avoiding the high communication head of large teams. Services （） using either synchronous protocols such as HTTP/REST or a synchronous protocols such as AMQP. Services can be developed and deployed independently of one another. Each service has its own database in order to be decoupled from other services. Data consistency between services is maintained using some particular pattern.",
       "options": ["interoprate", "coordinate", "communicate", "depend"],
@@ -673,6 +745,7 @@
       "id": "ZR-2019-11-RK-023",
       "paper": "2019-11",
       "no": 23,
+      "difficulty": 3,
       "module": "os",
       "topic": "前趋图与 PV 操作",
       "kind": "figure-choice",
@@ -696,6 +769,7 @@
       "id": "ZR-2019-11-RK-024",
       "paper": "2019-11",
       "no": 24,
+      "difficulty": 3,
       "module": "os",
       "topic": "前趋图与 PV 操作",
       "kind": "figure-choice",
@@ -719,6 +793,7 @@
       "id": "ZR-2019-11-RK-025",
       "paper": "2019-11",
       "no": 25,
+      "difficulty": 3,
       "module": "os",
       "topic": "前趋图与 PV 操作",
       "kind": "figure-choice",

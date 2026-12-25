@@ -32,6 +32,7 @@
   RK.real.register([
     {
       "id": "ZR-2025-05-001", "paper": "2025-05", "no": 1,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "栈的应用",
       "stem": "利用栈对算术表达式 a*(b+c)-e 求值，设栈初始时为空，则暂存操作数（或运算结果）的栈中最多需存放____个操作数（或运算结果）。",
       "options": ["3", "1", "2", "4"],
@@ -39,6 +40,7 @@
     },
     {
       "id": "ZR-2025-05-002", "paper": "2025-05", "no": 2,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "分治法·最近点对",
       "stem": "在二维平面最近点对问题中，分治法的步骤不包括____。",
       "options": ["计算所有点对的欧氏距离", "递归求解左右两半中点集的最近点对问题", "按 x 坐标排序并将点集划分为左右两半", "合并时仅需检查距离中线附近范围内的点"],
@@ -46,6 +48,7 @@
     },
     {
       "id": "ZR-2025-05-004", "paper": "2025-05", "no": 4,
+      "difficulty": 2,
       "module": "programming-language", "topic": "编译过程·语义分析",
       "stem": "在以阶段划分的编译器中，语义分析阶段的任务包括____。①识别记号 ②识别句子结构 ③检查程序中的语法错误 ④填写符号表 ⑤生成中间代码",
       "options": ["②③", "③④", "①②", "④⑤"],
@@ -53,6 +56,7 @@
     },
     {
       "id": "ZR-2025-05-005", "paper": "2025-05", "no": 5,
+      "difficulty": 1,
       "module": "computer-system", "topic": "浮点数运算·溢出",
       "stem": "浮点数加减运算时，____可能导致阶码上溢。",
       "options": ["右规", "对阶", "尾数运算", "左规"],
@@ -62,6 +66,7 @@
     },
     {
       "id": "ZR-2025-05-006", "paper": "2025-05", "no": 6,
+      "difficulty": 1,
       "module": "network", "topic": "组播地址",
       "stem": "____用于在网络中向一组特定的设备发送数据包。",
       "options": ["网络地址", "广播地址", "组播地址", "单播地址"],
@@ -69,6 +74,7 @@
     },
     {
       "id": "ZR-2025-05-007", "paper": "2025-05", "no": 7,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "集成测试",
       "stem": "某软件系统在测试过程中，____最适合发现模块之间的接口问题。",
       "options": ["单元测试", "系统测试", "验收测试", "集成测试"],
@@ -76,6 +82,7 @@
     },
     {
       "id": "ZR-2025-05-008", "paper": "2025-05", "no": 8,
+      "difficulty": 1,
       "module": "security", "topic": "邮件安全·MIME",
       "stem": "用户 A 通过 SMTP/MIME 协议在邮件客户端中撰写邮件正文，并添加一个 Excel 附件发送给用户 B，该邮件采用的是____。",
       "options": ["正文加密，附件明文传输", "正文、附件均加密传输", "正文明文，附件加密传输", "正文、附件明文传输"],
@@ -83,6 +90,7 @@
     },
     {
       "id": "ZR-2025-05-009", "paper": "2025-05", "no": 9,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "折半查找",
       "stem": "对某有序表进行折半查找时，参与比较的关键字顺序不可能是____。",
       "options": ["43，65，99，85，78", "99，85，78，65，43", "43，99，85，65，78", "99，85，65，78，43"],
@@ -90,6 +98,7 @@
     },
     {
       "id": "ZR-2025-05-010", "paper": "2025-05", "no": 10,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "数据流图",
       "stem": "用数据流图对某医院挂号系统建模：患者通过终端提交挂号请求；系统验证患者信息；系统生成挂号单，并存储到挂号记录。以下____不是数据流。",
       "options": ["挂号请求", "患者信息", "挂号记录", "挂号单"],
@@ -97,6 +106,7 @@
     },
     {
       "id": "ZR-2025-05-012", "paper": "2025-05", "no": 12,
+      "difficulty": 1,
       "module": "security", "topic": "时间戳与重放攻击",
       "stem": "在认证与通信协议中加入时间戳，主要用于防止____。",
       "options": ["重放攻击", "加密流量攻击", "网页木马", "木马攻击"],
@@ -107,6 +117,7 @@
     },
     {
       "id": "ZR-2025-05-027", "paper": "2025-05", "no": 27,
+      "difficulty": 2,
       "module": "database", "topic": "事务隔离性",
       "stem": "一个事务的执行不被另一个事务干扰，体现的是事务的____。",
       "options": ["隔离性", "原子性", "持久性", "一致性"],
@@ -117,6 +128,7 @@
     },
     {
       "id": "ZR-2025-05-030", "paper": "2025-05", "no": 30,
+      "difficulty": 1,
       "module": "os", "topic": "Linux 设备目录",
       "stem": "Linux 系统中，外设对应的设备文件通常位于____目录。",
       "options": ["/dev", "/var", "/root", "/etc"],
@@ -127,6 +139,7 @@
     },
     {
       "id": "ZR-2025-05-033", "paper": "2025-05", "no": 33,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "软件配置管理",
       "stem": "以下活动中，不属于软件配置管理的是____。",
       "options": ["配置审计", "项目计划", "版本变更", "变更控制"],
@@ -137,6 +150,7 @@
     },
     {
       "id": "ZR-2025-05-035", "paper": "2025-05", "no": 35,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "软件可维护性",
       "stem": "以下特性中，不属于软件可维护性的是____。",
       "options": ["容错性", "可修改性", "可分析性", "模块化"],
@@ -147,6 +161,7 @@
     },
     {
       "id": "ZR-2025-05-036", "paper": "2025-05", "no": 36,
+      "difficulty": 1,
       "module": "network", "topic": "DHCP 自动分配",
       "stem": "网络中自动为主机分配 IP 地址使用的协议是____。",
       "options": ["DHCP", "DNS", "ARP", "HTTP"],
@@ -157,6 +172,7 @@
     },
     {
       "id": "ZR-2025-05-039", "paper": "2025-05", "no": 39,
+      "difficulty": 1,
       "module": "standard-law", "topic": "开源软件著作权",
       "stem": "关于开源软件的著作权，正确的是____。",
       "options": ["著作权归开发者所有，使用者可以使用、分发、修改", "开源软件不需要考虑著作权", "著作权归使用者所有", "著作权归开发者所有，但不可以修改"],
@@ -167,6 +183,7 @@
     },
     {
       "id": "ZR-2025-05-040", "paper": "2025-05", "no": 40,
+      "difficulty": 1,
       "module": "network", "topic": "A 类地址范围",
       "stem": "A 类 IP 地址的第一个字节范围是____。",
       "options": ["0~126", "1~126", "0~127", "1~127"],
@@ -177,6 +194,7 @@
     },
     {
       "id": "ZR-2025-05-044", "paper": "2025-05", "no": 44,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "贪心算法适用问题",
       "stem": "下列问题中，可用贪心算法求得最优解的是____。",
       "options": ["部分背包（分数背包）", "0-1 背包问题", "最长公共子序列", "旅行商问题"],
@@ -187,6 +205,7 @@
     },
     {
       "id": "ZR-2025-05-057", "paper": "2025-05", "no": 57,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "UML 对象图",
       "stem": "静态设计视图和静态进程视图建模中，表现某一时刻实例 snapshots 的图是____。",
       "options": ["对象图", "部署图", "组件图", "状态图"],
@@ -197,6 +216,7 @@
     },
     {
       "id": "ZR-2025-05-059", "paper": "2025-05", "no": 59,
+      "difficulty": 1,
       "module": "database", "topic": "触发器",
       "stem": "下列操作中，不会激发触发器的是____。",
       "options": ["SELECT", "INSERT", "DELETE", "UPDATE"],
@@ -207,6 +227,7 @@
     },
     {
       "id": "ZR-2025-05-068", "paper": "2025-05", "no": 68,
+      "difficulty": 2,
       "module": "database", "topic": "第三范式",
       "stem": "关系型数据库第三范式主要用于消除____。",
       "options": ["传递依赖", "外键冗余", "多值依赖", "主键冗余"],
@@ -217,6 +238,7 @@
     },
     {
       "id": "ZR-2025-05-042", "paper": "2025-05", "no": 42,
+      "difficulty": 2,
       "module": "programming-language", "topic": "编译优化·寄存器分配",
       "stem": "编译器将频繁使用的临时变量（如循环计数器）优化到____中，可以提升访问速度。",
       "options": ["栈", "堆", "静态存储区", "寄存器"],
@@ -227,6 +249,7 @@
     },
     {
       "id": "ZR-2025-05-045", "paper": "2025-05", "no": 45,
+      "difficulty": 1,
       "module": "database", "topic": "SQL 分组后筛选",
       "stem": "在数据库查询语句中，对分组后的结果进行筛选的条件应写在____子句中。",
       "options": ["GROUP BY", "HAVING", "SELECT", "WITH"],
@@ -237,6 +260,7 @@
     },
     {
       "id": "ZR-2025-05-051", "paper": "2025-05", "no": 51,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "项目进度纠偏·任务重分配",
       "stem": "由于团队成员的技能和协作能力差距较大，影响了开发进度，作为项目经理确保项目准时上线，首先会怎么做？",
       "options": ["重新给组员分配任务", "建立奖励机制", "请外部专家", "技术共享和培训"],
@@ -247,6 +271,7 @@
     },
     {
       "id": "ZR-2025-05-052", "paper": "2025-05", "no": 52,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "循环队列·时间复杂度",
       "stem": "单向循环队列带有头结点且仅设尾指针，入队和出队运算的时间复杂度分别是____。",
       "options": ["O(1)、O(1)", "O(n)、O(n)", "O(n)、O(1)", "O(1)、O(n)"],
@@ -257,6 +282,7 @@
     },
     {
       "id": "ZR-2025-05-053", "paper": "2025-05", "no": 53,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "微服务架构",
       "stem": "某电商平台将订单处理、支付网关集成、物流跟踪等功能拆分为独立服务，每个服务通过 API 通信，这是采用了____。",
       "options": ["分层架构", "事件驱动架构", "面向对象架构", "微服务架构"],
@@ -267,6 +293,7 @@
     },
     {
       "id": "ZR-2025-05-061", "paper": "2025-05", "no": 61,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "观察者模式",
       "stem": "在一个气象监测系统中，天气变化会影响多种显示设备（如 PC 应用和手机应用），这些设备需要及时更新。这一需求适合采用____设计模式进行设计。",
       "options": ["观察者（Observer）", "备忘录（Memento）", "策略（Strategy）", "状态（State）"],
@@ -277,6 +304,7 @@
     },
     {
       "id": "ZR-2025-05-062", "paper": "2025-05", "no": 62,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "单一职责原则",
       "stem": "采用面向对象设计方法开发电商平台，设计负责处理用户订单的类 OrderService，它不仅处理订单创建，还负责记录订单日志和发送确认邮件。OrderService 类违反了面向对象设计的____原则。",
       "options": ["里氏替换", "单一职责", "接口隔离", "开放-封闭"],
@@ -287,6 +315,7 @@
     },
     {
       "id": "ZR-2025-05-063", "paper": "2025-05", "no": 63,
+      "difficulty": 1,
       "module": "os", "topic": "分页地址结构",
       "stem": "分页式存储管理系统中，系统字长 32 位，31～12 位为页号，11～0 位为页内地址，则该系统的页面大小与页面数分别是____。",
       "options": ["页大小 4K，页数 1M", "页面大小 1K，页数 16M", "页大小 2K，页数 8M", "页大小 8K，页数 2M"],
@@ -297,6 +326,7 @@
     },
     {
       "id": "ZR-2025-05-066", "paper": "2025-05", "no": 66,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "瀑布模型适用条件",
       "stem": "某银行开发核心交易系统，需严格遵循监管审计且需求变更极少，最适合的开发模型是____。",
       "options": ["敏捷开发（Scrum）", "快速应用开发（RAD）", "增量模型", "瀑布模型"],
@@ -307,6 +337,7 @@
     },
     {
       "id": "ZR-2025-05-003", "paper": "2025-05", "no": 3,
+      "difficulty": 2,
       "module": "programming-language", "topic": "Python 列表推导式",
       "stem": "Python 程序 [a**2 for a in range(1,6) if a%2==0] 的运行结果是____。",
       "options": ["[4,16]","[1,2,3,4,5]","[2,3,4,5]","[2,4]"],
@@ -318,6 +349,7 @@
     },
     {
       "id": "ZR-2025-05-011", "paper": "2025-05", "no": 11,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "二叉树中序遍历",
       "stem": "给定二叉树（根为乘号，左子树根为加号，右子树根为减号），其中序遍历得到的算术表达式是____。",
       "options": ["(10+20)*(30-40)","(10+20)*(30+40)","(10-20)*(30+40)","(10+20)+(30*40)"],
@@ -329,6 +361,7 @@
     },
     {
       "id": "ZR-2025-05-013", "paper": "2025-05", "no": 13,
+      "difficulty": 2,
       "module": "programming-language", "topic": "分治法·最近点对",
       "stem": "在二维平面最近点对问题中，分治法的步骤不包括____。",
       "options": ["计算所有点对的欧氏距离","递归求解左右两半中点集的最近点对问题","按 x 坐标排序并将点集划分为左右两半","合并时仅需检查距离中线附近范围内的点"],
@@ -340,6 +373,7 @@
     },
     {
       "id": "ZR-2025-05-014", "paper": "2025-05", "no": 14,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "敏捷冲刺",
       "stem": "在敏捷开发中，将用户故事拆分任务并明确任务目标优先级，主要目的是____。",
       "options": ["确定优先级中剩余容量","明确任务目标优先级，方便冲刺估算","每 30 天一个冲刺","把用户故事拆分任务"],
@@ -351,6 +385,7 @@
     },
     {
       "id": "ZR-2025-05-015", "paper": "2025-05", "no": 15,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "策略模式",
       "stem": "某系统需支持多种排序算法并可在运行时替换，适合采用____模式。",
       "options": ["策略模式","观察者模式","中介者模式","备忘录模式"],
@@ -362,6 +397,7 @@
     },
     {
       "id": "ZR-2025-05-016", "paper": "2025-05", "no": 16,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "设计模式分类",
       "stem": "策略模式属于____模式。",
       "options": ["对象行为型","类行为型","类结构型","对象结构型"],
@@ -373,6 +409,7 @@
     },
     {
       "id": "ZR-2025-05-019", "paper": "2025-05", "no": 19,
+      "difficulty": 1,
       "module": "os", "topic": "进程间通信",
       "stem": "下列机制中，用于进程间交互的是____。",
       "options": ["通信","消息传递","管程","信号量"],
@@ -384,6 +421,7 @@
     },
     {
       "id": "ZR-2025-05-020", "paper": "2025-05", "no": 20,
+      "difficulty": 1,
       "module": "database", "topic": "关系运算",
       "stem": "下列关系运算中，结果关系模式与原关系模式相同且为一元运算的是____。",
       "options": ["选择","并","投影","笛卡尔积"],
@@ -395,6 +433,7 @@
     },
     {
       "id": "ZR-2025-05-021", "paper": "2025-05", "no": 21,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "关键路径",
       "figurePending": true,
       "stem": "某项目网络计划中，不属于关键路径的活动最多可延迟____。",
@@ -407,6 +446,7 @@
     },
     {
       "id": "ZR-2025-05-025", "paper": "2025-05", "no": 25,
+      "difficulty": 2,
       "module": "computer-system", "topic": "总线带宽",
       "stem": "32 位计算机时钟频率 133MHz，若发送一次数据需 5 个时钟周期，则考虑存取周期的带宽约为____。",
       "options": ["532","133","4256","1000 左右"],
@@ -418,6 +458,7 @@
     },
     {
       "id": "ZR-2025-05-026", "paper": "2025-05", "no": 26,
+      "difficulty": 2,
       "module": "computer-system", "topic": "数据传输率",
       "stem": "某总线传输率计算结果约为____。",
       "options": ["106.4","851.2","532","133"],
@@ -429,6 +470,7 @@
     },
     {
       "id": "ZR-2025-05-028", "paper": "2025-05", "no": 28,
+      "difficulty": 1,
       "module": "network", "topic": "OSI 表示层",
       "stem": "将传输的 SQL 语句转换为 JSON 格式，该功能位于 OSI 参考模型的____。",
       "options": ["应用层","会话层","传输层","表示层"],
@@ -440,6 +482,7 @@
     },
     {
       "id": "ZR-2025-05-029", "paper": "2025-05", "no": 29,
+      "difficulty": 1,
       "module": "network", "topic": "OSI 会话层",
       "stem": "在客户端与服务端之间维持会话关系的功能位于 OSI 参考模型的____。",
       "options": ["表示层","会话层","应用层","传输层"],
@@ -451,6 +494,7 @@
     },
     {
       "id": "ZR-2025-05-031", "paper": "2025-05", "no": 31,
+      "difficulty": 1,
       "module": "os", "topic": "Linux 设备文件类型",
       "stem": "Linux 系统中 sdc 设备属于____。",
       "options": ["SCSI hard disk","CD-ROM","Fondy advice","Floopy disk"],
@@ -462,6 +506,7 @@
     },
     {
       "id": "ZR-2025-05-032", "paper": "2025-05", "no": 32,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "适应性维护",
       "stem": "下列维护类型中，属于适应性维护的是____。",
       "options": ["改进算法","让应用可以在另一个新的操作系统上运行","新增一个报表功能","修复已知缺陷"],
@@ -473,6 +518,7 @@
     },
     {
       "id": "ZR-2025-05-037", "paper": "2025-05", "no": 37,
+      "difficulty": 1,
       "module": "network", "topic": "QoS 部署位置",
       "stem": "QoS 能够减少网络延迟和丢失，通常部署在____上保证网络高效运行。",
       "options": ["防火墙","路由器","IDS","网闸"],
@@ -484,6 +530,7 @@
     },
     {
       "id": "ZR-2025-05-038", "paper": "2025-05", "no": 38,
+      "difficulty": 1,
       "module": "programming-language", "topic": "Python 字符串",
       "stem": "关于 Python 字符串，下列叙述正确的是____。",
       "options": ["字符串可截取但不能修改内容","字符串中单个字符可以修改","dict 的 key 和 value 可以是任意类型","字符串不可截取也不可修改"],
@@ -495,6 +542,7 @@
     },
     {
       "id": "ZR-2025-05-043", "paper": "2025-05", "no": 43,
+      "difficulty": 2,
       "module": "database", "topic": "E-R 图属性",
       "stem": "E-R 图转换为关系模式时，通常不会直接存储的属性是____。",
       "options": ["多值属性","派生属性","简单属性","组合属性"],
@@ -506,6 +554,7 @@
     },
     {
       "id": "ZR-2025-05-047", "paper": "2025-05", "no": 47,
+      "difficulty": 2,
       "module": "security", "topic": "供应链投毒攻击",
       "stem": "通过合法开发流程渗透，利用代码混淆、数字证书伪装绕过审查的攻击是____。",
       "options": ["零日漏洞","撞库攻击","供应链投毒","AI 赋能攻击"],
@@ -517,6 +566,7 @@
     },
     {
       "id": "ZR-2025-05-049", "paper": "2025-05", "no": 49,
+      "difficulty": 2,
       "module": "computer-system", "topic": "程序计数器",
       "stem": "程序计数器 PC 的作用是____。",
       "options": ["内存管理单元","虚拟内存","流水线技术","指向下一条将要执行的指令地址"],
@@ -528,6 +578,7 @@
     },
     {
       "id": "ZR-2025-05-055", "paper": "2025-05", "no": 55,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "深度优先遍历",
       "stem": "无向图 G 顶点为 a~g，边集 {(a,c),(a,e),(b,d),(b,c),(d,f),(c,f),(c,g),(e,g)}，下列遍历序列不可能的是____。",
       "options": ["abcdefg","abdcge f","acbdfeg","aecbdfg"],
@@ -539,6 +590,7 @@
     },
     {
       "id": "ZR-2025-05-058", "paper": "2025-05", "no": 58,
+      "difficulty": 1,
       "module": "programming-language", "topic": "引用传值",
       "stem": "函数调用时，实参值复制给形参的传递方式称为____。",
       "options": ["实参值复制给形参","形参将值复制到实参","实参将地址复制到形参","形参将地址复制到实参"],
@@ -550,6 +602,7 @@
     },
     {
       "id": "ZR-2025-05-064", "paper": "2025-05", "no": 64,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "对象通信",
       "stem": "对象之间进行通信的构造是____。",
       "options": ["消息","算法","组合","继承"],
@@ -561,6 +614,7 @@
     },
     {
       "id": "ZR-2025-05-065", "paper": "2025-05", "no": 65,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "斐波那契递归复杂度",
       "stem": "用递归式 f(n)=f(n-1)+f(n-2) 求斐波那契第 n 项，其时间复杂度为____。",
       "options": ["O(2^n)","O(nlogn)","O(n)","O(logn)"],
@@ -572,6 +626,7 @@
     },
     {
       "id": "ZR-2025-05-067", "paper": "2025-05", "no": 67,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "数据流图分层",
       "stem": "关于数据流图分层结构，下列叙述错误的是____。",
       "options": ["层次多、细节低","层次多、细节高","顶层数据流图只包含一个加工表示该系统","各层数据流图之间应保持平衡"],
@@ -583,6 +638,7 @@
     },
     {
       "id": "ZR-2025-05-069", "paper": "2025-05", "no": 69,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "策略模式目的",
       "stem": "策略模式的目的是____。",
       "options": ["将算法封装，使其可以相互替换","将算法封装，使其不可替换","将对象封装为单一实例","将接口转换为客户端期望的接口"],
@@ -594,6 +650,7 @@
     },
     {
       "id": "ZR-2025-05-024", "paper": "2025-05", "no": 24,
+      "difficulty": 1,
       "module": "computer-system", "topic": "中断分类·软件中断",
       "stem": "下列事件中，会触发软件中断的是____。",
       "options": ["电源故障", "按键输入", "除零错误", "定时器溢出"],
@@ -608,6 +665,7 @@
       "id": "ZR-2025-05-RK-017",
       "paper": "2025-05",
       "no": 17,
+      "difficulty": 1,
       "module": "security",
       "topic": "身份认证与不可否认",
       "kind": "choice",
@@ -630,6 +688,7 @@
       "id": "ZR-2025-05-RK-018",
       "paper": "2025-05",
       "no": 18,
+      "difficulty": 2,
       "module": "ds-algorithm",
       "topic": "哈夫曼编码",
       "kind": "figure-choice",
@@ -653,6 +712,7 @@
       "id": "ZR-2025-05-RK-023",
       "paper": "2025-05",
       "no": 23,
+      "difficulty": 2,
       "module": "computer-system",
       "topic": "RISC 与 CISC",
       "kind": "choice",
@@ -675,6 +735,7 @@
       "id": "ZR-2025-05-RK-034",
       "paper": "2025-05",
       "no": 34,
+      "difficulty": 3,
       "module": "os",
       "topic": "前趋图与作业调度",
       "kind": "figure-choice",
@@ -698,6 +759,7 @@
       "id": "ZR-2025-05-RK-041",
       "paper": "2025-05",
       "no": 41,
+      "difficulty": 2,
       "module": "programming-language",
       "topic": "Python 列表运算",
       "kind": "choice",
@@ -720,6 +782,7 @@
       "id": "ZR-2025-05-RK-046",
       "paper": "2025-05",
       "no": 46,
+      "difficulty": 1,
       "module": "network",
       "topic": "电子邮件协议",
       "kind": "choice",
@@ -742,6 +805,7 @@
       "id": "ZR-2025-05-RK-048",
       "paper": "2025-05",
       "no": 48,
+      "difficulty": 2,
       "module": "network",
       "topic": "IP 地址与 MAC 地址",
       "kind": "choice",
@@ -764,6 +828,7 @@
       "id": "ZR-2025-05-RK-050",
       "paper": "2025-05",
       "no": 50,
+      "difficulty": 2,
       "module": "ds-algorithm",
       "topic": "二叉树中序遍历",
       "kind": "choice",
@@ -786,6 +851,7 @@
       "id": "ZR-2025-05-RK-054",
       "paper": "2025-05",
       "no": 54,
+      "difficulty": 2,
       "module": "oo-uml",
       "topic": "访问者模式",
       "kind": "choice",
@@ -808,6 +874,7 @@
       "id": "ZR-2025-05-RK-056",
       "paper": "2025-05",
       "no": 56,
+      "difficulty": 2,
       "module": "computer-system",
       "topic": "CPU 组成",
       "kind": "choice",
@@ -830,6 +897,7 @@
       "id": "ZR-2025-05-RK-060",
       "paper": "2025-05",
       "no": 60,
+      "difficulty": 2,
       "module": "programming-language",
       "topic": "程序设计语言成分",
       "kind": "choice",
@@ -852,6 +920,7 @@
       "id": "ZR-2025-05-RK-071",
       "paper": "2025-05",
       "no": 71,
+      "difficulty": 2,
       "module": "english",
       "topic": "专业英语·云计算",
       "kind": "choice",
@@ -874,6 +943,7 @@
       "id": "ZR-2025-05-RK-072",
       "paper": "2025-05",
       "no": 72,
+      "difficulty": 2,
       "module": "english",
       "topic": "专业英语·云计算",
       "kind": "choice",
@@ -896,6 +966,7 @@
       "id": "ZR-2025-05-RK-073",
       "paper": "2025-05",
       "no": 73,
+      "difficulty": 2,
       "module": "english",
       "topic": "专业英语·云计算",
       "kind": "choice",
@@ -918,6 +989,7 @@
       "id": "ZR-2025-05-RK-074",
       "paper": "2025-05",
       "no": 74,
+      "difficulty": 2,
       "module": "english",
       "topic": "专业英语·云计算",
       "kind": "choice",
@@ -940,6 +1012,7 @@
       "id": "ZR-2025-05-RK-075",
       "paper": "2025-05",
       "no": 75,
+      "difficulty": 2,
       "module": "english",
       "topic": "专业英语·云计算",
       "kind": "choice",

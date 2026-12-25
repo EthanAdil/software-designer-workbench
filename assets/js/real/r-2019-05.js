@@ -34,6 +34,7 @@
   RK.real.register([
     {
       "id": "ZR-2019-05-001", "paper": "2019-05", "no": 1,
+      "difficulty": 2,
       "module": "computer-system", "topic": "控制器与操作信号",
       "stem": "计算机执行指令的过程中，需要由（）产生每条指令的操作信号并将信号送往相应的部件进行处理，以完成指定的操作。",
       "options": ["CPU 的控制器", "CPU 的运算器", "DMA 控制器", "Cache 控制器"],
@@ -42,6 +43,7 @@
     },
     {
       "id": "ZR-2019-05-002", "paper": "2019-05", "no": 2,
+      "difficulty": 2,
       "module": "computer-system", "topic": "DMA 方式",
       "stem": "DMA 控制方式是在（）之间直接建立数据通路进行数据的交换处理。",
       "options": ["CPU 与主存", "CPU 与外设", "主存与外设", "外设与外设"],
@@ -50,6 +52,7 @@
     },
     {
       "id": "ZR-2019-05-003", "paper": "2019-05", "no": 3,
+      "difficulty": 1,
       "module": "computer-system", "topic": "存储局部性",
       "stem": "CPU 访问存储器时，被访问数据一般聚集在一个较小的连续存储区域中。若一个存储单元已被访问，则其邻近的存储单元有可能还要被访问，该特性被称为（）",
       "options": ["数据局部性", "指令局部性", "空间局部性", "时间局部性"],
@@ -58,6 +61,7 @@
     },
     {
       "id": "ZR-2019-05-004", "paper": "2019-05", "no": 4,
+      "difficulty": 2,
       "module": "computer-system", "topic": "系统可靠性",
       "stem": "某系统由 3 个部件构成，每个部件的千小时可靠度都为 R，该系统的千小时可靠度为（1-（1-R）²) R,则该系统的构成方式是（）。",
       "options": ["3 个部件串联", "3 个部件并联", "前两个部件并联后与第三个部件串联", "第一个部件与后两个部件并联构成的子系统串联"],
@@ -66,6 +70,7 @@
     },
     {
       "id": "ZR-2019-05-005", "paper": "2019-05", "no": 5,
+      "difficulty": 2,
       "module": "computer-system", "topic": "校验码·CRC",
       "stem": "在（）校验方法中,采用模 2 运算来构造校验位。",
       "options": ["水平奇偶", "垂直奇偶", "海明码", "循环冗余"],
@@ -74,6 +79,7 @@
     },
     {
       "id": "ZR-2019-05-006", "paper": "2019-05", "no": 6,
+      "difficulty": 2,
       "module": "computer-system", "topic": "RISC",
       "stem": "以下关于 RISC （精简指令系统计算机）技术的叙述中，错误的是（）。",
       "options": ["指令长度固定、指令种类尽量少", "指令功能强大、寻址方式复杂多样", "增加寄存器数目以减少访存次数", "用硬布线电路实现指令解码，快速完成指令译码"],
@@ -82,6 +88,7 @@
     },
     {
       "id": "ZR-2019-05-007", "paper": "2019-05", "no": 7,
+      "difficulty": 1,
       "module": "security", "topic": "防火墙",
       "stem": "（）防火墙是内部网和外部网的隔离点,它可对应用层的通信数据流进行监控和过滤。",
       "options": ["包过滤", "应用级网关", "数据库", "WEB"],
@@ -90,6 +97,7 @@
     },
     {
       "id": "ZR-2019-05-008", "paper": "2019-05", "no": 8,
+      "difficulty": 1,
       "module": "security", "topic": "电子邮件安全协议",
       "stem": "下述协议中与安全电子邮箱服务无关的是（）。",
       "options": ["SSL", "HTTPS", "MIME", "PGP"],
@@ -98,6 +106,7 @@
     },
     {
       "id": "ZR-2019-05-009", "paper": "2019-05", "no": 9,
+      "difficulty": 1,
       "module": "security", "topic": "身份认证·数字证书",
       "stem": "用户 A 和 B 要进行安全通信，通信过程需确认双方身份和消息不可否认。 A 和 B 通信时可使用（）来对用户的身份进行认证;使用（）确保消息不可否认。",
       "options": ["数字证书", "消息加密", "用户私钥", "数字签名"],
@@ -106,6 +115,7 @@
     },
     {
       "id": "ZR-2019-05-010", "paper": "2019-05", "no": 10,
+      "difficulty": 1,
       "module": "security", "topic": "数字签名",
       "stem": "用户 A 和 B 要进行安全通信，通信过程需确认双方身份和消息不可否认。 A 和 B 通信时可使用（）来对用户的身份进行认证;使用（）确保消息不可否认。",
       "options": ["数字证书", "消息加密", "用户私钥", "数字签名"],
@@ -114,6 +124,7 @@
     },
     {
       "id": "ZR-2019-05-011", "paper": "2019-05", "no": 11,
+      "difficulty": 2,
       "module": "security", "topic": "计算机病毒",
       "stem": "震网（Stuxnet）病毒是一种破坏工业基础设施的恶意代码，利用系统漏洞攻击工业控制系统，是一种危害性极大的（）。",
       "options": ["引导区病毒", "宏病毒", "木马病毒", "蠕虫病毒"],
@@ -122,6 +133,7 @@
     },
     {
       "id": "ZR-2019-05-012", "paper": "2019-05", "no": 12,
+      "difficulty": 1,
       "module": "standard-law", "topic": "知识产权·职务发明",
       "stem": "刘某完全利用任职单位的实验材料、实验室和不对外公开的技术资料完成了一项 发明。以下关于该发明的权利归属的叙述中，正确的是（）。",
       "options": ["无论刘某与单位有无特别约定，该项成果都属于单位", "原则上应归单位所有，但若单位与刘某对成果的归属有特别约定时遵从约定", "取决于该发明是否是单位分派给刘某的", "无论刘某与单位有无特别约定，该项成果都属于刘某"],
@@ -130,6 +142,7 @@
     },
     {
       "id": "ZR-2019-05-013", "paper": "2019-05", "no": 13,
+      "difficulty": 2,
       "module": "standard-law", "topic": "知识产权·软件复制",
       "stem": "甲公司购买了一工具软件，并使用该工具软件开发了新的名为“恒友”的软件。 甲公司在销售新软件的同时，向客户提供工具软件的复制品，则该行为（）。甲公司 未对“恒友”软件注册商标就开始推向市场，并获得用户的好评。三个月后，乙公司也推 出名为“恒友”的类似软件，并对之进行了商标注册，则其行为（）。",
       "options": ["侵犯了著作权", "不构成侵权行为", "侵犯了专利权", "属于不正当竞争"],
@@ -138,6 +151,7 @@
     },
     {
       "id": "ZR-2019-05-014", "paper": "2019-05", "no": 14,
+      "difficulty": 2,
       "module": "standard-law", "topic": "知识产权·商标注册",
       "stem": "甲公司购买了一工具软件，并使用该工具软件开发了新的名为“恒友”的软件。 甲公司在销售新软件的同时，向客户提供工具软件的复制品，则该行为（）。甲公司 未对“恒友”软件注册商标就开始推向市场，并获得用户的好评。三个月后，乙公司也推 出名为“恒友”的类似软件，并对之进行了商标注册，则其行为（）。",
       "options": ["侵犯了著作权", "不构成侵权行为", "侵犯了商标权", "属于不正当竞争"],
@@ -146,6 +160,7 @@
     },
     {
       "id": "ZR-2019-05-015", "paper": "2019-05", "no": 15,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "数据流图·建模原则",
       "stem": "数据流图建模应遵循（）的原则。",
       "options": ["自顶向下、从具体到抽象", "自顶向下、从抽象到具体", "自底向上、从具体到抽象", "自底向上、从抽象到具体"],
@@ -154,6 +169,7 @@
     },
     {
       "id": "ZR-2019-05-016", "paper": "2019-05", "no": 16,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "结构图",
       "stem": "结构化设计方法中使用结构图来描述构成软件系统的模块以及这些模块之间的调 用关系。结构图的基本成分不包括（）。",
       "options": ["模块", "调用", "数据", "控制"],
@@ -162,6 +178,7 @@
     },
     {
       "id": "ZR-2019-05-017", "paper": "2019-05", "no": 17,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "团队沟通路径",
       "stem": "10 个成员组成的开发小组，若任意两人之间都有沟通路径，则一共有（）条沟通路径。",
       "options": ["100", "90", "50", "45"],
@@ -170,6 +187,7 @@
     },
     {
       "id": "ZR-2019-05-018", "paper": "2019-05", "no": 18,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "进度管理·关键路径",
       "kind": "table-choice",
       "table": {"caption": "表 18-1 项目活动持续时间与依赖关系", "headerRows": 1, "headerCols": 1, "rows": [["活动", "持续时间（天）", "依赖关系"], ["A1", "8", "-"], ["A2", "15", "-"], ["A3", "15", "A1"], ["A4", "10", "-"], ["A5", "10", "A2，A4"], ["A6", "5", "A1，A2"], ["A7", "20", "A1"], ["A8", "25", "A4"], ["A9", "15", "A3，A6"], ["A10", "15", "A5，A7"], ["A11", "7", "A9"], ["A12", "10", "A8，A10，A11"]]},
@@ -180,6 +198,7 @@
     },
     {
       "id": "ZR-2019-05-019", "paper": "2019-05", "no": 19,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "项目风险",
       "stem": "以下不属于软件项目风险的是（）。",
       "options": ["团队成员可以进行良好沟通", "团队成员离职", "团队成员缺乏某方面培训", "招不到符合项目技术要求的团队成员"],
@@ -188,6 +207,7 @@
     },
     {
       "id": "ZR-2019-05-020", "paper": "2019-05", "no": 20,
+      "difficulty": 2,
       "module": "programming-language", "topic": "程序设计语言成分",
       "stem": "通用的高级程序设计语言一般都会提供描述数据、运算、控制和数据传输的语言成分，其中，控制包括顺序、（）和循环结构。",
       "options": ["选择", "递归", "递推", "函数"],
@@ -196,6 +216,7 @@
     },
     {
       "id": "ZR-2019-05-021", "paper": "2019-05", "no": 21,
+      "difficulty": 2,
       "module": "programming-language", "topic": "编译过程·语法分析",
       "stem": "以编译方式翻译 C/C++源程序的过程中，（）阶段的主要任务是对各条语句 的结构进行合法性分析。",
       "options": ["词法分析", "语义分析", "语法分析", "目标代码生成"],
@@ -204,6 +225,7 @@
     },
     {
       "id": "ZR-2019-05-022", "paper": "2019-05", "no": 22,
+      "difficulty": 2,
       "module": "programming-language", "topic": "符号表",
       "stem": "在对高级语言源程序进行编译或解释处理的过程中，需要不断收集、记录和使用 源程序中一些相关符号的类型和特征等信息，并将其存入（）中。",
       "options": ["哈希表", "符号表", "堆栈", "队列"],
@@ -212,6 +234,7 @@
     },
     {
       "id": "ZR-2019-05-023", "paper": "2019-05", "no": 23,
+      "difficulty": 3,
       "module": "os", "topic": "进程调度",
       "stem": "在单处理机系统中，采用先来先服务调度算法。系统中有 4 个进程 P1、 P2、 P3、 P4 (假设进程按此顺序到达)，其中 P1为运行状态， P2 为就绪状态， P3 和 P4 为等待状态，且 P3等待打印机， P4 等待扫描仪。若 P1 （），则 P1、 P2、 P3 和 P4 的状态应分别 为（）。",
       "options": ["时间片到", "释放了扫描仪", "释放了打印机", "已完成"],
@@ -220,6 +243,7 @@
     },
     {
       "id": "ZR-2019-05-024", "paper": "2019-05", "no": 24,
+      "difficulty": 3,
       "module": "os", "topic": "进程状态转换",
       "stem": "在单处理机系统中，采用先来先服务调度算法。系统中有 4 个进程 P1、 P2、 P3、 P4 (假设进程按此顺序到达)，其中 P1为运行状态， P2 为就绪状态， P3 和 P4 为等待状态，且 P3等待打印机， P4 等待扫描仪。若 P1 （），则 P1、 P2、 P3 和 P4 的状态应分别 为（）。",
       "options": ["等待、就绪、等待和等待", "运行、就绪、运行和等待", "就绪、运行、等待和等待", "就绪、就绪、等待和运行"],
@@ -228,6 +252,7 @@
     },
     {
       "id": "ZR-2019-05-025", "paper": "2019-05", "no": 25,
+      "difficulty": 3,
       "module": "os", "topic": "文件管理·位示图",
       "stem": "某文件系统采用位示图(bitmap)记录磁盘的使用情况。若计算机系统的字长为 64 位，磁盘的容量为 1024GB,物理块的大小为 4MB,那么位示图的大小需要（）个字。",
       "options": ["1200", "2400", "4096", "9600"],
@@ -236,6 +261,7 @@
     },
     {
       "id": "ZR-2019-05-026", "paper": "2019-05", "no": 26,
+      "difficulty": 2,
       "module": "os", "topic": "文件系统·目录与路径",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-05/q26-dir.webp", "alt": "文件系统目录树：根目录下 MyDrivers、MyPicture，MyDrivers 下有 user2，user2 下有 book2.doc 等文件", "caption": "图 26-1 文件系统目录结构"}],
@@ -246,6 +272,7 @@
     },
     {
       "id": "ZR-2019-05-027", "paper": "2019-05", "no": 27,
+      "difficulty": 2,
       "module": "os", "topic": "进程同步·PV 操作",
       "stem": "PV 操作是操作系统提供的具有特定功能的原语。利用 PV 操作可以（）",
       "options": ["保证系统不发生死锁", "实现资源的互斥使用", "提高资源利用率", "推迟进程使用共享资源的时间"],
@@ -254,6 +281,7 @@
     },
     {
       "id": "ZR-2019-05-028", "paper": "2019-05", "no": 28,
+      "difficulty": 2,
       "module": "os", "topic": "嵌入式操作系统",
       "stem": "从减少成本和缩短研发周期考虑，要求嵌入式操作系统能运行在不同的微处理器 平台上，能针对硬件变化进行结构与功能上的配置。该要求体现了嵌入式操作系统的（）。",
       "options": ["可定制性", "实时性", "可靠性", "易移植性"],
@@ -262,6 +290,7 @@
     },
     {
       "id": "ZR-2019-05-029", "paper": "2019-05", "no": 29,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "原型模型",
       "stem": "以下关于系统原型的叙述中，不正确的是（）。",
       "options": ["可以帮助导出系统需求并验证需求的有效性", "可以用来探索特殊的软件解决方案", "可以用来指导代码优化", "可以用来支持用户界面设计"],
@@ -270,6 +299,7 @@
     },
     {
       "id": "ZR-2019-05-030", "paper": "2019-05", "no": 30,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "敏捷·XP 实践",
       "stem": "以下关于极限编程（XP）的最佳实践的叙述中，不正确的是（）。",
       "options": ["只处理当前的需求，使设计保持简单", "编写完程序之后编写测试代码", "可以按日甚至按小时为客户提供可运行的版本", "系统最终用户代表应该全程配合 XP 团队"],
@@ -278,6 +308,7 @@
     },
     {
       "id": "ZR-2019-05-031", "paper": "2019-05", "no": 31,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "软件质量模型",
       "stem": "在 ISO/IEC9126 软件质量模型中，软件质量特性（）包含质量子特性安全性。",
       "options": ["功能性", "可靠性_", "效率", "可维护性"],
@@ -286,6 +317,7 @@
     },
     {
       "id": "ZR-2019-05-032", "paper": "2019-05", "no": 32,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "模块耦合",
       "stem": "已知模块 A 给模块 B 传递数据结构 X,则这两个模块的耦合类型为（）。",
       "options": ["数据耦合", "公共耦合", "外部耦合", "标记耦合"],
@@ -294,6 +326,7 @@
     },
     {
       "id": "ZR-2019-05-033", "paper": "2019-05", "no": 33,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "界面设计准则",
       "stem": "Theo Mandel 在其关于界面设计所提出的三条“黄金准则”中，不包括（）。",
       "options": ["用户操纵控制", "界面美观整洁", "减轻用户的记忆负担", "保持界面一致"],
@@ -302,6 +335,7 @@
     },
     {
       "id": "ZR-2019-05-034", "paper": "2019-05", "no": 34,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "软件测试",
       "stem": "以下关于测试的叙述中，正确的是（）。",
       "options": ["实际上，可以采用穷举测试来发现软件中的所有错误", "错误很多的程序段在修改后错误一般会非常少", "测试可以用来证明软件没有错误", "白盒测试技术中，路径覆盖法往往能比语句覆盖法发现更多的错误"],
@@ -310,6 +344,7 @@
     },
     {
       "id": "ZR-2019-05-035", "paper": "2019-05", "no": 35,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "黑盒测试·用例设计",
       "stem": "招聘系统要求求职的人年龄在 20 岁到 60 岁之间（含），学历为本科、硕士或者博士，专业为计算机科学与技术、通信工程或者电子工程。其中（）不是好的测试用例。",
       "options": ["（20,本科，电子工程）", "（18,本科，通信工程）", "（18，大专，电子工程）", "（25，硕士，生物学）"],
@@ -318,6 +353,7 @@
     },
     {
       "id": "ZR-2019-05-036", "paper": "2019-05", "no": 36,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "软件维护类型",
       "stem": "系统交付用户使用了一段时间后发现，系统的某个功能响应非常慢。修改了某模块的一个算法使其运行速度得到了提升，则该行为属于（）维护。",
       "options": ["改正性", "适应性", "改善性", "预防性"],
@@ -326,6 +362,7 @@
     },
     {
       "id": "ZR-2019-05-037", "paper": "2019-05", "no": 37,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "方法重载",
       "stem": "一个类中可以拥有多个名称相同而参数表（参数类型或参数个数或参数类型顺序） 不同的方法，称为（）。",
       "options": ["方法标记", "方法调用", "方法重载", "方法覆盖"],
@@ -334,6 +371,7 @@
     },
     {
       "id": "ZR-2019-05-038", "paper": "2019-05", "no": 38,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "组成关系",
       "stem": "采用面向对象方法进行软件开发时，将汽车作为一个系统。以下（）之间不 属于组成（Composition）关系。",
       "options": ["汽车和座位", "汽车和车窗", "汽车和发动机", "汽车和音乐系统"],
@@ -342,6 +380,7 @@
     },
     {
       "id": "ZR-2019-05-039", "paper": "2019-05", "no": 39,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "单一职责原则",
       "stem": "进行面向对象设计时，就一个类而言，应该仅有一个引起它变化的原因，这属于（）设计原则。",
       "options": ["单一责任", "开放-封闭", "接口分离", "里氏替换"],
@@ -350,6 +389,7 @@
     },
     {
       "id": "ZR-2019-05-040", "paper": "2019-05", "no": 40,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "聚合对象",
       "stem": "聚合对象是指一个对象（）",
       "options": ["只有静态方法", "只有基本类型的属性", "包含其它对象", "只包含基本类型的属性和实例方法"],
@@ -358,6 +398,7 @@
     },
     {
       "id": "ZR-2019-05-041", "paper": "2019-05", "no": 41,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "UML 部署图",
       "stem": "在 UML 图中，（）图用于展示所交付系统中软件和硬件之间的物理关系。",
       "options": ["类", "组件", "通信", "部署"],
@@ -366,6 +407,7 @@
     },
     {
       "id": "ZR-2019-05-042", "paper": "2019-05", "no": 42,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "UML 序列图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-05/q42-seq.webp", "alt": "UML 序列图：Student 与 StudentInfoPage、TranscriptBuilder、Seminar、Printer 之间的消息，含 loop 片段", "caption": "图 42-1 系统交互序列图"}],
@@ -376,6 +418,7 @@
     },
     {
       "id": "ZR-2019-05-043", "paper": "2019-05", "no": 43,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "UML 序列图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-05/q42-seq.webp", "alt": "UML 序列图：Student 与 StudentInfoPage、TranscriptBuilder、Seminar、Printer 之间的消息，含 loop 片段", "caption": "图 42-1 系统交互序列图"}],
@@ -386,6 +429,7 @@
     },
     {
       "id": "ZR-2019-05-044", "paper": "2019-05", "no": 44,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·责任链",
       "stem": "以下设计模式中，（）模式使多个对象都有机会处理请求,将这些对象连成 一条链，并沿着这条链传递该请求，直到有一个对象处理为止，从而避免请求的发送者和接收者之间的耦合关系；（）模式提供一种方法顺序访问一个聚合对象中的各个元素， 且不需要暴露该对象的内部表示。这两种模式均为（）。",
       "options": ["责任链(Chain of Responsibility)", "解释器(Interpreter)", "命令(Command)", "迭代器(Iterator)"],
@@ -394,6 +438,7 @@
     },
     {
       "id": "ZR-2019-05-045", "paper": "2019-05", "no": 45,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·迭代器",
       "stem": "以下设计模式中，（）模式使多个对象都有机会处理请求,将这些对象连成 一条链，并沿着这条链传递该请求，直到有一个对象处理为止，从而避免请求的发送者和接收者之间的耦合关系；（）模式提供一种方法顺序访问一个聚合对象中的各个元素， 且不需要暴露该对象的内部表示。这两种模式均为（）。",
       "options": ["责任链(Chain of Responsibility)", "解释器(Interpreter)", "命令(Command)", "迭代器(Iterator)"],
@@ -402,6 +447,7 @@
     },
     {
       "id": "ZR-2019-05-046", "paper": "2019-05", "no": 46,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式分类",
       "stem": "以下设计模式中，（）模式使多个对象都有机会处理请求,将这些对象连成 一条链，并沿着这条链传递该请求，直到有一个对象处理为止，从而避免请求的发送者和接收者之间的耦合关系；（）模式提供一种方法顺序访问一个聚合对象中的各个元素， 且不需要暴露该对象的内部表示。这两种模式均为（）。",
       "options": ["创建型对象模式", "结构型对象模式", "行为型对象模式", "行为型类模式"],
@@ -410,6 +456,7 @@
     },
     {
       "id": "ZR-2019-05-047", "paper": "2019-05", "no": 47,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "设计模式·观察者",
       "stem": "观察者(Observer)模式适用于（）。",
       "options": ["访问一个聚合对象的内容而无须暴露它的内部表示*", "减少多个对象或类之间的通信复杂性", "将对象的状态恢复到先前的状态", "一对多对象依赖关系，当一个对象修改后，依赖它的对象都自动得到通知"],
@@ -418,6 +465,7 @@
     },
     {
       "id": "ZR-2019-05-048", "paper": "2019-05", "no": 48,
+      "difficulty": 2,
       "module": "programming-language", "topic": "编译过程·词法分析",
       "stem": "在以阶段划分的编译器中，（）阶段的主要作用是分析构成程序的字符及由字符按照构造规则构成的符号是否符合程序语言的规定。",
       "options": ["词法分析", "语法分析", "语义分析", "代码生成"],
@@ -426,6 +474,7 @@
     },
     {
       "id": "ZR-2019-05-049", "paper": "2019-05", "no": 49,
+      "difficulty": 2,
       "module": "programming-language", "topic": "正规式与 NFA",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-05/q49-nfa.webp", "alt": "NFA 状态转换图：S0 经 0 到 S1，S1 经 ε 到 S2，S2 经 1 到 S3，S3 经 ε 到 S4，S4 经 0 到终态 S5，另有 S4 经 0 回到 S1、S3 经 ε 回到 S2 的边", "caption": "图 49-1 不确定有限自动机（NFA）"}],
@@ -436,6 +485,7 @@
     },
     {
       "id": "ZR-2019-05-050", "paper": "2019-05", "no": 50,
+      "difficulty": 3,
       "module": "programming-language", "topic": "参数传递",
       "kind": "code-choice",
       "code": {"lang": "c", "caption": "代码 50-1 函数 f、g 的定义（原卷为两个并排代码框，此处按行转录并补全花括号）", "lines": ["f(int x){", "  int la = x + 1;", "  g(la);", "  return la * x;", "}", "g(int x){", "  x = x * x + 1;", "  return;", "}"]},
@@ -446,6 +496,7 @@
     },
     {
       "id": "ZR-2019-05-051", "paper": "2019-05", "no": 51,
+      "difficulty": 2,
       "module": "database", "topic": "关系代数·自然连接",
       "stem": "给定关系 R(A,B,C,D,E)和关系 S(A,C,E,F,G),对其进行自然连接运算 R S 后其结果集的属性列为（）。",
       "options": ["R. A,R. C,R. E,S. A,S. C,S. E", "R. A,R. B， R. C,R. D,R. E,S. F， S. G", "R. A,R. B,R. C， R. D， R. E， S. A， S. C， S. E", "R. A， R. B,R. C， R. D， R. E， S. A， S. C， S. E， S. F， S. G"],
@@ -454,6 +505,7 @@
     },
     {
       "id": "ZR-2019-05-052", "paper": "2019-05", "no": 52,
+      "difficulty": 2,
       "module": "database", "topic": "候选关键字",
       "stem": "假设关系 R<U,U={A1,A2,A3,A4},F={A1A3→A2,A1A2→A3,A2→A4}那么在关系 R 中（），和候选关键字中必定含有属性（）",
       "options": ["有 1 个候选关键字 A2A3", "有 1 个候选关键字 A2A4", "有 2 个候选关键字 A1A2 和 A1A3", "有 2 个候选关键字 A1A2 和 A2A3"],
@@ -462,6 +514,7 @@
     },
     {
       "id": "ZR-2019-05-053", "paper": "2019-05", "no": 53,
+      "difficulty": 2,
       "module": "database", "topic": "主属性与非主属性",
       "stem": "假设关系 R<U,U={A1,A2,A3,A4},F={A1A3→A2,A1A2→A3,A2→A4}那么在关系 R 中（），和候选关键字中必定含有属性（）",
       "options": ["A1,其中 A1A2A3 主属性， A4 为非主属性", "A2,其中 A2A3A4 主属性， A1 为非主属性", "A2A3,其中 A2A3 为主属性， A1A4 為为非主属性", "A2A4,其中 A2A4 为主属性， A1A3 为非主属性"],
@@ -470,6 +523,7 @@
     },
     {
       "id": "ZR-2019-05-054", "paper": "2019-05", "no": 54,
+      "difficulty": 2,
       "module": "database", "topic": "SQL·权限授予",
       "stem": "要将部门表 Dept 中 name 列的修改权限赋予用户 Ming,并允许 Ming 将该权限授予他人。实现该要求的 SQL 语句如下： GRANT UPDATE(name) ON TABLE Dept TO Ming （）:",
       "options": ["FOR ALL", "CASCADE", "WITH GRANT OPTION", "WITH CHECK OPTION"],
@@ -478,6 +532,7 @@
     },
     {
       "id": "ZR-2019-05-055", "paper": "2019-05", "no": 55,
+      "difficulty": 2,
       "module": "database", "topic": "事务并发·封锁",
       "stem": "若事务 T1 对数据 D1 加了共享锁，事务 T2T3 分别对数据 D2 和数据 D3 加了排它锁， 则事务（）。",
       "options": ["T1 对数据 D2D3 加排它锁都成功， T2T3 对数据 D1 加共享锁成功", "T1 对数据 D2D3 加排它锁都失败， T2T3 对数据 D1 加排它锁成功", "T1 对数据 D2D3 加共享锁都成功， T2T3 对数据 D1 加共享锁成功", "T1 对数据 D2D3 加共享锁都失败， T2T3 对数据 D1 加共享锁成功"],
@@ -486,6 +541,7 @@
     },
     {
       "id": "ZR-2019-05-056", "paper": "2019-05", "no": 56,
+      "difficulty": 1,
       "module": "database", "topic": "分布式数据库",
       "stem": "当某一场地故障时，系统可以使用其他场地上的副本而不至于使整个系统瘫痪。 这称为分布式数据库的（）。",
       "options": ["共享性", "自治性", "可用性", "分布性"],
@@ -494,6 +550,7 @@
     },
     {
       "id": "ZR-2019-05-057", "paper": "2019-05", "no": 57,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "矩阵压缩存储",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-05/q57-matrix.webp", "alt": "n 阶三对角矩阵示意：非零元素位于主对角线及其上下相邻两条对角线，其余为 0", "caption": "图 57-1 三对角矩阵"}],
@@ -504,6 +561,7 @@
     },
     {
       "id": "ZR-2019-05-058", "paper": "2019-05", "no": 58,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "二叉树计数",
       "stem": "具有 3 个结点的二叉树有 5 种，可推测出具有 4 个结点的二叉树有（）种。",
       "options": ["10", "11", "14", "15"],
@@ -512,6 +570,7 @@
     },
     {
       "id": "ZR-2019-05-059", "paper": "2019-05", "no": 59,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "双端队列",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2019-05/q59-deque.webp", "alt": "双端队列示意：队列左右两端 A、B 均可入队与出队", "caption": "图 59-1 双端队列"}],
@@ -522,6 +581,7 @@
     },
     {
       "id": "ZR-2019-05-060", "paper": "2019-05", "no": 60,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "散列表·冲突处理",
       "stem": "设散列函数为 H(key)=key%11,对于关键码序列(23,40, 91, 17, 19, 10, 31, 65, 26), 用线性探查法解决冲突构造的哈希表为（）。",
       "options": [{"table": {"headerRows": 1, "headerCols": 1, "rows": [["哈希地址", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], ["关键码", "10", "23", "", "91", "26", "", "17", "40", "19", "31", "65"]]}}, {"table": {"headerRows": 1, "headerCols": 1, "rows": [["哈希地址", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], ["关键码", "65", "23", "", "91", "26", "", "17", "40", "19", "31", "10"]]}}, {"table": {"headerRows": 1, "headerCols": 1, "rows": [["哈希地址", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], ["关键码", "", "23", "10", "91", "26", "", "17", "40", "19", "31", "65"]]}}, {"table": {"headerRows": 1, "headerCols": 1, "rows": [["哈希地址", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], ["关键码", "", "23", "65", "91", "26", "", "17", "40", "19", "31", "10"]]}}],
@@ -530,6 +590,7 @@
     },
     {
       "id": "ZR-2019-05-061", "paper": "2019-05", "no": 61,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "二分查找",
       "stem": "对于有序表(8, 15, 19, 23, 26,31,40, 65,91),用二分法进行查找时，可能的关键 字比较顺序为（）。",
       "options": ["26,23, 19", "26,8, 19", "26,40,65", "26,31,40"],
@@ -538,6 +599,7 @@
     },
     {
       "id": "ZR-2019-05-062", "paper": "2019-05", "no": 62,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "动态规划·设计策略",
       "stem": "已知矩阵 Am*n 和 Bn*p 相乘的时间复杂度为 O(mnp)。矩阵相乘满足结合律，如三个矩阵 A、 B、 C 相乘的顺序可以是(A*B)*C 也可以是 A*(B*C)。不同的相乘顺序所需进行的乘法次数可能有很大的差别。因此确定 n 个矩阵相乘的最优计算顺序是一个非常重要的问题。已知确定 n 个矩阵 A,A2...... An 相乘的计算顺序具有最优子结构，即 A1A2...... An 的最优计算顺序包含其子问题 A1A2...... Ak 和 Ak+1Ak+2……An （l<=k<n）的最优计算顺序。可以列出其递归式为：其中， Ai 的维度为 pi-1*pi m[i， j]表示 AiAi+1……Aj 最优计算顺序的相乘次数。先采用自底向上的方法求 n 个矩阵相乘的最优计算顺序。则求解该问题的算法设计策略为（）。算法的时间复杂度为（），空间复杂度为（）。给定一个实例，（POPi……P5）=（20,15,4,10,20,25），最优计算顺序为（）。",
       "options": ["分治法", "动态规划法", "贪心法", "回溯法"],
@@ -546,6 +608,7 @@
     },
     {
       "id": "ZR-2019-05-063", "paper": "2019-05", "no": 63,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "动态规划·时间复杂度",
       "stem": "已知矩阵 Am*n 和 Bn*p 相乘的时间复杂度为 O(mnp)。矩阵相乘满足结合律，如三个矩阵 A、 B、 C 相乘的顺序可以是(A*B)*C 也可以是 A*(B*C)。不同的相乘顺序所需进行的乘法次数可能有很大的差别。因此确定 n 个矩阵相乘的最优计算顺序是一个非常重要的问题。已知确定 n 个矩阵 A,A2...... An 相乘的计算顺序具有最优子结构，即 A1A2...... An 的最优计算顺序包含其子问题 A1A2...... Ak 和 Ak+1Ak+2……An （l<=k<n）的最优计算顺序。可以列出其递归式为：其中， Ai 的维度为 pi-1*pi m[i， j]表示 AiAi+1……Aj 最优计算顺序的相乘次数。先采用自底向上的方法求 n 个矩阵相乘的最优计算顺序。则求解该问题的算法设计策略为（）。算法的时间复杂度为（），空间复杂度为（）。给定一个实例，（POPi……P5）=（20,15,4,10,20,25），最优计算顺序为（）。",
       "options": ["O(n²)", "O(n²lgn)", "O(n³)", "O(2n)"],
@@ -554,6 +617,7 @@
     },
     {
       "id": "ZR-2019-05-064", "paper": "2019-05", "no": 64,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "动态规划·空间复杂度",
       "stem": "已知矩阵 Am*n 和 Bn*p 相乘的时间复杂度为 O(mnp)。矩阵相乘满足结合律，如三个矩阵 A、 B、 C 相乘的顺序可以是(A*B)*C 也可以是 A*(B*C)。不同的相乘顺序所需进行的乘法次数可能有很大的差别。因此确定 n 个矩阵相乘的最优计算顺序是一个非常重要的问题。已知确定 n 个矩阵 A,A2...... An 相乘的计算顺序具有最优子结构，即 A1A2...... An 的最优计算顺序包含其子问题 A1A2...... Ak 和 Ak+1Ak+2……An （l<=k<n）的最优计算顺序。可以列出其递归式为：其中， Ai 的维度为 pi-1*pi m[i， j]表示 AiAi+1……Aj 最优计算顺序的相乘次数。先采用自底向上的方法求 n 个矩阵相乘的最优计算顺序。则求解该问题的算法设计策略为（）。算法的时间复杂度为（），空间复杂度为（）。给定一个实例，（POPi……P5）=（20,15,4,10,20,25），最优计算顺序为（）。",
       "options": ["O(n²)", "O(n²lgn)", "O(n³)", "O(2n)"],
@@ -562,6 +626,7 @@
     },
     {
       "id": "ZR-2019-05-065", "paper": "2019-05", "no": 65,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "矩阵连乘·最优顺序",
       "stem": "已知矩阵 Am*n 和 Bn*p 相乘的时间复杂度为 O(mnp)。矩阵相乘满足结合律，如三个矩阵 A、 B、 C 相乘的顺序可以是(A*B)*C 也可以是 A*(B*C)。不同的相乘顺序所需进行的乘法次数可能有很大的差别。因此确定 n 个矩阵相乘的最优计算顺序是一个非常重要的问题。已知确定 n 个矩阵 A,A2...... An 相乘的计算顺序具有最优子结构，即 A1A2...... An 的最优计算顺序包含其子问题 A1A2...... Ak 和 Ak+1Ak+2……An （l<=k<n）的最优计算顺序。可以列出其递归式为：其中， Ai 的维度为 pi-1*pi m[i， j]表示 AiAi+1……Aj 最优计算顺序的相乘次数。先采用自底向上的方法求 n 个矩阵相乘的最优计算顺序。则求解该问题的算法设计策略为（）。算法的时间复杂度为（），空间复杂度为（）。给定一个实例，（POPi……P5）=（20,15,4,10,20,25），最优计算顺序为（）。",
       "options": ["(((A1*A2)*A3)*A4)*A5", "A1*(A2*(A3*(A4*A5)))", "((A1*A2)*A3)* (A4*A5)", "(A1*A2) *( (A3*A4)*A5)"],
@@ -570,6 +635,7 @@
     },
     {
       "id": "ZR-2019-05-066", "paper": "2019-05", "no": 66,
+      "difficulty": 1,
       "module": "security", "topic": "浏览器隐私模式",
       "stem": "浏览器开启了无痕浏览模式后，（）依然会被保存下来。",
       "options": ["浏览历史", "搜索历史", "下载文件", "临时文件"],
@@ -578,6 +644,7 @@
     },
     {
       "id": "ZR-2019-05-067", "paper": "2019-05", "no": 67,
+      "difficulty": 2,
       "module": "network", "topic": "HTTP 请求过程",
       "stem": "下面是 HTTP 的一次请求过程，正确的顺序是（）。①浏览器向 DNS 服务器发出域名解析请求并获得结果②在浏览器中输入 URL,并按下回车键③服务器将网页数据发送给浏览器④根据目的 IP 地址和端口号，与服务器建立 TCP 连接⑤浏览器向服务器发送数据请求⑥浏览器解析收到的数据并显示⑦通信完成，断开 TCP 连接",
       "options": ["②①④⑤③⑦⑥", "②①⑤④③⑦⑥", "②①④⑤③⑥⑦", "②①④③⑤⑦⑥"],
@@ -586,6 +653,7 @@
     },
     {
       "id": "ZR-2019-05-068", "paper": "2019-05", "no": 68,
+      "difficulty": 1,
       "module": "network", "topic": "TCP 与 UDP",
       "stem": "TCP 和 UDP 协议均提供了 （）能力,",
       "options": ["连接管理", "差错校验和重传", "流量控制", "端口寻址"],
@@ -594,6 +662,7 @@
     },
     {
       "id": "ZR-2019-05-069", "paper": "2019-05", "no": 69,
+      "difficulty": 2,
       "module": "network", "topic": "网络命令",
       "stem": "在 Windows 命令行窗口中使用（）命令可以查看本机 DHCP 服务是否己启用",
       "options": ["ipconfig", "ipconfig /all", "ipconfig /renew", "ipconfig /release"],
@@ -602,6 +671,7 @@
     },
     {
       "id": "ZR-2019-05-070", "paper": "2019-05", "no": 70,
+      "difficulty": 2,
       "module": "network", "topic": "无线网络",
       "stem": "下列无线网络技术中，覆盖范围最小的是（）",
       "options": ["802.15.1 蓝牙", "802.11n 无线局域网", "802.15.4 ZigBee", "802.16m 无线城域网"],
@@ -610,6 +680,7 @@
     },
     {
       "id": "ZR-2019-05-071", "paper": "2019-05", "no": 71,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "A project is a [temporary] （） of unique, complex, and connected activities having one goal or purpose and that must be completed by a specific time, within budget, and according to（）. Project management is the process of scoping, planning, staffing， organizing, directing, and controlling the development of a(n) （） system at a minimum cost within a specified time frame. For any systems development project, effective project management is necessary to ensure that the project meets the （） , is developed within an acceptable budget, and fulfills customer expectations and specifications. Project management is a process that starts at the beginning of a project, extends through a project, and doesn’t culminate until the project is completed. The prerequisite for good project management is a well-defined system development process. Process management is an ongoing activity that documents, manages the use of, and improves an organization’s chosen methodology (the “process”)for system development. Process management is concerned with the activities, deliverables, and quality standards to be applied to （） project(s).",
       "options": ["task", "work", "sequence", "activity"],
@@ -618,6 +689,7 @@
     },
     {
       "id": "ZR-2019-05-072", "paper": "2019-05", "no": 72,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "A project is a [temporary] （） of unique, complex, and connected activities having one goal or purpose and that must be completed by a specific time, within budget, and according to（）. Project management is the process of scoping, planning, staffing， organizing, directing, and controlling the development of a(n) （） system at a minimum cost within a specified time frame. For any systems development project, effective project management is necessary to ensure that the project meets the （） , is developed within an acceptable budget, and fulfills customer expectations and specifications. Project management is a process that starts at the beginning of a project, extends through a project, and doesn’t culminate until the project is completed. The prerequisite for good project management is a well-defined system development process. Process management is an ongoing activity that documents, manages the use of, and improves an organization’s chosen methodology (the “process”)for system development. Process management is concerned with the activities, deliverables, and quality standards to be applied to （） project(s).",
       "options": ["specifications", "rules", "estimates", "designs"],
@@ -626,6 +698,7 @@
     },
     {
       "id": "ZR-2019-05-073", "paper": "2019-05", "no": 73,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "A project is a [temporary] （） of unique, complex, and connected activities having one goal or purpose and that must be completed by a specific time, within budget, and according to（）. Project management is the process of scoping, planning, staffing， organizing, directing, and controlling the development of a(n) （） system at a minimum cost within a specified time frame. For any systems development project, effective project management is necessary to ensure that the project meets the （） , is developed within an acceptable budget, and fulfills customer expectations and specifications. Project management is a process that starts at the beginning of a project, extends through a project, and doesn’t culminate until the project is completed. The prerequisite for good project management is a well-defined system development process. Process management is an ongoing activity that documents, manages the use of, and improves an organization’s chosen methodology (the “process”)for system development. Process management is concerned with the activities, deliverables, and quality standards to be applied to （） project(s).",
       "options": ["perfect", "acceptable", "controlled", "completed"],
@@ -634,6 +707,7 @@
     },
     {
       "id": "ZR-2019-05-074", "paper": "2019-05", "no": 74,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "A project is a [temporary] （） of unique, complex, and connected activities having one goal or purpose and that must be completed by a specific time, within budget, and according to（）. Project management is the process of scoping, planning, staffing， organizing, directing, and controlling the development of a(n) （） system at a minimum cost within a specified time frame. For any systems development project, effective project management is necessary to ensure that the project meets the （） , is developed within an acceptable budget, and fulfills customer expectations and specifications. Project management is a process that starts at the beginning of a project, extends through a project, and doesn’t culminate until the project is completed. The prerequisite for good project management is a well-defined system development process. Process management is an ongoing activity that documents, manages the use of, and improves an organization’s chosen methodology (the “process”)for system development. Process management is concerned with the activities, deliverables, and quality standards to be applied to （） project(s).",
       "options": ["deadline", "specification", "expectation", "requirement"],
@@ -642,6 +716,7 @@
     },
     {
       "id": "ZR-2019-05-075", "paper": "2019-05", "no": 75,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "A project is a [temporary] （） of unique, complex, and connected activities having one goal or purpose and that must be completed by a specific time, within budget, and according to（）. Project management is the process of scoping, planning, staffing， organizing, directing, and controlling the development of a(n) （） system at a minimum cost within a specified time frame. For any systems development project, effective project management is necessary to ensure that the project meets the （） , is developed within an acceptable budget, and fulfills customer expectations and specifications. Project management is a process that starts at the beginning of a project, extends through a project, and doesn’t culminate until the project is completed. The prerequisite for good project management is a well-defined system development process. Process management is an ongoing activity that documents, manages the use of, and improves an organization’s chosen methodology (the “process”)for system development. Process management is concerned with the activities, deliverables, and quality standards to be applied to （） project(s).",
       "options": ["a single", "a particular", "some", "all"],

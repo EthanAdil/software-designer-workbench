@@ -223,25 +223,35 @@
 
   function coverWrite(v) { RK.store.set(COVER_KEY, v); }
 
-  function coverSeen(keys, years) {
+  /* 覆盖范围统一按「当前年份 × 模块 × 来源筛选」定义；模块存储保持向后兼容 */
+  function coverScopePool(keys, years, verifiedOnly) {
+    return filterVerified(RK.real.filterQuestions({
+      years: years, paperTypes: ['morning'], modules: keys
+    }), verifiedOnly);
+  }
+
+  function coverSeen(keys, years, verifiedOnly) {
     var data = coverRead();
     var out = {};
-    var poolIds = null;
+    var scopeIds = null;
     if (years && years.length) {
-      poolIds = {};
-      RK.real.filterQuestions({ years: years, paperTypes: ['morning'], modules: keys })
-        .forEach(function (q) { poolIds[q.id] = true; });
+      scopeIds = {};
+      coverScopePool(keys, years, verifiedOnly).forEach(function (q) { scopeIds[q.id] = true; });
     }
     keys.forEach(function (k) {
       (data[k] || []).forEach(function (id) {
-        if (!poolIds || poolIds[id]) out[id] = true;
+        if (!scopeIds || scopeIds[id]) out[id] = true;
       });
     });
     return out;
   }
 
-  function coverMark(keys, questions) {
+  function coverMark(keys, questions, years, verifiedOnly) {
     var data = coverRead();
+    var scopeByMod = {};
+    coverScopePool(keys, years, verifiedOnly).forEach(function (q) {
+      (scopeByMod[q.module] = scopeByMod[q.module] || {})[q.id] = true;
+    });
     keys.forEach(function (k) {
       var pool = RK.real.byModule[k] || [];
       if (!pool.length) return;
@@ -251,25 +261,37 @@
       questions.forEach(function (q) {
         if (q.module === k && !has[q.id]) { ids.push(q.id); has[q.id] = true; }
       });
-      data[k] = ids.length >= pool.length ? [] : ids;
+      var scoped = scopeByMod[k] || {};
+      var scopedIds = Object.keys(scoped);
+      /* 当前范围本轮抽满时只清该范围 id，保留其它年份范围已覆盖进度，避免层级错位 */
+      var scopeDone = scopedIds.length > 0 && scopedIds.every(function (id) { return has[id]; });
+      if (scopeDone) ids = ids.filter(function (id) { return !scoped[id]; });
+      else if (ids.length >= pool.length) ids = [];
+      data[k] = ids;
     });
     coverWrite(data);
   }
 
   function coverDoneInPool(keys, years, verifiedOnly) {
-    var seen = coverSeen(keys, years);
+    var seen = coverSeen(keys, years, verifiedOnly);
     var done = 0;
     var total = 0;
-    filterVerified(RK.real.filterQuestions({ years: years, paperTypes: ['morning'], modules: keys }), verifiedOnly).forEach(function (q) {
+    coverScopePool(keys, years, verifiedOnly).forEach(function (q) {
       total++;
       if (seen[q.id]) done++;
     });
     return { done: done, total: total };
   }
 
-  function coverReset(keys) {
+  function coverReset(keys, years, verifiedOnly) {
     var data = coverRead();
-    keys.forEach(function (k) { delete data[k]; });
+    var scopeIds = {};
+    coverScopePool(keys, years, verifiedOnly).forEach(function (q) { scopeIds[q.id] = true; });
+    var full = !years || !years.length;
+    keys.forEach(function (k) {
+      if (full && !verifiedOnly) delete data[k];
+      else data[k] = (data[k] || []).filter(function (id) { return !scopeIds[id]; });
+    });
     coverWrite(data);
   }
 
@@ -286,15 +308,16 @@
       var matched = n > 0 ? n : RK.real.filterQuestions({
         years: years, paperTypes: ['morning'], modules: mods
       }).length;
+      var onlyVerified = params.v === '1';
       var built = RK.paperEngine.real({
         years: years,
         modules: mods,
         total: matched,
-        verified: params.v === '1' ? 'crosschecked' : '',
-        seen: coverSeen(mods, years),
+        verified: onlyVerified ? 'crosschecked' : '',
+        seen: coverSeen(mods, years, onlyVerified),
         seed: seed
       });
-      coverMark(mods, built.list);
+      coverMark(mods, built.list, years, onlyVerified);
       return built;
     }
     var pool = customPool(params);
@@ -443,6 +466,7 @@
     if (mod) h += '<span class="badge" style="background:' + mod.color + ';color:#fff">' + U.esc(mod.short) + '</span>';
     if (q.topic) h += '<span class="badge badge-plain">' + U.esc(q.topic) + '</span>';
     h += '<span class="badge badge-plain">' + U.esc(paperShort(q.paper)) + '</span>';
+    if (q.difficulty) h += '<span class="badge badge-plain">难度 ' + q.difficulty + '/3</span>';
     h += verifiedBadge(q.verified);
     var blank = blankLabel(q);
     if (blank) h += '<span class="badge badge-plain">' + blank + '</span>';
@@ -581,15 +605,12 @@
       } else {
         var diff = { 1: 0, 2: 0, 3: 0 };
         var topics = {};
-        var proxyCount = 0;
         s.trace.forEach(function (t) {
           if (diff[t.difficulty] !== undefined) diff[t.difficulty] += 1;
           if (t.topicKey) topics[t.topicKey] = true;
-          if (t.proxy) proxyCount += 1;
         });
         h += '本次抽题结构：考点 ' + Object.keys(topics).length + ' 个 · 难度 易 ' + diff[1] + ' / 中 ' + diff[2] + ' / 难 ' + diff[3] +
-          '（目标 3:5:2）· 题型按上午真题分布。真题未带难度字段，' + proxyCount +
-          ' 题按同考点自编题代理映射。';
+          '（目标 3:5:2，软目标）· 题型按上午真题分布。难度取真题标注字段；认知层次由同考点自编题 tags 代理。';
       }
       if (s.seed !== null && s.seed !== undefined) {
         h += '<br>随机种子 <span class="mono">' + s.seed + '</span>' +
@@ -952,7 +973,8 @@
         coverBox.innerHTML = '';
       } else {
         var cov = coverDoneInPool(sel.modules, sel.years, sel.verifiedOnly);
-        coverBox.innerHTML = '当前轮已覆盖 <strong>' + cov.done + '</strong> / ' + cov.total + ' 题' +
+        coverBox.innerHTML = '当前范围本轮已覆盖 <strong>' + cov.done + '</strong> / ' + cov.total + ' 题' +
+          (cov.total && cov.done >= cov.total ? '（本轮已满，下次抽题自动开启新一轮）' : '') +
           ' <button type="button" class="btn btn-sm btn-ghost" data-act="real-cover-reset">重置覆盖进度</button>';
       }
     }
@@ -1000,7 +1022,7 @@
       U.esc(parts.join(' · '));
     if (sel.types.length === 1 && sel.types[0] === 'morning') {
       var mp = RK.paperEngine.real({ years: sel.years, modules: sel.modules, total: take,
-        verified: sel.verifiedOnly ? 'crosschecked' : '', seen: coverSeen(sel.modules, sel.years) });
+        verified: sel.verifiedOnly ? 'crosschecked' : '', seen: coverSeen(sel.modules, sel.years, sel.verifiedOnly) });
       var diff = { 1: 0, 2: 0, 3: 0 };
       var topics = {};
       mp.trace.forEach(function (t) {
@@ -1083,8 +1105,8 @@
       var coverBtn = e.target.closest ? e.target.closest('[data-act="real-cover-reset"]') : null;
       if (coverBtn) {
         var cur = checkedSelection(el);
-        coverReset(cur.modules);
-        RK.toast('已重置真题覆盖进度，将从未做过的题重新开始');
+        coverReset(cur.modules, cur.years, cur.verifiedOnly);
+        RK.toast('已重置当前范围的覆盖进度，将从未做过的题重新开始');
         previewReal(el);
         return;
       }

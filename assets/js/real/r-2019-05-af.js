@@ -16,6 +16,7 @@
   RK.real.register([
     {
       "id": "ZR-2019-05-AF-01", "paper": "2019-05-af", "no": 1,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "数据流图", "kind": "case",
       "figures": [
         { "src": "assets/img/real/2019-05-af/q1-fig1-2.webp", "alt": "图 1-2 校园健康管理系统 0 层数据流图，含 P1~P6、D1~D5", "caption": "图 1-2 0 层数据流图" }
@@ -33,6 +34,7 @@
     },
     {
       "id": "ZR-2019-05-AF-02", "paper": "2019-05-af", "no": 2,
+      "difficulty": 3,
       "module": "database", "topic": "数据库设计", "kind": "case",
       "stem": "试题二：创业孵化平台数据库设计（投资方、创业公司、项目、员工、孵化和投资）。问题1 补 ER 图联系；问题2 补（a）（b）；问题3 新需求“投资额/投资时间”如何修改 ER 与关系模式。",
       "blanks": [
@@ -46,6 +48,7 @@
     },
     {
       "id": "ZR-2019-05-AF-03", "paper": "2019-05-af", "no": 3,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "UML 建模 · 网上书店", "kind": "case",
       "stem": "试题三：网上书籍销售系统。问题1 给参与者 A1~A3 与用例 U1~U3；问题2 写出“在线购买书籍”基本事件流与备选事件流；问题3 给类 C1~C3 名称。",
       "blanks": [
@@ -59,6 +62,7 @@
     },
     {
       "id": "ZR-2019-05-AF-04", "paper": "2019-05-af", "no": 4,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "回溯法 · N 皇后", "kind": "case",
       "stem": "试题四：N 皇后问题 C 代码。问题1 填（1）~（4）；问题2 设计策略（5）；问题3 n=4 时解的个数（6）与摆放方案（7）。",
       "blanks": [
@@ -72,6 +76,7 @@
     },
     {
       "id": "ZR-2019-05-AF-05", "paper": "2019-05-af", "no": 5,
+      "difficulty": 3,
       "module": "programming-language", "topic": "策略模式 · Java", "kind": "case",
       "stem": "试题五（共 15 分）\n某汽车竞速游戏需模拟长轮胎和短轮胎急刹车的不同痕迹，并支持后续扩展，采用策略（Strategy）模式，类图如下。\n【Java 代码节选】interface BrakeBehavior{ public （1）; } class LongWheelBrake/ShortWheelBrake implements BrakeBehavior{ public void stop(){...} } abstract class Car{ protected （2） wheel; public void brake(){ （3）; } } class ShortWheelCar extends Car{ public ShortWheelCar(BrakeBehavior behavior){ （4）; } } main 中 car1.（5）;\n【问题】填（1）~（5）。",
       "figures": [{"src": "assets/img/real/2019-05-af/q5-class.webp", "alt": "策略模式类图：Car 聚合 BrakeBehavior，派生 ShortWheelCar、LongWheelCar；BrakeBehavior 派生 LongWheelBrake、ShortWheelBrake", "caption": "图 5-1 类图（2019 年上半年下午试卷原图）"}],

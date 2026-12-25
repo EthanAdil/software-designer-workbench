@@ -34,6 +34,7 @@
   RK.real.register([
     {
       "id": "ZR-2018-11-001", "paper": "2018-11", "no": 1,
+      "difficulty": 1,
       "module": "computer-system", "topic": "程序计数器",
       "stem": "CPU 在执行指令的过程中，会自动修改（）的内容，以使其保存的总是将要执行的下一条指令的地址。",
       "options": ["指令寄存器", "程序计数器", "地址寄存器", "指令译码器"],
@@ -42,6 +43,7 @@
     },
     {
       "id": "ZR-2018-11-002", "paper": "2018-11", "no": 2,
+      "difficulty": 1,
       "module": "computer-system", "topic": "BIOS",
       "stem": "在微机系统中，BIOS（基本输入输出系统）保存在（）中。",
       "options": ["主板上的 ROM", "CPU 的寄存器", "主板上的 RAM", "虚拟存储器"],
@@ -50,6 +52,7 @@
     },
     {
       "id": "ZR-2018-11-003", "paper": "2018-11", "no": 3,
+      "difficulty": 1,
       "module": "computer-system", "topic": "补码表示",
       "stem": "采用 n 位补码（包含一个符号位）表示数据，可以直接表示数值（）。",
       "options": ["2n", "-2n", "2n-1", "-2n-1"],
@@ -58,6 +61,7 @@
     },
     {
       "id": "ZR-2018-11-004", "paper": "2018-11", "no": 4,
+      "difficulty": 2,
       "module": "computer-system", "topic": "系统可靠性",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q4-reliab.webp", "alt": "可靠性结构框图：三个部件并联后与两个部件并联串联", "caption": "图 4-1 可靠性结构"}],
@@ -68,6 +72,7 @@
     },
     {
       "id": "ZR-2018-11-005", "paper": "2018-11", "no": 5,
+      "difficulty": 2,
       "module": "computer-system", "topic": "校验·奇校验",
       "stem": "以下关于采用一位奇校验方法的叙述中，正确的是（）。",
       "options": ["若所有奇数位出错，则可以检测出该错误但无法纠正错误", "若所有偶数位出错，则可以检测出该错误并加以纠正", "若有奇数个数据位出错，则可以检测出该错误但无法纠正错误", "若有偶数个数据位出错，则可以检测出该错误并加以纠正"],
@@ -76,6 +81,7 @@
     },
     {
       "id": "ZR-2018-11-006", "paper": "2018-11", "no": 6,
+      "difficulty": 2,
       "module": "computer-system", "topic": "流水线",
       "stem": "下列关于流水线方式执行指令的叙述中，不正确的是（）。",
       "options": ["流水线方式可提高单条指令的执行速度", "流水线方式下可同时执行多条指令", "流水线方式提高了各部件的利用率", "流水线方式提高了系统的吞吐率"],
@@ -84,6 +90,7 @@
     },
     {
       "id": "ZR-2018-11-007", "paper": "2018-11", "no": 7,
+      "difficulty": 2,
       "module": "security", "topic": "DES 算法",
       "stem": "DES 是（）算法。",
       "options": ["公开密钥加密", "共享密钥加密", "数字签名", "认证"],
@@ -92,6 +99,7 @@
     },
     {
       "id": "ZR-2018-11-008", "paper": "2018-11", "no": 8,
+      "difficulty": 2,
       "module": "security", "topic": "计算机病毒",
       "stem": "计算机病毒的特征不包括（）。",
       "options": ["传染性", "触发性", "隐蔽性", "自毁性"],
@@ -100,6 +108,7 @@
     },
     {
       "id": "ZR-2018-11-009", "paper": "2018-11", "no": 9,
+      "difficulty": 2,
       "module": "security", "topic": "哈希算法·MD5",
       "stem": "MD5 是（）算法，对任意长度的输入计算得到的结果长度为（）位。",
       "options": ["路由选择", "摘要", "共享密钥", "公开密钥"],
@@ -108,6 +117,7 @@
     },
     {
       "id": "ZR-2018-11-010", "paper": "2018-11", "no": 10,
+      "difficulty": 2,
       "module": "security", "topic": "哈希算法·MD5",
       "stem": "MD5 是（）算法，对任意长度的输入计算得到的结果长度为（）位。",
       "options": ["56", "128", "140", "160"],
@@ -116,6 +126,7 @@
     },
     {
       "id": "ZR-2018-11-011", "paper": "2018-11", "no": 11,
+      "difficulty": 1,
       "module": "network", "topic": "电子邮件协议",
       "stem": "使用 Web 方式收发电子邮件时，以下描述错误的是（）。",
       "options": ["无须设置简单邮件传输协议", "可以不设置帐号密码登录", "邮件可以插入多个附件", "未发送邮件可以保存到草稿箱"],
@@ -124,6 +135,7 @@
     },
     {
       "id": "ZR-2018-11-012", "paper": "2018-11", "no": 12,
+      "difficulty": 1,
       "module": "standard-law", "topic": "知识产权保护期",
       "stem": "有可能无限期拥有的知识产权是（）。",
       "options": ["著作权", "专利权", "商标权", "集成电路布图设计权"],
@@ -132,6 +144,7 @@
     },
     {
       "id": "ZR-2018-11-013", "paper": "2018-11", "no": 13,
+      "difficulty": 2,
       "module": "standard-law", "topic": "著作权法律文件",
       "stem": "（）是构成我国保护计算机软件著作权的两个基本法律文件。",
       "options": ["《软件法》和《计算机软件保护条例》", "《中华人民共和国著作权法》和《计算机软件保护条例》", "《软件法》和《中华人民共和国著作权法》", "《中华人民共和国版权法》和《计算机软件保护条例》"],
@@ -140,6 +153,7 @@
     },
     {
       "id": "ZR-2018-11-014", "paper": "2018-11", "no": 14,
+      "difficulty": 1,
       "module": "standard-law", "topic": "委托开发著作权",
       "stem": "某软件程序员接受一个公司（软件著作权人）委托开发完成一个软件，三个月后又接受另一公司委托开发功能类似的软件，此程序员仅将受第一个公司委托开发的软件略作修改即提交给第二家公司，此种行为（）。",
       "options": ["属于开发者的特权", "属于正常使用著作权", "不构成侵权", "构成侵权"],
@@ -148,6 +162,7 @@
     },
     {
       "id": "ZR-2018-11-015", "paper": "2018-11", "no": 15,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "结构化分析输出",
       "stem": "结构化分析的输出不包括（）。",
       "options": ["数据流图", "数据字典", "加工逻辑", "结构图"],
@@ -156,6 +171,7 @@
     },
     {
       "id": "ZR-2018-11-016", "paper": "2018-11", "no": 16,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "数据流图",
       "stem": "某航空公司拟开发一个机票预订系统， 旅客预订机票时使用信用卡付款。付款通过信用卡公司的信用卡管理系统提供的接口实现。若采用数据流图建立需求模型，则信用卡管理系统是（）。",
       "options": ["外部实体", "加工", "数据流", "数据存储"],
@@ -164,6 +180,7 @@
     },
     {
       "id": "ZR-2018-11-017", "paper": "2018-11", "no": 17,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "进度管理·活动图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q17-activity.webp", "alt": "活动图：A 起点经 B、C、D 到 E、F、G、H、I、J", "caption": "图 17-1 项目活动图"}],
@@ -174,6 +191,7 @@
     },
     {
       "id": "ZR-2018-11-018", "paper": "2018-11", "no": 18,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "进度管理·活动图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q17-activity.webp", "alt": "活动图：A 起点经 B、C、D 到 E、F、G、H、I、J", "caption": "图 17-1 项目活动图"}],
@@ -184,6 +202,7 @@
     },
     {
       "id": "ZR-2018-11-019", "paper": "2018-11", "no": 19,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "项目风险",
       "stem": "以下叙述中，（）不是一个风险。",
       "options": ["由另一个小组开发的子系统可能推迟交付，导致系统不能按时交付客户", "客户不清楚想要开发什么样的软件，因此开发小组开发原型帮助其确定需求", "开发团队可能没有正确理解客户的需求", "开发团队核心成员可能在系统开发过程中离职"],
@@ -192,6 +211,7 @@
     },
     {
       "id": "ZR-2018-11-020", "paper": "2018-11", "no": 20,
+      "difficulty": 2,
       "module": "programming-language", "topic": "表达式求值·短路",
       "stem": "对布尔表达式进行短路求值是指：无须对表达式中所有操作数或运算符进行计算就可确定表达式的值。对于表达式\"a or ((c< d) and b)”，（）时可进行短路计算。",
       "options": ["d 为 true", "a 为 true", "b 为 true", "c 为 true"],
@@ -200,6 +220,7 @@
     },
     {
       "id": "ZR-2018-11-021", "paper": "2018-11", "no": 21,
+      "difficulty": 2,
       "module": "programming-language", "topic": "表达式·语法树",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q21-tree.webp", "alt": "二叉树：根 * 左子树 10，右子树 + 下 20 与 30，右子 40", "caption": "图 21-1 表达式二叉树"}],
@@ -210,6 +231,7 @@
     },
     {
       "id": "ZR-2018-11-022", "paper": "2018-11", "no": 22,
+      "difficulty": 2,
       "module": "programming-language", "topic": "类型转换",
       "stem": "在程序运行过程中，（）时涉及整型数据转换为浮点型数据的操作。",
       "options": ["将浮点型变量赋值给整型变量", "将整型常量赋值给整型变量", "将整型变量与浮点型变量相加", "将浮点型常量与浮点型变量相加"],
@@ -218,6 +240,7 @@
     },
     {
       "id": "ZR-2018-11-023", "paper": "2018-11", "no": 23,
+      "difficulty": 3,
       "module": "os", "topic": "死锁·资源分配",
       "stem": "某计算机系统中互斥资源 R 的可用数为 8，系统中有 3 个进程 P1、P2 和 P3 竞争 R，且每个进程都需要 i 个 R，该系统可能会发生死锁的最小 i 值为（）。",
       "options": ["1", "2", "3", "4"],
@@ -226,6 +249,7 @@
     },
     {
       "id": "ZR-2018-11-024", "paper": "2018-11", "no": 24,
+      "difficulty": 3,
       "module": "os", "topic": "进程同步·前趋图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q24-precede.webp", "alt": "前趋图：P1 指向 P2、P3，P2 指向 P4，P3 指向 P5，P2 指向 P3", "caption": "图 24-1 进程前趋关系"}, {"src": "assets/img/real/2018-11/q24-pv.webp", "alt": "PV 程序：五个进程 P1~P5 用 CoBegin 并发，(1)~(6) 为待填空位", "caption": "图 24-2 PV 操作程序"}],
@@ -236,6 +260,7 @@
     },
     {
       "id": "ZR-2018-11-025", "paper": "2018-11", "no": 25,
+      "difficulty": 3,
       "module": "os", "topic": "进程同步·前趋图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q24-precede.webp", "alt": "前趋图：P1 指向 P2、P3，P2 指向 P4，P3 指向 P5，P2 指向 P3", "caption": "图 24-1 进程前趋关系"}, {"src": "assets/img/real/2018-11/q24-pv.webp", "alt": "PV 程序：五个进程 P1~P5 用 CoBegin 并发，(1)~(6) 为待填空位", "caption": "图 24-2 PV 操作程序"}],
@@ -246,6 +271,7 @@
     },
     {
       "id": "ZR-2018-11-026", "paper": "2018-11", "no": 26,
+      "difficulty": 3,
       "module": "os", "topic": "进程同步·前趋图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q24-precede.webp", "alt": "前趋图：P1 指向 P2、P3，P2 指向 P4，P3 指向 P5，P2 指向 P3", "caption": "图 24-1 进程前趋关系"}, {"src": "assets/img/real/2018-11/q24-pv.webp", "alt": "PV 程序：五个进程 P1~P5 用 CoBegin 并发，(1)~(6) 为待填空位", "caption": "图 24-2 PV 操作程序"}],
@@ -256,6 +282,7 @@
     },
     {
       "id": "ZR-2018-11-027", "paper": "2018-11", "no": 27,
+      "difficulty": 2,
       "module": "os", "topic": "文件管理·位示图",
       "stem": "某文件管理系统在磁盘上建立了位示图（bitmap），记录磁盘的使用情况。若磁盘上物理块的编号依次为：0、1、2、....；系统中的字长为 32 位，位示图中字的编号依次为：0、1、2、..，每个字中的一个二进制位对应文件存储器上的一个物理块，取值 0 和 1 分别表示物理块是空闲或占用。假设操作系统将 2053 号物理块分配给某文件，那么该物理块的使用情况在位示图中编号为（）的字中描述。",
       "options": ["32", "33", "64", "65"],
@@ -264,6 +291,7 @@
     },
     {
       "id": "ZR-2018-11-028", "paper": "2018-11", "no": 28,
+      "difficulty": 2,
       "module": "os", "topic": "文件系统·索引节点",
       "stem": "某操作系统文件管理采用索引节点法。每个文件的索引节点有 8 个地址项，每个地址项大小为4 字节，其中 5 个地址项为直接地址索引，2 个地址项是一级间接地址索引，1 个地址项是二级间接地址索引，磁盘索引块和磁盘数据块大小均为 1KB。若要访问文件的逻辑块号分别为 1 和518，则系统应分别采用（）。",
       "options": ["直接地址索引和一级间接地址索引", "直接地址索引和二级间接地址索引", "一级间接地址索引和一级间接地址索引", "一级间接地址索引和二级间接地址索引"],
@@ -272,6 +300,7 @@
     },
     {
       "id": "ZR-2018-11-029", "paper": "2018-11", "no": 29,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "原型模型",
       "stem": "某企业拟开发一个企业信息管理系统，系统功能与多个部门的业务相关。现希望该系统能够尽快投入使用，系统功能可以在使用过程中不断改善。则最适宜采用的软件过程模型为（）。",
       "options": ["瀑布模型", "原型模型", "演化（迭代）模型", "螺旋模型"],
@@ -280,6 +309,7 @@
     },
     {
       "id": "ZR-2018-11-030", "paper": "2018-11", "no": 30,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "过程改进·CMMI",
       "stem": "能力成熟度模型集成（CMMI）是若干过程模型的综合和改进。连续式模型和阶段式模型是CMMI 提供的两种表示方法，而连续式模型包括 6 个过程域能力等级，其中（）使用量化（统计学）手段改变和优化过程域，以应对客户要求的改变和持续改进计划中的过程域的功效。",
       "options": ["CL2（已管理的）", "CL3（已定义级的）", "CL4（定量管理的）", "CL5（优化的）"],
@@ -288,6 +318,7 @@
     },
     {
       "id": "ZR-2018-11-031", "paper": "2018-11", "no": 31,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "软件质量模型",
       "stem": "在 ISO/IEC 9126 软件质量模型中，可靠性质量特性是指在规定的一段时间内和规定的条件下，软件维持在其性能水平有关的能力，其质量子特性不包括（）。",
       "options": ["安全性", "成熟性", "容错性", "易恢复性"],
@@ -296,6 +327,7 @@
     },
     {
       "id": "ZR-2018-11-032", "paper": "2018-11", "no": 32,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "模块化设计",
       "stem": "以下关于模块化设计的叙述中，不正确的是（）。",
       "options": ["尽量考虑高内聚、低耦合，保持模块的相对独立性", "模块的控制范围在其作用范围内", "模块的规模适中", "模块的宽度、深度、扇入和扇出适中"],
@@ -304,6 +336,7 @@
     },
     {
       "id": "ZR-2018-11-033", "paper": "2018-11", "no": 33,
+      "difficulty": 2,
       "module": "software-engineering", "topic": "数据流图·模块耦合",
       "stem": "某企业管理信息系统中，采购子系统根据材料价格、数量等信息计算采购的金额，并给财务子系统传递采购金额、收款方和采购日期等信息，则这两个子系统之间的耦合类型为（）耦合。",
       "options": ["数据", "标记", "控制", "外部"],
@@ -312,6 +345,7 @@
     },
     {
       "id": "ZR-2018-11-034", "paper": "2018-11", "no": 34,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "白盒测试·路径覆盖",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q34-pseudo.webp", "alt": "伪代码：if x>0 嵌套 if y>0、if z>0 分支", "caption": "图 34-1 程序伪代码"}],
@@ -322,6 +356,7 @@
     },
     {
       "id": "ZR-2018-11-035", "paper": "2018-11", "no": 35,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "白盒测试·McCabe",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q34-pseudo.webp", "alt": "伪代码：if x>0 嵌套 if y>0、if z>0 分支", "caption": "图 34-1 程序伪代码"}],
@@ -332,6 +367,7 @@
     },
     {
       "id": "ZR-2018-11-036", "paper": "2018-11", "no": 36,
+      "difficulty": 1,
       "module": "software-engineering", "topic": "软件维护类型",
       "stem": "某商场的销售系统所使用的信用卡公司信息系统的数据格式发生了更改，因此对该销售系统进行的修改属于（）维护。",
       "options": ["改正性", "适应性", "改善性", "预防性"],
@@ -340,6 +376,7 @@
     },
     {
       "id": "ZR-2018-11-037", "paper": "2018-11", "no": 37,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "继承",
       "stem": "在面向对象方法中，继承用于（）。",
       "options": ["在已存在的类的基础上创建新类", "在已存在的类中添加新的方法", "在已存在的类中添加新的属性", "在已存在的状态中添加新的状态"],
@@ -348,6 +385,7 @@
     },
     {
       "id": "ZR-2018-11-038", "paper": "2018-11", "no": 38,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "多态",
       "stem": "（）多态是指操作（方法）具有相同的名称、且在不同的上下文中所代表的含义不同。",
       "options": ["参数", "包含", "过载", "强制"],
@@ -356,6 +394,7 @@
     },
     {
       "id": "ZR-2018-11-039", "paper": "2018-11", "no": 39,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "类与对象关系",
       "stem": "在某销售系统中，客户采用扫描二维码进行支付。若采用面向对象方法开发该销售系统，则客户类属于（）类， 二维码类属于（）类。",
       "options": ["接口", "实体", "控制", "状态"],
@@ -364,6 +403,7 @@
     },
     {
       "id": "ZR-2018-11-040", "paper": "2018-11", "no": 40,
+      "difficulty": 1,
       "module": "oo-uml", "topic": "类与对象关系",
       "stem": "在某销售系统中，客户采用扫描二维码进行支付。若采用面向对象方法开发该销售系统，则客户类属于（）类， 二维码类属于（）类。",
       "options": ["接口", "实体", "控制", "状态"],
@@ -372,6 +412,7 @@
     },
     {
       "id": "ZR-2018-11-041", "paper": "2018-11", "no": 41,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "UML 通信图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q41-uml.webp", "alt": "UML 通信图：Order System、Customer Repository、Inventory System 之间 ProductAccessor、CustomerLookup 消息", "caption": "图 41-1 系统通信图"}],
@@ -382,6 +423,7 @@
     },
     {
       "id": "ZR-2018-11-042", "paper": "2018-11", "no": 42,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "UML 通信图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q41-uml.webp", "alt": "UML 通信图：Order System、Customer Repository、Inventory System 之间 ProductAccessor、CustomerLookup 消息", "caption": "图 41-1 系统通信图"}],
@@ -392,6 +434,7 @@
     },
     {
       "id": "ZR-2018-11-043", "paper": "2018-11", "no": 43,
+      "difficulty": 2,
       "module": "oo-uml", "topic": "UML 通信图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q41-uml.webp", "alt": "UML 通信图：Order System、Customer Repository、Inventory System 之间 ProductAccessor、CustomerLookup 消息", "caption": "图 41-1 系统通信图"}],
@@ -402,6 +445,7 @@
     },
     {
       "id": "ZR-2018-11-044", "paper": "2018-11", "no": 44,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·桥接",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q44-class.webp", "alt": "类图：Item 派生 Towel/Cookie/Yogurt，Client 关联 Shopping_Cart，Checkout 派生 Manual/Auto", "caption": "图 44-1 销售系统类图"}],
@@ -412,6 +456,7 @@
     },
     {
       "id": "ZR-2018-11-045", "paper": "2018-11", "no": 45,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·桥接",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q44-class.webp", "alt": "类图：Item 派生 Towel/Cookie/Yogurt，Client 关联 Shopping_Cart，Checkout 派生 Manual/Auto", "caption": "图 44-1 销售系统类图"}],
@@ -422,6 +467,7 @@
     },
     {
       "id": "ZR-2018-11-046", "paper": "2018-11", "no": 46,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·桥接",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q44-class.webp", "alt": "类图：Item 派生 Towel/Cookie/Yogurt，Client 关联 Shopping_Cart，Checkout 派生 Manual/Auto", "caption": "图 44-1 销售系统类图"}],
@@ -432,6 +478,7 @@
     },
     {
       "id": "ZR-2018-11-047", "paper": "2018-11", "no": 47,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "设计模式·桥接",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q44-class.webp", "alt": "类图：Item 派生 Towel/Cookie/Yogurt，Client 关联 Shopping_Cart，Checkout 派生 Manual/Auto", "caption": "图 44-1 销售系统类图"}],
@@ -442,6 +489,7 @@
     },
     {
       "id": "ZR-2018-11-048", "paper": "2018-11", "no": 48,
+      "difficulty": 2,
       "module": "programming-language", "topic": "编译过程·语法分析",
       "stem": "在以阶段划分的编译器中，（）阶段的主要作用是分析程序中的句子结构是否正确。",
       "options": ["词法分析", "语法分析", "语义分析", "代码生成"],
@@ -450,6 +498,7 @@
     },
     {
       "id": "ZR-2018-11-049", "paper": "2018-11", "no": 49,
+      "difficulty": 2,
       "module": "programming-language", "topic": "正规式与 NFA",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q49-nfa.webp", "alt": "NFA 状态转换图：0~4 五个状态，(4) 为终态，含 ε 边", "caption": "图 49-1 不确定有限自动机"}],
@@ -460,6 +509,7 @@
     },
     {
       "id": "ZR-2018-11-050", "paper": "2018-11", "no": 50,
+      "difficulty": 2,
       "module": "programming-language", "topic": "参数传递",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q50-func.webp", "alt": "函数 f() 与 g(形式参数 x) 的代码", "caption": "图 50-1 函数定义"}],
@@ -470,6 +520,7 @@
     },
     {
       "id": "ZR-2018-11-051", "paper": "2018-11", "no": 51,
+      "difficulty": 2,
       "module": "database", "topic": "数据库三级模式",
       "stem": "数据库系统中的视图、存储文件和基本表分别对应数据库系统结构中的（）。",
       "options": ["模式、内模式和外模式", "外模式、模式和内模式", "模式、外模式和内模式", "外模式、内模式和模式"],
@@ -478,6 +529,7 @@
     },
     {
       "id": "ZR-2018-11-052", "paper": "2018-11", "no": 52,
+      "difficulty": 2,
       "module": "database", "topic": "分布式数据库·分片透明",
       "stem": "在分布式数据库中，（）是指用户或应用程序不需要知道逻辑上访问的表具体如何分块存储。",
       "options": ["逻辑透明", "位置透明", "分片透明", "复制透明"],
@@ -486,6 +538,7 @@
     },
     {
       "id": "ZR-2018-11-053", "paper": "2018-11", "no": 53,
+      "difficulty": 2,
       "module": "database", "topic": "函数依赖与范式",
       "stem": "设有关系模式 R（A1，A2，A3，A4，A5，A6），函数依赖集 F={A1→A3，A1 A2→A4，A5 A6→A1，A3 A5→A6，A2 A5→A6}。关系模式 R 的一个主键是（）， 从函数依赖集 F 可以推出关系模式 R（）。",
       "options": ["A1A4", "A2A5", "A3A4", "A4A5"],
@@ -494,6 +547,7 @@
     },
     {
       "id": "ZR-2018-11-054", "paper": "2018-11", "no": 54,
+      "difficulty": 2,
       "module": "database", "topic": "函数依赖与范式",
       "stem": "设有关系模式 R（A1，A2，A3，A4，A5，A6），函数依赖集 F={A1→A3，A1 A2→A4，A5 A6→A1，A3 A5→A6，A2 A5→A6}。关系模式 R 的一个主键是（）， 从函数依赖集 F 可以推出关系模式 R（）。",
       "options": ["不存在传递依赖，故 R 为 1NF", "不存在传递依赖，故 R 为 2NF", "存在传递依赖，故 R 为 3NF", "每个非主属性完全函数依赖于主键，故 R 为 2NF"],
@@ -502,6 +556,7 @@
     },
     {
       "id": "ZR-2018-11-055", "paper": "2018-11", "no": 55,
+      "difficulty": 2,
       "module": "database", "topic": "自然连接",
       "stem": "给定关系 R（A, B,C,D）和 S（C,D,E），若关系 R 与 S 进行自然连接运算，则运算后的元组属性列数为（）；关系代数表达式 与（）等价。",
       "options": ["4", "5", "6", "7"],
@@ -510,6 +565,7 @@
     },
     {
       "id": "ZR-2018-11-056", "paper": "2018-11", "no": 56,
+      "difficulty": 3,
       "module": "database", "topic": "自然连接",
       "stem": "给定关系 R（A, B,C,D）和 S（C,D,E），若关系 R 与 S 进行自然连接运算，则运算后的元组属性列数为（）；关系代数表达式 与（）等价。",
       "options": ["πA,D(σC=D(R×S))", "πR. A,R. D(σR. B=S. C(R×S))", "πA,R. D(σR. C=S. D(R×S))", "πR. A,R. D(σR. B=S. E(R×S))"],
@@ -518,6 +574,7 @@
     },
     {
       "id": "ZR-2018-11-057", "paper": "2018-11", "no": 57,
+      "difficulty": 1,
       "module": "ds-algorithm", "topic": "栈·单链表",
       "stem": "栈的特点是后进先出，若用单链表作为栈的存储结构，并用头指针作为栈顶指针，则（）。",
       "options": ["入栈和出栈操作都不需要遍历链表", "入栈和出栈操作都需要遍历链表", "入栈操作需要遍历链表而出栈操作不需要", "入栈操作不需要遍历链表而出栈操作需要"],
@@ -526,6 +583,7 @@
     },
     {
       "id": "ZR-2018-11-058", "paper": "2018-11", "no": 58,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "二叉树遍历",
       "stem": "已知某二叉树的先序遍历序列为 A B C D E F、中序遍历序列为 B A D C F E，则可以确定该二叉树（）。",
       "options": ["是单支树（即非叶子结点都只有一个孩子）", "高度为 4（即结点分布在 4 层上）", "根结点的左子树为空", "根结点的右子树为空"],
@@ -534,6 +592,7 @@
     },
     {
       "id": "ZR-2018-11-059", "paper": "2018-11", "no": 59,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "二叉排序树",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q59-bst.webp", "alt": "二叉排序树：23 为根，左 17、右 40，下挂 10、19、31、91、13、27、65", "caption": "图 59-1 二叉排序树"}],
@@ -544,6 +603,7 @@
     },
     {
       "id": "ZR-2018-11-060", "paper": "2018-11", "no": 60,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "图的存储与遍历",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q60-matrix.webp", "alt": "有向图的 6×6 邻接矩阵，非零元素 18、17、20、16、19、23、15、12", "caption": "图 60-1 邻接矩阵"}],
@@ -554,6 +614,7 @@
     },
     {
       "id": "ZR-2018-11-061", "paper": "2018-11", "no": 61,
+      "difficulty": 2,
       "module": "ds-algorithm", "topic": "图的存储与遍历",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q60-matrix.webp", "alt": "有向图的 6×6 邻接矩阵，非零元素 18、17、20、16、19、23、15、12", "caption": "图 60-1 邻接矩阵"}],
@@ -564,6 +625,7 @@
     },
     {
       "id": "ZR-2018-11-062", "paper": "2018-11", "no": 62,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "贪心·区间覆盖",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q62-road.webp", "alt": "公路沿线若干房屋，标注房子与消防栓位置，A、B 为两端", "caption": "图 62-1 公路与房屋分布"}],
@@ -574,6 +636,7 @@
     },
     {
       "id": "ZR-2018-11-063", "paper": "2018-11", "no": 63,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "贪心·区间覆盖",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q62-road.webp", "alt": "公路沿线若干房屋，标注房子与消防栓位置，A、B 为两端", "caption": "图 62-1 公路与房屋分布"}],
@@ -584,6 +647,7 @@
     },
     {
       "id": "ZR-2018-11-064", "paper": "2018-11", "no": 64,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "贪心·区间覆盖",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q62-road.webp", "alt": "公路沿线若干房屋，标注房子与消防栓位置，A、B 为两端", "caption": "图 62-1 公路与房屋分布"}],
@@ -594,6 +658,7 @@
     },
     {
       "id": "ZR-2018-11-065", "paper": "2018-11", "no": 65,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "贪心·区间覆盖",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q62-road.webp", "alt": "公路沿线若干房屋，标注房子与消防栓位置，A、B 为两端", "caption": "图 62-1 公路与房屋分布"}],
@@ -604,6 +669,7 @@
     },
     {
       "id": "ZR-2018-11-066", "paper": "2018-11", "no": 66,
+      "difficulty": 1,
       "module": "network", "topic": "接入网·ADSL",
       "stem": "使用 ADSL 接入 Internet，用户端需要安装（）协议。",
       "options": ["PPP", "SLIP", "PPTP", "PPPoE"],
@@ -612,6 +678,7 @@
     },
     {
       "id": "ZR-2018-11-067", "paper": "2018-11", "no": 67,
+      "difficulty": 1,
       "module": "network", "topic": "网络命令·DNS",
       "stem": "下列命令中，不能用于诊断 DNS 故障的是（）。",
       "options": ["netstat", "nslookup", "ping", "tracert"],
@@ -620,6 +687,7 @@
     },
     {
       "id": "ZR-2018-11-068", "paper": "2018-11", "no": 68,
+      "difficulty": 2,
       "module": "network", "topic": "TCP/IP 分层",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q41-uml.webp", "alt": "UML 通信图：Order System、Customer Repository、Inventory System 之间 ProductAccessor、CustomerLookup 消息", "caption": "图 41-1 系统通信图"}],
@@ -630,6 +698,7 @@
     },
     {
       "id": "ZR-2018-11-069", "paper": "2018-11", "no": 69,
+      "difficulty": 1,
       "module": "network", "topic": "CSS 样式表",
       "stem": "把 CSS 样式表与 HTML 网页关联，不正确的方法是（）。",
       "options": ["在 HTML 文档的<head>标签内定义 CSS 样式", "用@import 引入样式表文件", "在 HTML 文档的<!-- -->标签内定义 CSS 样式", "用<link>标签链接网上可访问的 CSS 样式表文件"],
@@ -638,6 +707,7 @@
     },
     {
       "id": "ZR-2018-11-070", "paper": "2018-11", "no": 70,
+      "difficulty": 1,
       "module": "network", "topic": "网络命令·IP 释放",
       "stem": "使用（）命令可以释放当前主机自动获取的 IP 地址。",
       "options": ["ipconfig/all", "ipconfig/reload", "ipconfig/release", "ipconfig/reset"],
@@ -646,6 +716,7 @@
     },
     {
       "id": "ZR-2018-11-071", "paper": "2018-11", "no": 71,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "The project workbook is not so much a separate document as it is a structure imposed on the documents that the project will be producing anyway. All the documents of the project need to be part of this （）. This includes objectives ,external specifications , interface specifications , technical standards , internal specifications and administrative memoranda(备忘录). Technical prose is almost immortal. If one examines the genealogy ( Ff ) of a customer manual for a piece of hardware or software , one can trace not only the ideas , but also many of the very sentences and paragraphs back to the first （） proposing the product or explaining the first design. For the technical writer, the paste-pot is as mighty as the pen. Since this is so, and since tomorrow's product-quality manuals will grow from today’s memos, it is very important to get the structure of the documentation right. The early design of the project （）ensures that the documentation structure itself is crafted, not haphazard. Moreover, the establishment of a structure molds later writing into segments that fit into that structure. The second reason for the project workbook is control of the distribution of （）. The problem is not to restrict information, but to ensure that relevant information gets to all the people who need it. The first step is to number all memoranda, so that ordered lists of titles are available and h worker can see if he has what he wants. The organization of the workbook goes well beyond this to establish a tree-structure of memoranda. The （） allows distribution lists to be maintained by subtree, if that is desirable.",
       "options": ["structure", "specification", "standard", "objective"],
@@ -654,6 +725,7 @@
     },
     {
       "id": "ZR-2018-11-072", "paper": "2018-11", "no": 72,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "The project workbook is not so much a separate document as it is a structure imposed on the documents that the project will be producing anyway. All the documents of the project need to be part of this （）. This includes objectives ,external specifications , interface specifications , technical standards , internal specifications and administrative memoranda(备忘录). Technical prose is almost immortal. If one examines the genealogy ( Ff ) of a customer manual for a piece of hardware or software , one can trace not only the ideas , but also many of the very sentences and paragraphs back to the first （） proposing the product or explaining the first design. For the technical writer, the paste-pot is as mighty as the pen. Since this is so, and since tomorrow's product-quality manuals will grow from today’s memos, it is very important to get the structure of the documentation right. The early design of the project （）ensures that the documentation structure itself is crafted, not haphazard. Moreover, the establishment of a structure molds later writing into segments that fit into that structure. The second reason for the project workbook is control of the distribution of （）. The problem is not to restrict information, but to ensure that relevant information gets to all the people who need it. The first step is to number all memoranda, so that ordered lists of titles are available and h worker can see if he has what he wants. The organization of the workbook goes well beyond this to establish a tree-structure of memoranda. The （） allows distribution lists to be maintained by subtree, if that is desirable.",
       "options": ["objective", "memoranda", "standard", "specification"],
@@ -662,6 +734,7 @@
     },
     {
       "id": "ZR-2018-11-073", "paper": "2018-11", "no": 73,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "The project workbook is not so much a separate document as it is a structure imposed on the documents that the project will be producing anyway. All the documents of the project need to be part of this （）. This includes objectives ,external specifications , interface specifications , technical standards , internal specifications and administrative memoranda(备忘录). Technical prose is almost immortal. If one examines the genealogy ( Ff ) of a customer manual for a piece of hardware or software , one can trace not only the ideas , but also many of the very sentences and paragraphs back to the first （） proposing the product or explaining the first design. For the technical writer, the paste-pot is as mighty as the pen. Since this is so, and since tomorrow's product-quality manuals will grow from today’s memos, it is very important to get the structure of the documentation right. The early design of the project （）ensures that the documentation structure itself is crafted, not haphazard. Moreover, the establishment of a structure molds later writing into segments that fit into that structure. The second reason for the project workbook is control of the distribution of （）. The problem is not to restrict information, but to ensure that relevant information gets to all the people who need it. The first step is to number all memoranda, so that ordered lists of titles are available and h worker can see if he has what he wants. The organization of the workbook goes well beyond this to establish a tree-structure of memoranda. The （） allows distribution lists to be maintained by subtree, if that is desirable.",
       "options": ["title", "list", "workbook", "quality"],
@@ -670,6 +743,7 @@
     },
     {
       "id": "ZR-2018-11-074", "paper": "2018-11", "no": 74,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "The project workbook is not so much a separate document as it is a structure imposed on the documents that the project will be producing anyway. All the documents of the project need to be part of this （）. This includes objectives ,external specifications , interface specifications , technical standards , internal specifications and administrative memoranda(备忘录). Technical prose is almost immortal. If one examines the genealogy ( Ff ) of a customer manual for a piece of hardware or software , one can trace not only the ideas , but also many of the very sentences and paragraphs back to the first （） proposing the product or explaining the first design. For the technical writer, the paste-pot is as mighty as the pen. Since this is so, and since tomorrow's product-quality manuals will grow from today’s memos, it is very important to get the structure of the documentation right. The early design of the project （）ensures that the documentation structure itself is crafted, not haphazard. Moreover, the establishment of a structure molds later writing into segments that fit into that structure. The second reason for the project workbook is control of the distribution of （）. The problem is not to restrict information, but to ensure that relevant information gets to all the people who need it. The first step is to number all memoranda, so that ordered lists of titles are available and h worker can see if he has what he wants. The organization of the workbook goes well beyond this to establish a tree-structure of memoranda. The （） allows distribution lists to be maintained by subtree, if that is desirable.",
       "options": ["product", "manual", "document", "information"],
@@ -678,6 +752,7 @@
     },
     {
       "id": "ZR-2018-11-075", "paper": "2018-11", "no": 75,
+      "difficulty": 2,
       "module": "english", "topic": "专业英语",
       "stem": "The project workbook is not so much a separate document as it is a structure imposed on the documents that the project will be producing anyway. All the documents of the project need to be part of this （）. This includes objectives ,external specifications , interface specifications , technical standards , internal specifications and administrative memoranda(备忘录). Technical prose is almost immortal. If one examines the genealogy ( Ff ) of a customer manual for a piece of hardware or software , one can trace not only the ideas , but also many of the very sentences and paragraphs back to the first （） proposing the product or explaining the first design. For the technical writer, the paste-pot is as mighty as the pen. Since this is so, and since tomorrow's product-quality manuals will grow from today’s memos, it is very important to get the structure of the documentation right. The early design of the project （）ensures that the documentation structure itself is crafted, not haphazard. Moreover, the establishment of a structure molds later writing into segments that fit into that structure. The second reason for the project workbook is control of the distribution of （）. The problem is not to restrict information, but to ensure that relevant information gets to all the people who need it. The first step is to number all memoranda, so that ordered lists of titles are available and h worker can see if he has what he wants. The organization of the workbook goes well beyond this to establish a tree-structure of memoranda. The （） allows distribution lists to be maintained by subtree, if that is desirable.",
       "options": ["list", "document", "tree-structure", "number"],

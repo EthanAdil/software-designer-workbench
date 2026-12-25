@@ -764,7 +764,8 @@ window.RK = window.RK || {};
    * 口径（2026-12-09 用户确认）：
    *   - 考点 = module|topic；权重 = 该考点在全部上午真题中的出现题数
    *   - 题型结构 = 上午真题 kind 分布；难度配比 = 易:中:难 3:5:2
-   *   - 真题无 difficulty/points：按同考点自编题的 difficulty 与 tags 代理映射
+   *   - 真题已逐题标注 difficulty（1 易 / 2 中 / 3 难），3:5:2 为软目标；
+   *     认知层次仍由同考点自编题 tags 代理映射
    *   - 真题与模拟题按考点配对接力：先真题后模拟题，逐对可追溯
    * ------------------------------------------------------------------ */
   RK.paperEngine = (function () {
@@ -818,15 +819,14 @@ window.RK = window.RK || {};
     function realMeta(q, idx) {
       var same = idx.byTopic[topicKey(q)] || [];
       var pool = same.length ? same : (idx.byModule[q.module] || []);
-      var sum = 0;
-      pool.forEach(function (x) { sum += Number(x.difficulty) || 2; });
-      /* 同考点自编题的平均难度向上取整：真题一般取该考点的较难问法 */
-      var proxyDiff = pool.length ? Math.max(1, Math.min(3, Math.ceil(sum / pool.length))) : 2;
+      /* 真题已按题面实际认知负荷逐题标注 difficulty，直接采用；认知层次仍由同考点自编题 tags 代理 */
+      var d = Number(q.difficulty);
+      if ([1, 2, 3].indexOf(d) < 0) d = 2;
       return {
-        difficulty: proxyDiff,
+        difficulty: d,
         cognitive: pool.length ? dominant(pool, cognitiveOf, '理解') : '理解',
-        proxy: true,
-        proxyCount: pool.length
+        proxy: false,
+        proxyCount: 0
       };
     }
 
@@ -918,13 +918,14 @@ window.RK = window.RK || {};
     }
 
     /* 难度回填：目标 3:5:2；考点内凑不齐时在同模块内调剂，保持模块与可追溯信息一致 */
-    function rebalance(list, trace, target, source, idx, seen, accept) {
+    function rebalance(list, trace, target, source, idx, seen, accept, pool) {
       seen = seen || {};
       var cur = { 1: 0, 2: 0, 3: 0 };
       trace.forEach(function (x) { if (cur[x.difficulty] !== undefined) cur[x.difficulty] += 1; });
-      var all = source === 'real'
+      /* pool 存在时只在当前筛选范围内回填，避免难度调剂把年份/模块/来源范围外的题带进来 */
+      var all = pool || (source === 'real'
         ? ((RK.real && RK.real.questions) || []).filter(function (q) { return q.paperType === 'morning'; })
-        : RK.bank.morning;
+        : RK.bank.morning);
       if (accept) all = all.filter(accept);
       var used = {};
       list.forEach(function (q) { used[q.id] = true; });
@@ -1084,7 +1085,7 @@ window.RK = window.RK || {};
         var q2 = pick(groups[slot2.key], used, diffBag[sj], kindBag[sj], source, idx, seen, false);
         if (q2) add(slot2, q2);
       }
-      rebalance(list, trace, diffTarget(list.length), source, idx, seen, accept);
+      rebalance(list, trace, diffTarget(list.length), source, idx, seen, accept, pool);
       return { list: list, trace: trace };
     }
 

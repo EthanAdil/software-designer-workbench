@@ -16,6 +16,7 @@
   RK.real.register([
     {
       "id": "ZR-2018-11-AF-01", "paper": "2018-11-af", "no": 1,
+      "difficulty": 3,
       "module": "software-engineering", "topic": "数据流图", "kind": "case",
       "figures": [
         { "src": "assets/img/real/2018-11-af/q1-fig1-1.webp", "alt": "图 1-1 房屋中介信息系统上下文数据流图，含 E1~E4", "caption": "图 1-1 上下文数据流图" },
@@ -34,6 +35,7 @@
     },
     {
       "id": "ZR-2018-11-AF-02", "paper": "2018-11-af", "no": 2,
+      "difficulty": 3,
       "module": "database", "topic": "数据库设计", "kind": "case",
       "figures": [
         { "src": "assets/img/real/2018-11-af/q2-fig2-1.webp", "alt": "图 2-1 集团公司信息管理系统实体联系图", "caption": "图 2-1 实体联系图" }
@@ -51,6 +53,7 @@
     },
     {
       "id": "ZR-2018-11-AF-03", "paper": "2018-11-af", "no": 3,
+      "difficulty": 3,
       "module": "oo-uml", "topic": "UML 建模 · 观察者模式", "kind": "case",
       "figures": [
         { "src": "assets/img/real/2018-11-af/q3-fig3-1.webp", "alt": "图 3-1 SNS 在线群组类图，含 SNSSubject、SNSObserver、SNSGroup 等", "caption": "图 3-1 类图" }
@@ -67,6 +70,7 @@
     },
     {
       "id": "ZR-2018-11-AF-04", "paper": "2018-11-af", "no": 4,
+      "difficulty": 3,
       "module": "ds-algorithm", "topic": "动态规划 · 匹配计数", "kind": "case",
       "stem": "试题四：C 代码求两字符串的最长公共子序列/匹配计数（三重循环自底向上）。问题1 填（1）~（4）；问题2 设计策略（5）与时间复杂度（6）；问题3 给出 c[1][6] 等表项结果（7）。",
       "blanks": [
@@ -81,6 +85,7 @@
 
     {
       "id": "ZR-2018-11-AF-05", "paper": "2018-11-af", "no": 5,
+      "difficulty": 3,
       "module": "programming-language", "topic": "状态模式 · Java", "kind": "case",
       "figures": [
         { "src": "assets/img/real/2018-11-af/q6-fig6-1.webp", "alt": "原卷图 6-1 状态模式类图，含 CFrequentFlyer、CState、CBasic、CSilver、CGold", "caption": "原卷图 6-1 状态模式类图" }
