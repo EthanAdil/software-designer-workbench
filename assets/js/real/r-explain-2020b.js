@@ -121,7 +121,7 @@
       selfComposed: true
     },
     'ZR-2020-11-041': {
-      answer: '有可能抽象类的直接对象与 B1 的对象关联',
+      answer: '有可能 A 的直接对象与 B1 的对象关联',
       idea: '类图中标注为 abstract 的类不能直接实例化，只能由其子类产生对象。',
       derivation: '图中 B1 与抽象类的关联多重度允许建立连接，但直接对象必须是该抽象类的实例，而抽象类不能被实例化。其子类属于非直接对象，可通过继承与关联路径连接到其他对象，因此把「抽象类的直接对象」与 B1 关联的叙述不成立。',
       points: '抽象类用于规定公共接口，不能直接创建对象；泛化子类对象属于非直接对象，可按关联多重度连接相关类。',
@@ -192,7 +192,7 @@
     },
     'ZR-2020-11-053': {
       idea: '求候选码看属性集闭包能否覆盖全部属性；传递依赖指非主属性经由另一非主属性间接依赖候选码。',
-      derivation: '由 A→BC 且 B→D，得 A 的闭包含 A、B、C、D，再加未知的 E 需看 AC→D 无用，实际覆盖 U 的关键属性为 A（A+ = {A,B,C,D}，E 需另判；按题设候选关键字为 A）。A→B、B→D 形成 A→B→D，即存在传递依赖 A→D。故选「存在传递依赖 A→D，候选关键字 A」。',
+      derivation: '由 A→BC 且 B→D，得 A 的闭包含 A、B、C、D，按来源给定结论 A 为候选关键字（注意题面 U 含 E 而 F 未涉及 E，属原卷笔误，按官方答案取存在传递依赖 A→D、候选关键字 A）。A→B、B→D 形成 A→B→D，即存在传递依赖 A→D。故选「存在传递依赖 A→D，候选关键字 A」。',
       points: '候选码是能唯一确定元组且不含多余属性的属性集；若 X→Y、Y→Z 且 Y 不决定 X，则 X→Z 为传递函数依赖。',
       pitfalls: '把传递依赖与部分依赖混淆；只求闭包不检查属性是否多余。',
       selfComposed: true
@@ -290,9 +290,9 @@
     },
     'ZR-2020-11-071': {
       idea: '英语填空考固定搭配：系统「被实现/构建」之后进入运行与支持阶段。',
-      derivation: '空格所在句为 Once a system has been ____, it enters operation and support。系统先被构建完成（constructed）才进入运行支持，符合语境；maintenance（维护）、execution（执行）、implementation 虽相关但语态与语义不如 constructed 贴切。选 constructed。',
-      points: '系统先被构建完成，才进入运行与支持阶段；完成体的被动语态由 has been 加过去分词构成。',
-      pitfalls: '把 implementation 直接代入导致语态不通；忽略进入运行支持的前置条件是建成。',
+      derivation: '空格所在句为 Once a system has been ____, it enters operation and support。选项为 implemented（被实现），系统实现完成才进入运行与支持阶段；designed（设计）、investigated（调查）、analyzed（分析）均早于实现，选 implemented。',
+      points: '系统实现完成后进入运行与支持阶段；has been + 过去分词构成完成体被动语态。',
+      pitfalls: '把 designed/analyzed 等早期阶段当成进入运维前的直接状态；忽略implemented为过去分词。',
       selfComposed: true
     },
     'ZR-2020-11-072': {
@@ -324,7 +324,7 @@
       selfComposed: true
     },
     'ZR-2020-11-017': {
-      answer: '22 / 2',
+      answer: '22',
       idea: '活动图求最短完工时间就是求从起点到终点的最大路径长度；关键路径为长度最大的路径。',
       derivation: '逐条计算：A→B→E→H→J→L 为 3+5+2+2+8=20；A→B→F→J→L 为 3+6+5+8=22；A→C→F→J→L 为 4+3+5+8=20；A→D→G→I→J→L 为 5+3+2+4+8=22；A→D→G→I→K→L 为 5+3+2+4+3=17。最大值是 22，且达到该值的路径有两条，因此两空分别为 22 和 2。',
       points: '项目活动图中工期由关键路径长度决定；关键路径是从起点到终点耗时最长的路径，可能不唯一。',

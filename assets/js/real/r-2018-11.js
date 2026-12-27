@@ -413,7 +413,7 @@
     {
       "id": "ZR-2018-11-041", "paper": "2018-11", "no": 41,
       "difficulty": 2,
-      "module": "oo-uml", "topic": "UML 通信图",
+      "module": "oo-uml", "topic": "UML 组件图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q41-uml.webp", "alt": "UML 通信图：Order System、Customer Repository、Inventory System 之间 ProductAccessor、CustomerLookup 消息", "caption": "图 41-1 系统通信图"}],
       "stem": "下图所示 UML 图为（），用于展示（）。①和②分别表示（）。",
@@ -424,7 +424,7 @@
     {
       "id": "ZR-2018-11-042", "paper": "2018-11", "no": 42,
       "difficulty": 2,
-      "module": "oo-uml", "topic": "UML 通信图",
+      "module": "oo-uml", "topic": "UML 组件图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q41-uml.webp", "alt": "UML 通信图：Order System、Customer Repository、Inventory System 之间 ProductAccessor、CustomerLookup 消息", "caption": "图 41-1 系统通信图"}],
       "stem": "下图所示 UML 图为（），用于展示（）。①和②分别表示（）。",
@@ -435,7 +435,7 @@
     {
       "id": "ZR-2018-11-043", "paper": "2018-11", "no": 43,
       "difficulty": 2,
-      "module": "oo-uml", "topic": "UML 通信图",
+      "module": "oo-uml", "topic": "UML 组件图",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2018-11/q41-uml.webp", "alt": "UML 通信图：Order System、Customer Repository、Inventory System 之间 ProductAccessor、CustomerLookup 消息", "caption": "图 41-1 系统通信图"}],
       "stem": "下图所示 UML 图为（），用于展示（）。①和②分别表示（）。",

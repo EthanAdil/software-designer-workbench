@@ -497,24 +497,24 @@
       selfComposed: true
     },
     'ZR-2019-11-069': {
-      idea: '微服务应「可独立部署」，independently 与后文 without coordinating 呼应。',
-      derivation: '句意为服务可独立部署，使团队无需与其他团队协调即可发布；dependently 依赖地、coordinately 协调地、integratedly 集成地都与「无需协调」矛盾。',
-      points: 'independently deployable 可独立部署；微服务自治；团队边界。',
-      pitfalls: '选 coordinately 忽略「无需协调」；把 loosely coupled 与 independently deployable 混淆。',
+      idea: '空格与 collaborating 并列修饰 services，loosely coupled（松耦合）符合微服务特征。',
+      derivation: 'a set of loosely coupled, collaborating services 意为「一组松耦合、协作的服务」，与后文 Loosely coupled with other services 原词复现；loosely cohesion 搭配错误，High coupled 与微服务理念相反，Highly cohesion 亦不合语义。',
+      points: 'loosely coupled 松耦合；微服务自治；上下文原词复现。',
+      pitfalls: '把 coupling 与 cohesion 混淆；选 high coupled 与微服务特征相反。',
       selfComposed: true
     },
     'ZR-2019-11-070': {
+      idea: '空格修饰 deployable，independently deployable（可独立部署）与后文 without coordinating 呼应。',
+      derivation: '句意为「服务可独立部署，使团队无需与其他团队协调即可发布」；Dependently（依赖地）、Coordinately（协调地）、Integratedly（集成地）均与「无需协调」矛盾，故选 Independently。',
+      points: 'independently deployable 可独立部署；微服务自治；团队边界。',
+      pitfalls: '选 coordinately 忽略「无需协调」；把独立部署与松耦合混为一谈。',
+      selfComposed: true
+    },
+    'ZR-2019-11-071': {
       idea: '服务之间通过 HTTP/REST 或 AMQP 等协议通信，communicate 符合语境。',
       derivation: '句子说服务使用同步协议（如 HTTP/REST）或异步协议（如 AMQP）进行交互，communicate 表示通信；interoperate 强调互操作，coordinate 强调协调，depend 强调依赖，均不如 communicate 直接。',
       points: 'synchronous/asynchronous protocols；HTTP/REST 与 AMQP；服务间通信。',
       pitfalls: '选 coordinate 忽略协议通信；把同步与异步协议混为一谈。',
-      selfComposed: true
-    },
-    'ZR-2019-11-071': {
-      idea: '微服务架构把应用组织为一组松耦合、可独立部署的服务。',
-      derivation: '空格修饰 services，后文强调可独立开发部署、各自数据库、通过协议通信，描述的是松耦合的服务；loosely cohesion 搭配错误，High coupled 与微服务理念相反，Highly cohesion 也不是此处要表达的服务间关系。',
-      points: 'loosely coupled 松耦合；微服务自治与独立部署；高内聚低耦合。',
-      pitfalls: '把 cohesion 与 coupling 混淆；选 high coupled 与微服务特征相反。',
       selfComposed: true
     }
   });
