@@ -202,10 +202,10 @@
       selfComposed: true
     },
     'ZR-2018-05-029': {
-      idea: '当前工作目录为 swtools，到 flash/rw.dll 的相对路径是 flash/，绝对路径是 /swtools/flash/。',
-      derivation: '相对路径从当前目录 swtools 出发，向下进入 flash 即到目标目录，故为 flash/；绝对路径从根目录出发，依次经过 swtools、flash，故为 /swtools/flash/。两者起点不同，不能互换。',
+      idea: '当前工作目录为 swtools，rw.dll 所在目录 flash 的相对路径是 flash/，绝对路径是 /swtools/flash/。',
+      derivation: '相对路径从当前目录 swtools 出发，向下进入 flash 目录即到 rw.dll 所在目录，故为 flash/；绝对路径从根目录出发，依次经过 swtools、flash，故为 /swtools/flash/。选项给出的是目录路径（以 / 结尾），而非含文件名的全文件名。两者起点不同，不能互换。',
       points: '相对路径随当前目录变化；绝对路径唯一；注意根目录与路径分隔符。',
-      pitfalls: '把相对路径写成绝对路径；忽略当前目录已经是 swtools。',
+      pitfalls: '把相对路径写成绝对路径；忽略当前目录已经是 swtools；混淆目录路径与含文件名的全文件名。',
       selfComposed: true
     },
     'ZR-2018-05-030': {
