@@ -14,9 +14,9 @@
     "exam": "软件设计师（中级）· 上午卷（综合知识）",
     "paperType": "morning",
     "total": 75,
-    "included": 72,
-    "absent": "可作答 72 题；另第 21 题因原网络图未公开、无法唯一作答暂隐藏（figurePending，见 docs/平台开发/当前任务计划.md 待补图台账），补图后恢复。2026-12-14 移除第 22 题：回忆版仅有答案数值与候选天数，原网络图未公开，条件不足无法唯一作答；2026-12-17 移除第 70 题：回忆版仅留数值选项 13/15/17/19 与答案 15，题面所指计数对象及原计算条件未公开，无法由题干推出答案。两题均待取得可核对原题再补。另第 21 题暂隐藏后可作答 72/75，其余题号此前已按单源口径补齐。",
-    "excluded": "第 22 题因缺原网络图于 2026-12-14 移除、第 70 题因缺原计算条件于 2026-12-17 移除，均不作为可作答真题；rkpass 与希赛/CSDN 回忆版题号体系不同，其余新增题均按题面内容对齐题号并在题级 note 记录矛盾点，未提升 verified。",
+    "included": 69,
+    "absent": "可作答 69 题；2026-12-14 移除第 22 题（回忆版仅有答案数值与候选天数、原网络图未公开）、2026-12-17 移除第 70 题（仅留数值选项与答案、缺原计算条件）；2026-12-27 联网核对后移除第 11、14、21、55 题：第 11 题回忆文字与答案矛盾、第 14 题回忆表串行错乱、第 21 题原网络图未公开（原 figurePending 隐藏题一并移除）、第 55 题边集与遍历选项不符，均无法唯一作答。第 26 题依据多份回忆版一致参数补全题干。",
+    "excluded": "第 11、14、21、22、55、70 题不作为可作答真题；rkpass 与希赛/CSDN 回忆版题号体系不同，其余新增题均按题面内容对齐题号并在题级 note 记录矛盾点，未提升 verified。",
     "source": "https://www.educity.cn/rk/5430028.html",
     "sourceLabel": "希赛网（考生回忆版·待核对）",
     "answerSource": "希赛网考生回忆版答案（待核对）",
@@ -348,18 +348,6 @@
       "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；题面为考生简记，题号按回忆表序号对齐；原回忆表含图片占位，按文字题面收录；不提升 verified。"
     },
     {
-      "id": "ZR-2025-05-011", "paper": "2025-05", "no": 11,
-      "difficulty": 2,
-      "module": "ds-algorithm", "topic": "二叉树中序遍历",
-      "stem": "给定二叉树（根为乘号，左子树根为加号，右子树根为减号），其中序遍历得到的算术表达式是____。",
-      "options": ["(10+20)*(30-40)","(10+20)*(30+40)","(10-20)*(30+40)","(10+20)+(30*40)"],
-      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（考生回忆版）", "sourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
-      "answerSource": "单源·待核对（考生回忆版答案）", "answerSourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；原图未公开，按回忆表文字描述“根是*、左子树根是+、右子树根是-”与回忆答案补齐四选项；不提升 verified。"
-    },
-    {
       "id": "ZR-2025-05-013", "paper": "2025-05", "no": 13,
       "difficulty": 2,
       "module": "programming-language", "topic": "分治法·最近点对",
@@ -370,18 +358,6 @@
       "answerSource": "单源·待核对（考生回忆版答案）", "answerSourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
       "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；与希赛网第 2 题同题面，按回忆表序号 13 另行登记，避免与已收第 2 题重复；两源题号错位；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-05-014", "paper": "2025-05", "no": 14,
-      "difficulty": 1,
-      "module": "software-engineering", "topic": "敏捷冲刺",
-      "stem": "在敏捷开发中，将用户故事拆分任务并明确任务目标优先级，主要目的是____。",
-      "options": ["确定优先级中剩余容量","明确任务目标优先级，方便冲刺估算","每 30 天一个冲刺","把用户故事拆分任务"],
-      "answer": 1, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（考生回忆版）", "sourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
-      "answerSource": "单源·待核对（考生回忆版答案）", "answerSourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；回忆表题面残缺，按四选项语义对齐为“明确任务目标优先级，方便冲刺估算”；不提升 verified。"
     },
     {
       "id": "ZR-2025-05-015", "paper": "2025-05", "no": 15,
@@ -432,19 +408,6 @@
       "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；回忆表题面简记，按关系代数语义对齐；原答案索引 2（投影）与题面及解析冲突，2026-12-16 按用户纠正改为选择并同步题级 note；不提升 verified。"
     },
     {
-      "id": "ZR-2025-05-021", "paper": "2025-05", "no": 21,
-      "difficulty": 3,
-      "module": "software-engineering", "topic": "关键路径",
-      "figurePending": true,
-      "stem": "某项目网络计划中，不属于关键路径的活动最多可延迟____。",
-      "options": [" C"," D"," E"," B"],
-      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（考生回忆版）", "sourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
-      "answerSource": "单源·待核对（考生回忆版答案）", "answerSourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；回忆表仅保留选项字母，原网络图未公开，按回忆表答案对齐为首个选项；不提升 verified。"
-    },
-    {
       "id": "ZR-2025-05-025", "paper": "2025-05", "no": 25,
       "difficulty": 2,
       "module": "computer-system", "topic": "总线带宽",
@@ -460,13 +423,13 @@
       "id": "ZR-2025-05-026", "paper": "2025-05", "no": 26,
       "difficulty": 2,
       "module": "computer-system", "topic": "数据传输率",
-      "stem": "某总线传输率计算结果约为____。",
+      "stem": "32 位计算机时钟频率为 133 MHz，数据总线宽 32 位，若发送一次数据需 5 个时钟周期，则其数据传输率约为____ MB/s。",
       "options": ["106.4","851.2","532","133"],
       "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
       "source": "单源·待核对（考生回忆版）", "sourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
       "answerSource": "单源·待核对（考生回忆版答案）", "answerSourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；回忆表题面缺失，仅保留数值选项，按答案 106.4 对齐；不提升 verified。"
+      "note": "单源·待核对；2026-12-27 依据 CSDN 回忆表 148200104/148222976 第 25、26 题与课程整理 149959539 一致的 32 位、133 MHz、5 个时钟周期参数补全题干，算得 133×4÷5=106.4 MB/s；官方原卷题面未公开，不提升 verified。"
     },
     {
       "id": "ZR-2025-05-028", "paper": "2025-05", "no": 28,
@@ -538,7 +501,7 @@
       "source": "单源·待核对（考生回忆版）", "sourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
       "answerSource": "单源·待核对（考生回忆版答案）", "answerSourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；回忆表题面残缺，按答案文本“字符串可截取但不能修改内容”对齐；不提升 verified。"
+      "note": "单源·待核对；题面与四选项按回忆表片段重组，可唯一确定答案（字符串可切片但不可原地改字符，字典键需可哈希）；官方原卷措辞未公开，不提升 verified。"
     },
     {
       "id": "ZR-2025-05-043", "paper": "2025-05", "no": 43,
@@ -575,18 +538,6 @@
       "answerSource": "单源·待核对（考生回忆版答案）", "answerSourceUrl": "https://blog.csdn.net/qq_37329779/article/details/148200104",
       "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
       "note": "单源·待核对；来源 URL https://blog.csdn.net/qq_37329779/article/details/148200104；回忆表题面仅存“程序计数器PC不指向当前运行程序的技术”，按语义补齐第四选项；不提升 verified。"
-    },
-    {
-      "id": "ZR-2025-05-055", "paper": "2025-05", "no": 55,
-      "difficulty": 2,
-      "module": "ds-algorithm", "topic": "深度优先遍历",
-      "stem": "无向图 G 顶点为 a~g，边集 {(a,c),(a,e),(b,d),(b,c),(d,f),(c,f),(c,g),(e,g)}，下列遍历序列不可能的是____。",
-      "options": ["abcdefg","abdcge f","acbdfeg","aecbdfg"],
-      "answer": 0, "explanation": "四段解析见解析文件。", "group": 1, "blank": 0,
-      "source": "单源·待核对（考生回忆版）", "sourceUrl": "https://m.educity.cn/rk/5392771.html",
-      "answerSource": "单源·待核对（考生回忆版答案）", "answerSourceUrl": "https://m.educity.cn/rk/5392771.html",
-      "explanationSource": "依据题面与知识点自编（待核对）", "verified": "single-source",
-      "note": "单源·待核对；来源 URL https://m.educity.cn/rk/5392771.html；题面与四选项取自希赛网真题（三）第 23 题，答案取 CSDN 回忆表序号 55“abcdef”；选项按回忆表简记对齐，原图未公开；不提升 verified。"
     },
     {
       "id": "ZR-2025-05-058", "paper": "2025-05", "no": 58,
@@ -740,8 +691,8 @@
       "topic": "前趋图与作业调度",
       "kind": "figure-choice",
       "figures": [{"src": "assets/img/real/2025-05/q34-precedence.webp", "alt": "四个作业的输入、计算、输出程序段并发执行的前趋图，节点标有①至⑤", "caption": "图 34-1 作业前趋图"}],
-      "stem": "假设某计算机系统中只有一个CPU、一台输入设备和一台输出设备，若系统中有四个作业T1、T2、T3和T4，系统采用优先级调度，且T1的优先级>T2的优先级>T3的优先级>T4的优先级。每个作业Ti具有三个程序段：输入Ii、计算Ci和输出Pi（i=1，2，3，4），其执行顺序为Ii→Ci→Pi。这四个作业各程序段并发执行的前趋图如下所示。图中①、②分别为（24），③、④、⑤分别为（25）。",
-      "options": ["l2、P2", "I2、C2", "C1、P3", "C1、P2"],
+      "stem": "假设某计算机系统中只有一个CPU、一台输入设备和一台输出设备，若系统中有四个作业 T_1、T_2、T_3 和 T_4，系统采用优先级调度，且 T_1 的优先级>T_2 的优先级>T_3 的优先级>T_4 的优先级。每个作业 T_i 具有三个程序段：输入 I_i、计算 C_i 和输出 P_i（i=1，2，3，4），其执行顺序为 I_i→C_i→P_i。这四个作业各程序段并发执行的前趋图如下所示。图中①、②分别为（24），③、④、⑤分别为（25）。",
+      "options": ["I_2、P_2", "I_2、C_2", "C_1、P_3", "C_1、P_2"],
       "answer": 3,
       "explanation": "四段解析见解析文件。",
       "source": "软考在线 rkpass.cn（单源·待核对）",

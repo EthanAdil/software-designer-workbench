@@ -106,7 +106,7 @@
       "module": "ds-algorithm",
       "topic": "动态规划 · 凸多边形三角剖分",
       "kind": "case",
-      "stem": "试题四（共 15 分）\n阅读下列说明和 C 代码，回答问题 1 至问题 2。\n【说明】凸多边形最优三角剖分：m[i][j] 为 Vi-1..Vj 的最优剖分权值，S[i][j] 记录 k 值；m[i][j]=min(m[i][k]+m[k+1][j]+W(Vi-1VkVj))。\n【C 代码节选】for(r=2;（1）;r++){ for(i=1;i<=N-r+1;i++){ （2）; m[i][j]=m[i][j]+m[i+1][j]+get_triangle_weight(i-1,i,j); S[i][j]=i; for(k=j+1;k<j;k++){ temp=m[i][k]+m[k+1][j]+get_triangle_weight(i-1,k,j); if(（3）){ m[i][j]=temp; S[i][j]=k; } } } } print_triangle 中递归 print_triangle(（4）)。\n【问题 1】（8 分）填（1）~（4）。\n【问题 2】（7 分）设计策略、时间复杂度（6）与空间复杂度（7）。",
+      "stem": "试题四（共 15 分）\n阅读下列说明和 C 代码，回答问题 1 至问题 2。\n【说明】凸多边形最优三角剖分：m[i][j] 为 V_{i-1}..V_j 的最优剖分权值，S[i][j] 记录 k 值；m[i][j]=min(m[i][k]+m[k+1][j]+W(V_{i-1}V_kV_j))。\n【C 代码节选】for(r=2;（1）;r++){ for(i=1;i<=N-r+1;i++){ （2）; m[i][j]=m[i][j]+m[i+1][j]+get_triangle_weight(i-1,i,j); S[i][j]=i; for(k=j+1;k<j;k++){ temp=m[i][k]+m[k+1][j]+get_triangle_weight(i-1,k,j); if(（3）){ m[i][j]=temp; S[i][j]=k; } } } } print_triangle 中递归 print_triangle(（4）)。\n【问题 1】（8 分）填（1）~（4）。\n【问题 2】（7 分）设计策略、时间复杂度（6）与空间复杂度（7）。",
       "blanks": [
         { "id": "q4-1", "label": "问题 1 · (1)~(4)", "answerText": "(1) i <= N；(2) j = i + r - 1；(3) temp < m[i][j]；(4) S[i][j] + 1, j" },
         { "id": "q4-2", "label": "问题 2 · 策略与复杂度", "answerText": "(5) 动态规划；(6) O(n^3)；(7) O(n^2)" }
