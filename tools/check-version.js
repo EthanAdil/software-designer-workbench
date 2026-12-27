@@ -43,7 +43,7 @@ function walk(dir, acc) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) {
-      if (e.name === '平台开发') return;
+      if (e.name === '平台开发' || e.name === '档案') return;
       walk(p, acc);
     } else if (/\.html$/i.test(e.name)) acc.push(p);
   });
